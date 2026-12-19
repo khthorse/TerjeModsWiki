@@ -12,3 +12,13 @@
 
 /* Match the HUD's top-left counter/level placement (BadgeTemplate.layout: -2,-2). */
 .game-badge{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;color:#dcdcdc;vertical-align:middle}.game-badge .hud-icon,.game-badge .ui-icon{width:40px;height:40px;object-fit:contain;padding:0;border:0;background:transparent}.game-badge-warning{color:#dcdc00}.game-badge-critical{color:#dc0000}.game-badge-value{position:absolute;left:-2px;top:-2px;min-width:13px;line-height:1;font-size:13px;font-weight:500;text-align:center;white-space:nowrap;color:inherit;text-shadow:0 1px 2px #111,1px 0 2px #111;pointer-events:none}.hud-example .game-badge{margin:2px 0}.severity-icon .game-badge{width:44px;height:44px}
+
+/* Item detail pages use the interactive model as the primary visual. */
+.item-model{display:block;width:100%;height:420px;min-height:320px;background:radial-gradient(ellipse at center,#292b24 0%,#161711 76%);border-radius:3px;--poster-color:transparent}
+.model-pane{margin:10px 0;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#161711}
+.model-loading{display:grid;place-items:center;width:100%;height:420px;color:var(--muted);background:#161711}
+.model-fallback{padding:20px;color:var(--muted)}
+.model-hint{margin:5px 0 10px;color:var(--muted);font-size:12px}
+.item-card .item-thumb{overflow:hidden}
+.item-card .item-thumbnail{transform:scale(1.12)}
+@media(max-width:700px){.item-model,.model-loading{height:320px;min-height:260px}}

@@ -48,9 +48,54 @@ function variantSummary(i){const v=visualVariants(variantsFor(i));return v.lengt
 const localAsset=path=>new URL("../"+path,import.meta.url).href;
 const approved=v=>v?.status==="verified"&&v.path;
 let viewerModule;
-function modelPreview(v){const model=v.presentation?.model;if(!approved(model))return null;const pane=el("div",undefined,"model-pane"),button=el("button","View 3D");button.type="button";button.addEventListener("click",async()=>{button.disabled=true;try{viewerModule??=import(localAsset("assets/vendor/model-viewer.min.js"));await viewerModule;await customElements.whenDefined("model-viewer");const viewer=el("model-viewer",undefined,"item-model");viewer.setAttribute("src",localAsset(model.path));viewer.setAttribute("alt",itemName(v)+" 3D model");viewer.setAttribute("camera-controls","");viewer.setAttribute("touch-action","pan-y");viewer.setAttribute("shadow-intensity","1");if(approved(v.presentation?.thumbnail))viewer.setAttribute("poster",localAsset(v.presentation.thumbnail.path));viewer.addEventListener("error",()=>pane.replaceChildren(el("p","3D preview unavailable.")));const close=el("button","Close 3D");close.type="button";close.addEventListener("click",()=>{button.disabled=false;pane.replaceChildren(button)});pane.replaceChildren(viewer,close);}catch{viewerModule=undefined;button.disabled=false;pane.append(el("p","3D preview unavailable."));}});pane.append(button);return pane;}
+function modelPreview(v){
+ const model=v.presentation?.model;if(!approved(model))return null;
+ const pane=el("div",undefined,"model-pane");
+ const fallback=()=>thumbnailImage(v)||el("p","3D preview unavailable.","model-fallback");
+ pane.append(el("div","Loading 3D model…","model-loading"));
+ viewerModule??=import(localAsset("assets/vendor/model-viewer.min.js"));
+ viewerModule.then(()=>customElements.whenDefined("model-viewer")).then(()=>{
+  if(!pane.isConnected)return;
+  const viewer=el("model-viewer",undefined,"item-model");
+  viewer.setAttribute("src",localAsset(model.path));
+  viewer.setAttribute("alt",itemName(v)+" interactive 3D model");
+  viewer.setAttribute("camera-controls","");
+  viewer.setAttribute("camera-orbit","auto auto 80%");
+  viewer.setAttribute("min-camera-orbit","auto auto 35%");
+  viewer.setAttribute("max-camera-orbit","auto auto 180%");
+  viewer.setAttribute("interaction-prompt","none");
+  viewer.setAttribute("touch-action","pan-y");
+  viewer.setAttribute("shadow-intensity","1");
+  viewer.setAttribute("loading","eager");
+  if(approved(v.presentation?.thumbnail))viewer.setAttribute("poster",localAsset(v.presentation.thumbnail.path));
+  viewer.addEventListener("error",()=>pane.replaceChildren(fallback()),{once:true});
+  pane.replaceChildren(viewer);
+ }).catch(()=>{viewerModule=undefined;pane.replaceChildren(fallback());});
+ return pane;
+}
 function thumbnailImage(v){const t=v.presentation?.thumbnail;if(!approved(t))return null;const img=el("img",undefined,"item-thumbnail");img.src=localAsset(t.path);img.alt=itemName(v);img.loading="lazy";img.addEventListener("error",()=>img.remove());return img;}
-function appearanceGallery(i){const variants=visualVariants(variantsFor(i));if(variants.length<2&&!variants.some(v=>approved(v.presentation?.thumbnail)||approved(v.presentation?.model)))return null;const g=grid();for(const v of variants){const label=v.presentation?.label||v.id.replace(/^TerjeFirstAidKit(?:Advance|Individual)_/,"").replace(/^TerjeSurgicalTool_/,"");const figure=el("figure",undefined,"variant-figure");const thumbnail=v.presentation?.thumbnail;const placeholder=()=>el("div","Verified item image pending","item-image-pending");if(thumbnail?.status==="verified"&&thumbnail.path){const img=el("img",undefined,"item-thumbnail");img.src=new URL("../"+thumbnail.path,import.meta.url).href;img.alt=itemName(v)+" — "+label;img.loading="lazy";img.addEventListener("error",()=>img.replaceWith(placeholder()));figure.append(img);}else figure.append(placeholder());const preview=modelPreview(v);if(preview)figure.append(preview);figure.append(add(el("figcaption"),el("strong",label),dl([["Maximum quantity",v.quantity?.max],["Class ID",v.id]])));g.append(figure);}return add(el("section"),el("h2","In-game appearances"),g);}
+function appearanceGallery(i){
+ const variants=visualVariants(variantsFor(i));
+ if(variants.length<2&&!variants.some(v=>approved(v.presentation?.thumbnail)||approved(v.presentation?.model)))return null;
+ const g=grid();
+ for(const v of variants){
+  const label=v.presentation?.label||v.id.replace(/^TerjeFirstAidKit(?:Advance|Individual)_/,"").replace(/^TerjeSurgicalTool_/,"");
+  const figure=el("figure",undefined,"variant-figure");
+  const preview=modelPreview(v);
+  if(preview){
+   figure.append(preview);
+  }else{
+   const img=thumbnailImage(v);
+   if(img){img.alt=itemName(v)+" — "+label;figure.append(img);}
+   else figure.append(el("div","Verified item image pending","item-image-pending"));
+  }
+  const caption=add(el("figcaption"),el("strong",label));
+  if(preview)caption.append(el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
+  caption.append(dl([["Maximum quantity",v.quantity?.max],["Class ID",v.id]]));
+  figure.append(caption);g.append(figure);
+ }
+ return add(el("section"),el("h2","In-game appearances"),g);
+}
 function itemCard(i){const effects=itemEffects(i.raw_config),thumb=visualVariants(variantsFor(i)).map(thumbnailImage).find(Boolean)||uiIcon(catIcons[i.category]||"items");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",effects.map(e=>e.name).join(" · ")||i.description||"Effect details pending."),el("small",variantSummary(i)||""))); }
 function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
 function listCards(list){const g=grid();for(const r of list)g.append(r.kind==="item"?itemCard(r.data):r.kind==="condition"?conditionCard(r.data):statusTile(r.data));return g;}
