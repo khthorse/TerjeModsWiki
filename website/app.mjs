@@ -78,7 +78,10 @@ function treatmentPanel(c,initial=1){
  const section=el("section",undefined,"calculator treatment-calculator");
  const severityPanel=el("div",undefined,"treatment-severity-panel");
  const candidatePanel=el("div",undefined,"treatment-candidate-panel");
+ const candidateGrid=el("div",undefined,"treatment-candidate-grid");
  const results=el("div",undefined,"calc-results treatment-results");
+ const candidateHeading=el("h4","Related treatment candidates");
+ const candidateHelp=el("p","All linked medicines remain visible. Available tiles can be selected; unavailable strengths are shown but cannot be selected at this severity.","muted");
  let selectedSeverity=[1,2,3].includes(initial)?initial:1;
  let selectedItemId=null;
  const im=el("input");
@@ -125,7 +128,7 @@ function treatmentPanel(c,initial=1){
   }
  }
  function renderCandidates(){
-  candidatePanel.replaceChildren();
+  candidateGrid.replaceChildren();
   for(const item of candidates){
    const state=eligibility(item);
    const card=el("article",undefined,"treatment-candidate"+(state.available?" treatment-candidate-available":" treatment-candidate-unavailable")+(selectedItemId===item.id?" treatment-candidate-selected":""));
@@ -142,7 +145,7 @@ function treatmentPanel(c,initial=1){
     updateResults();
    });
    card.append(preview,info,choose);
-   candidatePanel.append(card);
+   candidateGrid.append(card);
   }
  }
  function chooseSeverity(level){
@@ -168,14 +171,15 @@ function treatmentPanel(c,initial=1){
   }
   severityPanel.append(tiles);
  }
+ let immunityControl=null;
  if(c.id==="sepsis"){
-  const immunity=add(el("label","Immunity (assumed %)"),im);
-  severityPanel.append(immunity);
+  immunityControl=add(el("label","Immunity (assumed %)"),im);
   im.addEventListener("input",updateResults);
  }
  section.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Treatment selector & calculator")));
  if(hasSeverity)renderSeverity();
- candidatePanel.append(el("h4","Related treatment candidates"),el("p","All linked medicines remain visible. Available tiles can be selected; unavailable strengths are shown but cannot be selected at this severity.","muted"));
+ if(immunityControl)severityPanel.append(immunityControl);
+ candidatePanel.append(candidateHeading,candidateHelp,candidateGrid);
  section.append(severityPanel,candidatePanel,results);
  renderCandidates();
  updateResults();
