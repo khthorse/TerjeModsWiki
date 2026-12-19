@@ -124,7 +124,8 @@ def render(meshes, image, texture_path, output):
     scene.world.node_tree.nodes.get("Background").inputs["Strength"].default_value = 0.5
     thin = min(range(3),key=lambda i:dims[i])
     direction = Vector((0.3,0.3,0.3))
-    direction[thin] = 1.0
+    # The first candidate showed the positive thin-axis face. Prefer the opposite face.
+    direction[thin] = -1.0
     direction.normalize()
     bpy.ops.object.camera_add(location=direction*size*4)
     camera = bpy.context.object
@@ -133,16 +134,33 @@ def render(meshes, image, texture_path, output):
     camera.data.ortho_scale = size*1.5
     camera.data.clip_start = max(size/1000, 0.00001)
     scene.camera = camera
-    for name, position, power in [("Key",(2,-2,3),180),("Fill",(-3,1,2),90),("Rim",(1,3,1),100)]:
-        bpy.ops.object.light_add(type="AREA", location=Vector(position)*size)
+    # Keep lighting on the viewed face regardless of the model axis.
+    lights = []
+    for name, position, power in [("Key",(2,-2,3),180),("Fill",(-3,1,2),90),("Rim",(1,3,-1),100)]:
+        bpy.ops.object.light_add(type="AREA", location=(camera.rotation_euler.to_matrix() @ Vector(position))*size)
         light = bpy.context.object
         light.name = name
         light.rotation_euler = (-light.location).to_track_quat("-Z","Y").to_euler()
         light.data.energy = power*size*size
         light.data.shape = "DISK"
         light.data.size = size*2
-    scene.render.filepath = str(output / "codeine.png")
-    bpy.ops.render.render(write_still=True)
+        lights.append((light, Vector(position)))
+
+    def render_view(view_direction, filename):
+        camera.location = view_direction.normalized()*size*4
+        camera.rotation_euler = (-camera.location).to_track_quat("-Z","Y").to_euler()
+        rotation = camera.rotation_euler.to_matrix()
+        for light, position in lights:
+            light.location = (rotation @ position)*size
+            light.rotation_euler = (-light.location).to_track_quat("-Z","Y").to_euler()
+        scene.render.filepath = str(output / filename)
+        bpy.ops.render.render(write_still=True)
+
+    # Save both faces so the user can choose the preferred inventory angle.
+    other = direction.copy()
+    other[thin] *= -1
+    render_view(other, "codeine-other-side.png")
+    render_view(direction, "codeine.png")
     bpy.ops.wm.save_as_mainfile(filepath=str(output / "render-candidate.blend"))
-    (output / "render-report.json").write_text(json.dumps({"status":"candidate","class":"TerjePillsPainkillerTablets","meshes":report,"limitations":["Base-color materials only","RVMAT and glass approximations","Hidden selection face mapping needs visual review"]},indent=2)+"\n")
+    (output / "render-report.json").write_text(json.dumps({"status":"candidate","class":"TerjePillsPainkillerTablets","meshes":report,"views":{"codeine.png":list(direction),"codeine-other-side.png":list(other)},"limitations":["Base-color materials only","RVMAT and glass approximations","Hidden selection face mapping needs visual review"]},indent=2)+"\n")
     print("RENDER CANDIDATE OK:", output)
