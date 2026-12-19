@@ -43,7 +43,7 @@ export function itemEffectSummary(raw={}){
   ].filter(Boolean).join(" · ")).join(" · ");
 }
 export function itemUseGuide(item){
-  if(item.category==="Pills")return {title:"Oral tablets",text:"Taken orally. The Terje tablet base is configured as a 10-unit stack; the resolved quantity for this class is shown in Item properties."};
+  if(item.category==="Pills")return {title:"Oral tablets",text:"Taken orally. The stack quantity is shown in Item properties when it can be resolved; some vanilla tablet classes inherit their quantity from DayZ base-game definitions."};
   if(item.category==="Ampouls")return {title:"Ampoule and syringe",text:"Fill an empty syringe from the ampoule. Each fill consumes one ampoule unit; injecting the loaded syringe applies the selected medicine at amount 1. An unclean syringe can add sepsis, so keep the syringe sterile before injection."};
   if(item.category==="Injectors")return {title:"Disposable injector",text:"Inject directly into yourself or another player. The injector applies its configured effects at amount 1 and does not require a separate syringe."};
   if(item.category==="Salves")return {title:"Topical salve",text:"Apply to yourself or another player. Each application applies amount 1 and consumes one quantity unit."};
@@ -96,7 +96,7 @@ export function overdoseMechanics(){
   return "Overdose accumulates from consumed amount, even when a medicine's positive effect is rejected because its level is lower than an already active effect. Under upstream default settings it decays by 0.0015 units per second, modified by Intoxication Resistance. Above 2, unconsciousness can occur when shock is above 50; above 3, health damage begins. Server settings can change these values. Do not interpret the increment as a percentage or as a universal safe-dose limit.";
 }
 export function effectStackingMechanics(){
-  return "For levelled effects such as antibiotics, pain relief, antipoison, anti-biohazard, rabies treatment and antidepressants, an incoming effect must be at least as strong as the active effect. A qualifying dose adds time to the existing timer, up to the class-specific maximum (commonly 1,800 seconds in the audited configs), and sets the active strength to the incoming level. Different effect categories can run together. Vaccine timers are set directly rather than added to the existing timer. Pharmacology perks can extend durations; the Expert Antibiotics and Anesthesiologist perks can raise their corresponding incoming level by one, up to level 3.";
+  return "For levelled effects such as antibiotics, pain relief, antipoison, anti-biohazard, rabies treatment and antidepressants, an incoming effect must be at least as strong as the active effect. A qualifying dose adds time to the existing timer, up to the class-specific maximum (commonly 1,800 seconds in the audited configs), and sets the active strength to the incoming level. Different effect categories can run together. Vaccine timers are set directly rather than added to the existing timer. The pharmacology skill modifier can extend durations; the antibiotic and painkiller specialization perks can raise their corresponding incoming level by one, up to level 3.";
 }
 export function searchRecords(records,query){const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return records.filter(r=>words.every(w=>r.searchText.toLowerCase().includes(w)));}
 export const rankValues=[0,.1,.2,.3,.5,.75,1];
