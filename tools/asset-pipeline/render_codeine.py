@@ -88,38 +88,41 @@ def material(name, image=None, color=(1, 1, 1, 1),
         node = nodes.new("ShaderNodeTexImage")
         node.image = normal_image
         node.label = "DayZ tangent normal (_nohq)"
-        separate = nodes.new("ShaderNodeSeparateRGB")
+        separate = nodes.new("ShaderNodeSeparateColor")
+        separate.mode = "RGB"
         separate.label = "DirectX normal channels"
         flip_green = nodes.new("ShaderNodeMath")
         flip_green.operation = "SUBTRACT"
         flip_green.inputs[0].default_value = 1.0
-        combine = nodes.new("ShaderNodeCombineRGB")
+        combine = nodes.new("ShaderNodeCombineColor")
+        combine.mode = "RGB"
         normal = nodes.new("ShaderNodeNormalMap")
         normal.inputs["Strength"].default_value = 0.75
         # DayZ uses DirectX tangent-space normals; Blender expects OpenGL Y.
-        links.new(node.outputs["Color"], separate.inputs["Image"])
-        links.new(separate.outputs["R"], combine.inputs["R"])
-        links.new(separate.outputs["G"], flip_green.inputs[1])
-        links.new(flip_green.outputs[0], combine.inputs["G"])
-        links.new(separate.outputs["B"], combine.inputs["B"])
-        links.new(combine.outputs["Image"], normal.inputs["Color"])
+        links.new(node.outputs["Color"], separate.inputs["Color"])
+        links.new(separate.outputs["Red"], combine.inputs["Red"])
+        links.new(separate.outputs["Green"], flip_green.inputs[1])
+        links.new(flip_green.outputs[0], combine.inputs["Green"])
+        links.new(separate.outputs["Blue"], combine.inputs["Blue"])
+        links.new(combine.outputs["Color"], normal.inputs["Color"])
         links.new(normal.outputs["Normal"], shader.inputs["Normal"])
 
     if smdi_image:
         node = nodes.new("ShaderNodeTexImage")
         node.image = smdi_image
         node.label = "DayZ specular/gloss (_smdi)"
-        separate = nodes.new("ShaderNodeSeparateRGB")
+        separate = nodes.new("ShaderNodeSeparateColor")
+        separate.mode = "RGB"
         invert_gloss = nodes.new("ShaderNodeMath")
         invert_gloss.operation = "SUBTRACT"
         invert_gloss.inputs[0].default_value = 1.0
         # DayZ SMDI blue stores gloss; Blender roughness is its inverse.
-        links.new(node.outputs["Color"], separate.inputs["Image"])
-        links.new(separate.outputs["B"], invert_gloss.inputs[1])
+        links.new(node.outputs["Color"], separate.inputs["Color"])
+        links.new(separate.outputs["Blue"], invert_gloss.inputs[1])
         links.new(invert_gloss.outputs[0], shader.inputs["Roughness"])
         specular_socket = shader.inputs.get("Specular IOR Level")
         if specular_socket:
-            links.new(separate.outputs["G"], specular_socket)
+            links.new(separate.outputs["Green"], specular_socket)
 
     if color[3] < 1:
         mat.surface_render_method = "DITHERED"
