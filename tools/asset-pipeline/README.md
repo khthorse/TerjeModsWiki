@@ -28,7 +28,7 @@ Run from this directory on the host after approving the thumbnail and GLB:
     python3 scripts/build_site.py
     git status --short
 
-Use `--image codeine-other-side.png` if that is the reviewed view. The script stores the selected 1024px asset, existing GLB, provenance, and pinned model-viewer bundle in the repository and updates the class entry. No push is performed. Commit only reviewed assets and catalog changes; never commit work/. The generated model is a preview with approximate materials, not a game screenshot.
+Use `--image codeine-other-side-hq.png` if that is the reviewed view. The script stores the selected 1024px asset, existing GLB, provenance, and pinned model-viewer bundle in the repository and updates the class entry. No push is performed. Commit only reviewed assets and catalog changes; never commit work/. The generated model is a preview with approximate materials, not a game screenshot.
 
 ## Private vanilla asset source
 
