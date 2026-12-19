@@ -45,3 +45,6 @@ The inventory command records paths, hashes and model headers locally. It never 
     docker compose run --rm assets icons
 
 Review work/output/hud/<revision>/sprites. Then on the host run `python3 stage_hud.py --approve` to register and copy exact sprites. Retain documentation originals, validate site and commit. Converter is pinned imageset-packer v0.1.3 with SHA256 verification. No automatic publication.
+
+
+**Transparency note:** The render preserves the alpha value of imported `COLOR` material slots through the Principled BSDF Alpha input. This is required for the clear blister shell; do not force alpha to 1.0. The high-quality pass must be visually checked for the pills visible through the blister before staging.

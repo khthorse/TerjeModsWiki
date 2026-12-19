@@ -74,6 +74,7 @@ def material(name, image=None, color=(1, 1, 1, 1),
     links = mat.node_tree.links
     shader = nodes.get("Principled BSDF")
     shader.inputs["Base Color"].default_value = (*color[:3], 1)
+    shader.inputs["Alpha"].default_value = color[3]
     shader.inputs["Roughness"].default_value = 0.58
     shader.inputs["Metallic"].default_value = 0.0
     mat.diffuse_color = color
