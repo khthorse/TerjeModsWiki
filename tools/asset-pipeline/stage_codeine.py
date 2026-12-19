@@ -69,7 +69,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--approve", action="store_true", required=True,
                         help="Confirm the selected image and GLB have been visually reviewed")
-    parser.add_argument("--image", choices=["codeine.png", "codeine-other-side.png"], default="codeine.png")
+    parser.add_argument("--image", choices=["codeine-hq.png", "codeine-other-side-hq.png"], default="codeine-hq.png")
     args = parser.parse_args()
     lock = read_json(ROOT / "research/source-lock.json")
     rev = lock["commit"]
@@ -78,7 +78,7 @@ def main():
     require(inputs["revision"] == rev and inputs["class"] == CLASS and report["class"] == CLASS, "Wrong render revision or class")
     require(args.image in report.get("views", {}), "Render both sides using the latest renderer first")
     png, glb = (output / args.image).read_bytes(), (output / "codeine.glb").read_bytes()
-    require(png.startswith(b"\x89PNG\r\n\x1a\n") and png[12:16] == b"IHDR" and struct.unpack_from(">II", png, 16) == (512, 512), "Invalid 512px thumbnail")
+    require(png.startswith(b"\x89PNG\r\n\x1a\n") and png[12:16] == b"IHDR" and struct.unpack_from(">II", png, 16) == (1024, 1024), "Invalid 1024px thumbnail")
     validate_glb(glb)
     catalog_path = ROOT / "data/item-catalog.raw.json"
     catalog = read_json(catalog_path)
@@ -95,7 +95,7 @@ def main():
         "selected_image": args.image, "review": "visual approval by wiki maintainer",
         "sha256": {p: hashlib.sha256(b).hexdigest() for p,b in pending.items()},
         "viewer": {"package":"@google/model-viewer","version":VERSION,"license":"Apache-2.0"},
-        "limitations": "Derived preview, not a pixel-exact in-game screenshot. Approximate RVMAT and glass."
+        "limitations": "Derived preview, not a pixel-exact in-game screenshot. Uses source base-colour, normal and specular/gloss maps; DayZ Super shader, environment reflections and blister refraction remain approximations."
     }
     pending[dest + "/provenance.json"] = (json.dumps(provenance, indent=2) + "\n").encode()
     pres = item.setdefault("presentation", {})

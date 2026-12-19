@@ -64,7 +64,20 @@ def main():
     records = []
     sources = [MODEL, TEXTURE]
     if args.command == "render":
-        sources += ["TerjeMedicine/Pills/data/capsule_1_co.paa", "TerjeMedicine/Pills/data/oval_1_co.paa"]
+        sources += [
+            "TerjeMedicine/Pills/data/capsule_1_co.paa",
+            "TerjeMedicine/Pills/data/circle_1_co.paa",
+            "TerjeMedicine/Pills/data/oval_1_co.paa",
+            "TerjeMedicine/Pills/data/capsule.rvmat",
+            "TerjeMedicine/Pills/data/capsule_nohq.paa",
+            "TerjeMedicine/Pills/data/capsule_smdi.paa",
+            "TerjeMedicine/Pills/data/circle.rvmat",
+            "TerjeMedicine/Pills/data/circle_nohq.paa",
+            "TerjeMedicine/Pills/data/circle_smdi.paa",
+            "TerjeMedicine/Pills/data/oval.rvmat",
+            "TerjeMedicine/Pills/data/oval_nohq.paa",
+            "TerjeMedicine/Pills/data/oval_smdi.paa",
+        ]
     for rel in sources:
         path = inputs / rel
         path.parent.mkdir(parents=True, exist_ok=True)

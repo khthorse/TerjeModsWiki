@@ -17,7 +17,7 @@ If the host user does not have UID/GID 1000, set PUID and PGID to id -u and id -
 
     docker compose run --rm assets render
 
-Generates codeine.png, codeine.glb, render-candidate.blend and render-report.json under work/output/codeine/<revision>/. Uses the tablets hidden selection, source base-color textures and approximate procedural colors. No RVMAT matching yet. Review the image and model before publication. This mode is specific to the first Codeine test and has not yet been executed.
+Generates separate codeine-hq.png and codeine-other-side-hq.png candidates under work/output/codeine/<revision>/. Uses the source _co textures and the normal/specular-gloss maps referenced by capsule/circle/oval RVMAT Stage1 and Stage5. The PNG render is 1024×1024, 128 Cycles samples, denoised, more tightly framed and lit with a more directional studio setup. DayZ Super shader, environment reflections and blister refraction remain approximations. An existing approved codeine.glb is preserved rather than overwritten. Review both PNGs before publication.
 
 ## Stage the reviewed Codeine preview
 
@@ -28,7 +28,7 @@ Run from this directory on the host after approving the thumbnail and GLB:
     python3 scripts/build_site.py
     git status --short
 
-Use `--image codeine-other-side.png` if that is the reviewed view. The script stores the selected assets, provenance, and pinned model-viewer bundle in the repository and updates the class entry. No push is performed. Commit only reviewed assets and catalog changes; never commit work/. The generated model is a preview with approximate materials, not a game screenshot.
+Use `--image codeine-other-side.png` if that is the reviewed view. The script stores the selected 1024px asset, existing GLB, provenance, and pinned model-viewer bundle in the repository and updates the class entry. No push is performed. Commit only reviewed assets and catalog changes; never commit work/. The generated model is a preview with approximate materials, not a game screenshot.
 
 ## Private vanilla asset source
 
