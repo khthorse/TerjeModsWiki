@@ -16,15 +16,25 @@
         "line": 109
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_bullethit.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_bullethit",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/bullet.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/bullet.png"
-      },
-      "hud_color": {
-        "rule": "critical",
-        "line": 162
       }
     },
     {
@@ -38,15 +48,25 @@
         "line": 110
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_viscera.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_viscera",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/organs.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/organs.png"
-      },
-      "hud_color": {
-        "rule": "critical",
-        "line": 162
       }
     },
     {
@@ -60,16 +80,26 @@
         "line": 111
       },
       "visual": {
-        "path": "assets/icons/medical/pain.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/pain.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_pain.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_pain",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/pain.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/pain.png"
       }
     },
     {
@@ -83,16 +113,26 @@
         "line": 112
       },
       "visual": {
-        "path": "assets/icons/medical/overdose.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/overdose.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_overdosed.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_overdosed",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/overdose.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/overdose.png"
       }
     },
     {
@@ -106,15 +146,25 @@
         "line": 113
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_wound.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_wound",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/cut3.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/cut3.png"
-      },
-      "hud_color": {
-        "rule": "critical",
-        "line": 162
       }
     },
     {
@@ -128,16 +178,26 @@
         "line": 114
       },
       "visual": {
-        "path": "assets/icons/medical/hematoma.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/hematoma.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_hematoma.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_hematoma",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 8,
         "line": 180
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/hematoma.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/hematoma.png"
       }
     },
     {
@@ -151,15 +211,25 @@
         "line": 115
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_concussion.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_concussion",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "warning",
+        "line": 157
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/brain.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/brain.png"
-      },
-      "hud_color": {
-        "rule": "warning",
-        "line": 157
       }
     },
     {
@@ -173,15 +243,25 @@
         "line": 116
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_virusz.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_virusz",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/virusz.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/virusz.png"
-      },
-      "hud_color": {
-        "rule": "critical",
-        "line": 162
       }
     },
     {
@@ -195,16 +275,26 @@
         "line": 117
       },
       "visual": {
-        "path": "assets/icons/medical/blood2.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/blood2.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_sepsis.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_sepsis",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/blood2.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/blood2.png"
       }
     },
     {
@@ -218,16 +308,26 @@
         "line": 118
       },
       "visual": {
-        "path": "assets/icons/medical/influenza.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/influenza.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_influenza.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_influenza",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/influenza.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/influenza.png"
       }
     },
     {
@@ -241,16 +341,26 @@
         "line": 119
       },
       "visual": {
-        "path": "assets/icons/medical/poisoning.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/poisoning.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_poison.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_poison",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/poisoning.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/poisoning.png"
       }
     },
     {
@@ -264,16 +374,26 @@
         "line": 120
       },
       "visual": {
-        "path": "assets/icons/medical/biohazard.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/biohazard.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_biohazard.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_biohazard",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/biohazard.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/biohazard.png"
       }
     },
     {
@@ -287,16 +407,26 @@
         "line": 121
       },
       "visual": {
-        "path": "assets/icons/medical/virus.png",
-        "kind": "upstream_documentation_icon",
-        "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
-        "source_path": "WIKI/images/virus.png"
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_rabies.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_rabies",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       },
       "hud_color": {
         "rule": "threshold",
         "warning_max": 2,
         "line": 167
+      },
+      "documentation_visual": {
+        "path": "assets/icons/medical/virus.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/virus.png"
       }
     },
     {
@@ -312,6 +442,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_antipoison.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_antipoison",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -327,6 +467,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_salve.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_salve",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -342,6 +492,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_painkiller.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_painkiller",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -355,15 +515,25 @@
         "line": 126
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_hemostatic.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_hemostatic",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/blood3.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood3.png"
-      },
-      "hud_color": {
-        "rule": "no_override",
-        "line": 194
       }
     },
     {
@@ -377,15 +547,25 @@
         "line": 127
       },
       "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_bloodregen.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_bloodregen",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
+      },
+      "documentation_visual": {
         "path": "assets/icons/medical/blood4.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood4.png"
-      },
-      "hud_color": {
-        "rule": "no_override",
-        "line": 194
       }
     },
     {
@@ -401,6 +581,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_disinfected_2.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_disinfected_2",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -416,6 +606,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_bandagedclean_2.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_bandagedclean_2",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -431,6 +631,16 @@
       "hud_color": {
         "rule": "warning",
         "line": 157
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_bandageddirty_2.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_bandageddirty_2",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -446,6 +656,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_protectingwound.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_protectingwound",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -461,6 +681,16 @@
       "hud_color": {
         "rule": "warning",
         "line": 157
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_protectingwoundseps.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_protectingwoundseps",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -476,6 +706,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_antidepresant.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_antidepresant",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -491,6 +731,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_antibiotic.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_antibiotic",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -506,6 +756,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_antisepsis.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_antisepsis",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -521,6 +781,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_antidotz.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_antidotz",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -536,6 +806,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_adrenalin.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_adrenalin",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -551,6 +831,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_concussionheal.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_concussionheal",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -566,6 +856,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_biohazardheal.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_biohazardheal",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -581,6 +881,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_vacina_a.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_vacina_a",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -596,6 +906,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_vacina_b.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_vacina_b",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -611,6 +931,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_vacina_c.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_vacina_c",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -626,6 +956,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_rabies_cure.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_rabies_cure",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -641,6 +981,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_immunity.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_immunity",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     },
     {
@@ -656,6 +1006,16 @@
       "hud_color": {
         "rule": "no_override",
         "line": 194
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_healthgain.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_healthgain",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
     }
   ],
