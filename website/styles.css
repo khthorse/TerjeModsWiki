@@ -33,3 +33,12 @@
 .item-properties-table td small{display:block;font-weight:400;margin-top:3px}
 .property-variant-count{font-size:11px}
 @media(max-width:700px){.item-properties-table{font-size:12px}.item-properties-table th,.item-properties-table td{padding:8px}}
+
+.medicine-usage{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--olive);border-radius:3px}
+.medicine-usage strong{display:block;color:var(--accent);margin-bottom:5px}
+.medicine-usage p{margin:0}
+.effect-card h3,.risk-card h3{margin-bottom:7px}
+.effect-card>small{display:block;margin-bottom:10px;font-size:12px}
+.effect-card p,.risk-card p{font-size:14px;margin:8px 0 0}
+.risk-card{border-color:#765344;background:#28221e}
+.risk-card strong{color:#e0a58e;font-variant-numeric:tabular-nums}

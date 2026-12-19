@@ -36,3 +36,35 @@ test("cosmetic variants with identical physical properties share one row",()=>{
  assert.equal(rows.length,1);
  assert.deepEqual(rows[0].variants.map(x=>x.id),["kit_Black","kit_Brown"]);
 });
+
+import {itemEffectSummary,itemEffects,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
+test("medicine effects include practical mechanics and exact configured strength/time",()=>{
+ const e=itemEffects({medAntibioticLevel:2,medAntibioticTimeSec:1200})[0];
+ assert.equal(e.id,"antibiotic");
+ assert.equal(e.level,2);
+ assert.equal(e.seconds,1200);
+ assert.match(e.description,/cold \/ influenza/i);
+ assert.match(e.mechanics,/meet or exceed/i);
+ assert.equal(itemEffectSummary({medAntibioticLevel:2,medAntibioticTimeSec:1200}),"Antibiotic · Strength 2 · 20 min");
+});
+test("medicine guide explains route and ampoule consumption",()=>{
+ assert.match(itemUseGuide({category:"Ampouls"}).text,/consumes one ampoule unit/i);
+ assert.match(itemUseGuide({category:"Injectors"}).text,/amount 1/i);
+ assert.match(itemUseGuide({category:"Salves"}).text,/consumes one quantity unit/i);
+});
+test("adverse effects expose overdose and poisoning instead of hiding them",()=>{
+ const risks=itemRisks({overdosedIncrement:0.75,medFoodPoisonIncrement:5});
+ assert.equal(risks.length,2);
+ assert.equal(risks[0].display,"+0.75");
+ assert.match(risks[1].description,/harmful effect/i);
+ assert.match(overdoseMechanics(),/even when a medicine's positive effect is rejected/i);
+});
+test("direct status penalties are surfaced with units",()=>{
+ const effects=itemDirectEffects({terjeAddHealth:-25,terjeAddShock:-100,terjeAddWater:-5000});
+ assert.equal(effects.length,3);
+ assert.equal(effects[0].display,"-25 health points");
+ assert.match(effects[1].description,/reduces shock/i);
+});
+test("stacking guide distinguishes timed effects and vaccine timers",()=>{
+ assert.match(effectStackingMechanics(),/Vaccine timers are set directly/i);
+});
