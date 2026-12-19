@@ -11,3 +11,5 @@ Third-party assets and community contributions require their own attribution and
 DayZ belongs to its respective rights holders. No endorsement is implied.
 
 Generated item previews are derived from the original TerjeMods source meshes and textures; source paths and revision are recorded in per-item provenance. They use approximate browser-compatible materials and are not official game screenshots. The vendored Google model-viewer library is licensed under Apache 2.0; its license is distributed with the bundle when published.
+
+The general TerjeMods logo and TerjeMedicine module artwork in assets/branding/ are original upstream WIKI/logos assets, reproduced with attribution from the pinned revision. Interface symbols are original simple line icons, distinct from game HUD artwork.

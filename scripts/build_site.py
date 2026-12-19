@@ -30,6 +30,8 @@ PUBLIC_FILES = (
     "website/model.mjs",
     "LICENSE.md",
     "CREDITS.md",
+    "assets/branding/General.png",
+    "assets/branding/TerjeMedicine.jpg",
 )
 
 
