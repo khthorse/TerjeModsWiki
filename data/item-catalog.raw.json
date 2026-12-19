@@ -272,11 +272,18 @@
         "availability": "Server loot configuration determines availability.",
         "label": "TerjeMods model",
         "thumbnail": {
-          "status": "pending",
-          "path": null,
-          "kind": "in_game_item_render"
+          "status": "verified",
+          "path": "assets/items/TerjePillsPainkillerTablets/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
         },
-        "texture_source": "TerjeMedicine/Pills/data/capsule_2_co.paa"
+        "texture_source": "TerjeMedicine/Pills/data/capsule_2_co.paa",
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPainkillerTablets/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        }
       }
     },
     {

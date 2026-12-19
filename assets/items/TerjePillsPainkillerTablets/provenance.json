@@ -1,0 +1,74 @@
+{
+  "upstream": "https://github.com/TerjeBruoygard/TerjeMods",
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "class": "TerjePillsPainkillerTablets",
+  "generator": "Blender 4.5.12 / DayZ Object Builder 5.1.2",
+  "inputs": [
+    {
+      "path": "TerjeMedicine/Pills/capsule.p3d",
+      "bytes": 5869422,
+      "header": "4d4c4f44",
+      "sha256": "3b715225b9ebb8c04970ef8cc8fe32e90d211d038ded2b7b85c7b42197c46189"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/capsule_2_co.paa",
+      "bytes": 1640624,
+      "header": "01ff4747",
+      "sha256": "c540a76f854e83ec95a5758ee05c12f7f47f292552ab18422c5d331e1b07c58f"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/capsule_1_co.paa",
+      "bytes": 1630474,
+      "header": "01ff4747",
+      "sha256": "0710bbf3732cbb799bfa16e237b49b22bfe5fcaae6a1fe348e79351273d6efb3"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/oval_1_co.paa",
+      "bytes": 1575745,
+      "header": "01ff4747",
+      "sha256": "664d407f46ee84f61eafecd17c62c0c067e6c6d0e716bef43db6d71e521fcd9e"
+    }
+  ],
+  "render_report": {
+    "status": "candidate",
+    "class": "TerjePillsPainkillerTablets",
+    "meshes": [
+      {
+        "mesh": "Resolution 0",
+        "faces": 8216,
+        "overridden_faces": 5760
+      }
+    ],
+    "views": {
+      "codeine.png": [
+        0.276172399520874,
+        -0.9205746054649353,
+        0.276172399520874
+      ],
+      "codeine-other-side.png": [
+        0.276172399520874,
+        0.9205746054649353,
+        0.276172399520874
+      ]
+    },
+    "limitations": [
+      "Base-color materials only",
+      "RVMAT and glass approximations",
+      "Hidden selection face mapping needs visual review"
+    ]
+  },
+  "selected_image": "codeine.png",
+  "review": "visual approval by wiki maintainer",
+  "sha256": {
+    "assets/vendor/model-viewer.min.js": "8367184a607fbe07a78b650c0d359e5ebbd96f7e2b22f95f761f559b63430386",
+    "assets/vendor/model-viewer.LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "assets/items/TerjePillsPainkillerTablets/thumbnail.png": "7193004b3842fbb7a8d346f775fafd05e155d176a5160946e3ac8a0a7d194757",
+    "assets/items/TerjePillsPainkillerTablets/model.glb": "0720fa66a7b57cd6dd81d90b968ab0a1e1fe9dbb302f34363e43f3953f73f442"
+  },
+  "viewer": {
+    "package": "@google/model-viewer",
+    "version": "4.1.0",
+    "license": "Apache-2.0"
+  },
+  "limitations": "Derived preview, not a pixel-exact in-game screenshot. Approximate RVMAT and glass."
+}
