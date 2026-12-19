@@ -38,3 +38,10 @@ Use official DayZ Tools > Extract Game Data on an owned installation. See https:
     docker compose run --rm assets vanilla-scan
 
 The inventory command records paths, hashes and model headers locally. It never publishes or converts vanilla files. The public staging command remains restricted to TerjeMods Codeine. Bohemia's Game Content Usage Rules (https://www.bohemia.net/en/community/game-content-usage-rules) prohibit redistribution of extracted game files; publishing converted vanilla meshes needs explicit clearance. For the wiki, use permitted original in-game screenshots for vanilla item thumbnails unless permission for other formats is established. Do not commit work/ or extracted vanilla files.
+
+## Original HUD atlas
+
+    docker compose build
+    docker compose run --rm assets icons
+
+Review work/output/hud/<revision>/sprites. Then on the host run `python3 stage_hud.py --approve` to register and copy exact sprites. Retain documentation originals, validate site and commit. Converter is pinned imageset-packer v0.1.3 with SHA256 verification. No automatic publication.

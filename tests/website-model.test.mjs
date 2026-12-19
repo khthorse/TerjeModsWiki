@@ -8,3 +8,6 @@ test("search accepts multiple words and case",()=>assert.equal(searchRecords([{s
 test("group only explicitly linked class variants",()=>{const a={id:"vanilla",name:"Codeine"},b={id:"replacement",name:"Codeine",presentation:{group_id:"vanilla"}},c={id:"different",name:"Codeine"};const g=groupCatalog([a,b,c]);assert.equal(g.length,2);assert.equal(g[0].item.id,"vanilla");assert.equal(g[0].variants.length,2);});
 
 test('visual variants exclude technical bases',()=>assert.deepEqual(visualVariants([{id:'base',presentation:{kind:'technical_base'}},{id:'vanilla'},{id:'alternate'}]).map(v=>v.id),['vanilla','alternate']));
+
+import {sepsisCoverage} from "../website/model.mjs";
+test("sepsis coverage uses a range and concurrent growth",()=>{const x=sepsisCoverage(3,300,0);assert.equal(x.minApplications,2);assert.equal(x.maxApplications,2);assert.ok(x.maxSeconds>x.minSeconds);assert.ok(sepsisCoverage(1,300,1).maxSeconds<sepsisCoverage(1,300,0).maxSeconds);});

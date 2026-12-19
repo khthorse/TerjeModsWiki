@@ -15,3 +15,13 @@ export function groupCatalog(items){
 
 // Exclude technical bases from the visual gallery but retain them in raw class data.
 export function visualVariants(variants){return variants.filter(v=>v.presentation?.kind!=="technical_base");}
+
+// Sepsis grows even during treatment. This is uninterrupted effect coverage,
+// not a recommendation to take several doses simultaneously.
+export function sepsisCoverage(level,seconds,immunity=0){
+  if(![1,2,3].includes(level)||!Number.isFinite(seconds)||seconds<=0||!Number.isFinite(immunity)||immunity<0||immunity>1)throw Error("Invalid sepsis inputs");
+  const low=level,high=level===3?5:level+1;
+  const rate=.01-.001*Math.max(.2,1-immunity);
+  const minSeconds=low/rate,maxSeconds=high/rate;
+  return {minSeconds,maxSeconds,minApplications:Math.ceil(minSeconds/seconds),maxApplications:Math.ceil(maxSeconds/seconds),rate};
+}

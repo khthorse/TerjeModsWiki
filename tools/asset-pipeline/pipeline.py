@@ -38,7 +38,7 @@ def blender(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons"])
     args = parser.parse_args()
     (WORK / "home").mkdir(parents=True, exist_ok=True)
     if args.command == "doctor":
@@ -51,6 +51,10 @@ def main():
         inspect()
         return
     rev = prepare()
+    if args.command == "icons":
+        from hud_atlas import extract
+        extract(rev, UPSTREAM)
+        return
     if args.command == "scan":
         run("python3", str(WIKI / "scripts/asset_inventory.py"), "--upstream", str(UPSTREAM))
         return
