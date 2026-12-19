@@ -2,6 +2,7 @@ import {itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,i
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const localAsset=path=>new URL("../"+path,import.meta.url).href;
 const add=(parent,...nodes)=>{parent.append(...nodes);return parent};
 const a=(text,href)=>{const n=el("a",text);n.href=href;return n};
 const fmt=x=>x==null?"Unknown":String(x);
