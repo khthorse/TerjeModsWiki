@@ -31,7 +31,7 @@ These are different views of the same knowledge base, not separate copies of the
 
 The original source code is our primary reference. We distinguish verified behavior, raw configuration values, configurable defaults, recommendations and unknowns. We do not assume that upstream defaults match a particular server.
 
-This project is in early research and development. No complete medical database or live website is available yet.
+This project is in early research and development. A searchable static preview is implemented, with preliminary medical items, conditions and a surgery calculator. The catalog is incomplete; GitHub Pages activation is pending verification. See [local preview and hosting instructions](website/README.md).
 
 See [roadmap](ROADMAP.md), [research methodology](research/README.md), [data conventions](data/README.md) and [source revision](research/source-lock.json).
 
