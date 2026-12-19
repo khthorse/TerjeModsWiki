@@ -5,7 +5,9 @@ import addon_utils
 import bpy
 
 args = sys.argv[sys.argv.index("--")+1:]
-module = addon_utils.enable("DZObjectBuilder", default_set=False, persistent=False)
+# Register an in-memory preferences entry before the add-on register() runs.
+# Factory startup and no save_userpref() keep this isolated to this process.
+module = addon_utils.enable("DZObjectBuilder", default_set=True, persistent=False)
 if module is None:
     raise RuntimeError("DayZ Object Builder could not be enabled")
 print("DZOB enabled:", module.bl_info.get("version"))
