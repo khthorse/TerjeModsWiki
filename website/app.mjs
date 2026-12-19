@@ -595,21 +595,6 @@ function showCondition(c,level=1){
  else root.append(el("p","Detailed symptom mapping pending."));
  root.append(details("Explore mechanics and sources",el("pre",JSON.stringify(c.default_rates||c.defaults||{},null,2)),...c.source_paths.map(p=>add(el("p"),linkSource(p)))));
 }
-
-function showCondition(c,level=1){
- root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
- const treatment=treatmentPanel(c,level);
- if(treatment)root.append(treatment);
- else{
-  const hud=hudColorExamples(c.icon_id);if(hud)root.append(hud);
-  const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];
-  if(ids.length)root.append(el("h2","Related treatment candidates"),el("p","Property-based links; check strength, duration, contraindications and source control. Not a guaranteed cure.","muted"),listCards(records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>ids.includes(v.id)))));
- }
- root.append(el("h2","Possible symptoms / progression"));
- if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));
- else root.append(el("p","Detailed symptom mapping pending."));
- root.append(details("Explore mechanics and sources",el("pre",JSON.stringify(c.default_rates||c.defaults||{},null,2)),...c.source_paths.map(p=>add(el("p"),linkSource(p)))));
-}
 function calculator(initial){
  const card=el("section",undefined,"calculator"),controls=el("div",undefined,"controls"),output=el("div",undefined,"calc-results");
  const select=(name,opts,value)=>{const s=el("select");for(const [v,l] of opts){const o=el("option",l);o.value=v;s.append(o)}s.value=value;controls.append(add(el("label",name),s));return s;};
