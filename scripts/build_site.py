@@ -81,12 +81,44 @@ def validate(root):
         require((root / path).is_file(), f"Missing website asset: {path}")
 
 
+def asset_paths(root):
+    paths = set()
+    need_viewer = False
+    for name in ("medical-icons.raw.json", "item-catalog.raw.json"):
+        for row in load(root / "data" / name)["entries"]:
+            presentation = row.get("presentation") or {}
+            candidates = [(row.get("visual") or {}, False), (presentation.get("thumbnail") or {}, True), (presentation.get("model") or {}, True)]
+            for candidate, requires_approval in candidates:
+                rel = candidate.get("path")
+                if not rel or (requires_approval and candidate.get("status") != "verified"):
+                    continue
+                p = Path(rel)
+                require(rel.startswith("assets/") and ".." not in p.parts and p.suffix.lower() in {".png", ".webp", ".glb"}, f"Invalid asset: {rel}")
+                require((root / p).is_file() and (root / p).resolve().is_relative_to((root / "assets").resolve()), f"Missing asset: {rel}")
+                with (root / p).open("rb") as stream:
+                    header = stream.read(12)
+                if p.suffix == ".png":
+                    require(header.startswith(b"\x89PNG\r\n\x1a\n"), f"Invalid PNG: {rel}")
+                if p.suffix == ".webp":
+                    require(header[:4] == b"RIFF" and header[8:12] == b"WEBP", f"Invalid WebP: {rel}")
+                if p.suffix == ".glb":
+                    require(header[:8] == b"glTF\x02\x00\x00\x00", f"Invalid GLB: {rel}")
+                    need_viewer = True
+                paths.add(rel)
+    if need_viewer:
+        for rel in ("assets/vendor/model-viewer.min.js", "assets/vendor/model-viewer.LICENSE.txt"):
+            require((root / rel).is_file(), f"Missing viewer asset: {rel}")
+            paths.add(rel)
+    return sorted(paths)
+
+
 def build(root):
     validate(root)
+    assets = asset_paths(root)
     output = root / "dist"
     if output.exists():
         shutil.rmtree(output)
-    for rel in (*PUBLIC_FILES, *(f"data/{name}" for name in PUBLIC_DATA)):
+    for rel in (*PUBLIC_FILES, *(f"data/{name}" for name in PUBLIC_DATA), *assets):
         target = output / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / rel, target)

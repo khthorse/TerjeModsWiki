@@ -16,10 +16,11 @@
         "line": 109
       },
       "visual": {
-        "path": "WIKI/images/bullet.png",
+        "path": "assets/icons/medical/bullet.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/bullet.png"
       }
     },
     {
@@ -33,10 +34,11 @@
         "line": 110
       },
       "visual": {
-        "path": "WIKI/images/organs.png",
+        "path": "assets/icons/medical/organs.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/organs.png"
       }
     },
     {
@@ -50,10 +52,11 @@
         "line": 111
       },
       "visual": {
-        "path": "WIKI/images/pain.png",
+        "path": "assets/icons/medical/pain.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/pain.png"
       }
     },
     {
@@ -67,10 +70,11 @@
         "line": 112
       },
       "visual": {
-        "path": "WIKI/images/overdose.png",
+        "path": "assets/icons/medical/overdose.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/overdose.png"
       }
     },
     {
@@ -84,10 +88,11 @@
         "line": 113
       },
       "visual": {
-        "path": "WIKI/images/cut3.png",
+        "path": "assets/icons/medical/cut3.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/cut3.png"
       }
     },
     {
@@ -101,10 +106,11 @@
         "line": 114
       },
       "visual": {
-        "path": "WIKI/images/hematoma.png",
+        "path": "assets/icons/medical/hematoma.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/hematoma.png"
       }
     },
     {
@@ -118,10 +124,11 @@
         "line": 115
       },
       "visual": {
-        "path": "WIKI/images/brain.png",
+        "path": "assets/icons/medical/brain.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/brain.png"
       }
     },
     {
@@ -135,10 +142,11 @@
         "line": 116
       },
       "visual": {
-        "path": "WIKI/images/virusz.png",
+        "path": "assets/icons/medical/virusz.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/virusz.png"
       }
     },
     {
@@ -152,10 +160,11 @@
         "line": 117
       },
       "visual": {
-        "path": "WIKI/images/blood2.png",
+        "path": "assets/icons/medical/blood2.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/blood2.png"
       }
     },
     {
@@ -169,10 +178,11 @@
         "line": 118
       },
       "visual": {
-        "path": "WIKI/images/influenza.png",
+        "path": "assets/icons/medical/influenza.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/influenza.png"
       }
     },
     {
@@ -186,10 +196,11 @@
         "line": 119
       },
       "visual": {
-        "path": "WIKI/images/poisoning.png",
+        "path": "assets/icons/medical/poisoning.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/poisoning.png"
       }
     },
     {
@@ -203,10 +214,11 @@
         "line": 120
       },
       "visual": {
-        "path": "WIKI/images/biohazard.png",
+        "path": "assets/icons/medical/biohazard.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/biohazard.png"
       }
     },
     {
@@ -220,10 +232,11 @@
         "line": 121
       },
       "visual": {
-        "path": "WIKI/images/virus.png",
+        "path": "assets/icons/medical/virus.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/virus.png"
       }
     },
     {
@@ -270,10 +283,11 @@
         "line": 126
       },
       "visual": {
-        "path": "WIKI/images/blood3.png",
+        "path": "assets/icons/medical/blood3.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/blood3.png"
       }
     },
     {
@@ -287,10 +301,11 @@
         "line": 127
       },
       "visual": {
-        "path": "WIKI/images/blood4.png",
+        "path": "assets/icons/medical/blood4.png",
         "kind": "upstream_documentation_icon",
         "evidence": "WIKI/en/Medicine/README.md",
-        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
+        "source_path": "WIKI/images/blood4.png"
       }
     },
     {

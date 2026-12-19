@@ -25,6 +25,7 @@
 - [ ] Test mobile, desktop and offline distribution.
 - [ ] Verify GitHub Pages deployment via a tested custom Actions workflow.
 - [ ] Confirm the published site loads on desktop and mobile.
+- [ ] Automate licensed thumbnail rendering, HUD sprite extraction and interactive GLB previews; review generated assets before publication.
 
 ## Phase 5 — Server profiles and maintenance
 - [ ] Verify IntenZ-specific configuration where available.
