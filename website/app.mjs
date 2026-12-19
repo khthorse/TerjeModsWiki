@@ -265,11 +265,12 @@ function treatmentPanel(c,initial=1){
     el("p","Adjust the character stat used by this calculation. The value is an assumption, not a live game reading.","muted")
    )
   );
+  immunity.id="sepsis-immunity-range";
   const label=el("label",undefined,"treatment-modifier-label");
+  label.htmlFor=immunity.id;
   label.append(el("span","Internal immunity"),immunityValue);
-  label.append(immunity);
   const ticks=add(el("div",undefined,"treatment-modifier-ticks"),el("span","0%"),el("span","100%"));
-  modifiersPanel.append(add(el("div",undefined,"treatment-modifier-control"),label,ticks));
+  modifiersPanel.append(add(el("div",undefined,"treatment-modifier-control"),label,add(el("div",undefined,"treatment-modifier-range"),immunity,ticks)));
  }
 
  immunity.addEventListener("input",()=>{
