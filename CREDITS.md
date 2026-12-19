@@ -9,3 +9,5 @@ TerjeMods Wiki is an unofficial, independent noncommercial adaptation and docume
 Third-party assets and community contributions require their own attribution and license review before inclusion. Do not assume every asset is covered by the upstream license. Documentation PNGs under assets/icons/medical/ are reproduced from upstream WIKI/images/ at the pinned revision with attribution. Vanilla DayZ models and unrelated third-party assets are not redistributed.
 
 DayZ belongs to its respective rights holders. No endorsement is implied.
+
+Generated item previews are derived from the original TerjeMods source meshes and textures; source paths and revision are recorded in per-item provenance. They use approximate browser-compatible materials and are not official game screenshots. The vendored Google model-viewer library is licensed under Apache 2.0; its license is distributed with the bundle when published.
