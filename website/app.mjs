@@ -550,6 +550,52 @@ function showItems(category,view=getCatalogView("items")){
  root.append(catalogControls(itemFilters(category),viewToggle("items",view,next=>showItems(category,next))),catalogItemPanel(rows,view));
 }
 
+function showConditions(view=getCatalogView("conditions")){
+ const entries=icons.filter(i=>conditions.some(c=>c.icon_id===i.id)&&i.hud_color);
+ root.replaceChildren(title("Conditions & injuries","Symptoms, causes and treatment. Counter badges show representative numbers."),catalogControls(viewToggle("conditions",view,next=>showConditions(next))));
+ root.append(view==="grid"?conditionCatalogGrid():severityTable(entries),action("Browse status icons","#icons","icons"));
+}
+
+function showSearch(){const q=search.value,found=searchRecords(records,q);activeNav("search");root.replaceChildren(title("Search results",found.length+" matches for “"+q+"”"));for(const [kind,label,icon] of [["item","Items","items"],["condition","Conditions","condition"],["icon","Status icons","icons"]]){const rows=found.filter(r=>r.kind===kind);if(!rows.length)continue;const section=el("section",undefined,"search-group");section.append(add(el("h2"),uiIcon(icon),el("span",label+" ("+rows.length+")")),kind==="icon"?statusGrid(rows.map(r=>r.data)):listCards(rows));root.append(section);}if(!found.length)root.append(el("p","No matches. Try an item name, class ID or a broader symptom.","empty"));}
+function itemVariantLabel(v){
+ const kind=v.presentation?.kind;
+ if(kind==="vanilla_override")return "Vanilla class";
+ if(kind==="optional_visual_replacement")return v.presentation?.label||"TerjeMods replacement";
+ if(kind==="cosmetic_variant")return v.id.split("_").at(-1);
+ return v.presentation?.label||itemName(v);
+}
+function itemPropertiesTable(variants){
+ const rows=itemPropertyRows(variants),table=el("table",undefined,"severity-table item-properties-table");
+ const head=el("thead"),body=el("tbody");
+ head.append(add(el("tr"),...["Variant","Inventory size","Cargo size","Weight","Quantity (initial / max)"].map(x=>el("th",x))));
+ for(const row of rows){
+  const labels=row.variants.map(itemVariantLabel);
+  const name=el("td",labels.join(" / "));
+  if(row.variants.length>1)name.append(el("small",row.variants.length+" cosmetic classes","property-variant-count"));
+  const size=row.size?row.size.join(" × ")+" slots":"Not resolved";
+  const cargo=row.cargo?row.cargo.join(" × ")+" slots":"Not resolved";
+  const weight=row.weight_g==null?"Not resolved":row.weight_g+" g";
+  const quantity=row.quantity_max==null?"Not resolved":(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max;
+  body.append(add(el("tr"),name,el("td",size),el("td",cargo),el("td",weight),el("td",quantity)));
+ }
+ return add(el("div",undefined,"table-scroll"),add(table,head,body));
+}
+function showItem(i){const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),(cats[i.category]||i.category)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Unresolved values are not assumed to be zero.","muted"));for(const e of effects){const meta=[e.level==null?null:e.levelLabel+" "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · ");effectGrid.append(add(el("article",undefined,"card effect-card"),el("h3",e.name),el("small",meta||"Timed effect"),el("p",e.description),el("p",e.mechanics,"muted")));}root.append(el("h2","Medical effects"),effects.length?effectGrid:el("p","No mapped positive medical effect is declared in this class. Check the adverse effects and raw configuration below."));if(risks.length){for(const r of risks){riskGrid.append(add(el("article",undefined,"card risk-card"),el("h3",r.name),el("strong",r.display),el("p",r.description)));}root.append(el("h2","Overdose and harmful effects"),riskGrid,details("How overdose works",el("p",overdoseMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",1)));}if(direct.length){for(const d of direct)directGrid.append(add(el("article",undefined,"card"),el("h3",d.name),el("strong",d.display),el("p",d.description)));root.append(el("h2","Immediate status changes"),directGrid);}if(effects.length||risks.length||direct.length)root.append(details("How effect strength and duration stack",el("p",effectStackingMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",3),linkSource("TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",22)));root.append(dl([["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"],["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=associated(i);if(related.length)root.append(el("h2","Related conditions and injuries"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),linkSource(i.source.path,i.source.line),el("pre",JSON.stringify(raw,null,2))));}
+function showCondition(c,level=1){
+ root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
+ const treatment=treatmentPanel(c,level);
+ if(treatment)root.append(treatment);
+ else{
+  const hud=hudColorExamples(c.icon_id);if(hud)root.append(hud);
+  const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];
+  if(ids.length)root.append(el("h2","Related treatment candidates"),el("p","Property-based links; check strength, duration, contraindications and source control. Not a guaranteed cure.","muted"),listCards(records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>ids.includes(v.id)))));
+ }
+ root.append(el("h2","Possible symptoms / progression"));
+ if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));
+ else root.append(el("p","Detailed symptom mapping pending."));
+ root.append(details("Explore mechanics and sources",el("pre",JSON.stringify(c.default_rates||c.defaults||{},null,2)),...c.source_paths.map(p=>add(el("p"),linkSource(p)))));
+}
+
 function showCondition(c,level=1){
  root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
  const treatment=treatmentPanel(c,level);
