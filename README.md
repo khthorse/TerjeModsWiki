@@ -1,2 +1,44 @@
-# TerjeModsWiki
-An unofficial, source-code-driven wiki for TerjeMods in DayZ. Beginner-friendly guides, quick medicine and skill lookup, interactive tools, and in-depth gameplay documentation.
+# TerjeMods Wiki
+
+**Easy to learn. Quick to use. Deep enough to master.**
+
+An unofficial, source-code-driven player guide to TerjeMods for DayZ.
+
+## Motivation
+
+TerjeMods adds a rich survival experience, with extensive medical systems, character progression, skills, diseases and gameplay mechanics. Several valuable community wikis already exist, but many feel incomplete, lack detailed explanations or make specific information difficult to find during gameplay.
+
+Our goal is to bring this information together in one accessible resource: help new players get started quickly, let experienced players explore the mechanics in depth, and give everyone a fast way to look up medicines, symptoms and skills without scrolling through pages of information.
+
+## Three ways to use the wiki
+
+- **Learn:** beginner-friendly guides, essential mechanics and practical progression advice.
+- **Quick Lookup:** searchable medicines, conditions, status icons, skills and perks.
+- **Explore:** detailed explanations, calculations, interactions and links to source code.
+
+These are different views of the same knowledge base, not separate copies of the information.
+
+## Planned features
+
+- Medical encyclopedia, including effects, durations, adverse effects and alternatives.
+- Status icon reference and interactive symptom checker, including simultaneous conditions.
+- Skill and perk database, progression planner and environment-specific recommendations.
+- Survival guides, including winter maps and solo/group play.
+- Server profiles distinguishing upstream defaults from verified server-specific settings, including IntenZ where evidence is available.
+- Lightweight, mobile-friendly static website suitable for GitHub Pages, offline use and sharing through Discord.
+
+## Accuracy and development
+
+The original source code is our primary reference. We distinguish verified behavior, raw configuration values, configurable defaults, recommendations and unknowns. We do not assume that upstream defaults match a particular server.
+
+This project is in early research and development. No complete medical database or live website is available yet.
+
+See [roadmap](ROADMAP.md), [research methodology](research/README.md), [data conventions](data/README.md) and [source revision](research/source-lock.json).
+
+## Community and attribution
+
+This is an independent, unofficial, noncommercial project, not affiliated with the original developer or DayZ. Full credit for TerjeMods goes to Terje Bruoygard. We aim to complement existing community resources.
+
+Original project: https://github.com/TerjeBruoygard/TerjeMods
+
+See [credits](CREDITS.md) and [license](LICENSE.md). Wiki content is intended exclusively for in-game use, not real-world medical advice.
