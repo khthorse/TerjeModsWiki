@@ -21,6 +21,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/bullet.png"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
       }
     },
     {
@@ -39,6 +43,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/organs.png"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
       }
     },
     {
@@ -57,6 +65,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/pain.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -75,6 +88,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/overdose.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -93,6 +111,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/cut3.png"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
       }
     },
     {
@@ -111,6 +133,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/hematoma.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 8,
+        "line": 180
       }
     },
     {
@@ -129,6 +156,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/brain.png"
+      },
+      "hud_color": {
+        "rule": "warning",
+        "line": 157
       }
     },
     {
@@ -147,6 +178,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/virusz.png"
+      },
+      "hud_color": {
+        "rule": "critical",
+        "line": 162
       }
     },
     {
@@ -165,6 +200,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood2.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -183,6 +223,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/influenza.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -201,6 +246,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/poisoning.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -219,6 +269,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/biohazard.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -237,6 +292,11 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/virus.png"
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 167
       }
     },
     {
@@ -248,6 +308,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 123
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -259,6 +323,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 124
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -270,6 +338,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 125
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -288,6 +360,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood3.png"
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -306,6 +382,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood4.png"
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -317,6 +397,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 130
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -328,6 +412,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 132
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -339,6 +427,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 133
+      },
+      "hud_color": {
+        "rule": "warning",
+        "line": 157
       }
     },
     {
@@ -350,6 +442,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 134
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -361,6 +457,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 135
+      },
+      "hud_color": {
+        "rule": "warning",
+        "line": 157
       }
     },
     {
@@ -372,6 +472,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 136
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -383,6 +487,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 137
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -394,6 +502,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 138
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -405,6 +517,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 139
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -416,6 +532,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 140
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -427,6 +547,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 141
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -438,6 +562,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 142
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -449,6 +577,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 143
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -460,6 +592,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 144
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -471,6 +607,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 145
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -482,6 +622,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 146
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -493,6 +637,10 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 147
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     },
     {
@@ -504,7 +652,26 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 148
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 194
       }
     }
-  ]
+  ],
+  "hud_color_settings": {
+    "setting": "Core.ColorizedHudBadges",
+    "default_enabled": true,
+    "palette": {
+      "default": "#dcdcdc",
+      "warning": "#dcdc00",
+      "critical": "#dc0000"
+    },
+    "source_paths": [
+      "TerjeCore/Scripts/5_Mission/IngameHud.c",
+      "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+      "TerjeCore/Scripts/4_World/Plugins/PluginTerjeSettings.c"
+    ],
+    "notes": "Core applies color overrides only if enabled. No_override means medicine does not override the default HUD color. Server settings may differ."
+  }
 }
