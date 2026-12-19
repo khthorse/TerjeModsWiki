@@ -23,10 +23,70 @@
       "sha256": "0710bbf3732cbb799bfa16e237b49b22bfe5fcaae6a1fe348e79351273d6efb3"
     },
     {
+      "path": "TerjeMedicine/Pills/data/circle_1_co.paa",
+      "bytes": 1547591,
+      "header": "01ff4747",
+      "sha256": "e9eb2866f5be858f26f76c6ee6f6ea802d65940028b1a013d2f57b216d8e62a9"
+    },
+    {
       "path": "TerjeMedicine/Pills/data/oval_1_co.paa",
       "bytes": 1575745,
       "header": "01ff4747",
       "sha256": "664d407f46ee84f61eafecd17c62c0c067e6c6d0e716bef43db6d71e521fcd9e"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/capsule.rvmat",
+      "bytes": 1252,
+      "header": "616d6269",
+      "sha256": "5010cc3f534dbcc44d9b7fb7b7e1630fa777521c3cb6373fe78f5d75ccc9c7ce"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/capsule_nohq.paa",
+      "bytes": 1901060,
+      "header": "05ff4747",
+      "sha256": "d6dce4869bd3e53eeefb77148df5883ab96e4dc3d035201e009f702d10401ba0"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/capsule_smdi.paa",
+      "bytes": 1124568,
+      "header": "01ff4747",
+      "sha256": "fc56f6a81d3ea2814cd7842c1ffc62309ac316775f3f1263304e13dbd563e6ea"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/circle.rvmat",
+      "bytes": 1250,
+      "header": "616d6269",
+      "sha256": "3a9dbfb6d3bb94a46cab8c98df73c7829686d331fe959e912b76e51732094d6f"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/circle_nohq.paa",
+      "bytes": 1815707,
+      "header": "05ff4747",
+      "sha256": "d06113011bc023a66feaad2e5cb5ecebaab7f3d40ca9cc82b7da8311c723597e"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/circle_smdi.paa",
+      "bytes": 1101884,
+      "header": "01ff4747",
+      "sha256": "5b55120fa9ca0f6d064d2062f5c6ef8445a43780c2300136a96539c64eaf65cc"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/oval.rvmat",
+      "bytes": 1246,
+      "header": "616d6269",
+      "sha256": "17762c5b95742555ad8d5f9bb0a853e7171c53087234437e5f7ba65fe26d7417"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/oval_nohq.paa",
+      "bytes": 2027246,
+      "header": "05ff4747",
+      "sha256": "84ec4b350b6907b909c4925bd917f59ace67dc30f9c5d7529259e11ceadbf939"
+    },
+    {
+      "path": "TerjeMedicine/Pills/data/oval_smdi.paa",
+      "bytes": 1141308,
+      "header": "01ff4747",
+      "sha256": "ca640c463b03d3bca7f68af6682f7d594985d1d8dfc8fdf3bdb9e209aa973f4c"
     }
   ],
   "render_report": {
@@ -40,29 +100,56 @@
       }
     ],
     "views": {
-      "codeine.png": [
+      "codeine-hq.png": [
         0.276172399520874,
         -0.9205746054649353,
         0.276172399520874
       ],
-      "codeine-other-side.png": [
+      "codeine-other-side-hq.png": [
         0.276172399520874,
         0.9205746054649353,
         0.276172399520874
       ]
     },
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "denoising": true,
+      "camera_framing": {
+        "method": "projected bounding-box fit",
+        "padding_factor": 1.16,
+        "ortho_scale_by_view": {
+          "codeine-other-side-hq.png": 0.18113179504871368,
+          "codeine-hq.png": 0.1811317801475525
+        }
+      },
+      "color_management": "AgX / Medium High Contrast when available",
+      "normal_maps": "RVMAT Stage1 (_nohq), DirectX Y converted for Blender",
+      "specular_maps": "RVMAT Stage5 (_smdi), blue gloss converted to roughness"
+    },
+    "material_maps": {
+      "Codeine tablets": {
+        "normal_file": "capsule_nohq.paa",
+        "smdi_file": "capsule_smdi.paa"
+      },
+      "P3D: TerjeMedicine\\Pills\\data\\oval_1_co.paa :: TerjeMedicine\\Pi": {
+        "normal_file": "oval_nohq.paa",
+        "smdi_file": "oval_smdi.paa"
+      }
+    },
+    "glb": "preserved existing approved GLB",
     "limitations": [
-      "Base-color materials only",
-      "RVMAT and glass approximations",
-      "Hidden selection face mapping needs visual review"
+      "DayZ Super shader and environment reflections are approximated in Blender",
+      "Blister transparency/refraction remains an approximation",
+      "Review both PNG and existing GLB before staging"
     ]
   },
-  "selected_image": "codeine.png",
+  "selected_image": "codeine-hq.png",
   "review": "visual approval by wiki maintainer",
   "sha256": {
     "assets/vendor/model-viewer.min.js": "8367184a607fbe07a78b650c0d359e5ebbd96f7e2b22f95f761f559b63430386",
     "assets/vendor/model-viewer.LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "assets/items/TerjePillsPainkillerTablets/thumbnail.png": "7193004b3842fbb7a8d346f775fafd05e155d176a5160946e3ac8a0a7d194757",
+    "assets/items/TerjePillsPainkillerTablets/thumbnail.png": "cff7390d38a9eed7bfc3e3fc99793f509f3770c324c49e7d980850008f9b90fe",
     "assets/items/TerjePillsPainkillerTablets/model.glb": "0720fa66a7b57cd6dd81d90b968ab0a1e1fe9dbb302f34363e43f3953f73f442"
   },
   "viewer": {
@@ -70,5 +157,5 @@
     "version": "4.1.0",
     "license": "Apache-2.0"
   },
-  "limitations": "Derived preview, not a pixel-exact in-game screenshot. Approximate RVMAT and glass."
+  "limitations": "Derived preview, not a pixel-exact in-game screenshot. Uses source base-colour, normal and specular/gloss maps; DayZ Super shader, environment reflections and blister refraction remain approximations."
 }
