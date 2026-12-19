@@ -1,0 +1,114 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "Base class declarations only; variant inheritance and server overrides pending.",
+  "entries": [
+    {
+      "id": "SewingKit",
+      "name": "Sewing kit",
+      "quantity_max": null,
+      "source_path": "TerjeMedicine/FixVanilla/config.cpp",
+      "status": "raw_config",
+      "procedures": {
+        "internal": {
+          "base_success": 0.01,
+          "base_seconds": 300
+        },
+        "bullet": {
+          "base_success": 0.1,
+          "base_seconds": 120
+        },
+        "stab": {
+          "base_success": 0.3,
+          "base_seconds": 60
+        }
+      }
+    },
+    {
+      "id": "TerjeSurgicalTool_ColorBase",
+      "name": "Medical bowl with instruments (base class)",
+      "quantity_max": null,
+      "source_path": "TerjeMedicine/Tools/config.cpp",
+      "status": "raw_config",
+      "procedures": {
+        "internal": {
+          "base_success": 0.05,
+          "base_seconds": 90
+        },
+        "bullet": {
+          "base_success": 0.2,
+          "base_seconds": 40
+        },
+        "stab": {
+          "base_success": 0.4,
+          "base_seconds": 30
+        }
+      }
+    },
+    {
+      "id": "TerjeSurgicalKit",
+      "name": "Field surgical kit",
+      "quantity_max": 5,
+      "source_path": "TerjeMedicine/Tools/config.cpp",
+      "status": "raw_config",
+      "procedures": {
+        "internal": {
+          "base_success": 0.2,
+          "base_seconds": 40
+        },
+        "bullet": {
+          "base_success": 0.5,
+          "base_seconds": 25
+        },
+        "stab": {
+          "base_success": 0.7,
+          "base_seconds": 20
+        }
+      }
+    },
+    {
+      "id": "TerjeFirstAidKitIndividualBase",
+      "name": "IFAK (base class)",
+      "quantity_max": 10,
+      "source_path": "TerjeMedicine/FirstAidKit/config.cpp",
+      "status": "raw_config",
+      "procedures": {
+        "internal": {
+          "base_success": 0.3,
+          "base_seconds": 60
+        },
+        "bullet": {
+          "base_success": 0.6,
+          "base_seconds": 30
+        },
+        "stab": {
+          "base_success": 0.8,
+          "base_seconds": 15
+        }
+      }
+    },
+    {
+      "id": "TerjeFirstAidKitAdvancedBase",
+      "name": "AFAK (base class)",
+      "quantity_max": 20,
+      "source_path": "TerjeMedicine/FirstAidKit/config.cpp",
+      "status": "raw_config",
+      "procedures": {
+        "internal": {
+          "base_success": 0.3,
+          "base_seconds": 40
+        },
+        "bullet": {
+          "base_success": 0.6,
+          "base_seconds": 30
+        },
+        "stab": {
+          "base_success": 0.8,
+          "base_seconds": 20
+        }
+      }
+    }
+  ]
+}

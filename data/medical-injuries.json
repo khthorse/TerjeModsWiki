@@ -1,0 +1,237 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "Partial runtime audit of injury and recovery systems; provisional item links.",
+  "entries": [
+    {
+      "id": "pain",
+      "name": "Pain",
+      "icon_id": "TERJE_BADGE_PAIN",
+      "summary": "Painkillers of matching or greater effective level suppress pain symptoms and pain-related shock effects, not the underlying injury. Concussion can still reduce shock.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "internal_injury_pain_floor": 3.2,
+        "open_wound_or_unsplinted_fracture_floor": 2.2,
+        "bandage_floor": 2.2,
+        "suture_or_splinted_fracture_floor": 1.2,
+        "hematoma_count_for_pain": 4
+      },
+      "medicine_links": {
+        "config_property": "medPainkillerLevel",
+        "item_ids": [
+          "PainkillerTablets",
+          "TerjePillsPainkillerTablets",
+          "TerjePillsAnalgin",
+          "TerjePillsNimesulid",
+          "TerjePillsParacetamol",
+          "TerjePillsIbuprofen",
+          "TerjePillsNurofen",
+          "TerjePillsNoopept",
+          "TerjeAmpouleNovacaine",
+          "TerjeAmpouleKetarol",
+          "TerjeAmpouleMorphine",
+          "TerjeAmpouleGexobarbital",
+          "TerjeAmpouleKetamin",
+          "Morphine",
+          "TerjeInjectorPromidol",
+          "TerjeInjectorReanimatal",
+          "TerjeInjectorPropital"
+        ]
+      }
+    },
+    {
+      "id": "hematoma",
+      "name": "Bruises / hematomas",
+      "icon_id": "TERJE_BADGE_HEMATOMA",
+      "summary": "Bruises heal naturally; active hematoma treatment substitutes a faster rate. Above critical internal count, health damage scales with excess. Display count uses ceiling.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "natural_rate": 0.003,
+        "treated_rate": 0.01,
+        "critical_count": 3
+      },
+      "medicine_links": {
+        "config_property": "medHematomaHealTimeSec",
+        "item_ids": [
+          "TerjeSalveFinalgon",
+          "TerjeSalveCapsicum",
+          "TerjeSalveViprosal"
+        ]
+      }
+    },
+    {
+      "id": "concussion",
+      "name": "Concussion",
+      "icon_id": "TERJE_BADGE_CONTUSION",
+      "summary": "Natural decay; healing medication multiplies recovery. Above internal value 1 concussion can decrease shock, above 2 it can cause unconsciousness.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "natural_rate": 0.002,
+        "treatment_multiplier": 5
+      },
+      "medicine_links": {
+        "config_property": "medConcussionHealTimeSec",
+        "item_ids": [
+          "TerjePillsNoopept",
+          "TerjeAmpouleNeirox",
+          "TerjeInjectorNeirox"
+        ]
+      }
+    },
+    {
+      "id": "bullet_wound",
+      "name": "Retained bullet wound",
+      "icon_id": "TERJE_BADGE_BULLETWOUND",
+      "summary": "Persistent bullet count decreases after successful bullet surgery; bandaging does not remove it. Bullet surgery can create sutures, depending on other wound counts.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "blood_loss_per_second_per_wound": 0.5,
+        "health_loss_per_second_per_wound": 0.01,
+        "surgery_pain_floor": 3.5
+      },
+      "medicine_links": null
+    },
+    {
+      "id": "stab_wound",
+      "name": "Heavy bleed / stab wound",
+      "icon_id": "TERJE_BADGE_STUBWOUND",
+      "summary": "Bandaging converts a heavy wound to clean bandaged state; successful stab surgery instead consumes an open or bandaged wound and creates sutures.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "blood_loss_per_second_per_wound": 12,
+        "health_loss_per_second_per_wound": 0.01,
+        "surgery_pain_floor": 2.5
+      },
+      "medicine_links": null
+    },
+    {
+      "id": "internal_injury",
+      "name": "Internal organ injury",
+      "icon_id": "TERJE_BADGE_VISCERA",
+      "summary": "Persistent internal injury causes health and blood loss and coughing; successful internal surgery clears the state and may create sutures.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "blood_loss_per_second": 5,
+        "health_loss_per_second": 0.1,
+        "surgery_pain_floor": 4.5
+      },
+      "medicine_links": null
+    },
+    {
+      "id": "bandaged_wound",
+      "name": "Bandaged wound",
+      "icon_id": "TERJE_BADGE_BANDAGED_CLEAN",
+      "summary": "Clean bandages eventually become dirty. Dirty bandages can add sepsis and heal more slowly. Rebandage or disinfect to restore clean state.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDisinfectBandagedWound.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "clean_heal_seconds": 3400,
+        "clean_to_dirty_seconds": 300,
+        "dirty_progress_multiplier": 0.25
+      },
+      "medicine_links": null
+    },
+    {
+      "id": "sutured_wound",
+      "name": "Surgical sutures",
+      "icon_id": "TERJE_BADGE_SUTURES_CLEAN",
+      "summary": "Sutures heal over time, can become dirty, and can be disinfected or bandaged. Bandaged sutures have a shorter baseline healing timer.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDisinfectSuture.c",
+        "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "clean_heal_seconds": 1800,
+        "clean_to_dirty_seconds": 300,
+        "dirty_progress_multiplier": 0.25,
+        "bandaged_heal_seconds": 900,
+        "bandaged_clean_to_dirty_seconds": 600,
+        "bandaged_dirty_progress_multiplier": 0.5
+      },
+      "medicine_links": null
+    },
+    {
+      "id": "hemostasis",
+      "name": "Hemostasis",
+      "icon_id": "TERJE_BADGE_HEMOSTATIC",
+      "summary": "Active strength divides Terje wound blood loss by strength + 1. Does not remove wound or reduce direct wound health loss in this modifier.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHemostatic.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {},
+      "medicine_links": {
+        "config_property": "medBloodHemostaticValue",
+        "item_ids": [
+          "TerjePillsVikasol",
+          "TerjeInjectorErytromixelin"
+        ]
+      }
+    },
+    {
+      "id": "blood_regeneration",
+      "name": "Blood regeneration",
+      "icon_id": "TERJE_BADGE_BLOODREGEN",
+      "summary": "Active strength times server medicine multiplier adds blood per second separately from natural regeneration.",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBloodRegen.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "defaults": {
+        "medicine_multiplier": 1
+      },
+      "medicine_links": {
+        "config_property": "medBloodRegenValue",
+        "item_ids": [
+          "TerjePillsMagnesiumSulfate",
+          "TerjePillsIrovit",
+          "TerjeAmpouleErythropoetin",
+          "TerjeInjectorErythropoietin",
+          "TerjeInjectorErytromixelin"
+        ]
+      }
+    }
+  ]
+}
