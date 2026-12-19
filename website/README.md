@@ -32,7 +32,10 @@ Expected site: https://khthorse.github.io/TerjeModsWiki/ (publication pending ve
 
 ## Catalogue display modes
 
-The Items and Conditions & Injuries catalogues support Grid and List layouts. List is the default for first-time visitors; each preference is saved locally in the browser and remembered separately for the two catalogues. Grid cards are deliberately more compact, while List retains the detailed item cards and condition severity table.
+The Items and Conditions & Injuries catalogues support Grid and List layouts. Grid is the default for first-time visitors; each preference is saved locally in the browser and remembered separately for the two catalogues. Grid cards are deliberately more compact, while List retains the detailed item cards and condition severity table.
 
 
 The Items catalogue List mode is a detail-oriented table. It includes item descriptions, all grouped appearances, usage guidance, effect mechanics, harmful/immediate effects, and inventory properties. Verified 3D models are shown as compact lazy-loaded previews; variants without verified visual assets are labelled as pending rather than being represented by an unverified image.
+
+
+Condition detail pages use clickable in-game severity badges and medicine selection tiles. All linked candidates remain visible with their item-page links; medicines that do not meet the selected level are visibly marked unavailable. The calculator currently reports configured strength, duration and overdose increment, with more complete dose-count and recovery-time modelling planned separately.

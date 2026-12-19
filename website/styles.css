@@ -115,3 +115,68 @@
 .item-table-inventory{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .item-table-inventory p{color:var(--muted)}
 .item-table-inventory p+p{margin-top:7px}
+
+
+/* Grid is the default browsing mode; thumbnails preview other appearances. */
+.appearance-switcher{position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;overflow:hidden;background:#171812}
+.appearance-switcher-image{display:block;width:100%;height:100%;object-fit:contain;transform:none!important}
+.appearance-switcher-label{position:absolute;left:5px;right:5px;bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 5px;background:#10110ddd;color:#f0f0e7;border:1px solid #ffffff20;border-radius:2px;font-size:9px;line-height:1.25;text-align:center;pointer-events:none}
+.appearance-switcher-count{position:absolute;top:5px;left:5px;padding:2px 5px;background:#10110ddd;color:#f0f0e7;border-radius:2px;font-size:9px;font-variant-numeric:tabular-nums;pointer-events:none}
+.appearance-switcher-control{position:absolute;top:4px;right:4px;width:25px;height:25px;padding:0;border:1px solid #ffffff55;border-radius:3px;background:#10110ddd;color:#fff;font-size:17px;line-height:1;cursor:pointer;opacity:.9}
+.appearance-switcher-control:hover,.appearance-switcher-control:focus-visible{background:#858d5d;color:#11120e;opacity:1}
+.appearance-switcher-empty{font-size:10px;color:var(--muted);text-align:center;padding:8px}
+.appearance-switcher-pending{position:absolute;left:5px;right:5px;top:31px;color:#e2c49c;text-align:center;font-size:9px;line-height:1.25;text-shadow:0 1px 3px #000}
+.item-card .item-thumb{overflow:hidden}
+.item-card .item-thumb>.appearance-switcher{height:100%}
+.catalog-item-grid .item-thumb{height:150px}
+.catalog-item-grid .appearance-switcher-grid .appearance-switcher-label{font-size:10px}
+ .appearance-switcher-list{width:190px;height:154px;border:1px solid var(--line);border-radius:3px}
+ .appearance-switcher-list .appearance-switcher-label{font-size:10px;padding:4px 6px}
+ .appearance-switcher-list .appearance-switcher-count{font-size:10px}
+ .appearance-switcher-list .appearance-switcher-control{width:29px;height:29px;font-size:19px}
+ .appearance-switcher-candidate{width:82px;height:76px;border:1px solid var(--line);border-radius:3px}
+ .appearance-switcher-candidate .appearance-switcher-label{font-size:8px}
+ .appearance-switcher-candidate .appearance-switcher-count{font-size:8px}
+ .appearance-switcher-candidate .appearance-switcher-control{width:21px;height:21px;font-size:14px}
+.item-table-appearances{width:225px;min-width:225px}
+.item-appearance-strip{display:block;max-width:none}
+.item-table-detail-cell{min-width:390px;max-width:520px}
+
+/* Icon-led treatment selector: tap the severity badge, then choose a viable medicine tile. */
+.treatment-calculator{display:flex;flex-direction:column;gap:16px}
+.treatment-severity-panel,.treatment-candidate-panel{min-width:0}
+.treatment-severity-panel h4,.treatment-candidate-panel h4{margin:0 0 6px;font-size:14px}
+.treatment-severity-panel>p,.treatment-candidate-panel>p{margin:0 0 11px;font-size:12px}
+.treatment-severity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,112px));gap:9px}
+.treatment-severity-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);cursor:pointer}
+.treatment-severity-option:hover{border-color:var(--olive);background:var(--panel2)}
+.treatment-severity-option.is-selected{border-color:var(--accent);background:#343829;box-shadow:inset 0 0 0 1px var(--accent)}
+.treatment-severity-option .game-badge{width:49px;height:49px}
+.treatment-severity-option>span:last-child{font-size:12px;font-weight:700}
+.treatment-candidate-panel{padding-top:14px;border-top:1px solid var(--line)}
+.treatment-candidate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+.treatment-candidate{display:grid;grid-template-columns:82px minmax(0,1fr);grid-template-rows:1fr auto;gap:8px;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.treatment-candidate-available{border-left:3px solid var(--olive)}
+.treatment-candidate-unavailable{opacity:.72}
+.treatment-candidate-selected{border-color:var(--accent);background:#303328;box-shadow:inset 0 0 0 1px var(--accent);opacity:1}
+.treatment-candidate-info{min-width:0;display:flex;flex-direction:column;gap:4px}
+.treatment-candidate-info h4{margin:0;font-size:13px;line-height:1.3}
+.treatment-candidate-info h4 a{color:var(--fg)}
+.treatment-candidate-info>small{font-size:10px}
+.treatment-candidate-status{font-size:10px;line-height:1.35;color:var(--muted)}
+.treatment-candidate-available .treatment-candidate-status{color:#b8c18b}
+.treatment-candidate-unavailable .treatment-candidate-status{color:#d5a38d}
+.treatment-candidate-select{grid-column:1/-1;justify-self:end;padding:5px 12px;border:1px solid var(--line);border-radius:3px;background:#292b22;color:var(--fg);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.treatment-candidate-select:hover:not(:disabled){border-color:var(--accent);background:#343829}
+.treatment-candidate-select:disabled{cursor:not-allowed;opacity:.45}
+.treatment-selected-severity{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.treatment-selected-severity .game-badge{width:42px;height:42px}
+.treatment-selected-item{display:flex;align-items:center;gap:9px;margin:12px 0 4px;padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:var(--panel2)}
+.treatment-selected-item .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.treatment-empty{padding:13px;border:1px dashed var(--line);border-radius:3px;color:var(--muted);font-size:13px}
+@media(max-width:700px){
+  .appearance-switcher-list{width:150px;height:130px}
+ .treatment-candidate-grid{grid-template-columns:1fr}
+ .treatment-severity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .treatment-severity-option{min-height:82px}
+}

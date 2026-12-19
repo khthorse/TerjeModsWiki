@@ -17,8 +17,8 @@ const duration=s=>s==null?"Unknown":s+" s"+(s>=60?" ("+(s/60).toFixed(1).replace
 let items,conditions,medicalConditions,medicalInjuries,tools,icons,source,records,groups;
 
 function getCatalogView(key){
- try{return localStorage.getItem("terje-view-"+key)==="grid"?"grid":"list";}
- catch{return "list";}
+ try{return localStorage.getItem("terje-view-"+key)==="list"?"list":"grid";}
+ catch{return "grid";}
 }
 function viewToggle(key,current,onChange){
  const group=el("div",undefined,"view-toggle");
@@ -63,9 +63,124 @@ function coloredBadge(icon,value){const color=badgeColor(icon,value),node=iconIm
 function statusDescription(icon,c,level){if(c?.stages&&icon.type==="LEVELED")return c.stages[level-1]||c.summary;if(c?.id==="pain")return ["Mild pain; strength I pain relief can suppress it.","Moderate pain; strength II pain relief can suppress it.","Severe pain; strength III pain relief can suppress it. Treat the underlying injury."][level-1];return c?.summary||({"TERJE_BADGE_OVERDOSE":"Medication toxicity; stop adding overdose load and allow recovery.","TERJE_BADGE_ZVIRUS":"Zombie virus infection; the icon is red at all displayed levels.","TERJE_BADGE_BANDAGED_DIRTY":"Dirty bandages; rebandage or disinfect.","TERJE_BADGE_SUTURES_DIRTY":"Dirty sutures; disinfect or bandage as appropriate."}[icon.id]||"");}
 function statusRows(icon){const c=conditions.find(x=>x.icon_id===icon.id);return hudDisplayRows(icon).map(row=>({...row,description:statusDescription(icon,c,row.value)}));}
 function severityTable(entries){const table=el("table",undefined,"severity-table"),head=el("thead"),body=el("tbody");head.append(add(el("tr"),...["Status","Level / count","Description",""].map(t=>el("th",t))));for(const icon of entries){const c=conditions.find(x=>x.icon_id===icon.id);for(const row of statusRows(icon)){const href=c?"#condition/"+encodeURIComponent(c.id)+(icon.type==="LEVELED"?"/"+row.value:""):"#icon/"+encodeURIComponent(icon.id);const link=a(c?.name||iconName(icon.id),href),cell=add(el("td"),add(el("div",undefined,"severity-icon"),coloredBadge(icon,row.value),link));body.append(add(el("tr"),cell,el("td",row.label,"stage-value"),el("td",row.description||"Effect or treatment status."),add(el("td"),a(c?"Treatment →":"Details →",href))));}}return add(el("div",undefined,"table-scroll"),add(table,head,body));}
-function treatmentPanel(c,initial=1){const icon=icons.find(i=>i.id===c.icon_id);if(!icon||icon.type!=="LEVELED"||icon.hud_color?.rule==="no_override")return null;const section=el("section",undefined,"calculator"),controls=el("div",undefined,"controls"),results=el("div",undefined,"calc-results");const select=el("select");for(let n=1;n<=3;n++){const option=el("option","Level "+romans[n]);option.value=String(n);select.append(option);}select.value=String([1,2,3].includes(initial)?initial:1);controls.append(add(el("label","Displayed severity"),select));const drug=el("select");const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];const prop=c.treatment?.config_property||c.medicine_links?.config_property;const candidates=items.filter(i=>ids.includes(i.id));const requiresMatching=["influenza","food_poisoning","rabies","pain"].includes(c.id);const drugLabel=add(el("label","Medicine"),drug);controls.append(drugLabel);const im=el("input");im.type="range";im.min="0";im.max="100";im.step="10";im.value="0";if(c.id==="sepsis")controls.append(add(el("label","Immunity (assumed %)"),im));function update(){const n=Number(select.value),i=candidates.find(v=>v.id===drug.value);results.replaceChildren(add(el("div",undefined,"hud-example"),coloredBadge(icon,n),el("strong","Level "+romans[n])),el("p",statusDescription(icon,c,n)));if(!i){results.append(el("p","No matching medicine in the audited catalog."));return;}const raw=i.raw_config,timeKey=prop?.endsWith("Level")?prop.replace(/Level$/,"TimeSec"):prop,seconds=raw[timeKey];if(requiresMatching)results.append(el("p","Minimum effective medicine strength: "+n+". Perks may modify effective strength."));const grid=el("div",undefined,"result-grid");const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));grid.append(metric("Effect duration",duration(seconds)),metric("Overdose increment",fmt(raw.overdosedIncrement)));if(c.id==="sepsis"&&seconds>0){const r=sepsisCoverage(n,seconds,Number(im.value)/100);grid.append(metric("Continuous effect needed",Math.ceil(r.minSeconds/60)+"–"+Math.ceil(r.maxSeconds/60)+" min"),metric("Full-duration applications",r.minApplications===r.maxApplications?String(r.minApplications):r.minApplications+"–"+r.maxApplications));results.append(grid,el("p","Assumes infection source removed, no existing drug effect, no pharmacology bonus and uninterrupted antisepsis. The displayed stage is a range, not an exact disease value."),el("p","Applications are coverage estimates, not simultaneous doses or a safe dosing schedule. Monitor overdose and recheck the status."));}else results.append(grid,el("p",c.id==="pain"?"Painkillers suppress symptoms; treat the injury itself.":"Recovery amount and dose timing are not yet calculated for this condition."));}
-function refill(){const n=Number(select.value),prior=drug.value;drug.replaceChildren();for(const i of candidates.filter(i=>!requiresMatching||i.raw_config[prop]>=n)){const o=el("option",itemName(i)+" · "+(cats[i.category]||i.category));o.value=i.id;drug.append(o);}if([...drug.options].some(o=>o.value===prior))drug.value=prior;update();}
-select.addEventListener("change",refill);drug.addEventListener("change",update);im.addEventListener("input",update);section.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3",c.id==="sepsis"?"Treatment calculator":"Treatment by level")),add(el("div",undefined,"calc-layout"),controls,results));refill();return section;}
+function treatmentPanel(c,initial=1){
+ const icon=icons.find(i=>i.id===c.icon_id);
+ const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];
+ const prop=c.treatment?.config_property||c.medicine_links?.config_property;
+ const requiresMatching=["influenza","food_poisoning","rabies","pain"].includes(c.id);
+ const candidates=groups.map(group=>{
+  const matching=visualVariants(group.variants).filter(v=>ids.includes(v.id));
+  if(!matching.length)return null;
+  return matching.find(v=>Number.isFinite(v.raw_config?.[prop])&&v.raw_config[prop]>0)||matching[0];
+ }).filter(Boolean);
+ const hasSeverity=icon?.type==="LEVELED"&&icon.hud_color?.rule!=="no_override";
+ if(!candidates.length)return null;
+ const section=el("section",undefined,"calculator treatment-calculator");
+ const severityPanel=el("div",undefined,"treatment-severity-panel");
+ const candidatePanel=el("div",undefined,"treatment-candidate-panel");
+ const results=el("div",undefined,"calc-results treatment-results");
+ let selectedSeverity=[1,2,3].includes(initial)?initial:1;
+ let selectedItemId=null;
+ const im=el("input");
+ im.type="range";im.min="0";im.max="100";im.step="10";im.value="0";
+ function eligibility(item){
+  if(!prop)return {available:false,reason:"Treatment rule not mapped"};
+  const value=item.raw_config?.[prop];
+  if(prop.endsWith("Level")){
+   if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment strength"};
+   if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
+   return {available:true,reason:"Strength "+value+(requiresMatching?" · meets level "+selectedSeverity:" · active treatment")};
+  }
+  if(prop.endsWith("TimeSec")){
+   if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment duration"};
+   return {available:true,reason:"Effect duration · "+duration(value)};
+  }
+  return {available:false,reason:"Treatment rule not mapped"};
+ }
+ function updateResults(){
+  results.replaceChildren();
+  if(hasSeverity){
+   results.append(add(el("div",undefined,"treatment-selected-severity"),coloredBadge(icon,selectedSeverity),el("strong","Level "+romans[selectedSeverity])),el("p",statusDescription(icon,c,selectedSeverity)));
+  }
+  const item=candidates.find(v=>v.id===selectedItemId);
+  if(!item){
+   results.append(el("p","Select an available medicine tile to calculate its configured effect.","treatment-empty"));
+   return;
+  }
+  const raw=item.raw_config;
+  const timeKey=prop?.endsWith("Level")?prop.replace(/Level$/,"TimeSec"):prop;
+  const seconds=raw[timeKey];
+  const strength=prop?.endsWith("Level")?raw[prop]:null;
+  results.append(add(el("div",undefined,"treatment-selected-item"),el("span","Selected treatment","tag"),itemLink(item)));
+  const grid=el("div",undefined,"result-grid");
+  const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
+  if(strength!=null)grid.append(metric("Treatment strength",String(strength)));
+  grid.append(metric("Effect duration",duration(seconds)),metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured"));
+  if(c.id==="sepsis"&&seconds>0){
+   const r=sepsisCoverage(selectedSeverity,seconds,Number(im.value)/100);
+   grid.append(metric("Continuous effect needed",Math.ceil(r.minSeconds/60)+"–"+Math.ceil(r.maxSeconds/60)+" min"),metric("Full-duration applications",r.minApplications===r.maxApplications?String(r.minApplications):r.minApplications+"–"+r.maxApplications));
+   results.append(grid,el("p","Assumes the infection source has been removed, no existing antisepsis effect, no pharmacology bonus and uninterrupted coverage. The displayed stage is a range, not an exact disease value."),el("p","Applications are coverage estimates, not simultaneous doses or a safe dosing schedule. Monitor overdose and recheck the status."));
+  }else{
+   results.append(grid,el("p",c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
+  }
+ }
+ function renderCandidates(){
+  candidatePanel.replaceChildren();
+  for(const item of candidates){
+   const state=eligibility(item);
+   const card=el("article",undefined,"treatment-candidate"+(state.available?" treatment-candidate-available":" treatment-candidate-unavailable")+(selectedItemId===item.id?" treatment-candidate-selected":""));
+   const preview=appearanceSwitcher(item,"candidate");
+   const info=el("div",undefined,"treatment-candidate-info");
+   info.append(add(el("h4"),itemLink(item)),el("small",cats[item.category]||item.category),el("span",state.reason,"treatment-candidate-status"));
+   const choose=el("button",selectedItemId===item.id?"Selected":"Select","treatment-candidate-select");
+   choose.type="button";
+   choose.disabled=!state.available;
+   choose.setAttribute("aria-pressed",String(selectedItemId===item.id));
+   choose.addEventListener("click",()=>{
+    selectedItemId=selectedItemId===item.id?null:item.id;
+    renderCandidates();
+    updateResults();
+   });
+   card.append(preview,info,choose);
+   candidatePanel.append(card);
+  }
+ }
+ function chooseSeverity(level){
+  selectedSeverity=level;
+  const selected=candidates.find(v=>v.id===selectedItemId);
+  if(selected&&!eligibility(selected).available)selectedItemId=null;
+  renderSeverity();
+  renderCandidates();
+  updateResults();
+ }
+ function renderSeverity(){
+  severityPanel.replaceChildren();
+  if(!hasSeverity)return;
+  severityPanel.append(el("h4","Select condition severity"),el("p","Choose the matching in-game badge. Medicine availability updates with the selected level.","muted"));
+  const tiles=el("div",undefined,"treatment-severity-grid");
+  for(let n=1;n<=3;n++){
+   const button=el("button",undefined,"treatment-severity-option"+(selectedSeverity===n?" is-selected":""));
+   button.type="button";
+   button.setAttribute("aria-pressed",String(selectedSeverity===n));
+   button.append(coloredBadge(icon,n),el("span","Level "+romans[n]));
+   button.addEventListener("click",()=>chooseSeverity(n));
+   tiles.append(button);
+  }
+  severityPanel.append(tiles);
+ }
+ if(c.id==="sepsis"){
+  const immunity=add(el("label","Immunity (assumed %)"),im);
+  severityPanel.append(immunity);
+  im.addEventListener("input",updateResults);
+ }
+ section.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Treatment selector & calculator")));
+ if(hasSeverity)renderSeverity();
+ candidatePanel.append(el("h4","Related treatment candidates"),el("p","All linked medicines remain visible. Available tiles can be selected; unavailable strengths are shown but cannot be selected at this severity.","muted"));
+ section.append(severityPanel,candidatePanel,results);
+ renderCandidates();
+ updateResults();
+ return section;
+}
 function hudColorExamples(id){const icon=icons.find(x=>x.id===id),rule=icon?.hud_color;if(!rule)return null;const row=el("div",undefined,"hud-examples");for(const example of hudDisplayRows(icon)){const color=badgeColor(icon,example.value);const label=example.label+" · "+({warning:"Warning",critical:"Critical",default:"Default"}[color]);row.append(add(el("div",undefined,"hud-example"),coloredBadge(icon,example.value),el("span",label)));}return add(el("section",undefined,"hud-reference"),el("h2","HUD appearance"),row,el("p","Counter icons use example numbers. Colors apply when Core.ColorizedHudBadges is enabled (upstream default). Server settings may differ.","muted"),details("Color rule source",linkSource("TerjeMedicine/Scripts/5_Mission/IngameHud.c",rule.line),linkSource("TerjeCore/Scripts/5_Mission/IngameHud.c",144),linkSource("TerjeCore/Layouts/BadgeTemplate.layout")));}
 function iconHeading(id,node){return add(el("div",undefined,"icon-heading"),iconImage(id),node);}
 function variantSummary(i){const v=visualVariants(variantsFor(i));return v.length>1?v.length+" appearances / class variants":null;}
@@ -111,6 +226,52 @@ function modelPreview(v,compact=false){
  return pane;
 }
 function thumbnailImage(v){const t=v.presentation?.thumbnail;if(!approved(t))return null;const img=el("img",undefined,"item-thumbnail");img.src=localAsset(t.path);img.alt=itemName(v);img.loading="lazy";img.addEventListener("error",()=>img.remove());return img;}
+function appearanceSwitcher(i,context="grid"){
+ const variants=visualVariants(variantsFor(i));
+ const available=variants.filter(v=>approved(v.presentation?.thumbnail));
+ const wrapper=el("div",undefined,"appearance-switcher appearance-switcher-"+context);
+ if(!available.length){
+  wrapper.append(uiIcon(catIcons[i.category]||"items"));
+  if(variants.length)wrapper.append(el("span","Visual preview pending","appearance-switcher-empty"));
+  return wrapper;
+ }
+ const img=el("img",undefined,"item-thumbnail appearance-switcher-image");
+ const label=el("span",undefined,"appearance-switcher-label");
+ const count=el("span",undefined,"appearance-switcher-count");
+ let selected=0;
+ const labelFor=v=>v.presentation?.label||itemVariantLabel(v);
+ function show(index){
+  const v=available[index];
+  img.src=localAsset(v.presentation.thumbnail.path);
+  img.alt=itemName(v)+" — "+labelFor(v);
+  label.textContent=labelFor(v);
+  count.textContent=(index+1)+" / "+available.length;
+ }
+ show(0);
+ wrapper.append(img,label,count);
+ if(available.length>1){
+  const next=el("button","↻","appearance-switcher-control");
+  next.type="button";
+  next.setAttribute("aria-label","Show next appearance of "+itemName(i));
+  next.title="Show next appearance";
+  next.addEventListener("click",()=>{
+   selected=(selected+1)%available.length;
+   show(selected);
+  });
+  wrapper.addEventListener("pointerenter",event=>{
+   if(event.pointerType==="mouse")show((selected+1)%available.length);
+  });
+  wrapper.addEventListener("pointerleave",event=>{
+   if(event.pointerType==="mouse")show(selected);
+  });
+  wrapper.append(next);
+ }
+ if(variants.length>available.length){
+  const pending=variants.filter(v=>!approved(v.presentation?.thumbnail)).map(labelFor);
+  wrapper.append(el("small",pending.join(" · ")+" — visual pending","appearance-switcher-pending"));
+ }
+ return wrapper;
+}
 function appearanceGallery(i){
  const variants=visualVariants(variantsFor(i));
  if(variants.length<2&&!variants.some(v=>approved(v.presentation?.thumbnail)||approved(v.presentation?.model)))return null;
@@ -133,7 +294,7 @@ function appearanceGallery(i){
  }
  return add(el("section"),el("h2","In-game appearances"),g);
 }
-function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=visualVariants(variantsFor(i)).map(thumbnailImage).find(Boolean)||uiIcon(catIcons[i.category]||"items");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
+function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=appearanceSwitcher(i,"grid");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
 function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
 function listCards(list){const g=grid();for(const r of list)g.append(r.kind==="item"?itemCard(r.data):r.kind==="condition"?conditionCard(r.data):statusTile(r.data));return g;}
 
@@ -156,22 +317,7 @@ function catalogItemCard(i,view){
  return card;
 }
 function itemAppearanceCell(i){
- const strip=el("div",undefined,"item-appearance-strip");
- const variants=visualVariants(variantsFor(i));
- for(const v of variants){
-  const card=el("div",undefined,"item-appearance");
-  const preview=modelPreview(v,true);
-  if(preview)card.append(preview);
-  else{
-   const img=thumbnailImage(v);
-   if(img)card.append(img);
-   else card.append(el("div","Visual preview pending","item-appearance-pending"));
-  }
-  const label=v.presentation?.label||itemVariantLabel(v);
-  card.append(el("strong",label),el("small",v.id));
-  strip.append(card);
- }
- return strip;
+ return appearanceSwitcher(i,"list");
 }
 function itemInventoryDetails(i){
  const rows=itemPropertyRows(variantsFor(i));
@@ -321,7 +467,20 @@ function itemPropertiesTable(variants){
  return add(el("div",undefined,"table-scroll"),add(table,head,body));
 }
 function showItem(i){const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),(cats[i.category]||i.category)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Unresolved values are not assumed to be zero.","muted"));for(const e of effects){const meta=[e.level==null?null:e.levelLabel+" "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · ");effectGrid.append(add(el("article",undefined,"card effect-card"),el("h3",e.name),el("small",meta||"Timed effect"),el("p",e.description),el("p",e.mechanics,"muted")));}root.append(el("h2","Medical effects"),effects.length?effectGrid:el("p","No mapped positive medical effect is declared in this class. Check the adverse effects and raw configuration below."));if(risks.length){for(const r of risks){riskGrid.append(add(el("article",undefined,"card risk-card"),el("h3",r.name),el("strong",r.display),el("p",r.description)));}root.append(el("h2","Overdose and harmful effects"),riskGrid,details("How overdose works",el("p",overdoseMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",1)));}if(direct.length){for(const d of direct)directGrid.append(add(el("article",undefined,"card"),el("h3",d.name),el("strong",d.display),el("p",d.description)));root.append(el("h2","Immediate status changes"),directGrid);}if(effects.length||risks.length||direct.length)root.append(details("How effect strength and duration stack",el("p",effectStackingMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",3),linkSource("TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",22)));root.append(dl([["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"],["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=associated(i);if(related.length)root.append(el("h2","Related conditions and injuries"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),linkSource(i.source.path,i.source.line),el("pre",JSON.stringify(raw,null,2))));}
-function showCondition(c,level=1){root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));const treatment=treatmentPanel(c,level);if(treatment)root.append(treatment);else{const hud=hudColorExamples(c.icon_id);if(hud)root.append(hud);}root.append(el("h2","Possible symptoms / progression"));if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));else root.append(el("p","Detailed symptom mapping pending."));const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];root.append(el("h2","Related treatment candidates"),el("p","Property-based links; check strength, duration, contraindications and source control. Not a guaranteed cure.","muted"),listCards(records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>ids.includes(v.id)))),details("Explore mechanics and sources",el("pre",JSON.stringify(c.default_rates||c.defaults||{},null,2)),...c.source_paths.map(p=>add(el("p"),linkSource(p)))));}
+function showCondition(c,level=1){
+ root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
+ const treatment=treatmentPanel(c,level);
+ if(treatment)root.append(treatment);
+ else{
+  const hud=hudColorExamples(c.icon_id);if(hud)root.append(hud);
+  const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];
+  if(ids.length)root.append(el("h2","Related treatment candidates"),el("p","Property-based links; check strength, duration, contraindications and source control. Not a guaranteed cure.","muted"),listCards(records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>ids.includes(v.id)))));
+ }
+ root.append(el("h2","Possible symptoms / progression"));
+ if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));
+ else root.append(el("p","Detailed symptom mapping pending."));
+ root.append(details("Explore mechanics and sources",el("pre",JSON.stringify(c.default_rates||c.defaults||{},null,2)),...c.source_paths.map(p=>add(el("p"),linkSource(p)))));
+}
 function calculator(initial){
  const card=el("section",undefined,"calculator"),controls=el("div",undefined,"controls"),output=el("div",undefined,"calc-results");
  const select=(name,opts,value)=>{const s=el("select");for(const [v,l] of opts){const o=el("option",l);o.value=v;s.append(o)}s.value=value;controls.append(add(el("label",name),s));return s;};
