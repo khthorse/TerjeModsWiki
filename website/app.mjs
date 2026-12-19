@@ -60,7 +60,8 @@ function modelPreview(v){
   viewer.setAttribute("src",localAsset(model.path));
   viewer.setAttribute("alt",itemName(v)+" interactive 3D model");
   viewer.setAttribute("camera-controls","");
-  viewer.setAttribute("camera-orbit","auto auto 80%");
+  viewer.setAttribute("camera-orbit","auto auto 100%");
+   viewer.setAttribute("camera-target","auto auto auto");
   viewer.setAttribute("min-camera-orbit","auto auto 35%");
   viewer.setAttribute("max-camera-orbit","auto auto 180%");
   viewer.setAttribute("interaction-prompt","none");

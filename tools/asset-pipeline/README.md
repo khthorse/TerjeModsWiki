@@ -17,7 +17,7 @@ If the host user does not have UID/GID 1000, set PUID and PGID to id -u and id -
 
     docker compose run --rm assets render
 
-Generates separate codeine-hq.png and codeine-other-side-hq.png candidates under work/output/codeine/<revision>/. Uses the source _co textures and the normal/specular-gloss maps referenced by capsule/circle/oval RVMAT Stage1 and Stage5. The PNG render is 1024×1024, 128 Cycles samples, denoised, more tightly framed and lit with a more directional studio setup. DayZ Super shader, environment reflections and blister refraction remain approximations. An existing approved codeine.glb is preserved rather than overwritten. Review both PNGs before publication.
+Generates separate codeine-hq.png and codeine-other-side-hq.png candidates under work/output/codeine/<revision>/. Uses the source _co textures and the normal/specular-gloss maps referenced by capsule/circle/oval RVMAT Stage1 and Stage5. The PNG render is 1024×1024, 128 Cycles samples, denoised, and framed from the projected object bounds so the complete item remains visible with a small margin. This PNG-only framing does not change the GLB. The web 3D viewer starts at 100% of its automatic fit distance so the complete model is visible on entry, and the user can zoom in manually. DayZ Super shader, environment reflections and blister refraction remain approximations. An existing approved codeine.glb is preserved rather than overwritten. Review both PNGs before publication.
 
 ## Stage the reviewed Codeine preview
 

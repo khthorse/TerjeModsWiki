@@ -276,7 +276,7 @@ def render(meshes, image, texture_path, output):
     camera = bpy.context.object
     camera.rotation_euler = (-camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = size * 1.22
+    camera.data.ortho_scale = size * 1.5  # PNG views are fitted individually below
     camera.data.clip_start = max(size / 1000, 0.00001)
     scene.camera = camera
 
@@ -299,10 +299,30 @@ def render(meshes, image, texture_path, output):
         light.data.size = diameter * size
         lights.append((light, Vector(position)))
 
+    # Fit each PNG view to the projected object bounds. This is deliberately
+    # separate from the GLB: the web 3D viewer uses its own auto-fit camera.
+    render_corners = [
+        obj.matrix_world @ Vector(c)
+        for obj in meshes for c in obj.bound_box
+    ]
+    view_scales = {}
+    PNG_FRAME_PADDING = 1.16
+
     def render_view(view_direction, filename):
         camera.location = view_direction.normalized() * size * 4
         camera.rotation_euler = (-camera.location).to_track_quat("-Z", "Y").to_euler()
         rotation = camera.rotation_euler.to_matrix()
+        right = rotation @ Vector((1, 0, 0))
+        up = rotation @ Vector((0, 1, 0))
+        projected_x = [corner.dot(right) for corner in render_corners]
+        projected_y = [corner.dot(up) for corner in render_corners]
+        projected_width = max(projected_x) - min(projected_x)
+        projected_height = max(projected_y) - min(projected_y)
+        # Square PNG: the larger projected dimension determines the frame.
+        # 1.16 leaves a small safety margin while keeping the item prominent.
+        camera.data.ortho_scale = max(projected_width, projected_height) * PNG_FRAME_PADDING
+        view_scales[filename] = camera.data.ortho_scale
+
         for light, position in lights:
             light.location = (rotation @ position) * size
             light.rotation_euler = (-light.location).to_track_quat("-Z", "Y").to_euler()
@@ -326,7 +346,11 @@ def render(meshes, image, texture_path, output):
             "resolution": "1024x1024",
             "cycles_samples": 128,
             "denoising": True,
-            "camera_ortho_scale": size * 1.22,
+            "camera_framing": {
+                "method": "projected bounding-box fit",
+                "padding_factor": PNG_FRAME_PADDING,
+                "ortho_scale_by_view": view_scales
+            },
             "color_management": "AgX / Medium High Contrast when available",
             "normal_maps": "RVMAT Stage1 (_nohq), DirectX Y converted for Blender",
             "specular_maps": "RVMAT Stage5 (_smdi), blue gloss converted to roughness"
