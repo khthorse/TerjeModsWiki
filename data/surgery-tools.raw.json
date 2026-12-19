@@ -3,7 +3,7 @@
     "repository": "https://github.com/TerjeBruoygard/TerjeMods",
     "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
   },
-  "scope": "Base class declarations only; variant inheritance and server overrides pending.",
+  "scope": "Base class configuration, surgery resource consumption, refill and item infection checks. Variant inheritance and vanilla quantity behavior partially unresolved; not server-verified.",
   "entries": [
     {
       "id": "SewingKit",
@@ -24,6 +24,19 @@
           "base_success": 0.3,
           "base_seconds": 60
         }
+      },
+      "resources": {
+        "quantity_per_completed_attempt": 50,
+        "full_attempts": null,
+        "quantity_max": null,
+        "refill_recipe": false,
+        "destroy_on_empty": null,
+        "dirty_item_infection_chance": 0.8,
+        "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalKit.c",
+        "notes": "Vanilla quantity maximum, minimum and destruction behavior not verified. Runtime checks nonempty quantity, not whether 50 units remain.",
+        "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+        "disinfected_item_infection_chance": 0
       }
     },
     {
@@ -45,6 +58,19 @@
           "base_success": 0.4,
           "base_seconds": 30
         }
+      },
+      "resources": {
+        "quantity_per_completed_attempt": null,
+        "full_attempts": 1,
+        "refill_recipe": false,
+        "destroy_on_empty": null,
+        "delete_if_no_quantity": true,
+        "dirty_item_infection_chance": 0.8,
+        "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalTool_ColorBase.c",
+        "notes": "No quantity declared locally. Single-use conclusion assumes inherited HasQuantity is false; concrete White and Ceramic variants. Also consumed as refill ingredient.",
+        "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+        "disinfected_item_infection_chance": 0
       }
     },
     {
@@ -66,6 +92,23 @@
           "base_success": 0.7,
           "base_seconds": 20
         }
+      },
+      "resources": {
+        "quantity_per_completed_attempt": 1,
+        "full_attempts": 5,
+        "refill_recipe": true,
+        "destroy_on_empty": true,
+        "dirty_item_infection_chance": 0.4,
+        "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalKit.c",
+        "weight_g": 300,
+        "item_size": [
+          2,
+          1
+        ],
+        "notes": "Destroyed at zero quantity by declared config.",
+        "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+        "disinfected_item_infection_chance": 0
       }
     },
     {
@@ -87,6 +130,29 @@
           "base_success": 0.8,
           "base_seconds": 15
         }
+      },
+      "resources": {
+        "quantity_per_completed_attempt": 1,
+        "full_attempts": 10,
+        "refill_recipe": true,
+        "destroy_on_empty": false,
+        "dirty_item_infection_chance": 0.2,
+        "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeFirstAidKitIndividualBase.c",
+        "weight_g": 500,
+        "item_size": [
+          3,
+          3
+        ],
+        "cargo_size": [
+          8,
+          2
+        ],
+        "bandage_effectivity": 3,
+        "medBloodStop": 2,
+        "notes": "Also has bandage and rebandage actions. Rebandage consumes one quantity; initial bandage delegates to vanilla after applying effects. Exact initial bandage resource cost not yet traced.",
+        "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+        "disinfected_item_infection_chance": 0
       }
     },
     {
@@ -108,6 +174,33 @@
           "base_success": 0.8,
           "base_seconds": 20
         }
+      },
+      "resources": {
+        "quantity_per_completed_attempt": 1,
+        "full_attempts": 20,
+        "refill_recipe": true,
+        "destroy_on_empty": false,
+        "dirty_item_infection_chance": 0.2,
+        "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeFirstAidKitAdvancedBase.c",
+        "weight_g": 500,
+        "item_size": [
+          4,
+          4
+        ],
+        "cargo_size": [
+          8,
+          4
+        ],
+        "bandage_effectivity": 3,
+        "medBloodStop": 3,
+        "hemostatic": {
+          "strength": 3,
+          "seconds": 60
+        },
+        "notes": "Also has bandage and rebandage actions. Rebandage consumes one quantity; initial bandage delegates to vanilla after applying effects. Exact initial bandage resource cost not yet traced.",
+        "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+        "disinfected_item_infection_chance": 0
       }
     }
   ]
