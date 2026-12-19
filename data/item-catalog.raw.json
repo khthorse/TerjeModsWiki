@@ -1,0 +1,5435 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "Medical catalog first pass, eight configuration files; selected item classes and explicit base equipment records; not complete TerjeMods item coverage.",
+  "entries": [
+    {
+      "id": "CharcoalTablets",
+      "parent": "Edible_Base",
+      "category": "Pills",
+      "name": "Charcoal Tablets",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medAntipoisonLevel": 1,
+        "medAntipoisonTimeSec": 300,
+        "overdosedIncrement": 0.01,
+        "medSkillExpAddToSelf": 5
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 218
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "ChelatingTablets",
+      "parent": "Edible_Base",
+      "category": "Pills",
+      "name": "Chelating Tablets",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medAntipoisonLevel": 2,
+        "medAntipoisonTimeSec": 600,
+        "overdosedIncrement": 0.6,
+        "medSkillExpAddToSelf": 15
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 228
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "PainkillerTablets",
+      "parent": "Edible_Base",
+      "category": "Pills",
+      "name": "Painkiller Tablets",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 300,
+        "medSkillExpAddToSelf": 10,
+        "overdosedIncrement": 0.2
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 239
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TetracyclineAntibiotics",
+      "parent": "Edible_Base",
+      "category": "Pills",
+      "name": "Tetracycline",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medAntibioticLevel": 1,
+        "medAntibioticTimeSec": 300,
+        "medSkillExpAddToSelf": 10,
+        "overdosedIncrement": 0.45
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 249
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsCharcoalTablets",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Charcoal Tablets",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntipoisonLevel": 1,
+        "medAntipoisonTimeSec": 300,
+        "overdosedIncrement": 0.01
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 260
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsPainkillerTablets",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Painkiller Tablets",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 300,
+        "overdosedIncrement": 0.2
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 269
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsTetracyclineAntibiotics",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Tetracycline",
+      "name_status": "provisional_alias",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntibioticLevel": 1,
+        "medAntibioticTimeSec": 300,
+        "overdosedIncrement": 0.45
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 278
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsMagnesiumSulfate",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Magnesium Sulfate",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medBloodRegenValue": 2.5,
+        "medBloodRegenTimeSec": 120,
+        "overdosedIncrement": 0.3
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 287
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsAdepress",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Adepress",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntidepresantLevel": 1,
+        "medAntidepresantTimeSec": 150,
+        "overdosedIncrement": 0.2
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 296
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsB190",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Tablets B190",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntiradLevel": 1,
+        "medAntiradTimeSec": 140,
+        "overdosedIncrement": 0.3
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 305
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsAnalgin",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Analgin",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 500,
+        "overdosedIncrement": 0.15
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 316
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsNimesulid",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Nimesulide",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 600,
+        "overdosedIncrement": 0.25
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 325
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsParacetamol",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Paracetamol",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 200,
+        "overdosedIncrement": 0.45,
+        "medAntibioticLevel": 1,
+        "medAntibioticTimeSec": 120
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 334
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsIbuprofen",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Ibuprofen",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 600,
+        "medAntibioticLevel": 2,
+        "medAntibioticTimeSec": 300,
+        "overdosedIncrement": 0.35
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 345
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsNurofen",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Nurofen",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 350,
+        "medAntibioticLevel": 2,
+        "medAntibioticTimeSec": 300,
+        "overdosedIncrement": 0.52
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 356
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsAmoxiclav",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Amoxiclav",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntibioticLevel": 2,
+        "medAntibioticTimeSec": 1200,
+        "overdosedIncrement": 0.75
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 367
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsPiperacylin",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Piperacillin",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntibioticLevel": 2,
+        "medAntibioticTimeSec": 1100,
+        "overdosedIncrement": 0.45
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 376
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsAmibaktam",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Amibactam",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntibioticLevel": 1,
+        "medAntibioticTimeSec": 60,
+        "overdosedIncrement": 0.05
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 385
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsPolisorb",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Polysorb",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntipoisonLevel": 1,
+        "medAntipoisonTimeSec": 300,
+        "overdosedIncrement": 0.05
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 394
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsMesalazin",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Mesalazine",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntipoisonLevel": 2,
+        "medAntipoisonTimeSec": 600,
+        "overdosedIncrement": 0.35
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 403
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsFtalazol",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Phthalazole",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntipoisonLevel": 1,
+        "medAntipoisonTimeSec": 1200,
+        "overdosedIncrement": 0.25
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 412
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsNoopept",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Noopept",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 380,
+        "medConcussionHealTimeSec": 380,
+        "overdosedIncrement": 0.35
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 421
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsVikasol",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Vikasol",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medBloodHemostaticValue": 1,
+        "medBloodHemostaticTimeSec": 300,
+        "overdosedIncrement": 0.15
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 431
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsIrovit",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Irovit",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medBloodRegenValue": 1,
+        "medBloodRegenTimeSec": 120,
+        "overdosedIncrement": 0.3
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 440
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsPotassiumIodide",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Potassium Iodide",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntiradLevel": 1,
+        "medAntiradTimeSec": 60,
+        "overdosedIncrement": 0.2
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 449
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsHexacyanoferrate",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Hexacyanoferrate",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntiradLevel": 1,
+        "medAntiradTimeSec": 120,
+        "overdosedIncrement": 0.3
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 458
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsMexamine",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Mexamine",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntiradLevel": 2,
+        "medAntiradTimeSec": 25,
+        "overdosedIncrement": 0.75
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 467
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsAgteminol",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Agteminol",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntidepresantLevel": 1,
+        "medAntidepresantTimeSec": 120,
+        "overdosedIncrement": 0.2
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 476
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsVenlafaxine",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Venlafaxine",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntidepresantLevel": 1,
+        "medAntidepresantTimeSec": 250,
+        "overdosedIncrement": 0.3
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 485
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsRombiopental",
+      "parent": "TerjePills_Capsule",
+      "category": "Pills",
+      "name": "Rombiopental",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medAntibiohazardLevel": 1,
+        "medAntibiohazardTimeSec": 30,
+        "overdosedIncrement": 0.15
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 494
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsPotassiumCyanide",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Potassium cyanide",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medFoodPoisonIncrement": 5,
+        "overdosedIncrement": 1.5
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 503
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsArsenic",
+      "parent": "TerjePills_Circle",
+      "category": "Pills",
+      "name": "Arsenic",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medFoodPoisonIncrement": 3.5,
+        "overdosedIncrement": 2.5
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 511
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePillsIversan",
+      "parent": "TerjePills_Oval",
+      "category": "Pills",
+      "name": "Iversan",
+      "name_status": "upstream_localized",
+      "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medImmunityGainMaxTimeSec": 1800,
+        "medFoodPoisonIncrement": 2.2,
+        "overdosedIncrement": 0.5
+      },
+      "source": {
+        "path": "TerjeMedicine/Pills/config.cpp",
+        "line": 519
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleAlcohol",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Alcohol",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 4,
+        "medSkillExpAddToSelf": 0,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 71
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleAmoxivan",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Amoxivan",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.3,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntibioticLevel": 2,
+        "medAntibioticTimeSec": 900
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 84
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleNovacaine",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Novacaine",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.4,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medPainkillerLevel": 2,
+        "medPainkillerTimeSec": 1200
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 94
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleMetoclopramid",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Metoclopramid",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.4,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntipoisonLevel": 2,
+        "medAntipoisonTimeSec": 1200
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 104
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleNeirox",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Neirox",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.6,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medConcussionHealTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 114
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleErythropoetin",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Erythropoietin",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.4,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medBloodRegenValue": 1,
+        "medBloodRegenTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 123
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleAdrenalin",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Adrenalin",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.3,
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAdrenalinTimeSec": 220
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 133
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpoulePentacin",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Pentacin",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.5,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntiradLevel": 2,
+        "medAntiradTimeSec": 400
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 143
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleMetralindole",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Metralindole",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.1,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntidepresantLevel": 2,
+        "medAntidepresantTimeSec": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 153
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleVaxicam",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Vaxicam",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.8,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medInfluenzaVacineTimeSec": 14400
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 163
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleZerivax",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Zerivax",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 1.5,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medZVirusVacineTimeSec": 7200
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 172
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleRabivax",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Rabivax",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 1.3,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medRabiesVacineTimeSec": 14400
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 182
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleRabinoline",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Rabinoline",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.8,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medRabiesAntibioticLevel": 2,
+        "medRabiesAntibioticTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 192
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleNeirocetal",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Neuroсetal",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 1.25,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntibiohazardLevel": 2,
+        "medAntibiohazardTimeSec": 500
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 202
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleKetarol",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Ketarol",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.5,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntibioticLevel": 2,
+        "medAntibioticTimeSec": 1200,
+        "medPainkillerLevel": 1,
+        "medPainkillerTimeSec": 1200
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 213
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleFlemoclav",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Flemoclave",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.8,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntibioticLevel": 3,
+        "medAntibioticTimeSec": 1200,
+        "medAntisepsisTimeSec": 1200
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 225
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleImipenem",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Imipenem",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.7,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntibioticLevel": 3,
+        "medAntibioticTimeSec": 900,
+        "medAntisepsisTimeSec": 900
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 236
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleMorphine",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Morphinocin",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.52,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medPainkillerLevel": 3,
+        "medPainkillerTimeSec": 850
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 247
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleGexobarbital",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Hexobarbital",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.65,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medPainkillerLevel": 3,
+        "medPainkillerTimeSec": 900
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 257
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleKetamin",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Ketamine",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.45,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medPainkillerLevel": 3,
+        "medPainkillerTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 267
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleHeptral",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Heptral",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.6,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntipoisonLevel": 3,
+        "medAntipoisonTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 277
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleCarboxyme",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Carboxyme",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.6,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntiradLevel": 2,
+        "medAntiradTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 287
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleActaparoxetine",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Actaparoxetine",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.4,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntidepresantLevel": 2,
+        "medAntidepresantTimeSec": 400
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 297
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleAmitriptyline",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Amitriptyline",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 0.5,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medAntidepresantLevel": 3,
+        "medAntidepresantTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 307
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleRifampicyne",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Rifampicin",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 1.35,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medRabiesAntibioticLevel": 3,
+        "medRabiesAntibioticTimeSec": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 317
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleZivirol",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Zivirol Experimental Antidote",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 2.35,
+        "medSkillExpAddToSelf": 200,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medZAntidotTimeSec": 1000,
+        "terjeAddHealth": -25,
+        "terjeAddBlood": -15,
+        "terjeAddShock": -100
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 327
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpoulePotassiumCyanide",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Potassium cyanide",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 5,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "terjeAddWater": -5000,
+        "terjeAddEnergy": -5000
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 340
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleArsenic",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Arsenic",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 5,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "terjeAddHealth": -50
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 350
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleBeladonna",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Belladonna extract",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 3.8,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medPainSet": 5,
+        "medContussionLight": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 359
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleStrychnine",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Strychnine",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 3.2,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "terjeAddWater": -5000,
+        "terjeAddBlood": -1000,
+        "medContussionHeavy": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 369
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeAmpouleKonyin",
+      "parent": "TerjeAmpouleBase",
+      "category": "Ampouls",
+      "name": "Konyin",
+      "name_status": "upstream_localized",
+      "description": "A small amber glass vial for storing medicine. Only the name of the drug is visible on the old label.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "overdosedIncrement": 3,
+        "medSkillExpAddToSelf": 50,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medSleepDamageValue": 100,
+        "medSleepDamageTimeSec": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Ampouls/config.cpp",
+        "line": 380
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "Epinephrine",
+      "parent": "Inventory_Base",
+      "category": "Injectors",
+      "name": "Epinephrine",
+      "name_status": "provisional_alias",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medAdrenalinTimeSec": 720,
+        "overdosedIncrement": 0.55,
+        "medSkillExpAddToSelf": 50
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 69
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "Morphine",
+      "parent": "Inventory_Base",
+      "category": "Injectors",
+      "name": "Morphine",
+      "name_status": "provisional_alias",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medPainkillerLevel": 3,
+        "medPainkillerTimeSec": 300,
+        "overdosedIncrement": 0.75
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 79
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "AntiChemInjector",
+      "parent": "Inventory_Base",
+      "category": "Injectors",
+      "name": "Anti-Chem Injector",
+      "name_status": "provisional_alias",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medAntibiohazardLevel": 3,
+        "medAntibiohazardTimeSec": 180,
+        "overdosedIncrement": 1.1
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 89
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorZivirol",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Zivirol Experimental Antidote",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 2.5,
+        "medSkillExpAddToSelf": 250,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medZAntidotTimeSec": 1200,
+        "terjeAddHealth": -20,
+        "terjeAddBlood": -10,
+        "terjeAddShock": -100
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 99
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorAmoxiclav",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Amoxiclav",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.6,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medAntibioticLevel": 3,
+        "medAntibioticTimeSec": 1800,
+        "medAntisepsisTimeSec": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 112
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorNeirox",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Neirox",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.3,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medConcussionHealTimeSec": 500
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 123
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorErythropoietin",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Erythropoietin",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.4,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medBloodRegenValue": 1,
+        "medBloodRegenTimeSec": 900
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 132
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorNovichek",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Novichek",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 5,
+        "medSkillExpAddToSelf": 10,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "biohazardIncrement": 5,
+        "terjeAddShock": -100
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 142
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorPromidol",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Promedol",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.45,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medPainkillerLevel": 3,
+        "medPainkillerTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 154
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorTopoizomeraza",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Topoisomerase",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.65,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medAntibioticLevel": 3,
+        "medAntibioticTimeSec": 900,
+        "medAntisepsisTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 164
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorErytromixelin",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Erytromixelin",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.32,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medBloodHemostaticValue": 3,
+        "medBloodHemostaticTimeSec": 300,
+        "medBloodRegenValue": 2,
+        "medBloodRegenTimeSec": 150
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 175
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorStomaproxidal",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Stomaproxidal",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.68,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medAntipoisonLevel": 3,
+        "medAntipoisonTimeSec": 900
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 187
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorRabinucoline",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Rabinucoline",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 1.46,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medRabiesAntibioticLevel": 3,
+        "medRabiesAntibioticTimeSec": 900
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 197
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorAmfitalicyne",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Amfitalicyne",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.6,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medAntidepresantLevel": 3,
+        "medAntidepresantTimeSec": 520
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 207
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorReanimatal",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Reanimatal",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 1.5,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medPainkillerLevel": 3,
+        "medPainkillerTimeSec": 240,
+        "medHealthgainTimeSec": 180,
+        "terjeAddShock": -75
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 217
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeInjectorPropital",
+      "parent": "TerjeInjectorBase",
+      "category": "Injectors",
+      "name": "Propital",
+      "name_status": "upstream_localized",
+      "description": "A disposable injector once used by the military to quickly give medicine. This one still looks usable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "overdosedIncrement": 0.75,
+        "medSkillExpAddToSelf": 100,
+        "medPainkillerMaxTimeSec": 1800,
+        "medAntipoisonMaxTimeSec": 1800,
+        "medAntibiohazardMaxTimeSec": 1800,
+        "medAntibioticMaxTimeSec": 1800,
+        "medRabiesAntibioticMaxTimeSec": 1800,
+        "medZAntidotMaxTimeSec": 1800,
+        "medAntisepsisMaxTimeSec": 1800,
+        "medConcussionHealMaxTimeSec": 1800,
+        "medBloodHemostaticMaxTimeSec": 1800,
+        "medBloodRegenMaxTimeSec": 1800,
+        "medHematomaHealMaxTimeSec": 1800,
+        "medAdrenalinMaxTimeSec": 1800,
+        "medAntidepresantMaxTimeSec": 1800,
+        "medHealthgainMaxTimeSec": 1800,
+        "medPainkillerLevel": 2,
+        "medPainkillerTimeSec": 180,
+        "medHealthgainTimeSec": 45
+      },
+      "source": {
+        "path": "TerjeMedicine/Injectors/config.cpp",
+        "line": 229
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSalveFinalgon",
+      "parent": "TerjeSalveBase",
+      "category": "Salves",
+      "name": "Finalgon",
+      "name_status": "upstream_localized",
+      "description": "An old tube of ointment for treating bruises. The label is worn but partly readable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 120,
+      "raw_config": {
+        "overdosedIncrement": 0.01,
+        "medHematomaHeal": 1,
+        "medHematomaHealTimeSec": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Salves/config.cpp",
+        "line": 54
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSalveCapsicum",
+      "parent": "TerjeSalveBase",
+      "category": "Salves",
+      "name": "Capsicum",
+      "name_status": "upstream_localized",
+      "description": "An old tube of ointment for treating bruises. The label is worn but partly readable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 120,
+      "raw_config": {
+        "overdosedIncrement": 0.01,
+        "medHematomaHeal": 1,
+        "medHematomaHealTimeSec": 400
+      },
+      "source": {
+        "path": "TerjeMedicine/Salves/config.cpp",
+        "line": 63
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSalveViprosal",
+      "parent": "TerjeSalveBase",
+      "category": "Salves",
+      "name": "Viprosal",
+      "name_status": "upstream_localized",
+      "description": "An old tube of ointment for treating bruises. The label is worn but partly readable.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 120,
+      "raw_config": {
+        "overdosedIncrement": 0.01,
+        "medHematomaHeal": 1,
+        "medHematomaHealTimeSec": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Salves/config.cpp",
+        "line": 72
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjePlaster",
+      "parent": "BandageDressing",
+      "category": "Tools",
+      "name": "Packaging of Medical Patches",
+      "name_status": "upstream_localized",
+      "description": "A set of 10 medical patches for the treatment of small cuts and wounds. The patch protects the damaged area from dirt and infection, accelerating healing. They are convenient for use in the field when there is no time for a full-fledged dressing. An indispensable first aid item to stop a little bleeding and continue on your way.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {
+        "medBloodStop": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 24
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestAgents",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Express agents test",
+      "name_status": "upstream_localized",
+      "description": "Express strips are used to identify pathogenic agents on various objects and liquids.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 67
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestVirusZ",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Zombie virus express blood test",
+      "name_status": "upstream_localized",
+      "description": "An express blood test designed to determine the presence of zombie virus in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 130,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 109
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestSepsis",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Sepsis express blood test",
+      "name_status": "upstream_localized",
+      "description": "An express blood test designed to determine the presence of sepsis in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 130,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 142
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestRabies",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Rabies express blood test",
+      "name_status": "upstream_localized",
+      "description": "An express blood test designed to determine the presence of rabies virus in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 130,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 175
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestVirusZPack",
+      "parent": "Box_Base",
+      "category": "Tools",
+      "name": "Zombie virus express blood test",
+      "name_status": "upstream_localized",
+      "description": "An express blood test designed to determine the presence of zombie virus in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 140,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 208
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestSepsisPack",
+      "parent": "Box_Base",
+      "category": "Tools",
+      "name": "Sepsis express blood test",
+      "name_status": "upstream_localized",
+      "description": "An express blood test designed to determine the presence of sepsis in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 140,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 250
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeExpressTestRabiesPack",
+      "parent": "Box_Base",
+      "category": "Tools",
+      "name": "Rabies express blood test",
+      "name_status": "upstream_localized",
+      "description": "An express blood test designed to determine the presence of rabies virus in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 140,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 292
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSyringeNew",
+      "parent": "Box_Base",
+      "category": "Tools",
+      "name": "Syringe (New)",
+      "name_status": "upstream_localized",
+      "description": "Sterile medical syringe in original sealed packaging.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 334
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSyringeEmpty",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Syringe (Empty)",
+      "name_status": "upstream_localized",
+      "description": "Empty medical syringe. Can be used for injecting medicines. Be careful, using non-disinfected syringes can lead to sepsis and other illnesses.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 376
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeImprovisedSyringeEmpty",
+      "parent": "TerjeSyringeEmpty",
+      "category": "Tools",
+      "name": "Syringe (Empty)",
+      "name_status": "upstream_localized",
+      "description": "Empty medical syringe. Can be used for injecting medicines. Be careful, using non-disinfected syringes can lead to sepsis and other illnesses.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 20,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 427
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSyringeFull",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Syringe (Full)",
+      "name_status": "upstream_localized",
+      "description": "A medical syringe with something inside. Can be used for injection.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 479
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeImprovisedSyringeFull",
+      "parent": "TerjeSyringeFull",
+      "category": "Tools",
+      "name": "Syringe (Full)",
+      "name_status": "upstream_localized",
+      "description": "A medical syringe with something inside. Can be used for injection.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 531
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeBandageHemostatic",
+      "parent": "BandageDressing",
+      "category": "Tools",
+      "name": "Hemostatic Bandage",
+      "name_status": "upstream_localized",
+      "description": "Chitosan-based bandage. It can be used to stop heavy bleeding in case of bullet wounds, cuts, open fractures with rupture of blood arteries.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "destroy_on_min": 1
+      },
+      "size": [
+        1,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 150,
+      "raw_config": {
+        "medBloodStop": 3,
+        "medBloodHemostaticValue": 5,
+        "medBloodHemostaticTimeSec": 270
+      },
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 583
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSurgicalKit",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Field Surgical Kit",
+      "name_status": "upstream_localized",
+      "description": "An emergency kit designed to stop bleeding of varying severity and perform simple surgical procedures in the field. It contains everything necessary for the treatment of serious wounds, which makes it an indispensable tool for survival in extreme situations.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 5,
+        "min": 0,
+        "max": 5,
+        "destroy_on_min": 1
+      },
+      "size": [
+        2,
+        1
+      ],
+      "cargo": null,
+      "weight_g": 300,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.2,
+        "terjeSurgeryVisceraTime": 40,
+        "terjeSurgeryBulletEffectivity": 0.5,
+        "terjeSurgeryBulletTime": 25,
+        "terjeSurgeryStubEffectivity": 0.7,
+        "terjeSurgeryStubTime": 20
+      },
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 641
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSurgicalTool_ColorBase",
+      "parent": "Inventory_Base",
+      "category": "Tools",
+      "name": "Medical Bowl with Instrument",
+      "name_status": "upstream_localized",
+      "description": "A medical bowl with old surgical instruments. Due to the lack of airtight packaging, the instruments have long been non-sterile. They can still be used as a disposable surgical kit or to replenish the resource of reusable surgical kits.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.05,
+        "terjeSurgeryVisceraTime": 90,
+        "terjeSurgeryBulletEffectivity": 0.2,
+        "terjeSurgeryBulletTime": 40,
+        "terjeSurgeryStubEffectivity": 0.4,
+        "terjeSurgeryStubTime": 30
+      },
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 688
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSurgicalTool_White",
+      "parent": "TerjeSurgicalTool_ColorBase",
+      "category": "Tools",
+      "name": "Medical Bowl with Instrument",
+      "name_status": "upstream_localized",
+      "description": "A medical bowl with old surgical instruments. Due to the lack of airtight packaging, the instruments have long been non-sterile. They can still be used as a disposable surgical kit or to replenish the resource of reusable surgical kits.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.05,
+        "terjeSurgeryVisceraTime": 90,
+        "terjeSurgeryBulletEffectivity": 0.2,
+        "terjeSurgeryBulletTime": 40,
+        "terjeSurgeryStubEffectivity": 0.4,
+        "terjeSurgeryStubTime": 30
+      },
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 702
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSurgicalTool_Ceramic",
+      "parent": "TerjeSurgicalTool_ColorBase",
+      "category": "Tools",
+      "name": "Medical Bowl with Instrument",
+      "name_status": "upstream_localized",
+      "description": "A medical bowl with old surgical instruments. Due to the lack of airtight packaging, the instruments have long been non-sterile. They can still be used as a disposable surgical kit or to replenish the resource of reusable surgical kits.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 100,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.05,
+        "terjeSurgeryVisceraTime": 90,
+        "terjeSurgeryBulletEffectivity": 0.2,
+        "terjeSurgeryBulletTime": 40,
+        "terjeSurgeryStubEffectivity": 0.4,
+        "terjeSurgeryStubTime": 30
+      },
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 729
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeStethoscope",
+      "parent": "Clothing",
+      "category": "Tools",
+      "name": "Stethoscope",
+      "name_status": "upstream_localized",
+      "description": "A medical diagnostic device for auscultation (listening) of sounds coming from the heart, blood vessels, lungs, bronchi, intestines and other organs. It can be used to examine the condition of another person with the necessary medical skills.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        3,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 200,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 756
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSleepingBag_Blue",
+      "parent": "TerjeSleepingBag",
+      "category": "Tools",
+      "name": "Sleeping bag",
+      "name_status": "upstream_localized",
+      "description": "A camping item designed for rest and sleep. If you place it in a dry place, it will be warm and cozy enough inside to rest and warm up a little.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        3,
+        4
+      ],
+      "cargo": [
+        0,
+        0
+      ],
+      "weight_g": 2000,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 955
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeSleepingBag_Woodland",
+      "parent": "TerjeSleepingBag",
+      "category": "Tools",
+      "name": "Sleeping bag",
+      "name_status": "upstream_localized",
+      "description": "A camping item designed for rest and sleep. If you place it in a dry place, it will be warm and cozy enough inside to rest and warm up a little.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        3,
+        4
+      ],
+      "cargo": [
+        0,
+        0
+      ],
+      "weight_g": 2000,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/Tools/config.cpp",
+        "line": 965
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitAdvancedBase",
+      "parent": "Container_Base",
+      "category": "FirstAidKit",
+      "name": "Advanced First Aid Kit (AFAK)",
+      "name_status": "upstream_localized",
+      "description": "Advanced first aid kit (AFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 0,
+      "quantity": {
+        "initial": 20,
+        "min": 0,
+        "max": 20,
+        "destroy_on_min": 0
+      },
+      "size": [
+        4,
+        4
+      ],
+      "cargo": [
+        8,
+        4
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "medBloodStop": 3,
+        "medBloodHemostaticValue": 3,
+        "medBloodHemostaticTimeSec": 60,
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 40,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 20
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 32
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitAdvance_Black",
+      "parent": "TerjeFirstAidKitAdvancedBase",
+      "category": "FirstAidKit",
+      "name": "Advanced First Aid Kit (AFAK)",
+      "name_status": "upstream_localized",
+      "description": "Advanced first aid kit (AFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 20,
+        "min": 0,
+        "max": 20,
+        "destroy_on_min": 0
+      },
+      "size": [
+        4,
+        4
+      ],
+      "cargo": [
+        8,
+        4
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "medBloodStop": 3,
+        "medBloodHemostaticValue": 3,
+        "medBloodHemostaticTimeSec": 60,
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 40,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 20
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 96
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitAdvance_Brown",
+      "parent": "TerjeFirstAidKitAdvancedBase",
+      "category": "FirstAidKit",
+      "name": "Advanced First Aid Kit (AFAK)",
+      "name_status": "upstream_localized",
+      "description": "Advanced first aid kit (AFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 20,
+        "min": 0,
+        "max": 20,
+        "destroy_on_min": 0
+      },
+      "size": [
+        4,
+        4
+      ],
+      "cargo": [
+        8,
+        4
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "medBloodStop": 3,
+        "medBloodHemostaticValue": 3,
+        "medBloodHemostaticTimeSec": 60,
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 40,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 20
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 101
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitAdvance_Green",
+      "parent": "TerjeFirstAidKitAdvancedBase",
+      "category": "FirstAidKit",
+      "name": "Advanced First Aid Kit (AFAK)",
+      "name_status": "upstream_localized",
+      "description": "Advanced first aid kit (AFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 20,
+        "min": 0,
+        "max": 20,
+        "destroy_on_min": 0
+      },
+      "size": [
+        4,
+        4
+      ],
+      "cargo": [
+        8,
+        4
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "medBloodStop": 3,
+        "medBloodHemostaticValue": 3,
+        "medBloodHemostaticTimeSec": 60,
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 40,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 20
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 106
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitAdvance_Camo",
+      "parent": "TerjeFirstAidKitAdvancedBase",
+      "category": "FirstAidKit",
+      "name": "Advanced First Aid Kit (AFAK)",
+      "name_status": "upstream_localized",
+      "description": "Advanced first aid kit (AFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 20,
+        "min": 0,
+        "max": 20,
+        "destroy_on_min": 0
+      },
+      "size": [
+        4,
+        4
+      ],
+      "cargo": [
+        8,
+        4
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "medBloodStop": 3,
+        "medBloodHemostaticValue": 3,
+        "medBloodHemostaticTimeSec": 60,
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 40,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 20
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 111
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitIndividualBase",
+      "parent": "Container_Base",
+      "category": "FirstAidKit",
+      "name": "Individual First Aid Kit (IFAK)",
+      "name_status": "upstream_localized",
+      "description": "Individual first aid kit (IFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 0,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 0
+      },
+      "size": [
+        3,
+        3
+      ],
+      "cargo": [
+        8,
+        2
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 60,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 15,
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 117
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitIndividual_Black",
+      "parent": "TerjeFirstAidKitIndividualBase",
+      "category": "FirstAidKit",
+      "name": "Individual First Aid Kit (IFAK)",
+      "name_status": "upstream_localized",
+      "description": "Individual first aid kit (IFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 0
+      },
+      "size": [
+        3,
+        3
+      ],
+      "cargo": [
+        8,
+        2
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 60,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 15,
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 195
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitIndividual_Brown",
+      "parent": "TerjeFirstAidKitIndividualBase",
+      "category": "FirstAidKit",
+      "name": "Individual First Aid Kit (IFAK)",
+      "name_status": "upstream_localized",
+      "description": "Individual first aid kit (IFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 0
+      },
+      "size": [
+        3,
+        3
+      ],
+      "cargo": [
+        8,
+        2
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 60,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 15,
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 200
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitIndividual_Green",
+      "parent": "TerjeFirstAidKitIndividualBase",
+      "category": "FirstAidKit",
+      "name": "Individual First Aid Kit (IFAK)",
+      "name_status": "upstream_localized",
+      "description": "Individual first aid kit (IFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 0
+      },
+      "size": [
+        3,
+        3
+      ],
+      "cargo": [
+        8,
+        2
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 60,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 15,
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 205
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitIndividual_Camo",
+      "parent": "TerjeFirstAidKitIndividualBase",
+      "category": "FirstAidKit",
+      "name": "Individual First Aid Kit (IFAK)",
+      "name_status": "upstream_localized",
+      "description": "Individual first aid kit (IFAK) of the NATO army, which includes everything necessary to provide first aid on the battlefield. Can be used to stop bleeding of varying severity and perform simple surgical operations in the field. It also contains a compartment for storing medications.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 0
+      },
+      "size": [
+        3,
+        3
+      ],
+      "cargo": [
+        8,
+        2
+      ],
+      "weight_g": 500,
+      "raw_config": {
+        "terjeSurgeryKitRefill": 1,
+        "terjeSurgeryVisceraEffectivity": 0.3,
+        "terjeSurgeryVisceraTime": 60,
+        "terjeSurgeryBulletEffectivity": 0.6,
+        "terjeSurgeryBulletTime": 30,
+        "terjeSurgeryStubEffectivity": 0.8,
+        "terjeSurgeryStubTime": 15,
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 210
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitMedium",
+      "parent": "Container_Base",
+      "category": "FirstAidKit",
+      "name": "Middle First Aid Kit",
+      "name_status": "upstream_localized",
+      "description": "A middle first aid kit is great for compact storage and transportation of medicines.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        4,
+        4
+      ],
+      "cargo": [
+        8,
+        8
+      ],
+      "weight_g": 250,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 216
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeFirstAidKitLarge",
+      "parent": "Container_Base",
+      "category": "FirstAidKit",
+      "name": "Large First Aid Kit",
+      "name_status": "upstream_localized",
+      "description": "A large first aid kit is great for compact storage and transportation of medicines.",
+      "description_status": "upstream_localized",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        5,
+        5
+      ],
+      "cargo": [
+        10,
+        10
+      ],
+      "weight_g": 500,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 268
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeDrinkMadBull",
+      "parent": "TerjeEnergyDrink",
+      "category": "Drinks",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medSleepingIncrementValue": 8,
+        "medSleepingIncrementTimeSec": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Drinks/config.cpp",
+        "line": 54
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeDrinkGang",
+      "parent": "TerjeEnergyDrink",
+      "category": "Drinks",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medSleepingIncrementValue": 6,
+        "medSleepingIncrementTimeSec": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Drinks/config.cpp",
+        "line": 63
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeDrinkYaguar",
+      "parent": "TerjeEnergyDrink",
+      "category": "Drinks",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medSleepingIncrementValue": 10,
+        "medSleepingIncrementTimeSec": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Drinks/config.cpp",
+        "line": 72
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeDrinkPrayboy",
+      "parent": "TerjeEnergyDrink",
+      "category": "Drinks",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medSleepingIncrementValue": 4,
+        "medSleepingIncrementTimeSec": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/Drinks/config.cpp",
+        "line": 81
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "TerjeDrink6Energy",
+      "parent": "TerjeEnergyDrink",
+      "category": "Drinks",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medSleepingIncrementValue": 8,
+        "medSleepingIncrementTimeSec": 0.8
+      },
+      "source": {
+        "path": "TerjeMedicine/Drinks/config.cpp",
+        "line": 90
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "BandageDressing",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 218
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "Thermometer",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 224
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "Bandana_ColorBase",
+      "parent": "Clothing",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 229
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "Rag",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": 1,
+        "min": 0,
+        "max": 10,
+        "destroy_on_min": 1
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medBloodStop": 2
+      },
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 234
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "SurgicalGloves_ColorBase",
+      "parent": "Clothing",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "medGloves": 1
+      },
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 244
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "VitaminBottle",
+      "parent": "Edible_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "overdosedIncrement": 0.01,
+        "medImmunityGainValue": 1,
+        "medImmunityGainTimeSec": 120,
+        "medImmunityGainMaxTimeSec": 1800
+      },
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 252
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "PurificationTablets",
+      "parent": "Edible_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 261
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "IodineTincture",
+      "parent": "Edible_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 266
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "DisinfectantAlcohol",
+      "parent": "Edible_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 271
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "DisinfectantSpray",
+      "parent": "Edible_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 276
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "SalineBag",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 281
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "StartKitIV",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 286
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "SalineBagIV",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 291
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "BloodBagEmpty",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 296
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "BloodBagFull",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 301
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "BloodBagIV",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 306
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "BloodTestKit",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 311
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    },
+    {
+      "id": "SewingKit",
+      "parent": "Inventory_Base",
+      "category": "FixVanilla",
+      "name": null,
+      "name_status": "class_id_only",
+      "description": null,
+      "description_status": "unknown",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeOverrideSurgeryConsumeQuantity": 50,
+        "terjeSurgeryVisceraEffectivity": 0.01,
+        "terjeSurgeryVisceraTime": 300,
+        "terjeSurgeryBulletEffectivity": 0.1,
+        "terjeSurgeryBulletTime": 120,
+        "terjeSurgeryStubEffectivity": 0.3,
+        "terjeSurgeryStubTime": 60
+      },
+      "source": {
+        "path": "TerjeMedicine/FixVanilla/config.cpp",
+        "line": 316
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+    }
+  ]
+}
