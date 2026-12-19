@@ -14,6 +14,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 109
+      },
+      "visual": {
+        "path": "WIKI/images/bullet.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -25,6 +31,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 110
+      },
+      "visual": {
+        "path": "WIKI/images/organs.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -36,6 +48,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 111
+      },
+      "visual": {
+        "path": "WIKI/images/pain.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -47,6 +65,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 112
+      },
+      "visual": {
+        "path": "WIKI/images/overdose.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -58,6 +82,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 113
+      },
+      "visual": {
+        "path": "WIKI/images/cut3.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -69,6 +99,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 114
+      },
+      "visual": {
+        "path": "WIKI/images/hematoma.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -80,6 +116,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 115
+      },
+      "visual": {
+        "path": "WIKI/images/brain.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -91,6 +133,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 116
+      },
+      "visual": {
+        "path": "WIKI/images/virusz.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -102,6 +150,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 117
+      },
+      "visual": {
+        "path": "WIKI/images/blood2.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -113,6 +167,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 118
+      },
+      "visual": {
+        "path": "WIKI/images/influenza.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -124,6 +184,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 119
+      },
+      "visual": {
+        "path": "WIKI/images/poisoning.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -135,6 +201,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 120
+      },
+      "visual": {
+        "path": "WIKI/images/biohazard.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -146,6 +218,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 121
+      },
+      "visual": {
+        "path": "WIKI/images/virus.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -190,6 +268,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 126
+      },
+      "visual": {
+        "path": "WIKI/images/blood3.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {
@@ -201,6 +285,12 @@
         "status": "raw_config",
         "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
         "line": 127
+      },
+      "visual": {
+        "path": "WIKI/images/blood4.png",
+        "kind": "upstream_documentation_icon",
+        "evidence": "WIKI/en/Medicine/README.md",
+        "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas."
       }
     },
     {

@@ -10,7 +10,7 @@
       "parent": "Edible_Base",
       "category": "Pills",
       "name": "Charcoal Tablets",
-      "name_status": "provisional_alias",
+      "name_status": "upstream_documented_name",
       "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
       "description_status": "upstream_localized",
       "scope": null,
@@ -33,7 +33,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 218
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "aliases": [
+        "Charcoal"
+      ],
+      "presentation": {
+        "group_id": "CharcoalTablets",
+        "kind": "vanilla_override",
+        "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "availability": "Server loot configuration determines which variant appears."
+      }
     },
     {
       "id": "ChelatingTablets",
@@ -69,8 +78,8 @@
       "id": "PainkillerTablets",
       "parent": "Edible_Base",
       "category": "Pills",
-      "name": "Painkiller Tablets",
-      "name_status": "provisional_alias",
+      "name": "Codeine",
+      "name_status": "upstream_documented_name",
       "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
       "description_status": "upstream_localized",
       "scope": null,
@@ -93,14 +102,24 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 239
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "aliases": [
+        "Painkiller Tablets",
+        "Painkiller"
+      ],
+      "presentation": {
+        "group_id": "PainkillerTablets",
+        "kind": "vanilla_override",
+        "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "availability": "Server loot configuration determines which variant appears."
+      }
     },
     {
       "id": "TetracyclineAntibiotics",
       "parent": "Edible_Base",
       "category": "Pills",
       "name": "Tetracycline",
-      "name_status": "provisional_alias",
+      "name_status": "upstream_documented_name",
       "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
       "description_status": "upstream_localized",
       "scope": null,
@@ -123,14 +142,23 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 249
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "aliases": [
+        "Tetracycline Antibiotics"
+      ],
+      "presentation": {
+        "group_id": "TetracyclineAntibiotics",
+        "kind": "vanilla_override",
+        "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "availability": "Server loot configuration determines which variant appears."
+      }
     },
     {
       "id": "TerjePillsCharcoalTablets",
       "parent": "TerjePills_Oval",
       "category": "Pills",
       "name": "Charcoal Tablets",
-      "name_status": "provisional_alias",
+      "name_status": "upstream_documented_name",
       "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
       "description_status": "upstream_localized",
       "scope": 2,
@@ -170,14 +198,23 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 260
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "aliases": [
+        "Charcoal"
+      ],
+      "presentation": {
+        "group_id": "CharcoalTablets",
+        "kind": "optional_visual_replacement",
+        "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "availability": "Server loot configuration determines which variant appears."
+      }
     },
     {
       "id": "TerjePillsPainkillerTablets",
       "parent": "TerjePills_Capsule",
       "category": "Pills",
-      "name": "Painkiller Tablets",
-      "name_status": "provisional_alias",
+      "name": "Codeine",
+      "name_status": "upstream_documented_name",
       "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
       "description_status": "upstream_localized",
       "scope": 2,
@@ -217,14 +254,24 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 269
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "aliases": [
+        "Painkiller Tablets",
+        "Painkiller"
+      ],
+      "presentation": {
+        "group_id": "PainkillerTablets",
+        "kind": "optional_visual_replacement",
+        "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "availability": "Server loot configuration determines which variant appears."
+      }
     },
     {
       "id": "TerjePillsTetracyclineAntibiotics",
       "parent": "TerjePills_Capsule",
       "category": "Pills",
       "name": "Tetracycline",
-      "name_status": "provisional_alias",
+      "name_status": "upstream_documented_name",
       "description": "Sealed pack of old tablets with just the name and expiration date showing. They still seem usable.",
       "description_status": "upstream_localized",
       "scope": 2,
@@ -264,7 +311,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 278
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "aliases": [
+        "Tetracycline Antibiotics"
+      ],
+      "presentation": {
+        "group_id": "TetracyclineAntibiotics",
+        "kind": "optional_visual_replacement",
+        "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "availability": "Server loot configuration determines which variant appears."
+      }
     },
     {
       "id": "TerjePillsMagnesiumSulfate",
@@ -3865,7 +3921,7 @@
       "id": "TerjeExpressTestVirusZPack",
       "parent": "Box_Base",
       "category": "Tools",
-      "name": "Zombie virus express blood test",
+      "name": "Zombie virus express blood test (Pack)",
       "name_status": "upstream_localized",
       "description": "An express blood test designed to determine the presence of zombie virus in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
       "description_status": "upstream_localized",
@@ -3893,7 +3949,7 @@
       "id": "TerjeExpressTestSepsisPack",
       "parent": "Box_Base",
       "category": "Tools",
-      "name": "Sepsis express blood test",
+      "name": "Sepsis express blood test (Pack)",
       "name_status": "upstream_localized",
       "description": "An express blood test designed to determine the presence of sepsis in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
       "description_status": "upstream_localized",
@@ -3921,7 +3977,7 @@
       "id": "TerjeExpressTestRabiesPack",
       "parent": "Box_Base",
       "category": "Tools",
-      "name": "Rabies express blood test",
+      "name": "Rabies express blood test (Pack)",
       "name_status": "upstream_localized",
       "description": "An express blood test designed to determine the presence of rabies virus in the blood. It is able to detect the presence of the disease long before the first symptoms appear, even at the incubation stage.",
       "description_status": "upstream_localized",
@@ -4005,7 +4061,7 @@
       "id": "TerjeImprovisedSyringeEmpty",
       "parent": "TerjeSyringeEmpty",
       "category": "Tools",
-      "name": "Syringe (Empty)",
+      "name": "Improvised Syringe (Empty)",
       "name_status": "upstream_localized",
       "description": "Empty medical syringe. Can be used for injecting medicines. Be careful, using non-disinfected syringes can lead to sepsis and other illnesses.",
       "description_status": "upstream_localized",
@@ -4061,7 +4117,7 @@
       "id": "TerjeImprovisedSyringeFull",
       "parent": "TerjeSyringeFull",
       "category": "Tools",
-      "name": "Syringe (Full)",
+      "name": "Improvised Syringe (Full)",
       "name_status": "upstream_localized",
       "description": "A medical syringe with something inside. Can be used for injection.",
       "description_status": "upstream_localized",
@@ -4184,7 +4240,13 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 688
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeSurgicalTool_White",
+        "kind": "technical_base",
+        "evidence": "TerjeMedicine/Tools/config.cpp",
+        "availability": "Base class, not a separate player-facing item."
+      }
     },
     {
       "id": "TerjeSurgicalTool_White",
@@ -4220,7 +4282,13 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 702
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeSurgicalTool_White",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/Tools/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeSurgicalTool_Ceramic",
@@ -4256,7 +4324,13 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 729
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeSurgicalTool_White",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/Tools/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeStethoscope",
@@ -4388,7 +4462,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 32
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitAdvance_Black",
+        "kind": "technical_base",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Base class, not a separate player-facing item."
+      }
     },
     {
       "id": "TerjeFirstAidKitAdvance_Black",
@@ -4430,7 +4510,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 96
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitAdvance_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitAdvance_Brown",
@@ -4472,7 +4558,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 101
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitAdvance_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitAdvance_Green",
@@ -4514,7 +4606,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 106
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitAdvance_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitAdvance_Camo",
@@ -4556,7 +4654,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 111
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitAdvance_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitIndividualBase",
@@ -4596,7 +4700,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 117
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitIndividual_Black",
+        "kind": "technical_base",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Base class, not a separate player-facing item."
+      }
     },
     {
       "id": "TerjeFirstAidKitIndividual_Black",
@@ -4636,7 +4746,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 195
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitIndividual_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitIndividual_Brown",
@@ -4676,7 +4792,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 200
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitIndividual_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitIndividual_Green",
@@ -4716,7 +4838,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 205
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitIndividual_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitIndividual_Camo",
@@ -4756,7 +4884,13 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 210
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "presentation": {
+        "group_id": "TerjeFirstAidKitIndividual_Black",
+        "kind": "cosmetic_variant",
+        "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
+        "availability": "Public class; actual server loot unverified."
+      }
     },
     {
       "id": "TerjeFirstAidKitMedium",
@@ -4964,7 +5098,7 @@
       "id": "BandageDressing",
       "parent": "Inventory_Base",
       "category": "FixVanilla",
-      "name": null,
+      "name": "Bandage",
       "name_status": "class_id_only",
       "description": null,
       "description_status": "unknown",
@@ -5043,7 +5177,7 @@
       "id": "Rag",
       "parent": "Inventory_Base",
       "category": "FixVanilla",
-      "name": null,
+      "name": "Rag",
       "name_status": "class_id_only",
       "description": null,
       "description_status": "unknown",
@@ -5402,7 +5536,7 @@
       "id": "SewingKit",
       "parent": "Inventory_Base",
       "category": "FixVanilla",
-      "name": null,
+      "name": "Sewing Kit",
       "name_status": "class_id_only",
       "description": null,
       "description_status": "unknown",

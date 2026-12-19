@@ -5,3 +5,10 @@ export function searchRecords(records,query){const words=query.trim().toLowerCas
 export const rankValues=[0,.1,.2,.3,.5,.75,1];
 export const speedValues=[0,.05,.1,.2,.3,.5,.75];
 export function surgery(tool,procedure,rank,speed,attempts){if(!Number.isInteger(rank)||rank<0||rank>6||!Number.isInteger(speed)||speed<0||speed>6||!Number.isInteger(attempts)||attempts<0)throw Error("Invalid calculator inputs");const row=tool.procedures[procedure];if(!row)throw Error("Unknown procedure");const p=row.base_success+(1-row.base_success)*rankValues[rank];return {p,seconds:Math.max(1,row.base_seconds*(1-speedValues[speed])),atLeastOne:1-(1-p)**attempts,expected:attempts*p};}
+
+// Only explicitly researched equivalent classes share a player-facing group.
+export function groupCatalog(items){
+  const groups=new Map();
+  for(const item of items){const id=item.presentation?.group_id||item.id;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(item);}
+  return [...groups].map(([id,variants])=>({item:variants.find(v=>v.id===id)||variants[0],variants}));
+}
