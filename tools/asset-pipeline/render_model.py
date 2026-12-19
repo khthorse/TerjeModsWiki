@@ -125,15 +125,16 @@ def rvmat_texture(rvmat_path, stage):
 def material_maps(raw_material, relative_to, job, exact, by_name, cache, warnings, missing):
     if not raw_material:
         return {}
+    rvmat_repo_path = resolve_repo_path(raw_material, exact, by_name, relative_to)
     rvmat = fetch_asset(raw_material, job, exact, by_name, warnings, missing, relative_to)
     if rvmat is None:
         return {}
-    result = {"rvmat_path": str(rvmat)}
+    result = {"rvmat_path": str(rvmat), "rvmat_repo_path": rvmat_repo_path}
     for stage, label in ((1, "normal"), (5, "smdi")):
         texture = rvmat_texture(rvmat, stage)
         if texture:
             image = load_image(
-                texture, "Non-Color", str(rvmat), job, exact, by_name,
+                texture, "Non-Color", rvmat_repo_path, job, exact, by_name,
                 cache, warnings, missing
             )
             if image:
@@ -239,7 +240,7 @@ def build_slot_material(old, slot_name, job, exact, by_name, cache, warnings, mi
             stage0 = rvmat_texture(rvmat, 0)
             if stage0:
                 image = load_image(
-                    stage0, "sRGB", rvmat, job, exact, by_name,
+                    stage0, "sRGB", maps.get("rvmat_repo_path") or job["model_path"], job, exact, by_name,
                     cache, warnings, missing
                 )
     if texture_type == "TEX" and texture_raw and image is None:
