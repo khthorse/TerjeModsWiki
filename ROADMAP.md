@@ -12,6 +12,7 @@
 - [ ] Trace effect application, duration, strength, stacking and adverse effects.
 - [ ] Document conditions, stages, symptoms, causes, treatment and prevention.
 - [ ] Cross-link treatments and conditions; validate references and unknowns.
+- [ ] Verify DayZ and TerjeMods blood transfusion compatibility and adverse effects; build an ABO/Rh donor-to-recipient table and interactive blood-type lookup for donors and recipients.
 - [ ] Establish multi-condition rules before implementing symptom checker.
 
 ## Phase 3 — Skills
