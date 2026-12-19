@@ -293,7 +293,7 @@ The source has additional exposure checks that do not depend on the operator's g
 
 Details:
 - **Bear trap:** the 20% check is conditional on the bear-trap wound path actually applying damage.
-- **Barbed wire:** the branch has a separate 20% damage gate before the 1% sepsis check. Do not confuse the 20% damage gate with a 20% sepsis chance.
+- **Barbed wire:** the branch starts with a 20% damage gate, then applies the 1% sepsis check if damage is taken. Under the default handler this is approximately 0.2% per contact before the patient's Resist Sepsis multiplier. Do not confuse the 20% damage gate with a 20% sepsis chance.
 - **Melee:** the 5% roll is in the sharp/penetrating wound branch. The blunt/low-bleed-threshold branch creates hematoma/contusion effects and does not run this sepsis check. The sharp branch must also reach the wound-processing condition; a stub wound or bleeding source is recorded before the sepsis roll.
 - **Firearm:** the 5% roll is only reached when the ballistic protection calculation says the hit penetrates and damage is taken. A blocked hit follows the hematoma path instead.
 - These injury-source rolls use \`1 - ResistSepsis\` as the patient multiplier. They do not use the operator Cleanliness/Sterility perk because there is no medical operator performing a procedure.
@@ -348,6 +348,8 @@ All links below point to the pinned upstream revision used for this pass.
 - [Hand disinfection actions](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDisinfectHands.c)
 - [Dirty bandage and suture progression](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c)
 - [Default infection and timer settings](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c)
+- [Injury-source sepsis checks and custom damage-source hook](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c)
+- [Official custom injury configuration guide](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/WIKI/en/Modding/README.md)
 - [Syringe contamination check](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c)
 - [Syringe fill and cleanness transfer](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeSyringeFill.c)
 - [Syringe injection and post-use replacement](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionInjectSyringeSelf.c)
