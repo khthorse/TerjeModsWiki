@@ -60,7 +60,7 @@ function modelPreview(v){
   viewer.setAttribute("src",localAsset(model.path));
   viewer.setAttribute("alt",itemName(v)+" interactive 3D model");
   viewer.setAttribute("camera-controls","");
-  viewer.setAttribute("camera-orbit","auto auto 100%");
+  viewer.setAttribute("camera-orbit",model.camera_orbit||"auto auto 100%");
    viewer.setAttribute("camera-target","auto auto auto");
   viewer.setAttribute("min-camera-orbit","auto auto 35%");
   viewer.setAttribute("max-camera-orbit","auto auto 180%");
@@ -68,7 +68,17 @@ function modelPreview(v){
   viewer.setAttribute("touch-action","pan-y");
   viewer.setAttribute("shadow-intensity","1");
   viewer.setAttribute("loading","eager");
-  if(approved(v.presentation?.thumbnail))viewer.setAttribute("poster",localAsset(v.presentation.thumbnail.path));
+  if(approved(v.presentation?.thumbnail)){
+    const posterPath=localAsset(v.presentation.thumbnail.path);
+    viewer.setAttribute("poster",posterPath);
+    const poster=el("img");
+    poster.slot="poster";
+    poster.className="model-poster";
+    poster.src=posterPath;
+    poster.alt="";
+    poster.setAttribute("aria-hidden","true");
+    viewer.append(poster);
+   }
   viewer.addEventListener("error",()=>pane.replaceChildren(fallback()),{once:true});
   pane.replaceChildren(viewer);
  }).catch(()=>{viewerModule=undefined;pane.replaceChildren(fallback());});

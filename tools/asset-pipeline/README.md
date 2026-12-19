@@ -48,3 +48,6 @@ Review work/output/hud/<revision>/sprites. Then on the host run `python3 stage_h
 
 
 **Transparency note:** The render preserves the alpha value of imported `COLOR` material slots through the Principled BSDF Alpha input. This is required for the clear blister shell; do not force alpha to 1.0. The high-quality pass must be visually checked for the pills visible through the blister before staging.
+
+
+The selected PNG view also determines the initial interactive viewer orientation. The staging script converts the approved Blender Z-up camera vector into the glTF Y-up spherical camera orbit and stores it in `presentation.model.camera_orbit`. The web viewer uses that value on first load. The thumbnail poster is enlarged slightly on desktop only; mobile sizing is unchanged.

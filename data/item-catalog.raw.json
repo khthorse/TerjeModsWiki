@@ -282,7 +282,8 @@
           "status": "verified",
           "path": "assets/items/TerjePillsPainkillerTablets/model.glb",
           "kind": "source_model_glb",
-          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
         }
       }
     },

@@ -8,6 +8,7 @@ import base64
 import hashlib
 import io
 import json
+import math
 import struct
 import tarfile
 import urllib.request
@@ -25,6 +26,20 @@ def require(condition, message):
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def camera_orbit_from_blender_view(view):
+    """Convert a Blender Z-up camera position to model-viewer/glTF Y-up orbit."""
+    require(isinstance(view, (list, tuple)) and len(view) == 3,
+            "Selected render view must contain a 3D camera direction")
+    blender_x, blender_y, blender_z = (float(value) for value in view)
+    # Blender Z-up -> glTF Y-up: (x, y, z) becomes (x, z, -y).
+    gltf_x, gltf_y, gltf_z = blender_x, blender_z, -blender_y
+    radius = math.sqrt(gltf_x * gltf_x + gltf_y * gltf_y + gltf_z * gltf_z)
+    require(radius > 0 and math.isfinite(radius), "Invalid render camera direction")
+    theta = math.degrees(math.atan2(gltf_x, gltf_z))
+    phi = math.degrees(math.acos(max(-1.0, min(1.0, gltf_y / radius))))
+    return f"{theta:.1f}deg {phi:.1f}deg 100%"
 
 
 def download(url):
@@ -77,6 +92,7 @@ def main():
     inputs, report = read_json(output / "inputs.json"), read_json(output / "render-report.json")
     require(inputs["revision"] == rev and inputs["class"] == CLASS and report["class"] == CLASS, "Wrong render revision or class")
     require(args.image in report.get("views", {}), "Render both sides using the latest renderer first")
+    camera_orbit = camera_orbit_from_blender_view(report["views"][args.image])
     png, glb = (output / args.image).read_bytes(), (output / "codeine.glb").read_bytes()
     require(png.startswith(b"\x89PNG\r\n\x1a\n") and png[12:16] == b"IHDR" and struct.unpack_from(">II", png, 16) == (1024, 1024), "Invalid 1024px thumbnail")
     validate_glb(glb)
@@ -92,7 +108,8 @@ def main():
         "upstream": lock["repository"], "revision": rev, "class": CLASS,
         "generator": "Blender 4.5.12 / DayZ Object Builder 5.1.2",
         "inputs": inputs["inputs"], "render_report": report,
-        "selected_image": args.image, "review": "visual approval by wiki maintainer",
+        "selected_image": args.image, "viewer_camera_orbit": camera_orbit,
+        "review": "visual approval by wiki maintainer",
         "sha256": {p: hashlib.sha256(b).hexdigest() for p,b in pending.items()},
         "viewer": {"package":"@google/model-viewer","version":VERSION,"license":"Apache-2.0"},
         "limitations": "Derived preview, not a pixel-exact in-game screenshot. Uses source base-colour, normal and specular/gloss maps; DayZ Super shader, environment reflections and blister refraction remain approximations."
@@ -100,7 +117,7 @@ def main():
     pending[dest + "/provenance.json"] = (json.dumps(provenance, indent=2) + "\n").encode()
     pres = item.setdefault("presentation", {})
     pres["thumbnail"] = {"status":"verified","path":image_path,"kind":"source_model_render","source_revision":rev}
-    pres["model"] = {"status":"verified","path":model_path,"kind":"source_model_glb","source_revision":rev}
+    pres["model"] = {"status":"verified","path":model_path,"kind":"source_model_glb","source_revision":rev,"camera_orbit":camera_orbit}
     for rel, data in pending.items():
         path = ROOT / rel
         path.parent.mkdir(parents=True, exist_ok=True)

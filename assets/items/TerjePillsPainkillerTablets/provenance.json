@@ -155,7 +155,8 @@
   "viewer": {
     "package": "@google/model-viewer",
     "version": "4.1.0",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "camera_orbit": "16.7deg 74.0deg 100%"
   },
   "limitations": "Derived preview, not a pixel-exact in-game screenshot. Uses source base-colour, normal and specular/gloss maps; DayZ Super shader, environment reflections and blister refraction remain approximations."
 }
