@@ -1,6 +1,6 @@
 # Infection, sterility and disinfection mechanics
 
-**Upstream revision:** \`TerjeBruoygard/TerjeMods@e924a028ac68bd433786c4394ee5ec4759998984\`  
+**Upstream revision:** `TerjeBruoygard/TerjeMods@e924a028ac68bd433786c4394ee5ec4759998984`  
 **Scope:** TerjeMedicine source-level gameplay research. These are upstream defaults, not verified IntenZ/server settings and not real-world medical advice.
 
 ## Executive findings
@@ -24,7 +24,7 @@ The infection code distinguishes three actors/factors:
 
 ### Operator Cleanliness/Sterility perk
 
-The Medicine perk \`cleanstr\` has six values: \`-0.05, -0.10, -0.15, -0.25, -0.50, -0.75\`. Runtime code adds the value to 1 and clamps the result to 0–1. The resulting operator risk multiplier is:
+The Medicine perk `cleanstr` has six values: `-0.05, -0.10, -0.15, -0.25, -0.50, -0.75`. Runtime code adds the value to 1 and clamps the result to 0–1. The resulting operator risk multiplier is:
 
 | Perk stage | Configured value | Risk multiplier | Reduction |
 |---:|---:|---:|---:|
@@ -40,7 +40,7 @@ This is a multiplier on contamination checks; it does not clean an item or make 
 
 ### Patient Resist Sepsis perk
 
-The Immunity perk \`sepsisres\` has values \`0.1, 0.25, 0.5, 0.75, 1.0\`. Runtime code uses \`1 - clamp(value, 0, 1)\` as the patient-side multiplier.
+The Immunity perk `sepsisres` has values `0.1, 0.25, 0.5, 0.75, 1.0`. Runtime code uses `1 - clamp(value, 0, 1)` as the patient-side multiplier.
 
 | Perk stage | Configured value | Exposure multiplier | Reduction |
 |---:|---:|---:|---:|
@@ -55,7 +55,7 @@ At the maximum configured stage, the checks that use this multiplier are reduced
 
 ### General Immunity is a third, separate factor
 
-The Immunity skill also registers \`resdiseasesmod\` with value \`0.01\`. Sepsis progression calls \`GetPlayerImmunity\`, then applies \`clamp(1 - immunity, 0.2, 1.0)\` to the natural sepsis increase. The growth rate therefore has a floor of 20% of its unmodified value. This modifier is not the same thing as the \`sepsisres\` perk used in exposure checks.
+The Immunity skill also registers `resdiseasesmod` with value `0.01`. Sepsis progression calls `GetPlayerImmunity`, then applies `clamp(1 - immunity, 0.2, 1.0)` to the natural sepsis increase. The growth rate therefore has a floor of 20% of its unmodified value. This modifier is not the same thing as the `sepsisres` perk used in exposure checks.
 
 ## 2. Hands and gloves
 
@@ -64,16 +64,16 @@ The Immunity skill also registers \`resdiseasesmod\` with value \`0.01\`. Sepsis
 - Disinfecting bare hands clears bloody hands and starts the configurable hand-disinfection timer (default **180 seconds**).
 - The timer counts down. If the player has bloody hands, the disinfected-hands timer is cleared.
 - The self-disinfection action is unavailable while the player has gloves equipped. The target-disinfection action is likewise blocked when the target has gloves.
-- Washing hands with a liquid of type \`LIQUID_DISINFECTANT\` also grants the hand-disinfection timer after a successful wash action.
+- Washing hands with a liquid of type `LIQUID_DISINFECTANT` also grants the hand-disinfection timer after a successful wash action.
 
 ### Gloves
 
-The vanilla \`SurgicalGloves_ColorBase\` class is amended by TerjeMedicine with:
-- \`varCleannessInit=1\` (starts clean/disinfected),
-- \`canBeDisinfected=1\`,
-- \`medGloves=1\`.
+The vanilla `SurgicalGloves_ColorBase` class is amended by TerjeMedicine with:
+- `varCleannessInit=1` (starts clean/disinfected),
+- `canBeDisinfected=1`,
+- `medGloves=1`.
 
-The infection checks themselves look for an item in the player's \`Gloves\` slot; they do not test the \`medGloves\` property. Any equipped glove item therefore enters the glove branch, and its \`IsDisinfected()\` state determines whether the glove-hand contamination chance is zero or non-zero.
+The infection checks themselves look for an item in the player's `Gloves` slot; they do not test the `medGloves` property. Any equipped glove item therefore enters the glove branch, and its `IsDisinfected()` state determines whether the glove-hand contamination chance is zero or non-zero.
 
 The server modifier starts a glove-disinfection timer when it detects a different equipped glove item that is currently disinfected. The default timer is **300 seconds**. When it expires, the modifier sets the glove's cleanness to zero. A ruined disinfected glove is also made dirty immediately.
 
@@ -90,7 +90,7 @@ Default hand/glove component of the bandaging check:
 | Disinfected gloves | 0% |
 | Non-disinfected gloves | 15% |
 
-Important: the bandaging branch only assigns a bare-hand chance when \`HasBloodyHands()\` is true. It does **not** require the bare hands to have an active disinfection timer if they are clean and unbloodied.
+Important: the bandaging branch only assigns a bare-hand chance when `HasBloodyHands()` is true. It does **not** require the bare hands to have an active disinfection timer if they are clean and unbloodied.
 
 ### Hand contamination during surgery
 
@@ -121,7 +121,7 @@ This is a display state; the action-specific infection branches above are the au
 Bandaging and surgery each perform two separate random checks:
 
 - an operator-hand/glove check; and
-- an equipment check using \`item.GetInfectionChance()\`.
+- an equipment check using `item.GetInfectionChance()`.
 
 The equipment check is not replaced by the hand check. A clean operator can still get an infection roll from dirty equipment, and clean equipment does not remove a dirty-hand/glove roll.
 
@@ -129,53 +129,53 @@ The equipment check is not replaced by the hand check. A clean operator can stil
 
 | Equipment | Dirty base chance | Clean base chance | Disinfectable in Terje code? | Initial state in mod config |
 |---|---:|---:|---|---|
-| Sewing kit | 80% | 0% | Depends on vanilla base-game \`CanBeDisinfected\`; not overridden here | Not set by this mod override |
-| Terje surgical tool/bowl | 80% | 0% | Yes | Dirty (\`varCleannessInit=0\`) |
-| Terje surgical kit | 40% | 0% | Yes | Clean (\`varCleannessInit=1\`) |
-| IFAK / AFAK | 20% | 0% | Yes | Clean (\`varCleannessInit=1\`) |
+| Sewing kit | 80% | 0% | Depends on vanilla base-game `CanBeDisinfected`; not overridden here | Not set by this mod override |
+| Terje surgical tool/bowl | 80% | 0% | Yes | Dirty (`varCleannessInit=0`) |
+| Terje surgical kit | 40% | 0% | Yes | Clean (`varCleannessInit=1`) |
+| IFAK / AFAK | 20% | 0% | Yes | Clean (`varCleannessInit=1`) |
 
-For these overrides, the clean branch tests \`m_Cleanness == 1\`; otherwise it returns the dirty base chance. The generic \`IsDisinfected()\` helper uses a range test, so the calculator should use each item's actual \`GetInfectionChance()\` behavior rather than infer the equipment chance from a generic label alone.
+For these overrides, the clean branch tests `m_Cleanness == 1`; otherwise it returns the dirty base chance. The generic `IsDisinfected()` helper uses a range test, so the calculator should use each item's actual `GetInfectionChance()` behavior rather than infer the equipment chance from a generic label alone.
 
 ### Bandaging formula
 
 Let:
-- \`H\` = hand/glove base chance from the table above;
-- \`E\` = \`item.GetInfectionChance()\`;
-- \`S\` = operator Cleanliness/Sterility multiplier;
-- \`R\` = patient Resist Sepsis multiplier;
-- \`M_b\` = \`Medicine.BandagingSepsisModifier\` (default 1.0).
+- `H` = hand/glove base chance from the table above;
+- `E` = `item.GetInfectionChance()`;
+- `S` = operator Cleanliness/Sterility multiplier;
+- `R` = patient Resist Sepsis multiplier;
+- `M_b` = `Medicine.BandagingSepsisModifier` (default 1.0).
 
 Then the two independent rolls are:
 
-\`\`\`text
+```text
 p_hand = H × S × R
 p_equipment = E × M_b × S × R
 p_any = 1 - (1 - p_hand) × (1 - p_equipment)
-\`\`\`
+```
 
 Each successful roll adds **0.1 sepsis value**. If both rolls succeed, both increments can occur in the same bandaging action.
 
 ### Surgery formula
 
-Let \`H_s\` be the surgery hand/glove base chance, and \`M_s\` be \`Medicine.SurgerySepsisModifier\` (default 1.0):
+Let `H_s` be the surgery hand/glove base chance, and `M_s` be `Medicine.SurgerySepsisModifier` (default 1.0):
 
-\`\`\`text
+```text
 p_hand = H_s × S × R
 p_equipment = E × M_s × S × R
 p_any = 1 - (1 - p_hand) × (1 - p_equipment)
-\`\`\`
+```
 
 Each successful surgery roll adds **0.25 sepsis value**. The code calls the surgery infection check from each of the three surgery paths (stub, bullet and viscera), after the outcome handling; infection risk is separate from whether the operation succeeds.
 
 ### Repeated attempts
 
-For a single independent per-attempt chance \`p\`, the chance of at least one trigger over \`n\` attempts is:
+For a single independent per-attempt chance `p`, the chance of at least one trigger over `n` attempts is:
 
-\`\`\`text
+```text
 P(at least one) = 1 - (1 - p)^n
-\`\`\`
+```
 
-For bandaging/surgery, calculate \`p_any\` from the two rolls first. Keep the chance of at least one infection separate from the number of sepsis-value increments: the two rolls can both succeed during one action.
+For bandaging/surgery, calculate `p_any` from the two rolls first. Keep the chance of at least one infection separate from the number of sepsis-value increments: the two rolls can both succeed during one action.
 
 ## 4. Dirty bandages and sutures over time
 
@@ -187,15 +187,15 @@ The wound modifier tracks clean and dirty counts. Clean items transition to dirt
 | Unbandaged suture | 300 s | 60 s | 0.010 per second per dirty suture | +0.05 |
 | Bandaged suture | 600 s | 300 s | 0.005 per second per dirty bandaged suture | +0.05 |
 
-The actual per-update probability is \`baseRate × patientResistSepsisMultiplier × dirtyCount × deltaTime\`. It is one random check per modifier update, with the dirty count multiplying the chance. It is not a separate independent roll for each wound.
+The actual per-update probability is `baseRate × patientResistSepsisMultiplier × dirtyCount × deltaTime`. It is one random check per modifier update, with the dirty count multiplying the chance. It is not a separate independent roll for each wound.
 
 For a constant update interval, the cumulative chance while the timer is eligible is the product complement:
 
-\`\`\`text
+```text
 P(at least one over time) = 1 - product(1 - baseRate × R × dirtyCount × deltaTime)
-\`\`\`
+```
 
-For small update probabilities this can be approximated by \`1 - exp(-baseRate × R × dirtyCount × elapsedSeconds)\`, but the exact calculator should reproduce the tick-based formula.
+For small update probabilities this can be approximated by `1 - exp(-baseRate × R × dirtyCount × elapsedSeconds)`, but the exact calculator should reproduce the tick-based formula.
 
 ### Additional effects of dirty wounds
 
@@ -205,8 +205,8 @@ Default settings also apply ongoing penalties while dirty:
 - Dirty bandaged sutures: health loss 0.005 per second per dirty bandaged suture.
 
 The disinfect actions change one dirty counter back to clean:
-- \`ActionDisinfectSuture\`: one dirty suture → one clean suture.
-- \`ActionDisinfectBandagedWound\`: one dirty bandage → clean bandage; if there are no dirty bandages, one dirty bandaged suture → clean bandaged suture.
+- `ActionDisinfectSuture`: one dirty suture → one clean suture.
+- `ActionDisinfectBandagedWound`: one dirty bandage → clean bandage; if there are no dirty bandages, one dirty bandaged suture → clean bandaged suture.
 
 These actions clean the wound state; they do not directly remove existing sepsis value.
 
@@ -214,26 +214,26 @@ These actions clean the wound state; they do not directly remove existing sepsis
 
 ### New syringe package
 
-- \`TerjeSyringeNew\` is a sealed box with \`varCleannessInit=1\`.
-- The box contains one \`TerjeSyringeEmpty\`.
+- `TerjeSyringeNew` is a sealed box with `varCleannessInit=1`.
+- The box contains one `TerjeSyringeEmpty`.
 - The unbox lambda copies clean state to the new item when the box is disinfected.
-- \`TerjeSyringeEmpty\` can be disinfected.
+- `TerjeSyringeEmpty` can be disinfected.
 
 This is the intended sterile starting path for a new refillable syringe.
 
 ### Fill
 
-- The fill recipe combines \`TerjeSyringeEmpty\` with a \`TerjeAmpouleBase\`.
+- The fill recipe combines `TerjeSyringeEmpty` with a `TerjeAmpouleBase`.
 - The ampoule must have at least one quantity unit.
 - The fill lambda copies the empty syringe's health **and cleanness** to the full syringe.
 - It then consumes one ampoule quantity unit (or deletes the ampoule if it has no quantity system).
-- The standard \`TerjeAmpouleBase\` starts with five quantity units (0–5), so the default config supports five fill actions per full ampoule, subject to server changes.
+- The standard `TerjeAmpouleBase` starts with five quantity units (0–5), so the default config supports five fill actions per full ampoule, subject to server changes.
 
-**Practical consequence:** disinfect the empty syringe before filling. \`TerjeSyringeFull.CanBeDisinfected()\` returns false, so the loaded syringe cannot be cleaned after filling.
+**Practical consequence:** disinfect the empty syringe before filling. `TerjeSyringeFull.CanBeDisinfected()` returns false, so the loaded syringe cannot be cleaned after filling.
 
 ### Use
 
-On the server, \`TerjeSyringeFull.OnApply()\`:
+On the server, `TerjeSyringeFull.OnApply()`:
 1. Calculates the operator Cleanliness/Sterility multiplier.
 2. Calculates the patient's Resist Sepsis multiplier.
 3. If the syringe is not disinfected, rolls the configurable dirty-syringe chance (default **0.20**).
@@ -245,36 +245,36 @@ The self- and target-injection actions then explicitly set the used full syringe
 
 The dirty-syringe formula is:
 
-\`\`\`text
+```text
 p_syringe = 0.20 × operatorSterilityMultiplier × patientResistSepsisMultiplier
-\`\`\`
+```
 
 There is no explicit glove-slot or hand-disinfection check in this syringe-specific formula.
 
 ### Improvised syringe
 
-The mod also has a recipe to craft an improvised empty syringe from a medical injector and a suitable tool. It creates \`TerjeImprovisedSyringeEmpty\`, which inherits the empty-syringe disinfectability. The recipe does not explicitly copy cleanness from the injector, so disinfect the improvised empty syringe before filling it.
+The mod also has a recipe to craft an improvised empty syringe from a medical injector and a suitable tool. It creates `TerjeImprovisedSyringeEmpty`, which inherits the empty-syringe disinfectability. The recipe does not explicitly copy cleanness from the injector, so disinfect the improvised empty syringe before filling it.
 
 ### Direct injectors
 
-The Terje custom \`TerjeInjectorBase\` uses the standard self/target injection actions and its \`OnApply\` only applies the configured consumable effects at amount 1. It does not contain the dirty-syringe sepsis roll. The official guide describes injectors as disposable and as not requiring a syringe. This finding is specific to the Terje base class; compatibility/vanilla injector variants should be audited separately before generalizing to every injector-like item.
+The Terje custom `TerjeInjectorBase` uses the standard self/target injection actions and its `OnApply` only applies the configured consumable effects at amount 1. It does not contain the dirty-syringe sepsis roll. The official guide describes injectors as disposable and as not requiring a syringe. This finding is specific to the Terje base class; compatibility/vanilla injector variants should be audited separately before generalizing to every injector-like item.
 
 ## 6. Disinfection routes
 
 ### Hands
 
-- \`ActionDisinfectSelf\` clears bloody hands and starts the 180-second hand-disinfection timer.
+- `ActionDisinfectSelf` clears bloody hands and starts the 180-second hand-disinfection timer.
 - It is unavailable while gloves are equipped.
-- A successful hand-wash action using a liquid of type \`LIQUID_DISINFECTANT\` also grants the timer.
+- A successful hand-wash action using a liquid of type `LIQUID_DISINFECTANT` also grants the timer.
 - The hand timer is not a substitute for disinfecting gloves: while a glove is equipped, the sterile-state indicator and procedure checks use the glove's own cleanness.
 
 ### Items and gloves
 
-- TerjeMedicine's \`ItemBase.CanBeDisinfected()\` returns true if the base game allows it or the item's config has \`canBeDisinfected=1\`.
+- TerjeMedicine's `ItemBase.CanBeDisinfected()` returns true if the base game allows it or the item's config has `canBeDisinfected=1`.
 - Surgical gloves, Terje surgical tools, Terje surgical kits, IFAK/AFAK, and empty syringes have explicit mod support for disinfection.
-- The mod extends the existing DayZ \`DisinfectItem\` recipe by adding \`TerjeAmpouleAlcohol\` as an additional ingredient. The base recipe's complete ingredient/quantity behavior is inherited from DayZ and still needs a separate check.
-- The official guide lists alcoholic tincture (\`DisinfectantAlcohol\`) and disinfectant spray (\`DisinfectantSpray\`) for disinfection.
-- The \`Medicine.EnableMedicalBoiling\` setting defaults to true. On the server, the cooking hook sets a disinfectable item to cleanness 1 when processed in a \`Bottle_Base\` containing a non-empty liquid at or above that liquid's boil threshold. The code does not explicitly restrict this check to water, despite the setting description referring to boiling in water; verify which container/liquid combinations are actually available in game.
+- The mod extends the existing DayZ `DisinfectItem` recipe by adding `TerjeAmpouleAlcohol` as an additional ingredient. The base recipe's complete ingredient/quantity behavior is inherited from DayZ and still needs a separate check.
+- The official guide lists alcoholic tincture (`DisinfectantAlcohol`) and disinfectant spray (`DisinfectantSpray`) for disinfection.
+- The `Medicine.EnableMedicalBoiling` setting defaults to true. On the server, the cooking hook sets a disinfectable item to cleanness 1 when processed in a `Bottle_Base` containing a non-empty liquid at or above that liquid's boil threshold. The code does not explicitly restrict this check to water, despite the setting description referring to boiling in water; verify which container/liquid combinations are actually available in game.
 
 ### Special wound disinfection
 
@@ -305,8 +305,8 @@ The source supports the syringe contamination, direct injector distinction, and 
 
 ## 9. Remaining research and validation
 
-1. Inspect the DayZ base \`DisinfectItem\` recipe to document all accepted products, quantity consumed and exact cleanness change. Verify whether vanilla \`SewingKit\` is disinfectable.
-2. Audit all glove classes, not only \`SurgicalGloves_ColorBase\`: initial cleanness, \`canBeDisinfected\`, damage behavior and whether they are practical for medical actions.
+1. Inspect the DayZ base `DisinfectItem` recipe to document all accepted products, quantity consumed and exact cleanness change. Verify whether vanilla `SewingKit` is disinfectable.
+2. Audit all glove classes, not only `SurgicalGloves_ColorBase`: initial cleanness, `canBeDisinfected`, damage behavior and whether they are practical for medical actions.
 3. In game, verify the glove timer, especially the remove/re-equip edge case; test clean gloves, dirty gloves, ruined gloves and bare hands.
 4. In game, verify syringe package → empty → disinfect → fill → inject → empty → disinfect → refill. Confirm the empty syringe's cleanness after injection.
 5. Audit all injector classes, including compatibility/vanilla classes, for effect amount, consumption and any other contamination path.
