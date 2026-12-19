@@ -73,9 +73,9 @@ function variantSummary(i){const v=visualVariants(variantsFor(i));return v.lengt
 const localAsset=path=>new URL("../"+path,import.meta.url).href;
 const approved=v=>v?.status==="verified"&&v.path;
 let viewerModule;
-function modelPreview(v){
+function modelPreview(v,compact=false){
  const model=v.presentation?.model;if(!approved(model))return null;
- const pane=el("div",undefined,"model-pane");
+ const pane=el("div",undefined,"model-pane"+(compact?" model-pane-compact":""));
  const fallback=()=>thumbnailImage(v)||el("p","3D preview unavailable.","model-fallback");
  pane.append(el("div","Loading 3D model…","model-loading"));
  viewerModule??=import(localAsset("assets/vendor/model-viewer.min.js"));
@@ -92,7 +92,8 @@ function modelPreview(v){
   viewer.setAttribute("interaction-prompt","none");
   viewer.setAttribute("touch-action","pan-y");
   viewer.setAttribute("shadow-intensity","1");
-  viewer.setAttribute("loading","eager");
+  viewer.setAttribute("loading",compact?"lazy":"eager");
+  if(compact)viewer.classList.add("item-model-compact");
   if(approved(v.presentation?.thumbnail)){
     const posterPath=localAsset(v.presentation.thumbnail.path);
     viewer.setAttribute("poster",posterPath);
@@ -154,10 +155,114 @@ function catalogItemCard(i,view){
  }
  return card;
 }
+function itemAppearanceCell(i){
+ const strip=el("div",undefined,"item-appearance-strip");
+ const variants=visualVariants(variantsFor(i));
+ for(const v of variants){
+  const card=el("div",undefined,"item-appearance");
+  const preview=modelPreview(v,true);
+  if(preview)card.append(preview);
+  else{
+   const img=thumbnailImage(v);
+   if(img)card.append(img);
+   else card.append(el("div","Visual preview pending","item-appearance-pending"));
+  }
+  const label=v.presentation?.label||itemVariantLabel(v);
+  card.append(el("strong",label),el("small",v.id));
+  strip.append(card);
+ }
+ return strip;
+}
+function itemInventoryDetails(i){
+ const rows=itemPropertyRows(variantsFor(i));
+ const block=el("div",undefined,"item-table-inventory");
+ block.append(el("strong","Inventory properties"));
+ for(const row of rows){
+  const labels=row.variants.map(v=>v.presentation?.label||itemVariantLabel(v)).join(" / ");
+  const parts=[
+   row.size?"Size: "+row.size.join(" × ")+" slots":null,
+   row.cargo?"Cargo: "+row.cargo.join(" × ")+" slots":null,
+   row.weight_g==null?null:"Weight: "+row.weight_g+" g",
+   row.quantity_max==null?null:"Quantity: "+(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max
+  ].filter(Boolean);
+  if(parts.length)block.append(el("p",(rows.length>1?labels+" — ":"")+parts.join(" · ")));
+ }
+ return block;
+}
+function itemTableDetails(i){
+ const cell=el("div",undefined,"item-table-details");
+ const guide=itemUseGuide(i);
+ if(guide){
+  cell.append(add(el("div",undefined,"item-table-usage"),el("strong",guide.title),el("p",guide.text)));
+ }else{
+  cell.append(add(el("div",undefined,"item-table-usage item-table-usage-pending"),el("strong","Usage"),el("p","Detailed usage instructions have not been documented for this item yet.")));
+ }
+ const effects=itemEffects(i.raw_config);
+ const effectSection=el("div",undefined,"item-table-effects");
+ effectSection.append(el("strong","Effects"));
+ if(!effects.length)effectSection.append(el("p","No mapped medical effects are currently documented."));
+ for(const effect of effects){
+  const meta=[effect.level==null?null:effect.levelLabel+" "+effect.level,effect.seconds==null?null:"Duration: "+duration(effect.seconds)].filter(Boolean).join(" · ");
+  effectSection.append(add(el("div",undefined,"item-table-effect"),
+   el("strong",effect.name),
+   el("small",meta||"Timed effect","item-table-effect-meta"),
+   el("p",effect.description),
+   el("p",effect.mechanics,"muted")
+  ));
+ }
+ cell.append(effectSection);
+ const related=associated(i);
+ if(related.length){
+  const links=el("div",undefined,"item-table-related");
+  links.append(el("strong","Related conditions"));
+  for(const c of related)links.append(add(el("span"),condLink(c)));
+  cell.append(links);
+ }
+ return cell;
+}
+function itemTableRisks(i){
+ const cell=el("div",undefined,"item-table-risks");
+ const risks=itemRisks(i.raw_config),direct=itemDirectEffects(i.raw_config);
+ if(risks.length){
+  cell.append(el("strong","Risks and harmful effects"));
+  for(const risk of risks)cell.append(add(el("div",undefined,"item-table-risk"),el("strong",risk.name+" · "+risk.display),el("p",risk.description)));
+ }
+ if(direct.length){
+  cell.append(el("strong","Immediate effects"));
+  for(const effect of direct)cell.append(add(el("div",undefined,"item-table-risk"),el("strong",effect.name+" · "+effect.display),el("p",effect.description)));
+ }
+ cell.append(itemInventoryDetails(i));
+ if(!risks.length&&!direct.length)cell.prepend(el("p","No mapped harmful or immediate effects."));
+ return cell;
+}
+function itemListTable(rows){
+ const table=el("table",undefined,"item-list-table");
+ const head=el("thead"),body=el("tbody");
+ head.append(add(el("tr"),...["Item","Appearance(s)","Use & effects","Risks & inventory"].map(label=>el("th",label))));
+ for(const row of rows){
+  const i=row.data;
+  const item=el("td",undefined,"item-table-item");
+  item.append(add(el("h3"),a(itemName(i),"#item/"+encodeURIComponent(i.id))),
+   el("div",cats[i.category]||i.category,"tag"),
+   el("p",i.description||"Description not yet documented."),
+   el("small",i.id));
+  body.append(add(el("tr"),
+   item,
+   add(el("td",undefined,"item-table-appearances"),itemAppearanceCell(i)),
+   add(el("td",undefined,"item-table-detail-cell"),itemTableDetails(i)),
+   add(el("td",undefined,"item-table-risk-cell"),itemTableRisks(i))
+  ));
+ }
+ table.append(head,body);
+ return add(el("div",undefined,"table-scroll item-catalog-scroll"),table);
+}
 function catalogItemPanel(rows,view){
- const panel=el("div",undefined,view==="grid"?"catalog-grid":"catalog-list");
- for(const row of rows)panel.append(catalogItemCard(row.data,view));
- return panel;
+ if(view==="grid"){
+  const panel=el("div",undefined,"catalog-grid");
+  for(const row of rows)panel.append(catalogItemCard(row.data,"grid"));
+  return panel;
+ }
+ return itemListTable(rows);
 }
 function conditionCatalogCard(c,kind){
  const card=el("article",undefined,"card condition-card catalog-condition-card");
