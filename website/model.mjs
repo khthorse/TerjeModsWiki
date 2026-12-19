@@ -25,3 +25,22 @@ export function sepsisCoverage(level,seconds,immunity=0){
   const minSeconds=low/rate,maxSeconds=high/rate;
   return {minSeconds,maxSeconds,minApplications:Math.ceil(minSeconds/seconds),maxApplications:Math.ceil(maxSeconds/seconds),rate};
 }
+
+const hudRomanNumerals=["","I","II","III","IV","V","VI","VII","VIII","IX","X"];
+// TerjeCore DisplayBadge: counters and Roman numerals, no text on DEFAULT.
+export function hudBadgeText(type,value){
+  if(type==="COUNTER")return String(Math.max(0,Math.min(999,Math.trunc(value))));
+  if(type==="LEVELED")return hudRomanNumerals[value]||"";
+  return "";
+}
+// Current medical level getters clamp to III. Counter ranges use representative
+// displayed values rather than enumerating every possible wound count.
+export function hudDisplayRows(icon){
+  if(icon.type==="LEVELED")return [1,2,3].map(value=>({value,label:hudBadgeText(icon.type,value)}));
+  if(icon.type==="COUNTER"&&icon.hud_color?.rule==="threshold"){
+    const max=icon.hud_color.warning_max;
+    return [{value:1,label:"1–"+max},{value:max+1,label:(max+1)+"+"}];
+  }
+  if(icon.type==="COUNTER")return [{value:1,label:"Any count"}];
+  return [{value:1,label:"Active"}];
+}

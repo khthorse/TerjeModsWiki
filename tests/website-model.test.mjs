@@ -11,3 +11,6 @@ test('visual variants exclude technical bases',()=>assert.deepEqual(visualVarian
 
 import {sepsisCoverage} from "../website/model.mjs";
 test("sepsis coverage uses a range and concurrent growth",()=>{const x=sepsisCoverage(3,300,0);assert.equal(x.minApplications,2);assert.equal(x.maxApplications,2);assert.ok(x.maxSeconds>x.minSeconds);assert.ok(sepsisCoverage(1,300,1).maxSeconds<sepsisCoverage(1,300,0).maxSeconds);});
+
+import {hudBadgeText,hudDisplayRows} from "../website/model.mjs";
+test("HUD rows follow displayed labels, not just color changes",()=>{assert.equal(hudDisplayRows({type:"DEFAULT",hud_color:{rule:"critical"}}).length,1);assert.deepEqual(hudDisplayRows({type:"LEVELED",hud_color:{rule:"no_override"}}).map(r=>r.label),["I","II","III"]);assert.deepEqual(hudDisplayRows({type:"LEVELED",hud_color:{rule:"critical"}}).map(r=>r.label),["I","II","III"]);assert.deepEqual(hudDisplayRows({type:"COUNTER",hud_color:{rule:"threshold",warning_max:8}}).map(r=>r.value),[1,9]);assert.equal(hudDisplayRows({type:"COUNTER",hud_color:{rule:"critical"}}).length,1);assert.equal(hudBadgeText("DEFAULT",3),"");assert.equal(hudBadgeText("COUNTER",9),"9");assert.equal(hudBadgeText("LEVELED",3),"III");});
