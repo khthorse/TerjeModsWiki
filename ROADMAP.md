@@ -23,7 +23,8 @@
 - [ ] Build responsive static interface with Learn, Quick Lookup and Explore.
 - [ ] Implement search, filters, detail links, skill planner and verified symptom rules.
 - [ ] Test mobile, desktop and offline distribution.
-- [ ] Deploy to GitHub Pages.
+- [ ] Verify GitHub Pages deployment via a tested custom Actions workflow.
+- [ ] Confirm the published site loads on desktop and mobile.
 
 ## Phase 5 — Server profiles and maintenance
 - [ ] Verify IntenZ-specific configuration where available.

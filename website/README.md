@@ -12,8 +12,19 @@ The catalog is preliminary. Item quantity is not necessarily number of uses; onl
 
 Run model tests with Node: node --test tests/website-model.test.mjs.
 
-## GitHub Pages
+## GitHub Pages (GitHub Actions)
 
-In repository Settings → Pages choose Deploy from a branch, main, /(root), then Save. The root index.html is the entry point; .nojekyll disables Jekyll processing. The existing /website/ URL redirects to the root, preserving the hash. Expected site: https://khthorse.github.io/TerjeModsWiki/ (activation not yet verified).
+In repository Settings → Pages choose GitHub Actions as the publishing source. No suggested template is needed; the repository provides .github/workflows/deploy.yml. If the initial push ran before Pages was enabled, open Actions → Validate and deploy wiki → Run workflow, select main, and run it.
 
-The whole public repository is the publishing source; do not place private server configs or credentials in it. Future CI may publish a curated artifact after validation instead.
+The workflow tests Node models and Python enrichment, checks data revision consistency, IDs, treatment/icon links and surgery configuration, then builds a curated dist/ directory. Only main-branch runs publish; pull requests validate without deploying. A failed build prevents deployment.
+
+For local build verification:
+
+    node --check website/app.mjs
+    node --test tests/website-model.test.mjs
+    python -m unittest discover -s tests
+    python scripts/build_site.py
+    python -m http.server 8000 --directory dist
+
+Expected site: https://khthorse.github.io/TerjeModsWiki/ (publication pending verification). The public repo itself remains publicly accessible; never commit private configs, credentials or player saves. New public assets/datasets must be added to the explicit build allowlist. Source monitoring and semantic upstream update automation are separate future workflows.
+
