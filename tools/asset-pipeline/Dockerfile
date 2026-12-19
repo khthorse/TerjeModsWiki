@@ -18,7 +18,7 @@ RUN curl -fSL --retry 3 "https://github.com/SXDIST/DayZObjectBuilder/releases/do
     && python3 /opt/pipeline/install_addon.py /tmp/dzob.zip && rm /tmp/dzob.zip
 ENV PATH="/opt/blender:$PATH" BLENDER_USER_SCRIPTS=/opt/blender-scripts HOME=/work/home PYTHONUNBUFFERED=1
 RUN curl -fSL --retry 3 https://github.com/WoozyMasta/imageset-packer/releases/download/v0.1.3/imageset-packer-linux-amd64 -o /usr/local/bin/imageset-packer && echo "21214f54d8a74b8df0c07e5f61f59c23b00d6897a00c11d384044045c6385fd4  /usr/local/bin/imageset-packer" | sha256sum -c - && chmod 755 /usr/local/bin/imageset-packer
-COPY pipeline.py probe.py render_codeine.py vanilla_inventory.py hud_atlas.py /opt/pipeline/
+COPY pipeline.py probe.py render_codeine.py vanilla_inventory.py hud_atlas.py render_all.py render_model.py /opt/pipeline/
 WORKDIR /work
 ENTRYPOINT ["python3", "/opt/pipeline/pipeline.py"]
 CMD ["doctor"]

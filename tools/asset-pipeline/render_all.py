@@ -1,0 +1,510 @@
+"""Batch-generate review candidates for custom TerjeMedicine item appearances.
+
+Reads the pinned upstream revision and wiki catalog. It never stages, commits,
+or publishes generated assets. Failed jobs are recorded and do not stop the batch.
+"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+
+def tokens(source):
+    source = re.sub(r"(?m)^\s*#.*$", "", source)
+    result = []
+    i = 0
+    punctuation = set("{};:=[],")
+    while i < len(source):
+        if source[i].isspace():
+            i += 1
+            continue
+        if source.startswith("//", i):
+            end = source.find("\n", i)
+            i = len(source) if end < 0 else end + 1
+            continue
+        if source.startswith("/*", i):
+            end = source.find("*/", i + 2)
+            if end < 0:
+                raise ValueError("Unterminated config comment")
+            i = end + 2
+            continue
+        if source[i] == '"':
+            start = i
+            i += 1
+            escaped = False
+            while i < len(source):
+                ch = source[i]
+                i += 1
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"':
+                    break
+            raw = source[start:i]
+            try:
+                value = json.loads(raw)
+            except json.JSONDecodeError:
+                value = raw[1:-1].replace(r'\"', '"').replace(r'\\', '\\')
+            result.append(("STRING", value))
+            continue
+        if source[i] in punctuation:
+            result.append(("PUNCT", source[i]))
+            i += 1
+            continue
+        start = i
+        while i < len(source) and not source[i].isspace() and source[i] not in punctuation and source[i] != '"':
+            if source.startswith("//", i) or source.startswith("/*", i):
+                break
+            i += 1
+        if i == start:
+            i += 1
+        else:
+            result.append(("WORD", source[start:i]))
+    return result
+
+
+def parse_config(source):
+    stream = tokens(source)
+    roots = []
+
+    def parse_block(index, name, parent):
+        node = {"name": name, "parent": parent, "props": {}, "children": []}
+        while index < len(stream):
+            kind, value = stream[index]
+            if value == "}":
+                return node, index + 1
+            if kind == "WORD" and value == "class":
+                index += 1
+                if index >= len(stream):
+                    break
+                child_name = stream[index][1]
+                index += 1
+                child_parent = None
+                if index < len(stream) and stream[index][1] == ":":
+                    index += 1
+                    child_parent = stream[index][1]
+                    index += 1
+                if index < len(stream) and stream[index][1] == ";":
+                    index += 1
+                    continue
+                if index < len(stream) and stream[index][1] == "{":
+                    child, index = parse_block(index + 1, child_name, child_parent)
+                    node["children"].append(child)
+                    continue
+                continue
+
+            key_tokens = []
+            while index < len(stream) and stream[index][1] not in ("=", ";", "}", "{"):
+                key_tokens.append(stream[index])
+                index += 1
+
+            if index < len(stream) and stream[index][1] == "=":
+                index += 1
+                if index < len(stream) and stream[index][1] == "{":
+                    depth = 1
+                    index += 1
+                    values = []
+                    while index < len(stream) and depth:
+                        token_kind, token_value = stream[index]
+                        if token_value == "{":
+                            depth += 1
+                        elif token_value == "}":
+                            depth -= 1
+                        elif depth and token_kind == "STRING":
+                            values.append(token_value)
+                        index += 1
+                    value = values
+                elif index < len(stream):
+                    value = stream[index][1]
+                    index += 1
+                else:
+                    value = None
+
+                while index < len(stream) and stream[index][1] not in (";", "}"):
+                    index += 1
+                if index < len(stream) and stream[index][1] == ";":
+                    index += 1
+                key = next((v for k, v in key_tokens if k == "WORD"), None)
+                if key:
+                    node["props"][key] = value
+            else:
+                if index < len(stream) and stream[index][1] == ";":
+                    index += 1
+                elif index < len(stream):
+                    index += 1
+        return node, index
+
+    index = 0
+    while index < len(stream):
+        kind, value = stream[index]
+        if kind == "WORD" and value == "class":
+            index += 1
+            if index >= len(stream):
+                break
+            name = stream[index][1]
+            index += 1
+            parent = None
+            if index < len(stream) and stream[index][1] == ":":
+                index += 1
+                parent = stream[index][1]
+                index += 1
+            if index < len(stream) and stream[index][1] == ";":
+                index += 1
+                continue
+            if index < len(stream) and stream[index][1] == "{":
+                node, index = parse_block(index + 1, name, parent)
+                roots.append(node)
+        else:
+            index += 1
+
+    flattened = []
+
+    def walk(node):
+        flattened.append(node)
+        for child in node["children"]:
+            walk(child)
+
+    for root in roots:
+        walk(root)
+    return flattened
+
+
+def normalize_game_path(value):
+    value = str(value or "").strip().replace("\\", "/")
+    value = re.sub(r"^[A-Za-z]:/?", "", value).lstrip("/")
+    lower = value.lower()
+    marker = "terjemedicine/"
+    if marker in lower:
+        value = value[lower.index(marker):]
+    return re.sub(r"^(?:\./)+", "", value)
+
+
+def as_list(value):
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
+def safe_slug(value):
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", str(value)).strip("-").lower()
+    return slug or "asset"
+
+
+def git_output(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args])
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def discover_jobs(revision, upstream, wiki):
+    all_paths = git_output(upstream, "ls-tree", "-r", "--name-only", revision).decode().splitlines()
+    path_by_lower = {p.lower(): p for p in all_paths}
+    config_paths = [
+        p for p in all_paths
+        if p.lower().startswith("terjemedicine/") and p.lower().endswith("/config.cpp")
+        or p.lower() == "terjemedicine/config.cpp"
+    ]
+    definitions = []
+    for path in config_paths:
+        raw = git_output(upstream, "show", f"{revision}:{path}").decode("utf-8", errors="replace")
+        definitions.extend(parse_config(raw))
+
+    by_name = {}
+    for definition in definitions:
+        name = definition["name"]
+        if name not in by_name:
+            by_name[name] = {"parent": definition["parent"], "props": {}}
+        if definition["parent"]:
+            by_name[name]["parent"] = definition["parent"]
+        by_name[name]["props"].update(definition["props"])
+
+    def resolve(name, seen=None):
+        seen = set() if seen is None else seen
+        if not name or name in seen or name not in by_name:
+            return {}
+        seen.add(name)
+        definition = by_name[name]
+        result = resolve(definition["parent"], seen)
+        result.update(definition["props"])
+        return result
+
+    catalog = json.loads((wiki / "data/item-catalog.raw.json").read_text(encoding="utf-8"))
+    grouped = {}
+    used_models = set()
+    skipped_vanilla = 0
+    missing_models = []
+
+    for entry in catalog.get("entries", []):
+        props = resolve(entry.get("id"))
+        model_value = props.get("model")
+        model = normalize_game_path(model_value)
+        if model_value and not model.lower().startswith("terjemedicine/"):
+            skipped_vanilla += 1
+            continue
+        if not model.lower().startswith("terjemedicine/") or not model.lower().endswith(".p3d"):
+            continue
+        scope = props.get("scope", "2")
+        try:
+            if int(scope) <= 0:
+                continue
+        except (TypeError, ValueError):
+            pass
+        actual_model = path_by_lower.get(model.lower())
+        if not actual_model:
+            missing_models.append({"item_id": entry.get("id"), "model": model})
+            continue
+        selections = [str(x) for x in as_list(props.get("hiddenSelections"))]
+        textures = [str(x) for x in as_list(props.get("hiddenSelectionsTextures"))]
+        materials = [str(x) for x in as_list(props.get("hiddenSelectionsMaterials"))]
+        key = json.dumps([
+            actual_model.lower(),
+            [x.lower() for x in selections],
+            [x.lower() for x in textures],
+            [x.lower() for x in materials],
+        ], separators=(",", ":"))
+        used_models.add(actual_model.lower())
+        item = {
+            "id": entry.get("id"),
+            "display_name": entry.get("display_name") or entry.get("id"),
+            "category": entry.get("category") or "Item",
+            "presentation": entry.get("presentation") or {},
+        }
+        if key not in grouped:
+            grouped[key] = {
+                "kind": "items",
+                "id": item["id"],
+                "display_name": item["display_name"],
+                "category": item["category"],
+                "model_path": actual_model,
+                "selections": selections,
+                "textures": textures,
+                "materials": materials,
+                "aliases": [item],
+            }
+        else:
+            grouped[key]["aliases"].append(item)
+
+    jobs = list(grouped.values())
+    model_paths = [
+        p for p in all_paths
+        if p.lower().startswith("terjemedicine/") and p.lower().endswith(".p3d")
+    ]
+    for model in model_paths:
+        if model.lower() in used_models:
+            continue
+        jobs.append({
+            "kind": "unmapped",
+            "id": "model-" + safe_slug(Path(model).stem),
+            "display_name": Path(model).stem.replace("_", " ").title(),
+            "category": "Unmapped model",
+            "model_path": model,
+            "selections": [],
+            "textures": [],
+            "materials": [],
+            "aliases": [],
+        })
+
+    jobs.sort(key=lambda job: (job["kind"], job["id"].lower()))
+    return jobs, all_paths, {
+        "config_files": len(config_paths),
+        "catalog_entries": len(catalog.get("entries", [])),
+        "custom_item_appearances": len(grouped),
+        "custom_model_files": len(model_paths),
+        "unmapped_model_files": len(model_paths) - len(used_models),
+        "skipped_vanilla_references": skipped_vanilla,
+        "missing_model_references": missing_models,
+    }
+
+
+def make_index(output_root, jobs):
+    cards = []
+    for job in jobs:
+        rel = job.get("output_rel", "")
+        image = Path(rel) / "thumbnail.png"
+        report = job.get("result", {})
+        status = report.get("status", job.get("status", "pending"))
+        aliases = ", ".join(x.get("id", "") for x in job.get("aliases", []))
+        preview = (
+            f'<img loading="lazy" src="{html.escape(image.as_posix())}" alt="{html.escape(job["display_name"])}">'
+            if (output_root / image).is_file()
+            else '<div class="no-image">No render</div>'
+        )
+        cards.append(
+            '<article class="card">'
+            + preview
+            + f'<div class="meta"><span class="status">{html.escape(status)}</span>'
+            + f'<h2>{html.escape(job["display_name"])}</h2>'
+            + f'<p>{html.escape(job["id"])}</p>'
+            + f'<p class="small">{html.escape(job["model_path"])}</p>'
+            + f'<p class="small">{html.escape(aliases)}</p></div></article>'
+        )
+    document = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerjeMods asset render review</title>
+<style>
+:root{color-scheme:dark}body{margin:0;padding:24px;background:#151a1b;color:#e8e5dc;font:14px system-ui,sans-serif}
+h1{margin:0 0 8px}.intro{color:#aeb6b1;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#202829;border:1px solid #354140;border-radius:10px;overflow:hidden}.card img{display:block;width:100%;aspect-ratio:1;background:#111819;object-fit:contain}
+.no-image{display:grid;place-items:center;aspect-ratio:1;background:#111819;color:#b7a98a}
+.meta{padding:12px}.meta h2{font-size:15px;margin:7px 0}.meta p{margin:4px 0;overflow-wrap:anywhere}.small{font-size:11px;color:#aeb6b1}
+.status{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#c4a66a}
+</style></head><body><h1>TerjeMods asset render review</h1>
+<p class="intro">Local review candidates only. Nothing in this folder has been published or approved.</p>
+<div class="grid">""" + "\n".join(cards) + "</div></body></html>\n"
+    (output_root / "index.html").write_text(document, encoding="utf-8")
+
+
+def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024):
+    upstream, wiki, work = Path(upstream), Path(wiki), Path(work)
+    output_root = work / "output" / "models" / revision
+    jobs, all_paths, stats = discover_jobs(revision, upstream, wiki)
+    if limit:
+        jobs = jobs[:limit]
+
+    input_root = work / "inputs" / revision
+    input_root.mkdir(parents=True, exist_ok=True)
+    paths_file = input_root / "repo-paths.json"
+    write_json(paths_file, all_paths)
+
+    print("Pinned upstream revision:", revision)
+    print("Config files:", stats["config_files"])
+    print("Custom item appearances:", stats["custom_item_appearances"])
+    print("Custom P3D model files:", stats["custom_model_files"])
+    print("Unmapped model-only previews:", stats["unmapped_model_files"])
+    print("Vanilla model references skipped:", stats["skipped_vanilla_references"])
+    print("Jobs selected:", len(jobs))
+    print("Resolution:", f"{resolution}x{resolution}", "| Cycles samples:", samples)
+    if stats["missing_model_references"]:
+        print("WARNING: missing model references:", json.dumps(stats["missing_model_references"]))
+    if dry_run:
+        for job in jobs:
+            print(f'{job["id"]}: {job["model_path"]} | texture overrides: {len(job["textures"])}')
+        print("DRY RUN ONLY — no Blender jobs started.")
+        return
+
+    output_root.mkdir(parents=True, exist_ok=True)
+    results = []
+    for index, job in enumerate(jobs, 1):
+        slug = safe_slug(job["id"])
+        output_dir = output_root / job["kind"] / slug
+        output_dir.mkdir(parents=True, exist_ok=True)
+        job["output_rel"] = (Path(job["kind"]) / slug).as_posix()
+        report_path = output_dir / "render-report.json"
+        png_path = output_dir / "thumbnail.png"
+        glb_path = output_dir / "model.glb"
+
+        if not force and report_path.is_file() and png_path.is_file() and glb_path.is_file():
+            try:
+                previous = json.loads(report_path.read_text(encoding="utf-8"))
+                if previous.get("status") in ("rendered", "needs-review", "reused-approved"):
+                    job["result"] = previous
+                    job["status"] = previous["status"]
+                    results.append(job)
+                    print(f'[{index}/{len(jobs)}] RESUME SKIP {job["id"]}')
+                    continue
+            except (OSError, json.JSONDecodeError):
+                pass
+
+        reused = False
+        if not force and job["kind"] == "items":
+            representative = job["aliases"][0]
+            presentation = representative.get("presentation", {})
+            thumb = presentation.get("thumbnail", {})
+            model = presentation.get("model", {})
+            if thumb.get("status") == "verified" and model.get("status") == "verified":
+                source_png = wiki / thumb.get("path", "")
+                source_glb = wiki / model.get("path", "")
+                if source_png.is_file() and source_glb.is_file():
+                    shutil.copy2(source_png, png_path)
+                    shutil.copy2(source_glb, glb_path)
+                    report = {
+                        "status": "reused-approved",
+                        "item_id": job["id"],
+                        "aliases": [x["id"] for x in job["aliases"]],
+                        "model_path": job["model_path"],
+                        "viewer_camera_orbit": model.get("camera_orbit"),
+                        "note": "Existing verified wiki asset copied for review; not rerendered.",
+                    }
+                    write_json(report_path, report)
+                    job["result"] = report
+                    job["status"] = report["status"]
+                    reused = True
+                    print(f'[{index}/{len(jobs)}] REUSE APPROVED {job["id"]}')
+
+        if not reused:
+            job_payload = {
+                **job,
+                "revision": revision,
+                "upstream": str(upstream),
+                "repo_paths_file": str(paths_file),
+                "output": str(output_dir),
+                "samples": samples,
+                "resolution": resolution,
+            }
+            job_file = output_dir / "job.json"
+            write_json(job_file, job_payload)
+            command = [
+                os.environ.get("BLENDER_BIN", "blender"),
+                "-b", "--factory-startup",
+                "-t", os.environ.get("RENDER_THREADS", "4"),
+                "--python-exit-code", "1",
+                "--python", "/opt/pipeline/render_model.py",
+                "--", "--job", str(job_file),
+            ]
+            print(f'[{index}/{len(jobs)}] RENDER {job["id"]} <- {job["model_path"]}', flush=True)
+            try:
+                subprocess.run(command, check=True)
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+                job["result"] = report
+                job["status"] = report.get("status", "unknown")
+            except Exception as exc:
+                report = {
+                    "status": "failed",
+                    "item_id": job["id"],
+                    "model_path": job["model_path"],
+                    "error": str(exc),
+                }
+                write_json(report_path, report)
+                job["result"] = report
+                job["status"] = "failed"
+                print(f'FAILED {job["id"]}: {exc}', flush=True)
+
+        results.append(job)
+        write_json(output_root / "manifest.json", {
+            "revision": revision,
+            "stats": stats,
+            "selected_jobs": len(jobs),
+            "completed_jobs": len(results),
+            "results": results,
+        })
+        make_index(output_root, results)
+
+    summary = {
+        "revision": revision,
+        "stats": stats,
+        "selected_jobs": len(jobs),
+        "rendered": sum(1 for x in results if x.get("status") == "rendered"),
+        "needs_review": sum(1 for x in results if x.get("status") == "needs-review"),
+        "reused_approved": sum(1 for x in results if x.get("status") == "reused-approved"),
+        "failed": sum(1 for x in results if x.get("status") == "failed"),
+        "index": str(output_root / "index.html"),
+    }
+    write_json(output_root / "summary.json", summary)
+    write_json(output_root / "manifest.json", {
+        "revision": revision,
+        "stats": stats,
+        "summary": summary,
+        "selected_jobs": len(jobs),
+        "completed_jobs": len(results),
+        "results": results,
+    })
+    make_index(output_root, results)
+    print("BATCH COMPLETE:", json.dumps(summary, ensure_ascii=False))
+    print("Review page:", output_root / "index.html")

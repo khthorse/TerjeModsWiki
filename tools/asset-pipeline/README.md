@@ -51,3 +51,30 @@ Review work/output/hud/<revision>/sprites. Then on the host run `python3 stage_h
 
 
 The selected PNG view also determines the initial interactive viewer orientation. The staging script converts the approved Blender Z-up camera vector into the glTF Y-up spherical camera orbit and stores it in `presentation.model.camera_orbit`. The web viewer uses that value on first load. The thumbnail poster is enlarged slightly on desktop only; mobile sizing is unchanged.
+
+
+## Batch-render all custom item appearances
+
+The batch renderer reads the pinned upstream config files, resolves item inheritance, and applies each item's hidden-selection texture/material overrides. It generates a transparent 1024×1024 PNG and a textured GLB for each distinct custom appearance. Duplicate appearances share one output. It also renders custom P3D files not currently mapped to a catalog item into an unmapped review section.
+
+At the pinned revision, the inventory contains 59 visible catalog classes using custom models, grouped into 56 distinct appearances, plus five additional custom P3D files not mapped to a visible catalog class. The already-approved Codeine render is reused by default. Vanilla DayZ models (including the ampoule vial and injector models) are intentionally skipped for a later, separate vanilla-asset pass.
+
+From this directory:
+
+    git pull
+    docker compose build
+    docker compose run --rm assets render-all --dry-run
+    docker compose run --rm assets render-all
+
+For an unattended background run:
+
+    nohup docker compose run --rm assets render-all > work/render-all.log 2>&1 < /dev/null &
+    echo $!
+
+Monitor it with:
+
+    tail -f work/render-all.log
+
+The batch resumes completed jobs if restarted. Use --force to rerender all outputs, --limit 1 for a one-item test, or --samples 64 for a quicker preview. Default quality is 1024×1024 and 128 Cycles samples, matching the approved Codeine render.
+
+Review the gallery at work/output/models/<pinned-revision>/index.html. Each result has thumbnail.png, model.glb, and render-report.json. Warnings and missing textures are marked for review; failures do not stop the remaining jobs. Nothing is copied into the website or published automatically. Only stage assets after visually reviewing them.

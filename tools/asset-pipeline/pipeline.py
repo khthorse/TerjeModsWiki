@@ -38,7 +38,12 @@ def blender(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all"])
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--samples", type=int, default=128)
+    parser.add_argument("--resolution", type=int, default=1024)
     args = parser.parse_args()
     (WORK / "home").mkdir(parents=True, exist_ok=True)
     if args.command == "doctor":
@@ -54,6 +59,10 @@ def main():
     if args.command == "icons":
         from hud_atlas import extract
         extract(rev, UPSTREAM)
+        return
+    if args.command == "render-all":
+        from render_all import run as render_all
+        render_all(rev, UPSTREAM, WIKI, WORK, args.dry_run, args.force, args.limit, args.samples, args.resolution)
         return
     if args.command == "scan":
         run("python3", str(WIKI / "scripts/asset_inventory.py"), "--upstream", str(UPSTREAM))
