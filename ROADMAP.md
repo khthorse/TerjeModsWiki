@@ -31,10 +31,11 @@
 - [ ] Automate schema validation and publishing checks.
 
 ## Phase 6 — Character profiles and personalized recommendations (future)
-- [ ] Design a versioned, portable character profile model: selected server/map, skill levels, purchased perks, available points, playstyle and optional character status/inventory.
+- [ ] Design a versioned, portable character profile model: selected server, map and in-game season, skill levels, purchased perks, available points, playstyle and optional character status/inventory.
 - [ ] Let players enter and update their character stats manually, with multiple named profiles.
 - [ ] Start with local browser storage and JSON import/export; no account required.
 - [ ] Connect profiles to calculators, skill planner, equipment comparisons and contextual recommendations based on verified mechanics.
+- [ ] Model map and season context, including IntenZ summer, autumn and winter; verify environmental settings and allow manual selection or unknown season.
 - [ ] Explain why each recommendation is relevant, show requirements and tradeoffs, and distinguish server-verified values from assumptions.
 - [ ] Explore cross-device synchronization and accounts only if useful; evaluate a backend, privacy and access controls at that stage.
 - [ ] Explore authorized server integrations only if server owners provide a supported interface. Never assume access to live character data.
