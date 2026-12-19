@@ -1,0 +1,3844 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "Literal bool/float/int setting registrations matched; final boolean registration flag not interpreted.",
+  "entries": [
+    {
+      "id": "Medicine.EnableMedicalBoiling",
+      "symbol": "MEDICINE_ENABLE_MEDICAL_BOILING",
+      "type": "Bool",
+      "default": true,
+      "description": "Enables or disables the option to sterilize (disinfect) items by boiling them in water.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 305
+      }
+    },
+    {
+      "id": "Medicine.EnableInjuryAnim",
+      "symbol": "MEDICINE_ENABLE_INJURY_ANIM",
+      "type": "Bool",
+      "default": true,
+      "description": "Enables or disables changing the players animation when wounded. When enabled, the player moves slower when wounded or in pain.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 306
+      }
+    },
+    {
+      "id": "Medicine.EnableSleepingbagAction",
+      "symbol": "MEDICINE_ENABLE_SLEEPINGBAG_ACTION",
+      "type": "Bool",
+      "default": true,
+      "description": "Enables or disables sleep animation action on sleeping bags.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 307
+      }
+    },
+    {
+      "id": "Medicine.EnableMaskDrop",
+      "symbol": "MEDICINE_ENABLE_MASK_DROP",
+      "type": "Bool",
+      "default": true,
+      "description": "When vomiting, the mask (gasmask) will drop off the characters face onto the ground.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 308
+      }
+    },
+    {
+      "id": "Medicine.VisceraEnabled",
+      "symbol": "MEDICINE_VISCERA_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether viscera wound is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 311
+      }
+    },
+    {
+      "id": "Medicine.VisceraHealthLose",
+      "symbol": "MEDICINE_VISCERA_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0.1,
+      "description": "The amount of health that a player loses every second when viscera (internal organs) are damaged.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 312
+      }
+    },
+    {
+      "id": "Medicine.VisceraBloodLose",
+      "symbol": "MEDICINE_VISCERA_BLOOD_LOSE",
+      "type": "Float",
+      "default": 5,
+      "description": "The amount of blood that a player loses every second when viscera (internal organs) are damaged.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 313
+      }
+    },
+    {
+      "id": "Medicine.VisceraSymptonPeriod",
+      "symbol": "MEDICINE_VISCERA_SYMPTON_PERIOD",
+      "type": "Float",
+      "default": 2.5,
+      "description": "The period of time inseconds between symptoms of bloody cough due to damage to internal organs.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 314
+      }
+    },
+    {
+      "id": "Medicine.VisceraSuturesMin",
+      "symbol": "MEDICINE_VISCERA_SUTURES_MIN",
+      "type": "Int",
+      "default": 1,
+      "description": "How many sutures will a player have after internal surgery (Minumum integer number).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 315
+      }
+    },
+    {
+      "id": "Medicine.VisceraSuturesMax",
+      "symbol": "MEDICINE_VISCERA_SUTURES_MAX",
+      "type": "Int",
+      "default": 3,
+      "description": "How many sutures will a player have after internal surgery (Maximum integer number).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 316
+      }
+    },
+    {
+      "id": "Medicine.VisceraSurgFailedHealthLose",
+      "symbol": "MEDICINE_VISCERA_FAILED_HEALTH_LOSE",
+      "type": "Float",
+      "default": 10,
+      "description": "The amount of health that a player lose after failed surgery operation on viscera (internal organs).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 317
+      }
+    },
+    {
+      "id": "Medicine.VisceraSurgFailedBloodLose",
+      "symbol": "MEDICINE_VISCERA_FAILED_BLOOD_LOSE",
+      "type": "Float",
+      "default": 200,
+      "description": "The amount of blood that a player lose after failed surgery operation on viscera (internal organs).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 318
+      }
+    },
+    {
+      "id": "Medicine.VisceraSurgFailedShockLose",
+      "symbol": "MEDICINE_VISCERA_FAILED_SHOCK_LOSE",
+      "type": "Float",
+      "default": 90,
+      "description": "The amount of shock that a player lose after failed surgery operation on viscera (internal organs).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 319
+      }
+    },
+    {
+      "id": "Medicine.VisceraForceSurgeryPain",
+      "symbol": "MEDICINE_VISCERA_FORCE_SURGERY_PAIN",
+      "type": "Float",
+      "default": 4.5,
+      "description": "The level of pain a player will take during a surgical operation on viscera (internal organs).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 320
+      }
+    },
+    {
+      "id": "Medicine.StubsEnabled",
+      "symbol": "MEDICINE_STUBS_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether stub wounds is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 323
+      }
+    },
+    {
+      "id": "Medicine.StubsHealthLose",
+      "symbol": "MEDICINE_STUBS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "The amount of health that a player loses every second when has heavy bleed (stub wounds).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 324
+      }
+    },
+    {
+      "id": "Medicine.StubsBloodLose",
+      "symbol": "MEDICINE_STUBS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 12,
+      "description": "The amount of blood that a player loses every second when has heavy bleed (stub wounds).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 325
+      }
+    },
+    {
+      "id": "Medicine.StubsSuturesMin",
+      "symbol": "MEDICINE_STUBS_SUTURES_MIN",
+      "type": "Int",
+      "default": 1,
+      "description": "How many sutures will a player have after stub surgery (Minumum integer number).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 326
+      }
+    },
+    {
+      "id": "Medicine.StubsSuturesMax",
+      "symbol": "MEDICINE_STUBS_SUTURES_MAX",
+      "type": "Int",
+      "default": 1,
+      "description": "How many sutures will a player have after stub surgery (Maximum integer number).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 327
+      }
+    },
+    {
+      "id": "Medicine.StubsSurgFailedHealthLose",
+      "symbol": "MEDICINE_STUBS_FAILED_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of health that a player lose after failed stub surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 328
+      }
+    },
+    {
+      "id": "Medicine.StubsSurgFailedBloodLose",
+      "symbol": "MEDICINE_STUBS_FAILED_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of blood that a player lose after failed stub surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 329
+      }
+    },
+    {
+      "id": "Medicine.StubsSurgFailedShockLose",
+      "symbol": "MEDICINE_STUBS_FAILED_SHOCK_LOSE",
+      "type": "Float",
+      "default": 40,
+      "description": "The amount of shock that a player lose after failed stub surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 330
+      }
+    },
+    {
+      "id": "Medicine.StubsForceSurgeryPain",
+      "symbol": "MEDICINE_STUBS_FORCE_SURGERY_PAIN",
+      "type": "Float",
+      "default": 2.5,
+      "description": "The level of pain a player will take during a surgical operation on stub wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 331
+      }
+    },
+    {
+      "id": "Medicine.BulletsEnabled",
+      "symbol": "MEDICINE_BULLETS_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether bullet wounds is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 334
+      }
+    },
+    {
+      "id": "Medicine.BulletsHealthLose",
+      "symbol": "MEDICINE_BULLETS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "The amount of health that a player loses every second when has bullet inside the body.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 335
+      }
+    },
+    {
+      "id": "Medicine.BulletsBloodLose",
+      "symbol": "MEDICINE_BULLETS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0.5,
+      "description": "The amount of blood that a player loses every second when has bullet inside the body.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 336
+      }
+    },
+    {
+      "id": "Medicine.BulletsSuturesMin",
+      "symbol": "MEDICINE_BULLETS_SUTURES_MIN",
+      "type": "Int",
+      "default": 1,
+      "description": "How many sutures will a player have after bullet remove surgery if stub is closed (Minumum integer number).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 337
+      }
+    },
+    {
+      "id": "Medicine.BulletsSuturesMax",
+      "symbol": "MEDICINE_BULLETS_SUTURES_MAX",
+      "type": "Int",
+      "default": 1,
+      "description": "How many sutures will a player have after bullet remove surgery if stub is closed (Maximum integer number).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 338
+      }
+    },
+    {
+      "id": "Medicine.BulletsSurgFailedHealthLose",
+      "symbol": "MEDICINE_BULLETS_FAILED_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of health that a player lose after failed bullet remove surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 339
+      }
+    },
+    {
+      "id": "Medicine.BulletsSurgFailedBloodLose",
+      "symbol": "MEDICINE_BULLETS_FAILED_BLOOD_LOSE",
+      "type": "Float",
+      "default": 100,
+      "description": "The amount of blood that a player lose after failed bullet remove surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 340
+      }
+    },
+    {
+      "id": "Medicine.BulletsSurgFailedShockLose",
+      "symbol": "MEDICINE_BULLETS_FAILED_SHOCK_LOSE",
+      "type": "Float",
+      "default": 60,
+      "description": "The amount of shock that a player lose after failed bullet remove surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 341
+      }
+    },
+    {
+      "id": "Medicine.BulletsForceSurgeryPain",
+      "symbol": "MEDICINE_BULLETS_FORCE_SURGERY_PAIN",
+      "type": "Float",
+      "default": 3.5,
+      "description": "The level of pain a player will take during bullet remove surgery.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 342
+      }
+    },
+    {
+      "id": "Medicine.CleanBandagedWoundsHealthLose",
+      "symbol": "MEDICINE_CLEAN_BANDAGED_WOUNDS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of health that a player loses every second when has clean bandaged wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 345
+      }
+    },
+    {
+      "id": "Medicine.CleanBandagedWoundsBloodLose",
+      "symbol": "MEDICINE_CLEAN_BANDAGED_WOUNDS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0.15,
+      "description": "The amount of blood that a player loses every second when has clean bandaged wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 346
+      }
+    },
+    {
+      "id": "Medicine.DirtyBandagedWoundsHealthLose",
+      "symbol": "MEDICINE_DIRTY_BANDAGED_WOUNDS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0.04,
+      "description": "The amount of health that a player loses every second when has dirty bandaged wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 347
+      }
+    },
+    {
+      "id": "Medicine.DirtyBandagedWoundsBloodLose",
+      "symbol": "MEDICINE_DIRTY_BANDAGED_WOUNDS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0.3,
+      "description": "The amount of blood that a player loses every second when has dirty bandaged wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 348
+      }
+    },
+    {
+      "id": "Medicine.DirtyBandageInfectionChance",
+      "symbol": "MEDICINE_DIRTY_BANDAGE_INFECTION_CHANCE",
+      "type": "Float",
+      "default": 0.005,
+      "description": "The chance of infection from a dirty bandage in the wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 349
+      }
+    },
+    {
+      "id": "Medicine.CleanToDirtyBandageTime",
+      "symbol": "MEDICINE_CLEAN_TO_DIRTY_BANDAGE_TIME",
+      "type": "Float",
+      "default": 300,
+      "description": "The time in seconds it takes for a bandage to become dirty. Use 0 to disable dirty bandages.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 350
+      }
+    },
+    {
+      "id": "Medicine.BandagedWoundsHealTime",
+      "symbol": "MEDICINE_BANDAGED_WOUNDS_HEAL_TIME",
+      "type": "Float",
+      "default": 3400,
+      "description": "The time in seconds it takes for a bandaged wound to automatically heal.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 351
+      }
+    },
+    {
+      "id": "Medicine.DirtyBandageWoundsHealModifier",
+      "symbol": "MEDICINE_DIRTY_BANDAGE_WOUNDS_HEAL_MODIFIER",
+      "type": "Float",
+      "default": 0.25,
+      "description": "A modifier that affects the healing time of a wound with a dirty bandage.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 352
+      }
+    },
+    {
+      "id": "Medicine.DirtyBandageInfectionTimeout",
+      "symbol": "MEDICINE_DIRTY_BANDAGE_INFECTION_TIMEOUT",
+      "type": "Float",
+      "default": 180,
+      "description": "The amount of time in seconds a player has to disinfect (clean or change) a bandage before infection is possible.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 353
+      }
+    },
+    {
+      "id": "Medicine.MedicineBandagingTimeMod",
+      "symbol": "MEDICINE_BANDAGE_TIME_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global time modifier for bandaging.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 354
+      }
+    },
+    {
+      "id": "Medicine.SuturesEnabled",
+      "symbol": "MEDICINE_SUTURES_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether sutures is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 357
+      }
+    },
+    {
+      "id": "Medicine.CleanSutureWoundsHealthLose",
+      "symbol": "MEDICINE_CLEAN_SUTURE_WOUNDS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of health that a player loses every second when has clean suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 358
+      }
+    },
+    {
+      "id": "Medicine.CleanSutureWoundsBloodLose",
+      "symbol": "MEDICINE_CLEAN_SUTURE_WOUNDS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of blood that a player loses every second when has clean suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 359
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureWoundsHealthLose",
+      "symbol": "MEDICINE_DIRTY_SUTURE_WOUNDS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "The amount of health that a player loses every second when has dirty suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 360
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureWoundsBloodLose",
+      "symbol": "MEDICINE_DIRTY_SUTURE_WOUNDS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of blood that a player loses every second when has dirty suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 361
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureInfectionChance",
+      "symbol": "MEDICINE_DIRTY_SUTURE_INFECTION_CHANCE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "The chance of infection from a dirty suture in the wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 362
+      }
+    },
+    {
+      "id": "Medicine.CleanToDirtySutureTime",
+      "symbol": "MEDICINE_CLEAN_TO_DIRTY_SUTURE_TIME",
+      "type": "Float",
+      "default": 300,
+      "description": "The time in seconds it takes for a suture to become dirty. Use 0 to disable dirty sutures.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 363
+      }
+    },
+    {
+      "id": "Medicine.SutureWoundsHealTime",
+      "symbol": "MEDICINE_SUTURE_WOUNDS_HEAL_TIME",
+      "type": "Float",
+      "default": 1800,
+      "description": "The time in seconds it takes for a suture wound to automatically heal.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 364
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureWoundsHealModifier",
+      "symbol": "MEDICINE_DIRTY_SUTURE_WOUNDS_HEAL_MODIFIER",
+      "type": "Float",
+      "default": 0.25,
+      "description": "A modifier that affects the healing time of a wound with a dirty suture.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 365
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureInfectionTimeout",
+      "symbol": "MEDICINE_DIRTY_SUTURE_INFECTION_TIMEOUT",
+      "type": "Float",
+      "default": 60,
+      "description": "The amount of time in seconds a player has to disinfect a suture before infection is possible.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 366
+      }
+    },
+    {
+      "id": "Medicine.CleanSutureBandagedWoundsHealthLose",
+      "symbol": "MEDICINE_CLEAN_SUTURE_BANDAGED_WOUNDS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of health that a player loses every second when has clean bandaged suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 369
+      }
+    },
+    {
+      "id": "Medicine.CleanSutureBandagedWoundsBloodLose",
+      "symbol": "MEDICINE_CLEAN_SUTURE_BANDAGED_WOUNDS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of blood that a player loses every second when has clean bandaged suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 370
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureBandagedWoundsHealthLose",
+      "symbol": "MEDICINE_DIRTY_SUTURE_BANDAGED_WOUNDS_HEALTH_LOSE",
+      "type": "Float",
+      "default": 0.005,
+      "description": "The amount of health that a player loses every second when has dirty bandaged suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 371
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureBandagedWoundsBloodLose",
+      "symbol": "MEDICINE_DIRTY_SUTURE_BANDAGED_WOUNDS_BLOOD_LOSE",
+      "type": "Float",
+      "default": 0,
+      "description": "The amount of blood that a player loses every second when has dirty bandaged suture wounds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 372
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureBandagedInfectionChance",
+      "symbol": "MEDICINE_DIRTY_SUTURE_BANDAGED_INFECTION_CHANCE",
+      "type": "Float",
+      "default": 0.005,
+      "description": "The chance of infection from a dirty bandaged suture in the wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 373
+      }
+    },
+    {
+      "id": "Medicine.CleanToDirtySutureBandagedTime",
+      "symbol": "MEDICINE_CLEAN_TO_DIRTY_SUTURE_BANDAGED_TIME",
+      "type": "Float",
+      "default": 600,
+      "description": "The time in seconds it takes for a bandaged suture to become dirty. Use 0 to disable dirty bandaged sutures.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 374
+      }
+    },
+    {
+      "id": "Medicine.SutureBandagedWoundsHealTime",
+      "symbol": "MEDICINE_SUTURE_BANDAGED_WOUNDS_HEAL_TIME",
+      "type": "Float",
+      "default": 900,
+      "description": "The time in seconds it takes for a bandaged suture wound to automatically heal.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 375
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureBandagedWoundsHealModifier",
+      "symbol": "MEDICINE_DIRTY_SUTURE_BANDAGED_WOUNDS_HEAL_MODIFIER",
+      "type": "Float",
+      "default": 0.5,
+      "description": "A modifier that affects the healing time of a wound with a dirty bandaged suture.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 376
+      }
+    },
+    {
+      "id": "Medicine.DirtySutureBandagedInfectionTimeout",
+      "symbol": "MEDICINE_DIRTY_SUTURE_BANDAGED_INFECTION_TIMEOUT",
+      "type": "Float",
+      "default": 300,
+      "description": "The amount of time in seconds a player has to disinfect a suture before infection is possible.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 377
+      }
+    },
+    {
+      "id": "Medicine.MedicineStubSurgeryEffMod",
+      "symbol": "MEDICINE_STUB_SURGERY_EFF_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global efficiency modifier for stub surgeries (chance for success surgery).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 380
+      }
+    },
+    {
+      "id": "Medicine.MedicineBulletSurgeryEffMod",
+      "symbol": "MEDICINE_BULLET_SURGERY_EFF_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global efficiency modifier for bullet surgeries (chance for success surgery).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 381
+      }
+    },
+    {
+      "id": "Medicine.MedicineVisceraSurgeryEffMod",
+      "symbol": "MEDICINE_VISCERA_SURGERY_EFF_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global efficiency modifier for viscera surgeries (chance for success surgery).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 382
+      }
+    },
+    {
+      "id": "Medicine.MedicineStubSurgeryTimeMod",
+      "symbol": "MEDICINE_STUB_SURGERY_TIME_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global time modifier for stub surgeries.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 383
+      }
+    },
+    {
+      "id": "Medicine.MedicineBulletSurgeryTimeMod",
+      "symbol": "MEDICINE_BULLET_SURGERY_TIME_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global time modifier for bullet surgeries.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 384
+      }
+    },
+    {
+      "id": "Medicine.MedicineVisceraSurgeryTimeMod",
+      "symbol": "MEDICINE_VISCERA_SURGERY_TIME_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Sets the global time modifier for viscera surgeries.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 385
+      }
+    },
+    {
+      "id": "Medicine.BandagingSepsisChanceDH",
+      "symbol": "MEDICINE_BANDAGING_SEPSIS_CHANCE_D_H",
+      "type": "Float",
+      "default": 0.25,
+      "description": "There is a chance of getting sepsis when applying bandages to a wound with dirty hands.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 388
+      }
+    },
+    {
+      "id": "Medicine.BandagingSepsisChanceDG",
+      "symbol": "MEDICINE_BANDAGING_SEPSIS_CHANCE_D_G",
+      "type": "Float",
+      "default": 0.15,
+      "description": "There is a chance of getting sepsis when applying bandages to a wound with non-disinfected gloves.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 389
+      }
+    },
+    {
+      "id": "Medicine.BandagingSepsisModifier",
+      "symbol": "MEDICINE_BANDAGING_SEPSIS_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "There is a general modifier for GetInfectionChance function from ItemBase for bandaging actions.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 390
+      }
+    },
+    {
+      "id": "Medicine.SurgerySepsisChanceDH",
+      "symbol": "MEDICINE_SURGERY_SEPSIS_CHANCE_D_H",
+      "type": "Float",
+      "default": 0.8,
+      "description": "There is a chance of getting sepsis when applying bandages to a wound with non-disinfected hands.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 393
+      }
+    },
+    {
+      "id": "Medicine.SurgerySepsisChanceDG",
+      "symbol": "MEDICINE_SURGERY_SEPSIS_CHANCE_D_G",
+      "type": "Float",
+      "default": 0.8,
+      "description": "There is a chance of getting sepsis when applying bandages to a wound with non-disinfected gloves.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 394
+      }
+    },
+    {
+      "id": "Medicine.SurgerySepsisModifier",
+      "symbol": "MEDICINE_SURGERY_SEPSIS_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "There is a general modifier for GetInfectionChance function from ItemBase for surgery actions",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 395
+      }
+    },
+    {
+      "id": "Medicine.LightBleedModifier",
+      "symbol": "MEDICINE_LIGHT_BLEED_MODIFIER",
+      "type": "Float",
+      "default": 0.25,
+      "description": "Modifier responsible for the intensity of light bleeding (vanilla cut).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 398
+      }
+    },
+    {
+      "id": "Medicine.BloodRegenCommonModifier",
+      "symbol": "MEDICINE_BLOOD_REGEN_COMMON_MODIFIER",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Modifier responsible for the intensity of common blood regeneration (without drugs).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 399
+      }
+    },
+    {
+      "id": "Medicine.BloodRegenMedsModifier",
+      "symbol": "MEDICINE_BLOOD_REGEN_MEDS_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Modifier responsible for the intensity of blood regeneration caused by medical drugs.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 400
+      }
+    },
+    {
+      "id": "Medicine.WaterLowDamageModifier",
+      "symbol": "MEDICINE_WATER_LOW_DAMAGE_MODIFIER",
+      "type": "Float",
+      "default": 0.2,
+      "description": "Modifier responsible for the intensity of health damage when level of water is low.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 401
+      }
+    },
+    {
+      "id": "Medicine.EnergyLowDamageModifier",
+      "symbol": "MEDICINE_ENERGY_LOW_DAMAGE_MODIFIER",
+      "type": "Float",
+      "default": 0.2,
+      "description": "Modifier responsible for the intensity of health damage when level of energy is low.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 402
+      }
+    },
+    {
+      "id": "Medicine.HealthRegenCommonModifier",
+      "symbol": "MEDICINE_HEALTH_REGEN_COMMON_MODIFIER",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Modifier responsible for the intensity of common health regeneration.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 403
+      }
+    },
+    {
+      "id": "Medicine.HealthRegenMedsPerSec",
+      "symbol": "MEDICINE_HEALTH_REGEN_MEDS_PER_SEC",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Sets the value of health regeneration under drugs per second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 404
+      }
+    },
+    {
+      "id": "Medicine.MetabolicSpeedEnergyModifier",
+      "symbol": "MEDICINE_METABOLIC_SPEED_ENERGY_MODIFIER",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Modifier responsible for the intensity of metabolism speed energy drain.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 405
+      }
+    },
+    {
+      "id": "Medicine.MetabolicSpeedWaterModifier",
+      "symbol": "MEDICINE_METABOLIC_SPEED_WATER_MODIFIER",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Modifier responsible for the intensity of metabolism speed water drain.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 406
+      }
+    },
+    {
+      "id": "Medicine.HandsDisinfectionTime",
+      "symbol": "MEDICINE_HANDS_DISINFECTION_TIME",
+      "type": "Float",
+      "default": 180,
+      "description": "How long will the players hands remain sanitized in seconds after disinfection.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 407
+      }
+    },
+    {
+      "id": "Medicine.GlovesDisinfectionTime",
+      "symbol": "MEDICINE_GLOVES_DISINFECTION_TIME",
+      "type": "Float",
+      "default": 300,
+      "description": "How long will the players gloves remain sanitized in seconds after disinfection.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 408
+      }
+    },
+    {
+      "id": "Medicine.DirtySyringeSepsisChance",
+      "symbol": "MEDICINE_DIRTY_SYRINGE_SEPSIS_CHANCE",
+      "type": "Float",
+      "default": 0.2,
+      "description": "Chance of infection when using a dirty syringe. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 409
+      }
+    },
+    {
+      "id": "Medicine.SleepingEnabled",
+      "symbol": "MEDICINE_SLEEPING_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether the sleeping system is enabled. Default is true.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 412
+      }
+    },
+    {
+      "id": "Medicine.SleepingUseSnore",
+      "symbol": "MEDICINE_SLEEPING_USE_SNORE",
+      "type": "Bool",
+      "default": true,
+      "description": "If this option is enabled, the character will snore while sleeping.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 413
+      }
+    },
+    {
+      "id": "Medicine.SleepingAwakeOnFull",
+      "symbol": "MEDICINE_SLEEPING_AWAKE_ON_FULL",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether the player will awake when sleeping indicator is full. Default is true.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 414
+      }
+    },
+    {
+      "id": "Medicine.SleepingBlockOnFull",
+      "symbol": "MEDICINE_SLEEPING_BLOCK_ON_FULL",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether the ability to sleep will be blocked when sleeping indicator is full. Default is true.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 415
+      }
+    },
+    {
+      "id": "Medicine.SleepingBlockWithWounds",
+      "symbol": "MEDICINE_SLEEPING_BLOCK_WITH_WOUNDS",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether the ability to sleep will be blocked when player have heavy wounds or sickness on critical stage. It is not recommended to disable this setting, as it can lead to an abuzz when the players health will not decrease at critical stages of sickneses during sleep.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 416
+      }
+    },
+    {
+      "id": "Medicine.SleepingDecPerSecCommon",
+      "symbol": "MEDICINE_SLEEPING_DEC_PER_SEC_COMMON",
+      "type": "Float",
+      "default": 1,
+      "description": "The number of sleep units that a player loses per 1 second of wakefulness.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 417
+      }
+    },
+    {
+      "id": "Medicine.SleepingIncCommon",
+      "symbol": "MEDICINE_SLEEPING_INC_COMMON",
+      "type": "Float",
+      "default": 10,
+      "description": "The number of sleep units that a player receives per 1 second when sleeping in the common place.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 418
+      }
+    },
+    {
+      "id": "Medicine.SleepingIncComfort",
+      "symbol": "MEDICINE_SLEEPING_INC_COMFORT",
+      "type": "Float",
+      "default": 25,
+      "description": "The number of sleep units that a player receives per 1 second when sleeping in the comfort place.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 419
+      }
+    },
+    {
+      "id": "Medicine.SleepingIncUnconscin",
+      "symbol": "MEDICINE_SLEEPING_INC_UNCONSCION",
+      "type": "Float",
+      "default": 2.5,
+      "description": "The number of sleep units that a player receives per 1 second when fall in unconscin.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 420
+      }
+    },
+    {
+      "id": "Medicine.SleepingHealthInc",
+      "symbol": "MEDICINE_SLEEPING_HEALTH_INC",
+      "type": "Float",
+      "default": 0.25,
+      "description": "The number of health units that a player receives per 1 second when sleeping in the comfort place.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 421
+      }
+    },
+    {
+      "id": "Medicine.SleepingHealthDec",
+      "symbol": "MEDICINE_SLEEPING_HEALTH_DEC",
+      "type": "Float",
+      "default": 0.5,
+      "description": "The number of health units that a player looses per 1 second when sleeping state is critical.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 422
+      }
+    },
+    {
+      "id": "Medicine.SleepingBloodInc",
+      "symbol": "MEDICINE_SLEEPING_BLOOD_INC",
+      "type": "Float",
+      "default": 1,
+      "description": "The number of blood units that a player receives per 1 second when sleeping in the comfort place.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 423
+      }
+    },
+    {
+      "id": "Medicine.SleepingBloodDec",
+      "symbol": "MEDICINE_SLEEPING_BLOOD_DEC",
+      "type": "Float",
+      "default": 0,
+      "description": "The number of blood units that a player looses per 1 second when sleeping state is critical.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 424
+      }
+    },
+    {
+      "id": "Medicine.SleepingMindInc",
+      "symbol": "MEDICINE_SLEEPING_MIND_INC",
+      "type": "Float",
+      "default": 1,
+      "description": "The number of mind units that a player receives per 1 second when sleeping in the comfort place.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 425
+      }
+    },
+    {
+      "id": "Medicine.SleepingMindDec",
+      "symbol": "MEDICINE_SLEEPING_MIND_DEC",
+      "type": "Float",
+      "default": 0,
+      "description": "The number of mind units that a player looses per 1 second when sleeping state is critical.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 426
+      }
+    },
+    {
+      "id": "Medicine.MindEnabled",
+      "symbol": "MEDICINE_MIND_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether the mental system is enabled. Default is true.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 429
+      }
+    },
+    {
+      "id": "Medicine.MindDegradationModifier",
+      "symbol": "MEDICINE_MIND_DEGRADATION_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Mental degradation modifier from any mental damage sources.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 430
+      }
+    },
+    {
+      "id": "Medicine.MindRestoreCommonPerSec",
+      "symbol": "MEDICINE_MIND_RESTORE_COMMON_PER_SEC",
+      "type": "Float",
+      "default": 0.005,
+      "description": "Mental health restore value per second without drugs.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 431
+      }
+    },
+    {
+      "id": "Medicine.MindRestoreMedsPerSec",
+      "symbol": "MEDICINE_MIND_RESTORE_MEDS_PER_SEC",
+      "type": "Float",
+      "default": 0.02,
+      "description": "Mental health restore value per second with drugs.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 432
+      }
+    },
+    {
+      "id": "Medicine.MindCriticalDamage",
+      "symbol": "MEDICINE_MIND_CRITICAL_DAMAGE",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Damage to player health per second when mental health is critical low.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 433
+      }
+    },
+    {
+      "id": "Medicine.MindTransferAgentsModifier",
+      "symbol": "MEDICINE_MIND_TRANSFER_AGENTS_MODIFIER",
+      "type": "Float",
+      "default": 0.25,
+      "description": "A modifier responsible for converting classic brain agents into agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 434
+      }
+    },
+    {
+      "id": "Medicine.MindUseLaughterSymptom",
+      "symbol": "MEDICINE_MIND_USE_LAUGHTER_SYMPTOM",
+      "type": "Bool",
+      "default": true,
+      "description": "This parameter determines whether the player will laugh when their sanity (mind) level is low.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 435
+      }
+    },
+    {
+      "id": "Medicine.MindRandomGestures",
+      "symbol": "MEDICINE_MIND_USE_RANDOM_GESTURES",
+      "type": "Bool",
+      "default": true,
+      "description": "This parameter determines whether the player will show random emotes when their sanity (mind) level is low.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 436
+      }
+    },
+    {
+      "id": "Medicine.MindCanSuicide",
+      "symbol": "MEDICINE_MIND_USE_COMMIT_SUICIDE",
+      "type": "Bool",
+      "default": true,
+      "description": "This parameter determines whether the player can try to suicide when their sanity (mind) level is critical.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 437
+      }
+    },
+    {
+      "id": "Medicine.BotKillingMindDegradationValue",
+      "symbol": "MEDICINE_AI_KILLING_MIND_DEG_VALUE",
+      "type": "Float",
+      "default": 1,
+      "description": "The amount of mind that a player will lose per second after killing an AI (bot).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 438
+      }
+    },
+    {
+      "id": "Medicine.BotKillingMindDegradationTime",
+      "symbol": "MEDICINE_AI_KILLING_MIND_DEG_TIME",
+      "type": "Float",
+      "default": 5,
+      "description": "Time in seconds during which the player will continue to lose his mind after killing an AI (bot).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 439
+      }
+    },
+    {
+      "id": "Medicine.BotKillingMindDegradationSafeDist",
+      "symbol": "MEDICINE_AI_KILLING_MIND_DEG_SAFEDIST",
+      "type": "Float",
+      "default": 30,
+      "description": "When killing an AI (bot), if the distance was less than this value, the players mind (mental) state will degradate.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 440
+      }
+    },
+    {
+      "id": "Medicine.PlayerKillingMindDegradationValue",
+      "symbol": "MEDICINE_PLAYER_KILLING_MIND_DEG_VALUE",
+      "type": "Float",
+      "default": 1,
+      "description": "The amount of mind that a player will lose per second after a killing another player.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 441
+      }
+    },
+    {
+      "id": "Medicine.PlayerKillingMindDegradationTime",
+      "symbol": "MEDICINE_PLAYER_KILLING_MIND_DEG_TIME",
+      "type": "Float",
+      "default": 30,
+      "description": "Time in seconds during which the player will continue to lose his mind after a killing another player.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 442
+      }
+    },
+    {
+      "id": "Medicine.PlayerKillingMindDegradationSafeDist",
+      "symbol": "MEDICINE_PLAYER_KILLING_MIND_DEG_SAFEDIST",
+      "type": "Float",
+      "default": 30,
+      "description": "When killing a player, if the distance was less than this value, the players mind (mental) state will degradate.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 443
+      }
+    },
+    {
+      "id": "Medicine.PlayerSkinningMindDegradationValue",
+      "symbol": "MEDICINE_PLAYER_SKINNING_MIND_DEG_VALUE",
+      "type": "Float",
+      "default": 2,
+      "description": "The amount of mind that a player will lose per second after a skinning another player.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 444
+      }
+    },
+    {
+      "id": "Medicine.PlayerSkinningMindDegradationTime",
+      "symbol": "MEDICINE_PLAYER_SKINNING_MIND_DEG_TIME",
+      "type": "Float",
+      "default": 30,
+      "description": "Time in seconds during which the player will continue to lose his mind after a skinning another player.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 445
+      }
+    },
+    {
+      "id": "Medicine.PainEnabled",
+      "symbol": "MEDICINE_PAIN_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether pain is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 448
+      }
+    },
+    {
+      "id": "Medicine.PainVisualEffects",
+      "symbol": "MEDICINE_PAIN_VISUAL_EFFECTS",
+      "type": "Float",
+      "default": 1,
+      "description": "Power of pain visual effects on screen. Value from 0 to 1",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 449
+      }
+    },
+    {
+      "id": "Medicine.PainDecLevel0",
+      "symbol": "MEDICINE_PAIN_DEC_LEVEL0",
+      "type": "Float",
+      "default": 0.006,
+      "description": "Determines the value will pain decrease at level 1 per second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 450
+      }
+    },
+    {
+      "id": "Medicine.PainDecLevel1",
+      "symbol": "MEDICINE_PAIN_DEC_LEVEL1",
+      "type": "Float",
+      "default": 0.005,
+      "description": "Determines the value will pain decrease at level 1 per second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 451
+      }
+    },
+    {
+      "id": "Medicine.PainDecLevel2",
+      "symbol": "MEDICINE_PAIN_DEC_LEVEL2",
+      "type": "Float",
+      "default": 0.002,
+      "description": "Determines the value will pain decrease at level 1 per second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 452
+      }
+    },
+    {
+      "id": "Medicine.PainDecLevel3",
+      "symbol": "MEDICINE_PAIN_DEC_LEVEL3",
+      "type": "Float",
+      "default": 0.001,
+      "description": "Determines the value will pain decrease at level 1 per second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 453
+      }
+    },
+    {
+      "id": "Medicine.PainLevel3UncouncionChance",
+      "symbol": "MEDICINE_PAIN_LEVEL3_UNCOUNCION_CHANCE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "Chance to go to uncouncion with level 3 pain per second. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 454
+      }
+    },
+    {
+      "id": "Medicine.PainLightSymptomChance",
+      "symbol": "MEDICINE_PAIN_LIGHT_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.03,
+      "description": "Chance to make light pain symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 455
+      }
+    },
+    {
+      "id": "Medicine.PainHeavySymptomChance",
+      "symbol": "MEDICINE_PAIN_HEAVY_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance to make heavy pain symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 456
+      }
+    },
+    {
+      "id": "Medicine.PainLevel2MaxShock",
+      "symbol": "MEDICINE_PAIN_LEVEL2_MAX_SHOCK",
+      "type": "Float",
+      "default": 30,
+      "description": "Players shock parameter will not replenish above the value at which the character loses consciousness if there is level 2 pain.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 457
+      }
+    },
+    {
+      "id": "Medicine.PainLevel3MaxShock",
+      "symbol": "MEDICINE_PAIN_LEVEL3_MAX_SHOCK",
+      "type": "Float",
+      "default": 10,
+      "description": "Players shock parameter will not replenish above the value at which the character loses consciousness if there is level 3 pain.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 458
+      }
+    },
+    {
+      "id": "Medicine.SepsisEnabled",
+      "symbol": "MEDICINE_SEPSIS_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether sepsis is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 461
+      }
+    },
+    {
+      "id": "Medicine.BearTrapSepsisChance",
+      "symbol": "MEDICINE_BEAR_TRAP_SEPSIS_CHANCE",
+      "type": "Float",
+      "default": 0.2,
+      "description": "Chance of receiving a sepsis when player take a dammage from a bear trap. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 462
+      }
+    },
+    {
+      "id": "Medicine.BarbedWireSepsisChance",
+      "symbol": "MEDICINE_BARBED_WIRE_SEPSIS_CHANCE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "Chance of receiving a sepsis when player take a dammage from a barbed wire. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 463
+      }
+    },
+    {
+      "id": "Medicine.SepsisIncPerSec",
+      "symbol": "MEDICINE_SEPSIS_INC_PER_SEC",
+      "type": "Float",
+      "default": 0.001,
+      "description": "The number of sepsis agents the player receives every second when infected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 464
+      }
+    },
+    {
+      "id": "Medicine.SepsisLightSymptomChance",
+      "symbol": "MEDICINE_SEPSIS_LIGHT_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "Chance to make light (level 1) sepsis symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 465
+      }
+    },
+    {
+      "id": "Medicine.SepsisHeavySymptomChance",
+      "symbol": "MEDICINE_SEPSIS_HEAVY_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.03,
+      "description": "Chance to make heavy (level 2) sepsis symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 466
+      }
+    },
+    {
+      "id": "Medicine.SepsisCriticalSymptomChance",
+      "symbol": "MEDICINE_SEPSIS_CRITICAL_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.02,
+      "description": "Chance to make critical (level 3) sepsis symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 467
+      }
+    },
+    {
+      "id": "Medicine.SepsisCriticalDmgMultiplier",
+      "symbol": "MEDICINE_SEPSIS_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Damage modifier received by a player during terminal stage of sepsis.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 468
+      }
+    },
+    {
+      "id": "Medicine.SepsisDecPerSec",
+      "symbol": "MEDICINE_SEPSIS_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.01,
+      "description": "The number of sepsis agents the player loses when has effect from antibiotics.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 469
+      }
+    },
+    {
+      "id": "Medicine.DetailedSanitaryDisplay",
+      "symbol": "MEDICINE_ENABLE_DETAILED_SANITARY_DISPLAY",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether the sanitary of hands is displayed detailed or if a symbol is only displayed when the hands are sterile",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 470
+      }
+    },
+    {
+      "id": "Medicine.ZVirusEnabled",
+      "symbol": "MEDICINE_Z_VIRUS_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether zombie virus is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 473
+      }
+    },
+    {
+      "id": "Medicine.ZVirusIncPerSec",
+      "symbol": "MEDICINE_Z_VIRUS_INC_PER_SEC",
+      "type": "Float",
+      "default": 0.001,
+      "description": "The number of zombie virus agents the player receives every second when infected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 474
+      }
+    },
+    {
+      "id": "Medicine.ZVirusCriticalDmgMultiplier",
+      "symbol": "MEDICINE_Z_VIRUS_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 2,
+      "description": "Damage modifier received by a player during terminal stage of zombie virus.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 475
+      }
+    },
+    {
+      "id": "Medicine.ZVirusDecPerSec",
+      "symbol": "MEDICINE_Z_VIRUS_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.01,
+      "description": "The number of zombie virus agents the player loses when has effect from antidot.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 476
+      }
+    },
+    {
+      "id": "Medicine.ZVirusLightSymptomChance",
+      "symbol": "MEDICINE_Z_VIRUS_LIGHT_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.004,
+      "description": "Chance to make light (level 1) zombie virus symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 477
+      }
+    },
+    {
+      "id": "Medicine.ZVirusHeavySymptomChance",
+      "symbol": "MEDICINE_Z_VIRUS_HEAVY_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.015,
+      "description": "Chance to make heavy (level 2) zombie virus symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 478
+      }
+    },
+    {
+      "id": "Medicine.ZVirusCriticalSymptomChance",
+      "symbol": "MEDICINE_Z_VIRUS_CRITICAL_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance to make critical (level 3) zombie virus symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 479
+      }
+    },
+    {
+      "id": "Medicine.ZVirusVomitForceModifier",
+      "symbol": "MEDICINE_Z_VIRUS_VOMIT_FORCE_MODIFIER",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Modifier responsible for the strength of vomiting. The higher value make more draining of water and energy the player will receive.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 480
+      }
+    },
+    {
+      "id": "Medicine.PosionEnabled",
+      "symbol": "MEDICINE_POSION_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether food poison is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 483
+      }
+    },
+    {
+      "id": "Medicine.PoisonDecPerSec",
+      "symbol": "MEDICINE_POISON_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.003,
+      "description": "The number of poison agents the player loses every second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 484
+      }
+    },
+    {
+      "id": "Medicine.PoisonAntidoteHealMultiplier",
+      "symbol": "MEDICINE_POISON_ANTIDOTE_HEAL_MULTIPLIER",
+      "type": "Float",
+      "default": 1,
+      "description": "A modifier that affects the strength of medicines against poisoning. Affects the lose force of poisonous agents from the body.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 485
+      }
+    },
+    {
+      "id": "Medicine.PoisonLightSymptomChance",
+      "symbol": "MEDICINE_POISON_LIGHT_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.004,
+      "description": "Chance to make light (level 1) poison symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 486
+      }
+    },
+    {
+      "id": "Medicine.PoisonHeavySymptomChance",
+      "symbol": "MEDICINE_POISON_HEAVY_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "Chance to make heavy (level 2) poison symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 487
+      }
+    },
+    {
+      "id": "Medicine.PoisonCriticalSymptomChance",
+      "symbol": "MEDICINE_POISON_CRITICAL_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance to make critical (level 3) poison symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 488
+      }
+    },
+    {
+      "id": "Medicine.PoisonCriticalDmgMultiplier",
+      "symbol": "MEDICINE_POISON_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 0.25,
+      "description": "Damage modifier received by a player during terminal stage of poison.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 489
+      }
+    },
+    {
+      "id": "Medicine.PoisonVomitForceModifier",
+      "symbol": "MEDICINE_POISON_VOMIT_FORCE_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Modifier responsible for the strength of vomiting. The higher value make more draining of water adn energy the player will receive.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 490
+      }
+    },
+    {
+      "id": "Medicine.PoisonVomitAgentsLose",
+      "symbol": "MEDICINE_POISON_VOMIT_AGENTS_LOSE",
+      "type": "Float",
+      "default": 0.2,
+      "description": "Sets the amount of poisoning the player will lose when vomiting (if the poisoning level is higher than 1)",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 491
+      }
+    },
+    {
+      "id": "Medicine.PoisonTransferFoodPosionAgentsModifier",
+      "symbol": "MEDICINE_POISON_TRANSFER_FOOD_POISON_AGENTS_MODIFIER",
+      "type": "Float",
+      "default": 0.02,
+      "description": "A modifier responsible for converting classic FOOD_POSION agents into agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 492
+      }
+    },
+    {
+      "id": "Medicine.PoisonTransferCholeraAgentsModifier",
+      "symbol": "MEDICINE_POISON_TRANSFER_CHOLERA_MODIFIER",
+      "type": "Float",
+      "default": 0.05,
+      "description": "A modifier responsible for converting classic CHOLERA agents into agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 493
+      }
+    },
+    {
+      "id": "Medicine.PoisonTransferSalmonellaAgentsModifier",
+      "symbol": "MEDICINE_POISON_TRANSFER_SALMONELLA_MODIFIER",
+      "type": "Float",
+      "default": 0.1,
+      "description": "A modifier responsible for converting classic SALMONELLA agents into agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 494
+      }
+    },
+    {
+      "id": "Medicine.PoisonTransferHeavyMetalAgentsModifier",
+      "symbol": "MEDICINE_POISON_TRANSFER_HEAVYMETAL_MODIFIER",
+      "type": "Float",
+      "default": 0.025,
+      "description": "A modifier responsible for converting classic HEAVYMETAL agents into agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 495
+      }
+    },
+    {
+      "id": "Medicine.PoisonDirtyHandsConsumeChance",
+      "symbol": "MEDICINE_POISON_DIRTY_HANDS_CONSUME_CHANCE",
+      "type": "Float",
+      "default": 1,
+      "description": "The chance of getting food poisoning from eating food with dirty hands. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 496
+      }
+    },
+    {
+      "id": "Medicine.PoisonDirtyHandsConsumeAmount",
+      "symbol": "MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT",
+      "type": "Float",
+      "default": 1,
+      "description": "The amount of food poisoning agents from eating food with dirty hands.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 497
+      }
+    },
+    {
+      "id": "Medicine.BiohazardEnabled",
+      "symbol": "MEDICINE_BIOHAZARD_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether biohazard is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 501
+      }
+    },
+    {
+      "id": "Medicine.BiohazardSkinIrritation",
+      "symbol": "MEDICINE_BIOHAZARD_SKIN_IRRITATION",
+      "type": "Bool",
+      "default": false,
+      "description": "Enables or disables the skin irritation when player stay in a toxic (biohazard) area.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 502
+      }
+    },
+    {
+      "id": "Medicine.BiohazardDecPerSec",
+      "symbol": "MEDICINE_BIOHAZARD_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.001,
+      "description": "The number of biohazard agents the player loses every second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 503
+      }
+    },
+    {
+      "id": "Medicine.BiohazardAntidoteHealMultiplier",
+      "symbol": "MEDICINE_BIOHAZARD_ANTIDOTE_HEAL_MULTIPLIER",
+      "type": "Float",
+      "default": 3,
+      "description": "A modifier that affects the strength of medicines against biohazard poisoning. Affects the lose force of poisonous biohazard agents from the body.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 504
+      }
+    },
+    {
+      "id": "Medicine.BiohazardLightSymptomIntervalMin",
+      "symbol": "MEDICINE_BIOHAZARD_LIGHT_SYMPTOM_INTERVAL_MIN",
+      "type": "Float",
+      "default": 20,
+      "description": "Minimum time before light (level 1+) biohazard symptom.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 505
+      }
+    },
+    {
+      "id": "Medicine.BiohazardLightSymptomIntervalMax",
+      "symbol": "MEDICINE_BIOHAZARD_LIGHT_SYMPTOM_INTERVAL_MAX",
+      "type": "Float",
+      "default": 40,
+      "description": "Maximum time to make light (level 1+) biohazard symptom.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 506
+      }
+    },
+    {
+      "id": "Medicine.BiohazardHeavySymptomIntervalMin",
+      "symbol": "MEDICINE_BIOHAZARD_HEAVY_SYMPTOM_INTERVAL_MIN",
+      "type": "Float",
+      "default": 200,
+      "description": "Minimum time before heavy (level 2+) biohazard symptom.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 507
+      }
+    },
+    {
+      "id": "Medicine.BiohazardHeavySymptomIntervalMax",
+      "symbol": "MEDICINE_BIOHAZARD_HEAVY_SYMPTOM_INTERVAL_MAX",
+      "type": "Float",
+      "default": 400,
+      "description": "Maximum time to make heavy (level 2+) biohazard symptom.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 508
+      }
+    },
+    {
+      "id": "Medicine.BiohazardSymptomChance",
+      "symbol": "MEDICINE_BIOHAZARD_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Deprecated || Chance to make heavy (level 2+) biohazard symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 509
+      }
+    },
+    {
+      "id": "Medicine.BiohazardCriticalDmgMultiplier",
+      "symbol": "MEDICINE_BIOHAZARD_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 0.35,
+      "description": "Damage modifier received by a player during terminal stage of biohazard.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 510
+      }
+    },
+    {
+      "id": "Medicine.BiohazardVomitForceModifier",
+      "symbol": "MEDICINE_BIOHAZARD_VOMIT_FORCE_MODIFIER",
+      "type": "Float",
+      "default": 2.5,
+      "description": "Modifier responsible for the strength of vomiting. The higher value make more draining of water adn energy the player will receive.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 511
+      }
+    },
+    {
+      "id": "Medicine.BiohazardTransferAgentsModifier",
+      "symbol": "MEDICINE_BIOHAZARD_TRANSFER_AGENTS_MODIFIER",
+      "type": "Float",
+      "default": 0.01,
+      "description": "A modifier responsible for converting classic chemical agents into biohazard agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 512
+      }
+    },
+    {
+      "id": "Medicine.RabiesEnabled",
+      "symbol": "MEDICINE_RABIES_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether rabies is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 515
+      }
+    },
+    {
+      "id": "Medicine.RabiesWolfInfectedChance",
+      "symbol": "MEDICINE_RABIES_WOLF_INFECTED_CHANCE",
+      "type": "Float",
+      "default": 0.25,
+      "description": "The chance of a wolf being infected with rabies (determined when the wolf is spawned).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 516
+      }
+    },
+    {
+      "id": "Medicine.RabiesIncPerSec",
+      "symbol": "MEDICINE_RABIES_INC_PER_SEC",
+      "type": "Float",
+      "default": 0.0001,
+      "description": "The number of rabies agents the player receives every second when infected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 517
+      }
+    },
+    {
+      "id": "Medicine.RabiesDecPerSec",
+      "symbol": "MEDICINE_RABIES_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.001,
+      "description": "The number of rabies agents the player loses when has effect from antibiotics.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 518
+      }
+    },
+    {
+      "id": "Medicine.RabiesCriticalDmgMultiplier",
+      "symbol": "MEDICINE_RABIES_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Damage modifier received by a player during terminal stage of rabies.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 519
+      }
+    },
+    {
+      "id": "Medicine.RabiesLightSymptomChance",
+      "symbol": "MEDICINE_RABIES_LIGHT_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.025,
+      "description": "Chance to make light (level 1) rabies symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 520
+      }
+    },
+    {
+      "id": "Medicine.RabiesHeavySymptomChance",
+      "symbol": "MEDICINE_RABIES_HEAVY_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Chance to make heavy (level 2) rabies symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 521
+      }
+    },
+    {
+      "id": "Medicine.RabiesCriticalSymptomChance",
+      "symbol": "MEDICINE_RABIES_CRITICAL_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Chance to make critical (level 3) rabies symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 522
+      }
+    },
+    {
+      "id": "Medicine.RabiesBodyTemperatureModifier",
+      "symbol": "MEDICINE_RABIES_BODY_TEMPERATURE_MODIFIER",
+      "type": "Float",
+      "default": 25,
+      "description": "A modifier that increases body temperature multiplied by the stage of the disease.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 523
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaEnabled",
+      "symbol": "MEDICINE_INFLUENZA_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether influenza is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 526
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaIncPerSec",
+      "symbol": "MEDICINE_INFLUENZA_INC_PER_SEC",
+      "type": "Float",
+      "default": 0.001,
+      "description": "The number of influenza agents the player receives every second when infected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 527
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaCriticalDmgMultiplier",
+      "symbol": "MEDICINE_INFLUENZA_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 0.75,
+      "description": "Damage modifier received by a player during terminal stage of influenza.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 528
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaDecPerSec",
+      "symbol": "MEDICINE_INFLUENZA_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.005,
+      "description": "The number of influenza agents the player loses when has effect from antibiotics.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 529
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaLightSymptomChance",
+      "symbol": "MEDICINE_INFLUENZA_LIGHT_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.02,
+      "description": "Chance to make light (level 1) influenza symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 530
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaHeavySymptomChance",
+      "symbol": "MEDICINE_INFLUENZA_HEAVY_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.02,
+      "description": "Chance to make heavy (level 2) influenza symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 531
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaCriticalSymptomChance",
+      "symbol": "MEDICINE_INFLUENZA_CRITICAL_SYMPTOM_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance to make critical (level 3) influenza symptoh. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 532
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaBodyTemperatureModifier",
+      "symbol": "MEDICINE_INFLUENZA_BODY_TEMPERATURE_MODIFIER",
+      "type": "Float",
+      "default": 20,
+      "description": "A modifier that increases body temperature multiplied by the stage of the disease.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 533
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaDefaultImmunityStrength",
+      "symbol": "MEDICINE_INFLUENZA_DEFAULT_IMMUNITY_STRENGTH",
+      "type": "Float",
+      "default": 0.2,
+      "description": "A modifier responsible for the strength of the player’s immunity to cure influenza. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 534
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaTransferAgentsModifier",
+      "symbol": "MEDICINE_INFLUENZA_TRANSFER_AGENTS_MODIFIER",
+      "type": "Float",
+      "default": 0.002,
+      "description": "A modifier responsible for converting classic influenza agents into agents of the Terje medicine system.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 535
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaImmunityHealThreshold",
+      "symbol": "MEDICINE_INFLUENZA_IMMUNITY_HEAL_THRESHOLD",
+      "type": "Float",
+      "default": 1.25,
+      "description": "The value of the influenza to which the player can be cured without medicine using his immunity and staying in warm place. Above this value, influenza can only be treated with antibiotics.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 536
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaTemperatureWarnModifier",
+      "symbol": "MEDICINE_INFLUENZA_TEMPERATURE_WARN_MODIFIER",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Modifier for the evolve of the disease when the player’s temperature drops below the warning mark (light-blue thermometer).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 537
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaTemperatureCritModifier",
+      "symbol": "MEDICINE_INFLUENZA_TEMPERATURE_CRIT_MODIFIER",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Modifier for the evolve of the disease when the player’s temperature drops below the critical mark (blue thermometer).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 538
+      }
+    },
+    {
+      "id": "Medicine.InfluenzaTemperatureEmptyModifier",
+      "symbol": "MEDICINE_INFLUENZA_TEMPERATURE_EMPTY_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Modifier for the evolve of the disease when the player’s temperature drops below the empty mark (empty thermometer).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 539
+      }
+    },
+    {
+      "id": "Medicine.OverdoseEnabled",
+      "symbol": "MEDICINE_OVERDOSE_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether overdose is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 542
+      }
+    },
+    {
+      "id": "Medicine.OverdoseVisualEffects",
+      "symbol": "MEDICINE_OVERDOSE_VISUAL_EFFECTS",
+      "type": "Float",
+      "default": 1,
+      "description": "Power of overdose visual effects on screen. Value from 0 to 1",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 543
+      }
+    },
+    {
+      "id": "Medicine.OverdoseDecPerSec",
+      "symbol": "MEDICINE_OVERDOSE_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.0015,
+      "description": "The number of overdose agents the player loses every second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 544
+      }
+    },
+    {
+      "id": "Medicine.OverdoseUnconsciousChance",
+      "symbol": "MEDICINE_OVERDOSE_UNCONSCIOUS_CHANCE",
+      "type": "Float",
+      "default": 0.025,
+      "description": "Chance to fall unconscious at level 2 overdose. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 545
+      }
+    },
+    {
+      "id": "Medicine.OverdoseCriticalDmgMultiplier",
+      "symbol": "MEDICINE_OVERDOSE_CRITICAL_DMG_MULTIPLIER",
+      "type": "Float",
+      "default": 2.5,
+      "description": "Damage modifier received by a player during level 3 overdose.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 546
+      }
+    },
+    {
+      "id": "Medicine.AdrenalinEnabled",
+      "symbol": "MEDICINE_ADRENALIN_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether adrenalin modded effect is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 549
+      }
+    },
+    {
+      "id": "Medicine.ContusionEnabled",
+      "symbol": "MEDICINE_CONTUSION_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether contusion is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 552
+      }
+    },
+    {
+      "id": "Medicine.ContusionVisualEffects",
+      "symbol": "MEDICINE_CONTUSION_VISUAL_EFFECTS",
+      "type": "Float",
+      "default": 1,
+      "description": "Power of contusion visual effects on screen. Value from 0 to 1",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 553
+      }
+    },
+    {
+      "id": "Medicine.ContusionDecPerSec",
+      "symbol": "MEDICINE_CONTUSION_DEC_PER_SEC",
+      "type": "Float",
+      "default": 0.002,
+      "description": "The number of contusion points the player loses every second.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 554
+      }
+    },
+    {
+      "id": "Medicine.ContusionUnconsciousChance",
+      "symbol": "MEDICINE_CONTUSION_UNCONSCIOUS_CHANCE",
+      "type": "Float",
+      "default": 0.005,
+      "description": "Chance to fall unconscious with contusion. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 555
+      }
+    },
+    {
+      "id": "Medicine.ContusionHealModifier",
+      "symbol": "MEDICINE_CONTUSION_HEAL_MODIFIER",
+      "type": "Float",
+      "default": 5,
+      "description": "Modifier responsible for the strength of contussion heal with meds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 556
+      }
+    },
+    {
+      "id": "Medicine.HematomasEnabled",
+      "symbol": "MEDICINE_HEMATOMAS_ENABLED",
+      "type": "Bool",
+      "default": true,
+      "description": "The parameter determines whether hematomas is enabled on the server or not.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 559
+      }
+    },
+    {
+      "id": "Medicine.HematomasMaxCount",
+      "symbol": "MEDICINE_HEMATOMAS_MAX_COUNT",
+      "type": "Int",
+      "default": 16,
+      "description": "Maximum possible count of hematomas (bruises) on player for the save time.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 560
+      }
+    },
+    {
+      "id": "Medicine.HematomasHealCommonModifier",
+      "symbol": "MEDICINE_HEMATOMAS_HEAL_COMMON_MODIFIER",
+      "type": "Float",
+      "default": 0.003,
+      "description": "Modifier responsible for the strength of hematomas (bruises) heal without meds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 561
+      }
+    },
+    {
+      "id": "Medicine.HematomasHealMedsModifier",
+      "symbol": "MEDICINE_HEMATOMAS_HEAL_MEDS_MODIFIER",
+      "type": "Float",
+      "default": 0.01,
+      "description": "Modifier responsible for the strength of hematomas (bruises) heal with meds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 562
+      }
+    },
+    {
+      "id": "Medicine.HematomasCriticalCount",
+      "symbol": "MEDICINE_HEMATOMAS_CRITICAL_COUNT",
+      "type": "Float",
+      "default": 3,
+      "description": "The number of hematomas, starting from which the player begins to lose health.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 563
+      }
+    },
+    {
+      "id": "Medicine.HematomasCriticalDamage",
+      "symbol": "MEDICINE_HEMATOMAS_CRITICAL_DAMAGE",
+      "type": "Float",
+      "default": 0.02,
+      "description": "The damage the player receives for each hematoma above the HematomasCriticalCount threshold.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 564
+      }
+    },
+    {
+      "id": "Medicine.ExplosionDammageContusionChance",
+      "symbol": "MEDICINE_EXPLOSION_DAMMAGE_CONTUSION_CHANCE",
+      "type": "Float",
+      "default": 1,
+      "description": "Chance of receiving contusion from explosion damage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 567
+      }
+    },
+    {
+      "id": "Medicine.ExplosionDammageStubChance",
+      "symbol": "MEDICINE_EXPLOSION_DAMMAGE_STUB_CHANCE",
+      "type": "Float",
+      "default": 0.25,
+      "description": "Chance of receiving stub wound (heavy bleed) from explosion damage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 568
+      }
+    },
+    {
+      "id": "Medicine.ExplosionDammageStubMax",
+      "symbol": "MEDICINE_EXPLOSION_DAMMAGE_STUB_MAX",
+      "type": "Int",
+      "default": 3,
+      "description": "Maximum amount of stub wounds that player can get from the explosion.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 569
+      }
+    },
+    {
+      "id": "Medicine.ExplosionDammageScratchChance",
+      "symbol": "MEDICINE_EXPLOSION_DAMMAGE_SCRATCH_CHANCE",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Chance of receiving scratch (light bleed) from explosion damage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 570
+      }
+    },
+    {
+      "id": "Medicine.ExplosionDammageScratchMax",
+      "symbol": "MEDICINE_EXPLOSION_DAMMAGE_SCRATCH_MAX",
+      "type": "Int",
+      "default": 6,
+      "description": "Maximum amount of scratches that player can get from the explosion.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 571
+      }
+    },
+    {
+      "id": "Medicine.FlashbangHeavyContusionChance",
+      "symbol": "MEDICINE_FLASHBANG_HEAVY_CONTUSION_CHANCE",
+      "type": "Float",
+      "default": 0.25,
+      "description": "Chance of heavy contusion from explosion of flash granade. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 572
+      }
+    },
+    {
+      "id": "Medicine.FlashbangLightContusionChance",
+      "symbol": "MEDICINE_FLASHBANG_LIGHT_CONTUSION_CHANCE",
+      "type": "Float",
+      "default": 1,
+      "description": "Chance of light contusion from explosion of flash granade. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 573
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammagePlayerInBlock",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_PLAYER_IN_BLOCK",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Chance of receiving damage from melee attack when the player stay in block. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 576
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammageNoStamina",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_NO_STAMINA",
+      "type": "Bool",
+      "default": true,
+      "description": "Melee attack make damage to the player in the block if the player has no stamina.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 577
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammageContusionChance",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_CONTUSION_CHANCE",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Chance of receiving contusion from melee attack when the player take dammage to the head. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 578
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammageStubWoundChance",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_STUB_WOUND_CHANCE",
+      "type": "Float",
+      "default": 0.8,
+      "description": "Chance of receiving stub wound from sharp melee attack when the player take dammage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 579
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammageVisceraChance",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_VISCERA_CHANCE",
+      "type": "Float",
+      "default": 0.1,
+      "description": "Chance of receiving viscera wound from sharp melee attack when the player take dammage in torso. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 580
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammageSepsisChance",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_SEPSIS_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance of receiving sepsis infection from sharp melee attack when the player take dammage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 581
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammageHematomaChance",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_HEMATOMA_CHANCE",
+      "type": "Float",
+      "default": 0.8,
+      "description": "Chance of receiving hematoma from melee attack when the player take dammage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 582
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammagePainMin",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_PAIN_MIN",
+      "type": "Float",
+      "default": 0.1,
+      "description": "The minimum amount of pain a player will receive when hited by melee. A random value between the minimum and maximum values will be selected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 583
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammagePainMax",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_PAIN_MAX",
+      "type": "Float",
+      "default": 0.5,
+      "description": "The maximum amount of pain a player will receive when hited by a melee. A random value between the minimum and maximum values will be selected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 584
+      }
+    },
+    {
+      "id": "Medicine.MeleeDammagePainStub",
+      "symbol": "MEDICINE_MELEE_DAMMAGE_PAIN_STUB",
+      "type": "Float",
+      "default": 2.5,
+      "description": "The amount of pain a player will receive when hited by a melee and received stub wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 585
+      }
+    },
+    {
+      "id": "Medicine.FirearmBalliscticCalculatorSpeedMod",
+      "symbol": "MEDICINE_FIREARM_BALLISCTIC_CALCULATOR_SPEED_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Ballistic calculator modifier responsible for the effect of bullet speed on armor penetration. A higher value provides a higher chance to penetrate armor.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 588
+      }
+    },
+    {
+      "id": "Medicine.FirearmBalliscticCalculatorCaliberMod",
+      "symbol": "MEDICINE_FIREARM_BALLISCTIC_CALCULATOR_CALIBER_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Ballistic calculator modifier responsible for the effect of bullet caliber on armor penetration. A higher value provides a higher chance to penetrate armor.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 589
+      }
+    },
+    {
+      "id": "Medicine.FirearmBalliscticCalculatorWeightMod",
+      "symbol": "MEDICINE_FIREARM_BALLISCTIC_CALCULATOR_WEIGHT_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Ballistic calculator modifier responsible for the effect of bullet weight on armor penetration. A higher value provides a higher chance to penetrate armor.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 590
+      }
+    },
+    {
+      "id": "Medicine.FirearmBalliscticCalculatorAPMod",
+      "symbol": "MEDICINE_FIREARM_BALLISCTIC_CALCULATOR_A_P_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Ballistic calculator modifier responsible for the AP (armor penetration) effect on armor penetration. A higher value provides a higher chance to penetrate armor.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 591
+      }
+    },
+    {
+      "id": "Medicine.FirearmArmorModifier",
+      "symbol": "MEDICINE_FIREARM_ARMOR_MODIFIER",
+      "type": "Float",
+      "default": 1,
+      "description": "Modifier used in the ballistic calculator to calculate armor penetration.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 592
+      }
+    },
+    {
+      "id": "Medicine.FirearmDammageContusionChance",
+      "symbol": "MEDICINE_FIREARM_DAMMAGE_CONTUSION_CHANCE",
+      "type": "Float",
+      "default": 1,
+      "description": "Chance of receiving contusion from firearm when the player take dammage to the head. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 593
+      }
+    },
+    {
+      "id": "Medicine.FirearmDammageVisceraChance",
+      "symbol": "MEDICINE_FIREARM_DAMMAGE_VISCERA_CHANCE",
+      "type": "Float",
+      "default": 0.2,
+      "description": "Chance of receiving viscera wound from firearm when the player take dammage in torso. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 594
+      }
+    },
+    {
+      "id": "Medicine.FirearmBulletThroughChance",
+      "symbol": "MEDICINE_FIREARM_BULLET_THROUGH_CHANCE",
+      "type": "Float",
+      "default": 0,
+      "description": "Chance of a bullet through and through when the player takes damage from a firearm. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 595
+      }
+    },
+    {
+      "id": "Medicine.FirearmDammageSepsisChance",
+      "symbol": "MEDICINE_FIREARM_DAMMAGE_SEPSIS_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance of receiving sepsis infection from firearm attack when the player take dammage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 596
+      }
+    },
+    {
+      "id": "Medicine.FirearmDammagePainStub",
+      "symbol": "MEDICINE_FIREARM_DAMMAGE_PAIN_STUB",
+      "type": "Float",
+      "default": 2.2,
+      "description": "The amount of pain a player will receive when hited by a firearm and received stub wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 597
+      }
+    },
+    {
+      "id": "Medicine.FirearmDammagePainBullet",
+      "symbol": "MEDICINE_FIREARM_DAMMAGE_PAIN_BULLET",
+      "type": "Float",
+      "default": 2.8,
+      "description": "The amount of pain a player will receive when hited by a firearm and received bullet wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 598
+      }
+    },
+    {
+      "id": "Medicine.FirearmDammagePainStopped",
+      "symbol": "MEDICINE_FIREARM_DAMMAGE_PAIN_STOPPED",
+      "type": "Float",
+      "default": 1.1,
+      "description": "The amount of pain a player will receive when hited by a firearm and bullet stopped by armor.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 599
+      }
+    },
+    {
+      "id": "Medicine.ZombieAttackMindDegradationValue",
+      "symbol": "MEDICINE_ZOMBIE_ATTACK_MIND_DEGRADATION_VALUE",
+      "type": "Float",
+      "default": 0.5,
+      "description": "The amount of mind that a player will lose per second during a fight with a zombie.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 602
+      }
+    },
+    {
+      "id": "Medicine.ZombieAttackMindDegradationTime",
+      "symbol": "MEDICINE_ZOMBIE_ATTACK_MIND_DEGRADATION_TIME",
+      "type": "Float",
+      "default": 3,
+      "description": "Time in seconds during which the player will continue to lose his mind after a fight.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 603
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammagePlayerInBlock",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_PLAYER_IN_BLOCK",
+      "type": "Float",
+      "default": 0,
+      "description": "Chance of receiving damage from zombies when the player stay in block. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 604
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageNoStamina",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_NO_STAMINA",
+      "type": "Bool",
+      "default": true,
+      "description": "Zombies make damage to the player in the block if the player has no stamina.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 605
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageHematomaChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_HEMATOMA_CHANCE",
+      "type": "Float",
+      "default": 0.5,
+      "description": "Chance of receiving from zombie a hematoma when attack is not blocked. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 606
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageBleedChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_BLEED_CHANCE",
+      "type": "Float",
+      "default": 0.05,
+      "description": "Chance of receiving from zombie a bleeding when attack is not blocked. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 607
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageContusionChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_CONTUSION_CHANCE",
+      "type": "Float",
+      "default": 0.3,
+      "description": "Chance of receiving from zombie a contusion when attack is not blocked in the head. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 608
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageStubWoundChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_STUB_WOUND_CHANCE",
+      "type": "Float",
+      "default": 0.01,
+      "description": "Chance of receiving from zombie a stub wound when attack is not blocked. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 609
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageHematomaVirusChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_HEMATOMA_VIRUS_CHANCE",
+      "type": "Float",
+      "default": 0,
+      "description": "Chance of receiving zombie virus from hematoma damage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 610
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageBleedVirusChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_BLEED_VIRUS_CHANCE",
+      "type": "Float",
+      "default": 0.25,
+      "description": "Chance of receiving zombie virus from bleeding damage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 611
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammageStubWoundVirusChance",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_STUB_WOUND_VIRUS_CHANCE",
+      "type": "Float",
+      "default": 0.8,
+      "description": "Chance of receiving zombie virus from stub wound damage. Value from 0 to 1.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 612
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammagePainMin",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_PAIN_MIN",
+      "type": "Float",
+      "default": 0.1,
+      "description": "The minimum amount of pain a player will receive when hited by a zombie. A random value between the minimum and maximum values will be selected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 613
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammagePainMax",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_PAIN_MAX",
+      "type": "Float",
+      "default": 0.4,
+      "description": "The maximum amount of pain a player will receive when hited by a zombie. A random value between the minimum and maximum values will be selected.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 614
+      }
+    },
+    {
+      "id": "Medicine.ZombieDammagePainStub",
+      "symbol": "MEDICINE_ZOMBIE_DAMMAGE_PAIN_STUB",
+      "type": "Float",
+      "default": 2.2,
+      "description": "The amount of pain a player will receive when hited by a zombie and received stub wound.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 615
+      }
+    },
+    {
+      "id": "Medicine.ZombieKillingMindDegradationValue",
+      "symbol": "MEDICINE_ZOMBIE_KILLING_MIND_DEG_VALUE",
+      "type": "Float",
+      "default": 0.1,
+      "description": "The amount of mind that a player will lose per second after a killing zombie.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 616
+      }
+    },
+    {
+      "id": "Medicine.ZombieKillingMindDegradationTime",
+      "symbol": "MEDICINE_ZOMBIE_KILLING_MIND_DEG_TIME",
+      "type": "Float",
+      "default": 3,
+      "description": "Time in seconds during which the player will continue to lose his mind after a killing zombie.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 617
+      }
+    },
+    {
+      "id": "Medicine.ZombieKillingMindDegradationSafeDist",
+      "symbol": "MEDICINE_ZOMBIE_KILLING_MIND_DEG_SAFEDIST",
+      "type": "Float",
+      "default": 10,
+      "description": "When killing a zombie, if the distance was less than this value, the players mind (mental) state will degradate.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 618
+      }
+    },
+    {
+      "id": "Medicine.ImmunityVitaminsExpGain",
+      "symbol": "MEDICINE_IMMUNITY_VITAMINS_EXP_GAIN",
+      "type": "Int",
+      "default": 5,
+      "description": "Sets the value of experience points that the player will gain when using vitamin pills every minute. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 621
+      }
+    },
+    {
+      "id": "Medicine.ImmunityBiohazardExpGain",
+      "symbol": "MEDICINE_IMMUNITY_BIOHAZARD_EXP_GAIN",
+      "type": "Int",
+      "default": 100,
+      "description": "Sets the value of experience points that the player will gain after the biohazard disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 622
+      }
+    },
+    {
+      "id": "Medicine.ImmunityContusionExpGain",
+      "symbol": "MEDICINE_IMMUNITY_CONTUSION_EXP_GAIN",
+      "type": "Int",
+      "default": 50,
+      "description": "Sets the value of experience points that the player will gain after the contusion disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 623
+      }
+    },
+    {
+      "id": "Medicine.ImmunityHematomaExpGain",
+      "symbol": "MEDICINE_IMMUNITY_HEMATOMA_EXP_GAIN",
+      "type": "Int",
+      "default": 10,
+      "description": "Sets the value of experience points that the player will gain after the hematoma is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 624
+      }
+    },
+    {
+      "id": "Medicine.ImmunityInfluenzaExpGain",
+      "symbol": "MEDICINE_IMMUNITY_INFLUENZA_EXP_GAIN",
+      "type": "Int",
+      "default": 120,
+      "description": "Sets the value of experience points that the player will gain after the influenza disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 625
+      }
+    },
+    {
+      "id": "Medicine.ImmunityPainExpGain",
+      "symbol": "MEDICINE_IMMUNITY_PAIN_EXP_GAIN",
+      "type": "Int",
+      "default": 25,
+      "description": "Sets the value of experience points that the player will gain after the pain is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 626
+      }
+    },
+    {
+      "id": "Medicine.ImmunityPoisonExpGain",
+      "symbol": "MEDICINE_IMMUNITY_POISON_EXP_GAIN",
+      "type": "Int",
+      "default": 80,
+      "description": "Sets the value of experience points that the player will gain after the poisoning disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 627
+      }
+    },
+    {
+      "id": "Medicine.ImmunitySepsisExpGain",
+      "symbol": "MEDICINE_IMMUNITY_SEPSIS_EXP_GAIN",
+      "type": "Int",
+      "default": 100,
+      "description": "Sets the value of experience points that the player will gain after the sepsis disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 628
+      }
+    },
+    {
+      "id": "Medicine.ImmunityZombieExpGain",
+      "symbol": "MEDICINE_IMMUNITY_ZOMBIE_EXP_GAIN",
+      "type": "Int",
+      "default": 250,
+      "description": "Sets the value of experience points that the player will gain after the zombie disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 629
+      }
+    },
+    {
+      "id": "Medicine.ImmunityRabiesExpGain",
+      "symbol": "MEDICINE_IMMUNITY_RABIES_EXP_GAIN",
+      "type": "Int",
+      "default": 150,
+      "description": "Sets the value of experience points that the player will gain after the rabies disease is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 630
+      }
+    },
+    {
+      "id": "Medicine.ImmunityFixLegsExpGain",
+      "symbol": "MEDICINE_IMMUNITY_FIX_LEGS_EXP_GAIN",
+      "type": "Int",
+      "default": 100,
+      "description": "Sets the value of experience points that the player will gain after the broken legs is completely cured. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 631
+      }
+    },
+    {
+      "id": "Medicine.MedicineBandageExpGain",
+      "symbol": "MEDICINE_MEDICINE_BANDAGE_EXP_GAIN",
+      "type": "Int",
+      "default": 50,
+      "description": "Sets the value of experience points that the player will gain after the bandaging. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 634
+      }
+    },
+    {
+      "id": "Medicine.MedicineStubSurgeryExpGain",
+      "symbol": "MEDICINE_MEDICINE_STUB_SURGERY_EXP_GAIN",
+      "type": "Int",
+      "default": 500,
+      "description": "Sets the value of experience points that the player will gain after the surgery of the stub wound. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 635
+      }
+    },
+    {
+      "id": "Medicine.MedicineBulletSurgeryExpGain",
+      "symbol": "MEDICINE_MEDICINE_BULLET_SURGERY_EXP_GAIN",
+      "type": "Int",
+      "default": 750,
+      "description": "Sets the value of experience points that the player will gain after the surgery of the bullet wound. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 636
+      }
+    },
+    {
+      "id": "Medicine.MedicineVisceraSurgeryExpGain",
+      "symbol": "MEDICINE_MEDICINE_VISCERA_SURGERY_EXP_GAIN",
+      "type": "Int",
+      "default": 1000,
+      "description": "Sets the value of experience points that the player will gain after the surgery of the viscera wound. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 637
+      }
+    },
+    {
+      "id": "Medicine.MedicineCollectBloodExpGain",
+      "symbol": "MEDICINE_MEDICINE_COLLECT_BLOOD_EXP_GAIN",
+      "type": "Int",
+      "default": 50,
+      "description": "Sets the value of experience points that the player will gain after the collect blood action. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 638
+      }
+    },
+    {
+      "id": "Medicine.MedicineGiveBloodExpGain",
+      "symbol": "MEDICINE_MEDICINE_GIVE_BLOOD_EXP_GAIN",
+      "type": "Int",
+      "default": 50,
+      "description": "Sets the value of experience points that the player will gain after the give blood action. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 639
+      }
+    },
+    {
+      "id": "Medicine.MedicineGiveSalineExpGain",
+      "symbol": "MEDICINE_MEDICINE_GIVE_SALINE_EXP_GAIN",
+      "type": "Int",
+      "default": 25,
+      "description": "Sets the value of experience points that the player will gain after the give saline action. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 640
+      }
+    },
+    {
+      "id": "Medicine.MedicineTestBloodExpGain",
+      "symbol": "MEDICINE_MEDICINE_TEST_BLOOD_EXP_GAIN",
+      "type": "Int",
+      "default": 50,
+      "description": "Sets the value of experience points that the player will gain after the test blood action. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 641
+      }
+    },
+    {
+      "id": "Medicine.MedicineSplintExpGain",
+      "symbol": "MEDICINE_MEDICINE_SPLINT_EXP_GAIN",
+      "type": "Int",
+      "default": 100,
+      "description": "Sets the value of experience points that the player will gain after the splint is applied. This parameter is also affected by ExperienceGainModifier.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 642
+      }
+    },
+    {
+      "id": "Medicine.PsionicAreasPowerMod",
+      "symbol": "MEDICINE_PSIONIC_AREAS_POWER_MOD",
+      "type": "Float",
+      "default": 1,
+      "description": "Power modifier for all psionic areas.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 645
+      }
+    },
+    {
+      "id": "Medicine.PsionicAreasVisualEffects",
+      "symbol": "MEDICINE_PSIONIC_AREAS_VISUAL_EFFECT",
+      "type": "Float",
+      "default": 0.8,
+      "description": "Power of psionic visual effects on screen. Value from 0 to 1",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 646
+      }
+    },
+    {
+      "id": "Medicine.MedicineInternalImmunityGainMod",
+      "symbol": "MEDICINE_INTIMM_GAIN_MOD",
+      "type": "Float",
+      "default": 0.25,
+      "description": "Sets the modifier at which the internal immunity will increase under the immunomodulatory meds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 649
+      }
+    },
+    {
+      "id": "Medicine.MedicineInternalImmunityLoseMod",
+      "symbol": "MEDICINE_INTIMM_LOSE_MOD",
+      "type": "Float",
+      "default": 0.001,
+      "description": "Sets the modifier at which the internal immunity will lose under a time.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 650
+      }
+    },
+    {
+      "id": "Medicine.EnableMedicalComa",
+      "symbol": "MEDICINE_ENABLE_MEDICAL_COMA",
+      "type": "Bool",
+      "default": true,
+      "description": "When health or blood is critically low, the player falls into a coma. He can survive and out it only if another player can raise his blood and health indicators above the critical level.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 653
+      }
+    },
+    {
+      "id": "Medicine.EnableKnockoutToComa",
+      "symbol": "MEDICINE_ENABLE_KNOCKOUT_TO_COMA",
+      "type": "Bool",
+      "default": true,
+      "description": "When enabled player does not die when his health drops to 0. Gives the ability to revive him by a partner or finish him by enemies.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 654
+      }
+    },
+    {
+      "id": "Medicine.KnockoutTimeMax",
+      "symbol": "MEDICINE_KNOCKOUT_TIME_MAX",
+      "type": "Float",
+      "default": 900,
+      "description": "Sets the maximum time a player can be knocked out in seconds.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 655
+      }
+    },
+    {
+      "id": "Medicine.KnockoutTimeSafe",
+      "symbol": "MEDICINE_KNOCKOUT_TIME_SAFE",
+      "type": "Float",
+      "default": 3,
+      "description": "Sets the safe time in seconds after the start of the knockout during which all the damage is completely ignored.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 656
+      }
+    },
+    {
+      "id": "Medicine.KnockoutTimeCooldown",
+      "symbol": "MEDICINE_KNOCKOUT_TIME_COOLDOWN",
+      "type": "Float",
+      "default": 3600,
+      "description": "Sets the cooldown time between knockouts in seconds, during which a next knockout will cause to death.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 657
+      }
+    },
+    {
+      "id": "Medicine.KnockoutFinisherMode",
+      "symbol": "MEDICINE_KNOCKOUT_FINISHER_MODE",
+      "type": "Int",
+      "default": 0,
+      "description": "Sets the knockout finisher mod. Determines how a player can finish another player in a knockout. (-1) - disabled, (0) - any damage, (1) - player to player, (2) - player to headshot.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 658
+      }
+    },
+    {
+      "id": "Medicine.KnockoutFinisherCount",
+      "symbol": "MEDICINE_KNOCKOUT_FINISHER_COUNT",
+      "type": "Int",
+      "default": 3,
+      "description": "Sets the finisher hits count required to finally kill the player in knockout.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 659
+      }
+    },
+    {
+      "id": "Medicine.KnockoutReviveByCPR",
+      "symbol": "MEDICINE_KNOCKOUT_REVIVE_BY_CPR",
+      "type": "Bool",
+      "default": true,
+      "description": "Allow to be brought from knockout by CPR (cardio-pulmonary resuscitation).",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 660
+      }
+    },
+    {
+      "id": "Medicine.KnockoutReviveByAdrnl",
+      "symbol": "MEDICINE_KNOCKOUT_REVIVE_BY_ADR",
+      "type": "Bool",
+      "default": true,
+      "description": "Allow to be brought from knockout by adrenalin injection.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 661
+      }
+    },
+    {
+      "id": "Medicine.KnockoutReviveByDefib",
+      "symbol": "MEDICINE_KNOCKOUT_REVIVE_BY_DEF",
+      "type": "Bool",
+      "default": true,
+      "description": "Allow to be brought from knockout by defibrillator.",
+      "registration_flag": true,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 662
+      }
+    },
+    {
+      "id": "Medicine.KnockoutShowInfo",
+      "symbol": "MEDICINE_KNOCKOUT_SHOW_INFO",
+      "type": "Bool",
+      "default": true,
+      "description": "Display text in the center of unconscious screen to player understands that he is in knockout.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 663
+      }
+    },
+    {
+      "id": "Medicine.EnableBodyDragAction",
+      "symbol": "MEDICINE_ENABLE_BODY_DRAG_ACTION",
+      "type": "Bool",
+      "default": true,
+      "description": "Enable the ability to drag dead and unconscious player bodies.",
+      "registration_flag": false,
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "line": 666
+      }
+    }
+  ]
+}

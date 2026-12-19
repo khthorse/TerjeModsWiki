@@ -1,0 +1,405 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "Registered TerjeMedicine HUD widgets only; images and visibility rules not yet audited.",
+  "entries": [
+    {
+      "id": "TERJE_BADGE_BULLETWOUND",
+      "asset": "set:TerjeMedicine_icon image:tm_bullethit",
+      "widget": "TerjeBullethit",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 109
+      }
+    },
+    {
+      "id": "TERJE_BADGE_VISCERA",
+      "asset": "set:TerjeMedicine_icon image:tm_viscera",
+      "widget": "TerjeViscera",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 110
+      }
+    },
+    {
+      "id": "TERJE_BADGE_PAIN",
+      "asset": "set:TerjeMedicine_icon image:tm_pain",
+      "widget": "TerjePain",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 111
+      }
+    },
+    {
+      "id": "TERJE_BADGE_OVERDOSE",
+      "asset": "set:TerjeMedicine_icon image:tm_overdosed",
+      "widget": "TerjeOverdosed",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 112
+      }
+    },
+    {
+      "id": "TERJE_BADGE_STUBWOUND",
+      "asset": "set:TerjeMedicine_icon image:tm_wound",
+      "widget": "TerjeKnifeHit",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 113
+      }
+    },
+    {
+      "id": "TERJE_BADGE_HEMATOMA",
+      "asset": "set:TerjeMedicine_icon image:tm_hematoma",
+      "widget": "TerjeHematoma",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 114
+      }
+    },
+    {
+      "id": "TERJE_BADGE_CONTUSION",
+      "asset": "set:TerjeMedicine_icon image:tm_concussion",
+      "widget": "TerjeConcussion",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 115
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ZVIRUS",
+      "asset": "set:TerjeMedicine_icon image:tm_virusz",
+      "widget": "TerjeZVirus",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 116
+      }
+    },
+    {
+      "id": "TERJE_BADGE_SEPSIS",
+      "asset": "set:TerjeMedicine_icon image:tm_sepsis",
+      "widget": "TerjeSepsis",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 117
+      }
+    },
+    {
+      "id": "TERJE_BADGE_INFLUENZA",
+      "asset": "set:TerjeMedicine_icon image:tm_influenza",
+      "widget": "TerjeInfluenza",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 118
+      }
+    },
+    {
+      "id": "TERJE_BADGE_POISON",
+      "asset": "set:TerjeMedicine_icon image:tm_poison",
+      "widget": "TerjePoison",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 119
+      }
+    },
+    {
+      "id": "TERJE_BADGE_BIOHAZARD",
+      "asset": "set:TerjeMedicine_icon image:tm_biohazard",
+      "widget": "TerjeBiohazard",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 120
+      }
+    },
+    {
+      "id": "TERJE_BADGE_RABIES",
+      "asset": "set:TerjeMedicine_icon image:tm_rabies",
+      "widget": "TerjeRabies",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 121
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ANTIPOISON",
+      "asset": "set:TerjeMedicine_icon image:tm_antipoison",
+      "widget": "TerjeAntipoison",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 123
+      }
+    },
+    {
+      "id": "TERJE_BADGE_SALVE",
+      "asset": "set:TerjeMedicine_icon image:tm_salve",
+      "widget": "TerjeSalve",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 124
+      }
+    },
+    {
+      "id": "TERJE_BADGE_PAINKILLER",
+      "asset": "set:TerjeMedicine_icon image:tm_painkiller",
+      "widget": "TerjePainkiller",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 125
+      }
+    },
+    {
+      "id": "TERJE_BADGE_HEMOSTATIC",
+      "asset": "set:TerjeMedicine_icon image:tm_hemostatic",
+      "widget": "TerjeHemostatic",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 126
+      }
+    },
+    {
+      "id": "TERJE_BADGE_BLOODREGEN",
+      "asset": "set:TerjeMedicine_icon image:tm_bloodregen",
+      "widget": "TerjeBloodRegen",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 127
+      }
+    },
+    {
+      "id": "TERJE_BADGE_DISINFECTED",
+      "asset": "set:TerjeMedicine_icon image:tm_disinfected_2",
+      "widget": "TerjeDisinfected",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 130
+      }
+    },
+    {
+      "id": "TERJE_BADGE_BANDAGED_CLEAN",
+      "asset": "set:TerjeMedicine_icon image:tm_bandagedclean_2",
+      "widget": "TerjeBandagedClean",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 132
+      }
+    },
+    {
+      "id": "TERJE_BADGE_BANDAGED_DIRTY",
+      "asset": "set:TerjeMedicine_icon image:tm_bandageddirty_2",
+      "widget": "TerjeBandagedDirty",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 133
+      }
+    },
+    {
+      "id": "TERJE_BADGE_SUTURES_CLEAN",
+      "asset": "set:TerjeMedicine_icon image:tm_protectingwound",
+      "widget": "TerjeSuturesClean",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 134
+      }
+    },
+    {
+      "id": "TERJE_BADGE_SUTURES_DIRTY",
+      "asset": "set:TerjeMedicine_icon image:tm_protectingwoundseps",
+      "widget": "TerjeSuturesDirty",
+      "type": "COUNTER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 135
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ANTIDEPRESANT",
+      "asset": "set:TerjeMedicine_icon image:tm_antidepresant",
+      "widget": "TerjeAntidepresant",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 136
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ANTIBIOTIC",
+      "asset": "set:TerjeMedicine_icon image:tm_antibiotic",
+      "widget": "TerjeAntibiotic",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 137
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ANTISEPSIS",
+      "asset": "set:TerjeMedicine_icon image:tm_antisepsis",
+      "widget": "TerjeAntisepsis",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 138
+      }
+    },
+    {
+      "id": "TERJE_BADGE_Z_ANTIDOT",
+      "asset": "set:TerjeMedicine_icon image:tm_antidotz",
+      "widget": "TerjeZAntidot",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 139
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ADRENALIN",
+      "asset": "set:TerjeMedicine_icon image:tm_adrenalin",
+      "widget": "TerjeAdrenalin",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 140
+      }
+    },
+    {
+      "id": "TERJE_BADGE_CONTUSSIONHEAL",
+      "asset": "set:TerjeMedicine_icon image:tm_concussionheal",
+      "widget": "TerjeConcussionHeal",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 141
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ANTIBIOHAZARD",
+      "asset": "set:TerjeMedicine_icon image:tm_biohazardheal",
+      "widget": "TerjeBiohazardHeal",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 142
+      }
+    },
+    {
+      "id": "TERJE_BADGE_VACINA_A",
+      "asset": "set:TerjeMedicine_icon image:tm_vacina_a",
+      "widget": "TerjeVacinaA",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 143
+      }
+    },
+    {
+      "id": "TERJE_BADGE_VACINA_B",
+      "asset": "set:TerjeMedicine_icon image:tm_vacina_b",
+      "widget": "TerjeVacinaB",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 144
+      }
+    },
+    {
+      "id": "TERJE_BADGE_VACINA_C",
+      "asset": "set:TerjeMedicine_icon image:tm_vacina_c",
+      "widget": "TerjeVacinaC",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 145
+      }
+    },
+    {
+      "id": "TERJE_BADGE_RABIES_CURE",
+      "asset": "set:TerjeMedicine_icon image:tm_rabies_cure",
+      "widget": "TerjeRabiesCure",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 146
+      }
+    },
+    {
+      "id": "TERJE_BADGE_GAIN_IMMUNITY",
+      "asset": "set:TerjeMedicine_icon image:tm_immunity",
+      "widget": "TerjeMedImmunity",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 147
+      }
+    },
+    {
+      "id": "TERJE_BADGE_GAIN_HEALTH",
+      "asset": "set:TerjeMedicine_icon image:tm_healthgain",
+      "widget": "TerjeMedHealthGain",
+      "type": "DEFAULT",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 148
+      }
+    }
+  ]
+}
