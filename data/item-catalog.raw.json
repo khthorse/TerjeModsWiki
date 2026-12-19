@@ -111,7 +111,13 @@
         "group_id": "PainkillerTablets",
         "kind": "vanilla_override",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
-        "availability": "Server loot configuration determines which variant appears."
+        "availability": "Vanilla override; IntenZ availability unknown.",
+        "label": "Original DayZ model",
+        "thumbnail": {
+          "status": "pending",
+          "path": null,
+          "kind": "in_game_item_render"
+        }
       }
     },
     {
@@ -263,7 +269,14 @@
         "group_id": "PainkillerTablets",
         "kind": "optional_visual_replacement",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
-        "availability": "Server loot configuration determines which variant appears."
+        "availability": "Reported by the project maintainer as present on IntenZ; loot settings not independently verified.",
+        "label": "TerjeMods model",
+        "thumbnail": {
+          "status": "pending",
+          "path": null,
+          "kind": "in_game_item_render"
+        },
+        "texture_source": "TerjeMedicine/Pills/data/capsule_2_co.paa"
       }
     },
     {

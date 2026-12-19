@@ -1,8 +1,10 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {surgery,itemEffects,searchRecords,groupCatalog} from "../website/model.mjs";
+import {surgery,itemEffects,searchRecords,groupCatalog,visualVariants} from "../website/model.mjs";
 test("surgery closes remaining probability gap",()=>{const t={procedures:{bullet:{base_success:.1,base_seconds:120}}};assert.equal(surgery(t,"bullet",6,6,2).p,1);assert.equal(surgery(t,"bullet",6,6,2).seconds,30);assert.ok(Math.abs(surgery(t,"bullet",0,0,2).atLeastOne-.19)<1e-10);assert.equal(surgery(t,"bullet",0,0,0).expected,0);assert.throws(()=>surgery(t,"bullet",7,0,1));});
 test("effect extraction ignores caps and retains distinct channels",()=>{assert.deepEqual(itemEffects({medAntibioticMaxTimeSec:1800,medAntibioticLevel:3,medAntibioticTimeSec:60,medAntisepsisTimeSec:30}).map(x=>x.name),["Antibiotic","Antisepsis"]);});
 test("search accepts multiple words and case",()=>assert.equal(searchRecords([{searchText:"Amoxiclav injector antibiotic"},{searchText:"Amoxiclav tablet"}],"AMOX injector").length,1));
 
 test("group only explicitly linked class variants",()=>{const a={id:"vanilla",name:"Codeine"},b={id:"replacement",name:"Codeine",presentation:{group_id:"vanilla"}},c={id:"different",name:"Codeine"};const g=groupCatalog([a,b,c]);assert.equal(g.length,2);assert.equal(g[0].item.id,"vanilla");assert.equal(g[0].variants.length,2);});
+
+test('visual variants exclude technical bases',()=>assert.deepEqual(visualVariants([{id:'base',presentation:{kind:'technical_base'}},{id:'vanilla'},{id:'alternate'}]).map(v=>v.id),['vanilla','alternate']));

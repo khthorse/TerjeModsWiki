@@ -12,3 +12,6 @@ export function groupCatalog(items){
   for(const item of items){const id=item.presentation?.group_id||item.id;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(item);}
   return [...groups].map(([id,variants])=>({item:variants.find(v=>v.id===id)||variants[0],variants}));
 }
+
+// Exclude technical bases from the visual gallery but retain them in raw class data.
+export function visualVariants(variants){return variants.filter(v=>v.presentation?.kind!=="technical_base");}
