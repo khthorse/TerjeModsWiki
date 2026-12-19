@@ -1,0 +1,19 @@
+services:
+  assets:
+    build:
+      context: .
+    image: terjemods-assets:local
+    init: true
+    user: "${PUID:-1000}:${PGID:-1000}"
+    cpus: 4.0
+    mem_limit: 6g
+    shm_size: 256m
+    environment:
+      RENDER_THREADS: "4"
+    volumes:
+      - ./work:/work
+      - ../..:/wiki:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

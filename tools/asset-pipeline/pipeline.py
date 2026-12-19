@@ -1,0 +1,71 @@
+"""Compatibility probe only; does not write to the wiki or publish."""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+from pathlib import Path
+
+WORK = Path("/work")
+WIKI = Path("/wiki")
+UPSTREAM = WORK / "upstream"
+SOURCE = "https://github.com/TerjeBruoygard/TerjeMods"
+MODEL = "TerjeMedicine/Pills/capsule.p3d"
+TEXTURE = "TerjeMedicine/Pills/data/capsule_2_co.paa"
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, **kwargs)
+
+def git(*args, **kwargs):
+    return run("git", "-C", str(UPSTREAM), *args, **kwargs)
+
+def prepare():
+    lock = json.loads((WIKI / "research/source-lock.json").read_text())
+    if lock["repository"] != SOURCE:
+        raise ValueError("Unexpected upstream repository")
+    rev = lock["commit"]
+    UPSTREAM.mkdir(parents=True, exist_ok=True)
+    if not (UPSTREAM / ".git").exists():
+        git("init", "-q")
+    if subprocess.run(["git", "-C", str(UPSTREAM), "cat-file", "-e", rev + "^{commit}"],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        git("fetch", "--depth=1", SOURCE + ".git", rev)
+    return rev
+
+def blender(*args):
+    run("blender", "-b", "--factory-startup", "-t", os.environ.get("RENDER_THREADS", "4"),
+        "--python-exit-code", "1", "--python", "/opt/pipeline/probe.py", "--", *map(str,args))
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["doctor", "scan", "probe"])
+    args = parser.parse_args()
+    (WORK / "home").mkdir(parents=True, exist_ok=True)
+    if args.command == "doctor":
+        run("blender", "--version")
+        run("git", "--version")
+        blender("doctor")
+        return
+    rev = prepare()
+    if args.command == "scan":
+        run("python3", str(WIKI / "scripts/asset_inventory.py"), "--upstream", str(UPSTREAM))
+        return
+    output = WORK / "output" / "codeine" / rev
+    output.mkdir(parents=True, exist_ok=True)
+    inputs = WORK / "inputs" / rev
+    records = []
+    for rel in (MODEL, TEXTURE):
+        path = inputs / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        data = git("show", f"{rev}:{rel}", stdout=subprocess.PIPE).stdout
+        if data.startswith(b"version https://git-lfs.github.com/spec/"):
+            raise ValueError(f"Missing Git LFS object: {rel}")
+        path.write_bytes(data)
+        records.append({"path":rel,"bytes":len(data),"header":data[:4].hex(),
+                        "sha256":hashlib.sha256(data).hexdigest()})
+        print(rel, data[:4], len(data))
+    (output / "inputs.json").write_text(json.dumps({"revision":rev,"class":"TerjePillsPainkillerTablets","inputs":records},indent=2)+"\n")
+    blender("probe", inputs / MODEL, inputs / TEXTURE, output)
+
+if __name__ == "__main__":
+    main()
