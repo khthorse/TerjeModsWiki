@@ -75,23 +75,35 @@ function treatmentPanel(c,initial=1){
  }).filter(Boolean);
  const hasSeverity=icon?.type==="LEVELED"&&icon.hud_color?.rule!=="no_override";
  if(!candidates.length)return null;
+
  const section=el("section",undefined,"calculator treatment-calculator");
  const severityPanel=el("div",undefined,"treatment-severity-panel");
+ const statusPanel=el("div",undefined,"treatment-status-panel");
  const candidatePanel=el("div",undefined,"treatment-candidate-panel");
  const candidateGrid=el("div",undefined,"treatment-candidate-grid");
  const results=el("div",undefined,"calc-results treatment-results");
+ const modifiersPanel=el("section",undefined,"treatment-modifiers");
  const candidateHeading=el("h4","Related treatment candidates");
- const candidateHelp=el("p","All linked medicines remain visible. Available tiles can be selected; unavailable strengths are shown but cannot be selected at this severity.","muted");
+ const candidateHelp=el("p","Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
  let selectedSeverity=[1,2,3].includes(initial)?initial:1;
  let selectedItemId=null;
- const im=el("input");
- im.type="range";im.min="0";im.max="100";im.step="10";im.value="0";
+
+ const immunity=el("input");
+ immunity.type="range";
+ immunity.min="0";
+ immunity.max="100";
+ immunity.step="10";
+ immunity.value="0";
+ const immunityValue=el("output","0%");
+
  function eligibility(item){
   if(!prop)return {available:false,reason:"Treatment rule not mapped"};
   const value=item.raw_config?.[prop];
   if(prop.endsWith("Level")){
    if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment strength"};
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
+   if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · recovery only; level "+selectedSeverity+" suppresses symptoms"};
+   if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
    return {available:true,reason:"Strength "+value+(requiresMatching?" · meets level "+selectedSeverity:" · active treatment")};
   }
   if(prop.endsWith("TimeSec")){
@@ -100,14 +112,18 @@ function treatmentPanel(c,initial=1){
   }
   return {available:false,reason:"Treatment rule not mapped"};
  }
+
  function updateResults(){
   results.replaceChildren();
   if(hasSeverity){
-   results.append(add(el("div",undefined,"treatment-selected-severity"),coloredBadge(icon,selectedSeverity),el("strong","Level "+romans[selectedSeverity])),el("p",statusDescription(icon,c,selectedSeverity)));
+   results.append(
+    add(el("div",undefined,"treatment-selected-severity"),coloredBadge(icon,selectedSeverity),el("strong","Level "+romans[selectedSeverity])),
+    el("p",statusDescription(icon,c,selectedSeverity))
+   );
   }
   const item=candidates.find(v=>v.id===selectedItemId);
   if(!item){
-   results.append(el("p","Select an available medicine tile to calculate its configured effect.","treatment-empty"));
+   results.append(el("p","Choose an available medicine above to see its calculated effect.","treatment-empty"));
    return;
   }
   const raw=item.raw_config;
@@ -118,36 +134,94 @@ function treatmentPanel(c,initial=1){
   const grid=el("div",undefined,"result-grid");
   const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
   if(strength!=null)grid.append(metric("Treatment strength",String(strength)));
-  grid.append(metric("Effect duration",duration(seconds)),metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured"));
+  grid.append(
+   metric("Effect duration",duration(seconds)),
+   metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
+  );
   if(c.id==="sepsis"&&seconds>0){
-   const r=sepsisCoverage(selectedSeverity,seconds,Number(im.value)/100);
-   grid.append(metric("Continuous effect needed",Math.ceil(r.minSeconds/60)+"–"+Math.ceil(r.maxSeconds/60)+" min"),metric("Full-duration applications",r.minApplications===r.maxApplications?String(r.minApplications):r.minApplications+"–"+r.maxApplications));
-   results.append(grid,el("p","Assumes the infection source has been removed, no existing antisepsis effect, no pharmacology bonus and uninterrupted coverage. The displayed stage is a range, not an exact disease value."),el("p","Applications are coverage estimates, not simultaneous doses or a safe dosing schedule. Monitor overdose and recheck the status."));
+   const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
+   grid.append(
+    metric("Continuous effect needed",Math.ceil(coverage.minSeconds/60)+"–"+Math.ceil(coverage.maxSeconds/60)+" min"),
+    metric("Full-duration applications",coverage.minApplications===coverage.maxApplications?String(coverage.minApplications):coverage.minApplications+"–"+coverage.maxApplications)
+   );
+   results.append(
+    grid,
+    el("p","Assumes the infection source has been removed, no existing antisepsis effect, no pharmacology bonus and uninterrupted coverage. The displayed stage is a range, not an exact disease value."),
+    el("p","Applications are coverage estimates, not simultaneous doses or a safe dosing schedule. Monitor overdose and recheck the status.")
+   );
   }else{
    results.append(grid,el("p",c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
   }
  }
+
+ function selectItem(id){
+  selectedItemId=selectedItemId===id?null:id;
+  renderCandidates();
+  updateResults();
+ }
+
  function renderCandidates(){
   candidateGrid.replaceChildren();
   for(const item of candidates){
    const state=eligibility(item);
-   const card=el("article",undefined,"treatment-candidate"+(state.available?" treatment-candidate-available":" treatment-candidate-unavailable")+(selectedItemId===item.id?" treatment-candidate-selected":""));
-   const preview=appearanceSwitcher(item,"candidate");
+   const selected=selectedItemId===item.id;
+   const card=el("article",undefined,"treatment-candidate"+(state.available?" treatment-candidate-available":" treatment-candidate-unavailable")+(selected?" treatment-candidate-selected":""));
+   card.setAttribute("aria-pressed",String(selected));
+   if(state.available){
+    card.setAttribute("role","button");
+    card.setAttribute("aria-label","Select "+itemName(item)+". "+state.reason);
+    card.tabIndex=0;
+    card.addEventListener("click",event=>{
+     if(event.target.closest("a"))return;
+     selectItem(item.id);
+    });
+    card.addEventListener("keydown",event=>{
+     if(event.target!==card)return;
+     if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      selectItem(item.id);
+     }
+    });
+   }else{
+    card.setAttribute("aria-disabled","true");
+    card.tabIndex=-1;
+   }
+
+   const preview=el("div",undefined,"treatment-candidate-thumb");
+   const image=visualVariants(variantsFor(item)).map(thumbnailImage).find(Boolean);
+   if(image)preview.append(image);
+   else preview.append(uiIcon(catIcons[item.category]||"items"));
+
    const info=el("div",undefined,"treatment-candidate-info");
-   info.append(add(el("h4"),itemLink(item)),el("small",cats[item.category]||item.category),el("span",state.reason,"treatment-candidate-status"));
-   const choose=el("button",selectedItemId===item.id?"Selected":"Select","treatment-candidate-select");
-   choose.type="button";
-   choose.disabled=!state.available;
-   choose.setAttribute("aria-pressed",String(selectedItemId===item.id));
-   choose.addEventListener("click",()=>{
-    selectedItemId=selectedItemId===item.id?null:item.id;
-    renderCandidates();
-    updateResults();
-   });
-   card.append(preview,info,choose);
+   info.append(
+    add(el("h4"),itemLink(item)),
+    el("small",cats[item.category]||item.category),
+    el("span",state.reason,"treatment-candidate-status")
+   );
+   card.append(preview,info);
    candidateGrid.append(card);
   }
  }
+
+ function renderSeverity(){
+  severityPanel.replaceChildren();
+  if(!hasSeverity)return;
+  severityPanel.append(
+   el("h4","Select condition severity"),
+   el("p","Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
+  );
+  const tiles=el("div",undefined,"treatment-severity-grid");
+  for(let level=1;level<=3;level++){
+   const button=el("button",undefined,"treatment-severity-option"+(selectedSeverity===level?" is-selected":""));
+   button.type="button";
+   button.setAttribute("aria-pressed",String(selectedSeverity===level));
+   button.append(coloredBadge(icon,level),el("span","Level "+romans[level]));
+   button.addEventListener("click",()=>chooseSeverity(level));
+   tiles.append(button);
+  }
+  severityPanel.append(tiles);
+ }
+
  function chooseSeverity(level){
   selectedSeverity=level;
   const selected=candidates.find(v=>v.id===selectedItemId);
@@ -156,321 +230,71 @@ function treatmentPanel(c,initial=1){
   renderCandidates();
   updateResults();
  }
- function renderSeverity(){
-  severityPanel.replaceChildren();
-  if(!hasSeverity)return;
-  severityPanel.append(el("h4","Select condition severity"),el("p","Choose the matching in-game badge. Medicine availability updates with the selected level.","muted"));
-  const tiles=el("div",undefined,"treatment-severity-grid");
-  for(let n=1;n<=3;n++){
-   const button=el("button",undefined,"treatment-severity-option"+(selectedSeverity===n?" is-selected":""));
-   button.type="button";
-   button.setAttribute("aria-pressed",String(selectedSeverity===n));
-   button.append(coloredBadge(icon,n),el("span","Level "+romans[n]));
-   button.addEventListener("click",()=>chooseSeverity(n));
-   tiles.append(button);
+
+ function renderStaticStatus(){
+  statusPanel.replaceChildren();
+  if(!icon||hasSeverity)return;
+  if(icon.type==="DEFAULT"){
+   statusPanel.append(
+    el("h4","In-game status indicator"),
+    add(el("div",undefined,"treatment-static-status"),
+     iconImage(icon.id),
+     add(el("div"),el("strong","Active"),el("small","Single HUD icon · no level I–III"))
+    ),
+    el("p","This condition uses one status icon in the HUD. The game does not display selectable severity levels for it.","muted")
+   );
+  }else if(icon.type==="COUNTER"){
+   const examples=el("div",undefined,"treatment-status-examples");
+   for(const row of hudDisplayRows(icon)){
+    examples.append(add(el("div",undefined,"treatment-status-example"),coloredBadge(icon,row.value),el("span",row.label)));
+   }
+   statusPanel.append(
+    el("h4","In-game counter display"),
+    examples,
+    el("p","This HUD icon displays a count rather than severity levels. The examples show the counter presentation; they are not treatment selections.","muted")
+   );
   }
-  severityPanel.append(tiles);
  }
- let immunityControl=null;
- if(c.id==="sepsis"){
-  immunityControl=add(el("label","Immunity (assumed %)"),im);
-  im.addEventListener("input",updateResults);
+
+ function renderModifiers(){
+  modifiersPanel.replaceChildren();
+  if(c.id!=="sepsis")return;
+  modifiersPanel.append(
+   add(el("div",undefined,"treatment-modifier-heading"),
+    el("h4","Character stats & modifiers"),
+    el("p","Adjust the character stat used by this calculation. The value is an assumption, not a live game reading.","muted")
+   )
+  );
+  const label=el("label",undefined,"treatment-modifier-label");
+  label.append(el("span","Internal immunity"),immunityValue);
+  label.append(immunity);
+  const ticks=add(el("div",undefined,"treatment-modifier-ticks"),el("span","0%"),el("span","100%"));
+  modifiersPanel.append(add(el("div",undefined,"treatment-modifier-control"),label,ticks));
  }
+
+ immunity.addEventListener("input",()=>{
+  immunityValue.textContent=immunity.value+"%";
+  updateResults();
+ });
+
  section.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Treatment selector & calculator")));
- if(hasSeverity)renderSeverity();
- if(immunityControl)severityPanel.append(immunityControl);
+ if(hasSeverity){
+  renderSeverity();
+  section.append(severityPanel);
+ }else{
+  renderStaticStatus();
+  if(icon)section.append(statusPanel);
+ }
  candidatePanel.append(candidateHeading,candidateHelp,candidateGrid);
- section.append(severityPanel,candidatePanel,results);
+ section.append(candidatePanel,results);
+ if(c.id==="sepsis"){
+  renderModifiers();
+  section.append(modifiersPanel);
+ }
  renderCandidates();
  updateResults();
  return section;
 }
-function hudColorExamples(id){const icon=icons.find(x=>x.id===id),rule=icon?.hud_color;if(!rule)return null;const row=el("div",undefined,"hud-examples");for(const example of hudDisplayRows(icon)){const color=badgeColor(icon,example.value);const label=example.label+" · "+({warning:"Warning",critical:"Critical",default:"Default"}[color]);row.append(add(el("div",undefined,"hud-example"),coloredBadge(icon,example.value),el("span",label)));}return add(el("section",undefined,"hud-reference"),el("h2","HUD appearance"),row,el("p","Counter icons use example numbers. Colors apply when Core.ColorizedHudBadges is enabled (upstream default). Server settings may differ.","muted"),details("Color rule source",linkSource("TerjeMedicine/Scripts/5_Mission/IngameHud.c",rule.line),linkSource("TerjeCore/Scripts/5_Mission/IngameHud.c",144),linkSource("TerjeCore/Layouts/BadgeTemplate.layout")));}
-function iconHeading(id,node){return add(el("div",undefined,"icon-heading"),iconImage(id),node);}
-function variantSummary(i){const v=visualVariants(variantsFor(i));return v.length>1?v.length+" appearances / class variants":null;}
-
-const localAsset=path=>new URL("../"+path,import.meta.url).href;
-const approved=v=>v?.status==="verified"&&v.path;
-let viewerModule;
-function modelPreview(v,compact=false){
- const model=v.presentation?.model;if(!approved(model))return null;
- const pane=el("div",undefined,"model-pane"+(compact?" model-pane-compact":""));
- const fallback=()=>thumbnailImage(v)||el("p","3D preview unavailable.","model-fallback");
- pane.append(el("div","Loading 3D model…","model-loading"));
- viewerModule??=import(localAsset("assets/vendor/model-viewer.min.js"));
- viewerModule.then(()=>customElements.whenDefined("model-viewer")).then(()=>{
-  if(!pane.isConnected)return;
-  const viewer=el("model-viewer",undefined,"item-model");
-  viewer.setAttribute("src",localAsset(model.path));
-  viewer.setAttribute("alt",itemName(v)+" interactive 3D model");
-  viewer.setAttribute("camera-controls","");
-  viewer.setAttribute("camera-orbit",model.camera_orbit||"auto auto 100%");
-   viewer.setAttribute("camera-target","auto auto auto");
-  viewer.setAttribute("min-camera-orbit","auto auto 35%");
-  viewer.setAttribute("max-camera-orbit","auto auto 180%");
-  viewer.setAttribute("interaction-prompt","none");
-  viewer.setAttribute("touch-action","pan-y");
-  viewer.setAttribute("shadow-intensity","1");
-  viewer.setAttribute("loading",compact?"lazy":"eager");
-  if(compact)viewer.classList.add("item-model-compact");
-  if(approved(v.presentation?.thumbnail)){
-    const posterPath=localAsset(v.presentation.thumbnail.path);
-    viewer.setAttribute("poster",posterPath);
-    const poster=el("img");
-    poster.slot="poster";
-    poster.className="model-poster";
-    poster.src=posterPath;
-    poster.alt="";
-    poster.setAttribute("aria-hidden","true");
-    viewer.append(poster);
-   }
-  viewer.addEventListener("error",()=>pane.replaceChildren(fallback()),{once:true});
-  pane.replaceChildren(viewer);
- }).catch(()=>{viewerModule=undefined;pane.replaceChildren(fallback());});
- return pane;
-}
-function thumbnailImage(v){const t=v.presentation?.thumbnail;if(!approved(t))return null;const img=el("img",undefined,"item-thumbnail");img.src=localAsset(t.path);img.alt=itemName(v);img.loading="lazy";img.addEventListener("error",()=>img.remove());return img;}
-function appearanceSwitcher(i,context="grid"){
- const variants=visualVariants(variantsFor(i));
- const available=variants.filter(v=>approved(v.presentation?.thumbnail));
- const wrapper=el("div",undefined,"appearance-switcher appearance-switcher-"+context);
- if(!available.length){
-  wrapper.append(uiIcon(catIcons[i.category]||"items"));
-  if(variants.length)wrapper.append(el("span","Visual preview pending","appearance-switcher-empty"));
-  return wrapper;
- }
- const img=el("img",undefined,"item-thumbnail appearance-switcher-image");
- const label=el("span",undefined,"appearance-switcher-label");
- const count=el("span",undefined,"appearance-switcher-count");
- let selected=0;
- const labelFor=v=>v.presentation?.label||itemVariantLabel(v);
- function show(index){
-  const v=available[index];
-  img.src=localAsset(v.presentation.thumbnail.path);
-  img.alt=itemName(v)+" — "+labelFor(v);
-  label.textContent=labelFor(v);
-  count.textContent=(index+1)+" / "+available.length;
- }
- show(0);
- wrapper.append(img,label,count);
- if(available.length>1){
-  const next=el("button","↻","appearance-switcher-control");
-  next.type="button";
-  next.setAttribute("aria-label","Show next appearance of "+itemName(i));
-  next.title="Show next appearance";
-  next.addEventListener("click",()=>{
-   selected=(selected+1)%available.length;
-   show(selected);
-  });
-  wrapper.addEventListener("pointerenter",event=>{
-   if(event.pointerType==="mouse")show((selected+1)%available.length);
-  });
-  wrapper.addEventListener("pointerleave",event=>{
-   if(event.pointerType==="mouse")show(selected);
-  });
-  wrapper.append(next);
- }
- if(variants.length>available.length){
-  const pending=variants.filter(v=>!approved(v.presentation?.thumbnail)).map(labelFor);
-  wrapper.append(el("small",pending.join(" · ")+" — visual pending","appearance-switcher-pending"));
- }
- return wrapper;
-}
-function appearanceGallery(i){
- const variants=visualVariants(variantsFor(i));
- if(variants.length<2&&!variants.some(v=>approved(v.presentation?.thumbnail)||approved(v.presentation?.model)))return null;
- const g=grid();
- for(const v of variants){
-  const label=v.presentation?.label||v.id.replace(/^TerjeFirstAidKit(?:Advance|Individual)_/,"").replace(/^TerjeSurgicalTool_/,"");
-  const figure=el("figure",undefined,"variant-figure");
-  const preview=modelPreview(v);
-  if(preview){
-   figure.append(preview);
-  }else{
-   const img=thumbnailImage(v);
-   if(img){img.alt=itemName(v)+" — "+label;figure.append(img);}
-   else figure.append(el("div","Verified item image pending","item-image-pending"));
-  }
-  const caption=add(el("figcaption"),el("strong",label));
-  if(preview)caption.append(el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
-  caption.append(dl([["Class ID",v.id]]));
-  figure.append(caption);g.append(figure);
- }
- return add(el("section"),el("h2","In-game appearances"),g);
-}
-function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=appearanceSwitcher(i,"grid");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
-function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
-function listCards(list){const g=grid();for(const r of list)g.append(r.kind==="item"?itemCard(r.data):r.kind==="condition"?conditionCard(r.data):statusTile(r.data));return g;}
-
-function catalogItemCard(i,view){
- const card=itemCard(i),copy=card.querySelector(".item-copy");
- if(view==="grid"){
-  card.classList.add("catalog-item-grid");
-  const summary=copy.querySelector("p"),effects=itemEffects(i.raw_config);
-  const names=effects.slice(0,2).map(e=>e.name);
-  if(summary)summary.textContent=names.length?names.join(" · ")+(effects.length>2?" +"+(effects.length-2)+" more":""):itemRiskSummary(i.raw_config)||i.description||"Effect details pending.";
-  const variants=copy.querySelector("small");
-  if(variants)variants.remove();
-  const overdose=itemRisks(i.raw_config).find(r=>r.id==="overdose");
-  if(overdose)copy.append(el("small","Overdose "+overdose.display,"item-compact-risk"));
- }else{
-  card.classList.add("catalog-item-list");
-  const related=associated(i);
-  if(related.length)copy.append(el("small","Treatment candidates: "+related.map(c=>c.name).join(" · "),"item-related"));
- }
- return card;
-}
-function itemAppearanceCell(i){
- return appearanceSwitcher(i,"list");
-}
-function itemInventoryDetails(i){
- const rows=itemPropertyRows(variantsFor(i));
- const block=el("div",undefined,"item-table-inventory");
- block.append(el("strong","Inventory properties"));
- for(const row of rows){
-  const labels=row.variants.map(v=>v.presentation?.label||itemVariantLabel(v)).join(" / ");
-  const parts=[
-   row.size?"Size: "+row.size.join(" × ")+" slots":null,
-   row.cargo?"Cargo: "+row.cargo.join(" × ")+" slots":null,
-   row.weight_g==null?null:"Weight: "+row.weight_g+" g",
-   row.quantity_max==null?null:"Quantity: "+(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max
-  ].filter(Boolean);
-  if(parts.length)block.append(el("p",(rows.length>1?labels+" — ":"")+parts.join(" · ")));
- }
- return block;
-}
-function itemTableDetails(i){
- const cell=el("div",undefined,"item-table-details");
- const guide=itemUseGuide(i);
- if(guide){
-  cell.append(add(el("div",undefined,"item-table-usage"),el("strong",guide.title),el("p",guide.text)));
- }else{
-  cell.append(add(el("div",undefined,"item-table-usage item-table-usage-pending"),el("strong","Usage"),el("p","Detailed usage instructions have not been documented for this item yet.")));
- }
- const effects=itemEffects(i.raw_config);
- const effectSection=el("div",undefined,"item-table-effects");
- effectSection.append(el("strong","Effects"));
- if(!effects.length)effectSection.append(el("p","No mapped medical effects are currently documented."));
- for(const effect of effects){
-  const meta=[effect.level==null?null:effect.levelLabel+" "+effect.level,effect.seconds==null?null:"Duration: "+duration(effect.seconds)].filter(Boolean).join(" · ");
-  effectSection.append(add(el("div",undefined,"item-table-effect"),
-   el("strong",effect.name),
-   el("small",meta||"Timed effect","item-table-effect-meta"),
-   el("p",effect.description),
-   el("p",effect.mechanics,"muted")
-  ));
- }
- cell.append(effectSection);
- const related=associated(i);
- if(related.length){
-  const links=el("div",undefined,"item-table-related");
-  links.append(el("strong","Related conditions"));
-  for(const c of related)links.append(add(el("span"),condLink(c)));
-  cell.append(links);
- }
- return cell;
-}
-function itemTableRisks(i){
- const cell=el("div",undefined,"item-table-risks");
- const risks=itemRisks(i.raw_config),direct=itemDirectEffects(i.raw_config);
- if(risks.length){
-  cell.append(el("strong","Risks and harmful effects"));
-  for(const risk of risks)cell.append(add(el("div",undefined,"item-table-risk"),el("strong",risk.name+" · "+risk.display),el("p",risk.description)));
- }
- if(direct.length){
-  cell.append(el("strong","Immediate effects"));
-  for(const effect of direct)cell.append(add(el("div",undefined,"item-table-risk"),el("strong",effect.name+" · "+effect.display),el("p",effect.description)));
- }
- cell.append(itemInventoryDetails(i));
- if(!risks.length&&!direct.length)cell.prepend(el("p","No mapped harmful or immediate effects."));
- return cell;
-}
-function itemListTable(rows){
- const table=el("table",undefined,"item-list-table");
- const head=el("thead"),body=el("tbody");
- head.append(add(el("tr"),...["Item","Appearance(s)","Use & effects","Risks & inventory"].map(label=>el("th",label))));
- for(const row of rows){
-  const i=row.data;
-  const item=el("td",undefined,"item-table-item");
-  item.append(add(el("h3"),a(itemName(i),"#item/"+encodeURIComponent(i.id))),
-   el("div",cats[i.category]||i.category,"tag"),
-   el("p",i.description||"Description not yet documented."),
-   el("small",i.id));
-  body.append(add(el("tr"),
-   item,
-   add(el("td",undefined,"item-table-appearances"),itemAppearanceCell(i)),
-   add(el("td",undefined,"item-table-detail-cell"),itemTableDetails(i)),
-   add(el("td",undefined,"item-table-risk-cell"),itemTableRisks(i))
-  ));
- }
- table.append(head,body);
- return add(el("div",undefined,"table-scroll item-catalog-scroll"),table);
-}
-function catalogItemPanel(rows,view){
- if(view==="grid"){
-  const panel=el("div",undefined,"catalog-grid");
-  for(const row of rows)panel.append(catalogItemCard(row.data,"grid"));
-  return panel;
- }
- return itemListTable(rows);
-}
-function conditionCatalogCard(c,kind){
- const card=el("article",undefined,"card condition-card catalog-condition-card");
- const copy=el("div",undefined,"condition-copy");
- copy.append(el("div",kind,"tag"),add(el("h3"),condLink(c)),el("p",c.summary||"Detailed explanation pending."));
- if(c.stages?.length)copy.append(el("small",c.stages.length+" documented severity stages"));
- card.append(iconImage(c.icon_id),copy);
- return card;
-}
-function conditionCatalogGrid(){
- const panel=el("div",undefined,"condition-grid-groups");
- for(const [heading,kind,entries] of [["Conditions","Condition",medicalConditions],["Injuries","Injury",medicalInjuries]]){
-  if(!entries?.length)continue;
-  const section=el("section",undefined,"condition-grid-section");
-  section.append(el("h2",heading));
-  const cards=el("div",undefined,"catalog-grid condition-catalog-grid");
-  for(const c of entries)cards.append(conditionCatalogCard(c,kind));
-  section.append(cards);
-  panel.append(section);
- }
- return panel;
-}
-function showItems(category,view=getCatalogView("items")){
- const rows=records.filter(r=>r.kind==="item"&&(!category||r.data.category===category));
- root.replaceChildren(title(category?cats[category]:"Items",rows.length+" item entries"));
- root.append(catalogControls(itemFilters(category),viewToggle("items",view,next=>showItems(category,next))),catalogItemPanel(rows,view));
-}
-function showConditions(view=getCatalogView("conditions")){
- const entries=icons.filter(i=>conditions.some(c=>c.icon_id===i.id)&&i.hud_color);
- root.replaceChildren(title("Conditions & injuries","Symptoms, causes and treatment. Counter badges show representative numbers."),catalogControls(viewToggle("conditions",view,next=>showConditions(next))));
- root.append(view==="grid"?conditionCatalogGrid():severityTable(entries),action("Browse status icons","#icons","icons"));
-}
-
-function showSearch(){const q=search.value,found=searchRecords(records,q);activeNav("search");root.replaceChildren(title("Search results",found.length+" matches for “"+q+"”"));for(const [kind,label,icon] of [["item","Items","items"],["condition","Conditions","condition"],["icon","Status icons","icons"]]){const rows=found.filter(r=>r.kind===kind);if(!rows.length)continue;const section=el("section",undefined,"search-group");section.append(add(el("h2"),uiIcon(icon),el("span",label+" ("+rows.length+")")),kind==="icon"?statusGrid(rows.map(r=>r.data)):listCards(rows));root.append(section);}if(!found.length)root.append(el("p","No matches. Try an item name, class ID or a broader symptom.","empty"));}
-function itemVariantLabel(v){
- const kind=v.presentation?.kind;
- if(kind==="vanilla_override")return "Vanilla class";
- if(kind==="optional_visual_replacement")return v.presentation?.label||"TerjeMods replacement";
- if(kind==="cosmetic_variant")return v.id.split("_").at(-1);
- return v.presentation?.label||itemName(v);
-}
-function itemPropertiesTable(variants){
- const rows=itemPropertyRows(variants),table=el("table",undefined,"severity-table item-properties-table");
- const head=el("thead"),body=el("tbody");
- head.append(add(el("tr"),...["Variant","Inventory size","Cargo size","Weight","Quantity (initial / max)"].map(x=>el("th",x))));
- for(const row of rows){
-  const labels=row.variants.map(itemVariantLabel);
-  const name=el("td",labels.join(" / "));
-  if(row.variants.length>1)name.append(el("small",row.variants.length+" cosmetic classes","property-variant-count"));
-  const size=row.size?row.size.join(" × ")+" slots":"Not resolved";
-  const cargo=row.cargo?row.cargo.join(" × ")+" slots":"Not resolved";
-  const weight=row.weight_g==null?"Not resolved":row.weight_g+" g";
-  const quantity=row.quantity_max==null?"Not resolved":(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max;
-  body.append(add(el("tr"),name,el("td",size),el("td",cargo),el("td",weight),el("td",quantity)));
- }
- return add(el("div",undefined,"table-scroll"),add(table,head,body));
-}
-function showItem(i){const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),(cats[i.category]||i.category)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Unresolved values are not assumed to be zero.","muted"));for(const e of effects){const meta=[e.level==null?null:e.levelLabel+" "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · ");effectGrid.append(add(el("article",undefined,"card effect-card"),el("h3",e.name),el("small",meta||"Timed effect"),el("p",e.description),el("p",e.mechanics,"muted")));}root.append(el("h2","Medical effects"),effects.length?effectGrid:el("p","No mapped positive medical effect is declared in this class. Check the adverse effects and raw configuration below."));if(risks.length){for(const r of risks){riskGrid.append(add(el("article",undefined,"card risk-card"),el("h3",r.name),el("strong",r.display),el("p",r.description)));}root.append(el("h2","Overdose and harmful effects"),riskGrid,details("How overdose works",el("p",overdoseMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",1)));}if(direct.length){for(const d of direct)directGrid.append(add(el("article",undefined,"card"),el("h3",d.name),el("strong",d.display),el("p",d.description)));root.append(el("h2","Immediate status changes"),directGrid);}if(effects.length||risks.length||direct.length)root.append(details("How effect strength and duration stack",el("p",effectStackingMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",3),linkSource("TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",22)));root.append(dl([["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"],["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=associated(i);if(related.length)root.append(el("h2","Related conditions and injuries"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),linkSource(i.source.path,i.source.line),el("pre",JSON.stringify(raw,null,2))));}
 function showCondition(c,level=1){
  root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
  const treatment=treatmentPanel(c,level);

@@ -39,3 +39,8 @@ The Items catalogue List mode is a detail-oriented table. It includes item descr
 
 
 Condition detail pages use clickable in-game severity badges and medicine selection tiles. All linked candidates remain visible with their item-page links; medicines that do not meet the selected level are visibly marked unavailable. The calculator currently reports configured strength, duration and overdose increment, with more complete dose-count and recovery-time modelling planned separately.
+
+
+Catalogue appearance previews are image-only. Hover over an item with a mouse to preview the next verified appearance; tap the image on touch devices to cycle through available renders. Unverified appearances are not labelled in the catalogue and are not shown as placeholder images.
+
+Condition and injury treatment candidates are selectable across the full tile. The medicine name remains a direct link to its item page. Levelled HUD conditions show their actual I–III severity choices; non-levelled and counter-based HUD indicators are shown as such rather than being given invented severity levels. Sepsis character modifiers, including the assumed internal-immunity value, remain in a separate panel below the treatment results.
