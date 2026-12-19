@@ -280,7 +280,31 @@ The Terje custom `TerjeInjectorBase` uses the standard self/target injection act
 
 Dirty sutures and dirty bandaged wounds have separate actions that move one dirty count to clean. These are not the same as disinfecting the operator's hands or a loose tool.
 
-## 7. Sepsis after exposure
+## 7. Other sepsis entry routes
+
+The source has additional exposure checks that do not depend on the operator's gloves or Cleanliness/Sterility perk. These checks use the **patient's Resist Sepsis multiplier**.
+
+| Event | Default base chance | When the roll is made | Sepsis added on success |
+|---|---:|---|---:|
+| Bear trap | 20% | Damage/wound processing succeeds and the player is not in knockout | +0.10 |
+| Barbed wire | 1% | The hit results in damage and the wire wound handler runs | +0.10 |
+| Sharp/penetrating melee | 5% | Actual damage is taken and the melee wound path marks the event for a sepsis check | +0.10 |
+| Firearm | 5% | The shot penetrates the calculated protection and damage is actually taken | +0.10 |
+
+Details:
+- **Bear trap:** the 20% check is conditional on the bear-trap wound path actually applying damage.
+- **Barbed wire:** the branch has a separate 20% damage gate before the 1% sepsis check. Do not confuse the 20% damage gate with a 20% sepsis chance.
+- **Melee:** the 5% roll is in the sharp/penetrating wound branch. The blunt/low-bleed-threshold branch creates hematoma/contusion effects and does not run this sepsis check. The sharp branch must also reach the wound-processing condition; a stub wound or bleeding source is recorded before the sepsis roll.
+- **Firearm:** the 5% roll is only reached when the ballistic protection calculation says the hit penetrates and damage is taken. A blocked hit follows the hematoma path instead.
+- These injury-source rolls use \`1 - ResistSepsis\` as the patient multiplier. They do not use the operator Cleanliness/Sterility perk because there is no medical operator performing a procedure.
+
+### Configurable custom damage sources
+
+The bleeding-source handler also reads \`sepsisInfectionChance\` and \`sepsisInfectionValue\` from the relevant damage-source config. If the configured chance is above zero, it rolls \`chance × patientResistSepsisMultiplier\` and adds the configured value on success. The default template values are zero; the official modding guide shows how a server/mod author can set them. This is a possible source of additional infection routes on modded servers, so a server-specific audit must inspect these properties rather than assume the four built-in routes are exhaustive.
+
+For repeated independent damage events with the same chance \`p\`, the cumulative probability remains \`1 - (1 - p)^n\`. If an event has a separate damage gate (as with barbed wire), model the gate and the conditional sepsis roll separately.
+
+## 8. Sepsis after exposure
 
 Once sepsis value is above zero:
 - The default natural increase is 0.001 per second, multiplied by the general Immunity progression factor.
@@ -292,7 +316,7 @@ This means the exposure calculator and the treatment/progression calculator shou
 - Exposure predicts the probability of adding sepsis value at an action or over a dirty-wound period.
 - Progression predicts how existing sepsis value changes under immunity and antisepsis.
 
-## 8. Official guide comparison
+## 9. Official guide comparison
 
 The official guide says:
 - Ampoules require a syringe and the syringe becomes contaminated after injection.
@@ -303,7 +327,7 @@ The official guide says:
 
 The source supports the syringe contamination, direct injector distinction, and ongoing dirty-suture mechanics. It adds important detail that the guide does not spell out: bandaging and surgery use different hand-risk rules, and operator-hand and equipment risks are separate rolls. The broad advice to disinfect hands is sensible guide language, but the code does not impose the same bare-hand requirement on every bandaging action.
 
-## 9. Remaining research and validation
+## 10. Remaining research and validation
 
 1. Inspect the DayZ base `DisinfectItem` recipe to document all accepted products, quantity consumed and exact cleanness change. Verify whether vanilla `SewingKit` is disinfectable.
 2. Audit all glove classes, not only `SurgicalGloves_ColorBase`: initial cleanness, `canBeDisinfected`, damage behavior and whether they are practical for medical actions.
@@ -311,10 +335,10 @@ The source supports the syringe contamination, direct injector distinction, and 
 4. In game, verify syringe package → empty → disinfect → fill → inject → empty → disinfect → refill. Confirm the empty syringe's cleanness after injection.
 5. Audit all injector classes, including compatibility/vanilla classes, for effect amount, consumption and any other contamination path.
 6. Audit bandage variants and all surgery equipment variants, including their starting cleanliness and item-specific infection chance.
-7. Trace non-procedure sepsis exposure sources (damage, traps, wire, melee/firearm routes) and how they interact with this procedure/wound model.
+7. Verify any server/mod-specific custom damage-source sepsis properties and compare them with the actual server profile.
 8. Compare all upstream defaults with the actual server profile before publishing server-specific advice.
 
-## 10. Source map
+## 11. Source map
 
 All links below point to the pinned upstream revision used for this pass.
 

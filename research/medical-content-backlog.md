@@ -25,6 +25,7 @@ This document is the detailed checklist behind Phase 2 (Medical knowledge base) 
 - Traced operator Cleanliness/Sterility and patient Resist Sepsis multipliers.
 - Traced refillable syringe contamination, clean-state transfer during filling, post-injection dirtying, and the direct Terje injector base path.
 - Traced clean-to-dirty timers, grace periods and continuing sepsis checks for bandages, sutures and bandaged sutures.
+- Traced default injury-source sepsis checks for bear traps, barbed wire, sharp melee and firearm damage, plus the custom damage-source config hook.
 - Recorded formulas and unresolved in-game checks in \`infection-sterility.md\`. This is not yet a published workflow guide or final calculator.
 
 ### Partially implemented in the website
@@ -114,6 +115,8 @@ This is a priority research area, not yet a complete user-facing guide or calcul
 - [x] Explain the source-level consequences of dirty bandages, sutures, syringes and surgical equipment, including ongoing wound timers and per-use exposure rolls.
 - [ ] Write a practical sterile-workflow guide: prepare equipment, clean/disinfect, glove/hand checks, perform the action, and monitor for infection. Only state steps supported by the game mechanics.
 - [x] Keep per-action risk and accumulated risk across repeated attempts distinct; the formulas are recorded in `infection-sterility.md`.
+- [x] Trace default non-procedure sepsis exposure routes (bear traps, barbed wire, sharp melee and firearm hits) and their patient Resist Sepsis modifier.
+- [ ] Compare custom damage-source sepsis properties and all upstream defaults against the actual server profile.
 
 ## 5. Interactive medical calculators and decision support
 
