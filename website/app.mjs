@@ -14,7 +14,32 @@ const itemName=i=>i.name||i.id;
 const cats={Pills:"Tablets",Ampouls:"Ampoules",Injectors:"Injectors",Salves:"Salves",Tools:"Medical tools",FirstAidKit:"First aid kits",Drinks:"Drinks",FixVanilla:"Vanilla overrides"};
 const pct=x=>(x*100).toFixed(1).replace(/\.0$/,"")+"%";
 const duration=s=>s==null?"Unknown":s+" s"+(s>=60?" ("+(s/60).toFixed(1).replace(/\.0$/,"")+" min)":"");
-let items,conditions,tools,icons,source,records,groups;
+let items,conditions,medicalConditions,medicalInjuries,tools,icons,source,records,groups;
+
+function getCatalogView(key){
+ try{return localStorage.getItem("terje-view-"+key)==="grid"?"grid":"list";}
+ catch{return "list";}
+}
+function viewToggle(key,current,onChange){
+ const group=el("div",undefined,"view-toggle");
+ group.setAttribute("role","group");
+ group.setAttribute("aria-label","View mode");
+ for(const [value,label] of [["grid","Grid"],["list","List"]]){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="view-option";
+  button.textContent=label;
+  button.setAttribute("aria-pressed",String(current===value));
+  button.addEventListener("click",()=>{
+   if(value===current)return;
+   try{localStorage.setItem("terje-view-"+key,value)}catch{}
+   onChange(value);
+  });
+  group.append(button);
+ }
+ return group;
+}
+function catalogControls(...nodes){return add(el("div",undefined,"catalog-controls"),...nodes);}
 const linkSource=(path,line)=>a(path,source.repository+"/blob/"+source.commit+"/"+path+(line?"#L"+line:""));
 const itemLink=i=>a(itemName(i)+" · "+(cats[i.category]||i.category),"#item/"+encodeURIComponent(i.id));
 const condLink=c=>a(c.name,"#condition/"+encodeURIComponent(c.id));
@@ -110,6 +135,62 @@ function appearanceGallery(i){
 function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=visualVariants(variantsFor(i)).map(thumbnailImage).find(Boolean)||uiIcon(catIcons[i.category]||"items");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
 function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
 function listCards(list){const g=grid();for(const r of list)g.append(r.kind==="item"?itemCard(r.data):r.kind==="condition"?conditionCard(r.data):statusTile(r.data));return g;}
+
+function catalogItemCard(i,view){
+ const card=itemCard(i),copy=card.querySelector(".item-copy");
+ if(view==="grid"){
+  card.classList.add("catalog-item-grid");
+  const summary=copy.querySelector("p"),effects=itemEffects(i.raw_config);
+  const names=effects.slice(0,2).map(e=>e.name);
+  if(summary)summary.textContent=names.length?names.join(" · ")+(effects.length>2?" +"+(effects.length-2)+" more":""):itemRiskSummary(i.raw_config)||i.description||"Effect details pending.";
+  const variants=copy.querySelector("small");
+  if(variants)variants.remove();
+  const overdose=itemRisks(i.raw_config).find(r=>r.id==="overdose");
+  if(overdose)copy.append(el("small","Overdose "+overdose.display,"item-compact-risk"));
+ }else{
+  card.classList.add("catalog-item-list");
+  const related=associated(i);
+  if(related.length)copy.append(el("small","Treatment candidates: "+related.map(c=>c.name).join(" · "),"item-related"));
+ }
+ return card;
+}
+function catalogItemPanel(rows,view){
+ const panel=el("div",undefined,view==="grid"?"catalog-grid":"catalog-list");
+ for(const row of rows)panel.append(catalogItemCard(row.data,view));
+ return panel;
+}
+function conditionCatalogCard(c,kind){
+ const card=el("article",undefined,"card condition-card catalog-condition-card");
+ const copy=el("div",undefined,"condition-copy");
+ copy.append(el("div",kind,"tag"),add(el("h3"),condLink(c)),el("p",c.summary||"Detailed explanation pending."));
+ if(c.stages?.length)copy.append(el("small",c.stages.length+" documented severity stages"));
+ card.append(iconImage(c.icon_id),copy);
+ return card;
+}
+function conditionCatalogGrid(){
+ const panel=el("div",undefined,"condition-grid-groups");
+ for(const [heading,kind,entries] of [["Conditions","Condition",medicalConditions],["Injuries","Injury",medicalInjuries]]){
+  if(!entries?.length)continue;
+  const section=el("section",undefined,"condition-grid-section");
+  section.append(el("h2",heading));
+  const cards=el("div",undefined,"catalog-grid condition-catalog-grid");
+  for(const c of entries)cards.append(conditionCatalogCard(c,kind));
+  section.append(cards);
+  panel.append(section);
+ }
+ return panel;
+}
+function showItems(category,view=getCatalogView("items")){
+ const rows=records.filter(r=>r.kind==="item"&&(!category||r.data.category===category));
+ root.replaceChildren(title(category?cats[category]:"Items",rows.length+" item entries"));
+ root.append(catalogControls(itemFilters(category),viewToggle("items",view,next=>showItems(category,next))),catalogItemPanel(rows,view));
+}
+function showConditions(view=getCatalogView("conditions")){
+ const entries=icons.filter(i=>conditions.some(c=>c.icon_id===i.id)&&i.hud_color);
+ root.replaceChildren(title("Conditions & injuries","Symptoms, causes and treatment. Counter badges show representative numbers."),catalogControls(viewToggle("conditions",view,next=>showConditions(next))));
+ root.append(view==="grid"?conditionCatalogGrid():severityTable(entries),action("Browse status icons","#icons","icons"));
+}
+
 function showSearch(){const q=search.value,found=searchRecords(records,q);activeNav("search");root.replaceChildren(title("Search results",found.length+" matches for “"+q+"”"));for(const [kind,label,icon] of [["item","Items","items"],["condition","Conditions","condition"],["icon","Status icons","icons"]]){const rows=found.filter(r=>r.kind===kind);if(!rows.length)continue;const section=el("section",undefined,"search-group");section.append(add(el("h2"),uiIcon(icon),el("span",label+" ("+rows.length+")")),kind==="icon"?statusGrid(rows.map(r=>r.data)):listCards(rows));root.append(section);}if(!found.length)root.append(el("p","No matches. Try an item name, class ID or a broader symptom.","empty"));}
 function itemVariantLabel(v){
  const kind=v.presentation?.kind;
@@ -149,12 +230,12 @@ function calculator(initial){
 }
 function showHome(){const image=el("img");image.src=localAsset("assets/branding/TerjeMedicine.jpg");image.alt="TerjeMedicine module artwork";root.append(add(el("section",undefined,"home-banner"),add(el("div"),el("div","PLAYER REFERENCE","section-label"),el("h1","TerjeMods Wiki"),el("p","Medical items, injuries, diseases and treatment calculators."),add(el("div",undefined,"quick-actions"),action("Browse items","#items","items",true),action("Find a status icon","#icons","icons"),action("Calculators","#tools","tools"))),image),el("h2","Find a condition by icon"),statusGrid(icons.filter(i=>i.visual&&conditions.some(c=>c.icon_id===i.id))),el("h2","Browse items"),categoryTiles(),el("h2","Calculators"),calculator());}
 function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="item"){const i=items.find(x=>x.id===key);if(i)return showItem(i)}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
- if(view==="items"){const category=Object.hasOwn(cats,key)?key:"";const rows=records.filter(r=>r.kind==="item"&&(!category||r.data.category===category));root.append(title(category?cats[category]:"Items",rows.length+" item entries"),itemFilters(category),listCards(rows));return}
- if(view==="conditions"){root.append(title("Conditions & injuries","Symptoms, causes and treatment. Counter badges show representative numbers."),severityTable(icons.filter(i=>conditions.some(c=>c.icon_id===i.id)&&i.hud_color)),action("Browse status icons","#icons","icons"));return}
+ if(view==="items"){const category=Object.hasOwn(cats,key)?key:"";showItems(category);return}
+ if(view==="conditions"){showConditions();return}
  if(view==="icons"){root.append(title("Medical status icons","Select a status symbol to inspect its condition or effect. Counter badges show representative numbers."),add(el("p",undefined,"hud-legend"),el("span","● Default","legend-default"),el("span","● Warning","legend-warning"),el("span","● Critical","legend-critical"),el("small","Colorized HUD enabled by default; rules vary by icon.")),el("h2","Documented icons"),severityTable(icons.filter(i=>i.hud_color?.rule!=="no_override")),el("h2","Other status indicators"),severityTable(icons.filter(i=>i.hud_color?.rule==="no_override")));return}
  if(view==="tools"){root.append(title("Calculators","Medical procedures and treatment coverage."),calculator(),el("h2","Treatment coverage"),treatmentPanel(conditions.find(c=>c.id==="sepsis")));return}
  if(view==="research"){root.append(title("Sources","Pinned upstream source revision: "+source.commit),a("Original source at pinned revision",source.repository+"/tree/"+source.commit),add(el("p"),a("Project research notes","https://github.com/khthorse/TerjeModsWiki/tree/main/research")));return}
  showHome();
 }
-async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>d.source.commit!==source.commit))throw Error("Dataset revisions do not match");items=docs[0].entries;conditions=[...docs[1].entries,...docs[2].entries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,cats[v.category],v.description,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")}))];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
+async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>d.source.commit!==source.commit))throw Error("Dataset revisions do not match");items=docs[0].entries;medicalConditions=docs[1].entries;medicalInjuries=docs[2].entries;conditions=[...medicalConditions,...medicalInjuries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,cats[v.category],v.description,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")}))];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
 start();

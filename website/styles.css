@@ -42,3 +42,32 @@
 .effect-card p,.risk-card p{font-size:14px;margin:8px 0 0}
 .risk-card{border-color:#765344;background:#28221e}
 .risk-card strong{color:#e0a58e;font-variant-numeric:tabular-nums}
+
+
+/* Persistent grid/list controls for catalogue pages. List is the first-visit default. */
+.catalog-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 20px}
+.catalog-controls .filters{flex:1;margin:0}
+.view-toggle{display:inline-flex;align-items:center;gap:3px;flex:none;padding:3px;border:1px solid var(--line);border-radius:4px;background:var(--dark)}
+.view-option{border:1px solid transparent;border-radius:3px;background:transparent;color:var(--muted);padding:7px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.view-option:hover{color:var(--fg);background:var(--panel2)}
+.view-option[aria-pressed="true"]{color:var(--fg);background:#343829;border-color:var(--olive)}
+.view-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.catalog-list{display:flex;flex-direction:column;gap:10px}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.catalog-item-grid{display:flex;flex-direction:column;gap:10px;min-width:0}
+.catalog-item-grid .item-thumb{width:100%;height:126px}
+.catalog-item-grid .item-copy{width:100%}
+.catalog-item-grid .item-copy p{-webkit-line-clamp:1}
+.catalog-item-grid .item-copy h3{margin-top:4px}
+.catalog-item-grid .item-copy .tag{margin-top:1px}
+.item-compact-risk{display:block;margin-top:5px;color:#e0a58e;font-size:11px}
+.item-related{display:block;margin-top:5px;font-size:12px;line-height:1.5}
+.condition-grid-section+.condition-grid-section{margin-top:24px}
+.condition-catalog-grid .catalog-condition-card{min-height:148px}
+.condition-catalog-grid .condition-card p{-webkit-line-clamp:2}
+.catalog-condition-card .condition-copy{min-width:0}
+.catalog-condition-card .condition-copy .tag{text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+.catalog-condition-card .condition-copy h3{margin-top:4px}
+.catalog-condition-card .condition-copy>small{font-size:11px}
+@media(max-width:850px){.catalog-controls{align-items:flex-end;flex-wrap:wrap}.catalog-controls .filters{flex-basis:100%}}
+@media(max-width:700px){.catalog-controls{align-items:stretch}.view-toggle{align-self:flex-end}.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr))}}

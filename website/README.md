@@ -28,3 +28,8 @@ For local build verification:
 
 Expected site: https://khthorse.github.io/TerjeModsWiki/ (publication pending verification). The public repo itself remains publicly accessible; never commit private configs, credentials or player saves. New public assets/datasets must be added to the explicit build allowlist. Source monitoring and semantic upstream update automation are separate future workflows.
 
+
+
+## Catalogue display modes
+
+The Items and Conditions & Injuries catalogues support Grid and List layouts. List is the default for first-time visitors; each preference is saved locally in the browser and remembered separately for the two catalogues. Grid cards are deliberately more compact, while List retains the detailed item cards and condition severity table.
