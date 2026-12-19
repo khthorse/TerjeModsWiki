@@ -1,0 +1,174 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "Five condition runtime investigations; partial evidence; links to initial item inventory; not complete symptom checker.",
+  "entries": [
+    {
+      "id": "influenza",
+      "name": "Cold / influenza / pneumonia",
+      "icon_id": "TERJE_BADGE_INFLUENZA",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "treatment": {
+        "config_property": "medAntibioticLevel",
+        "matching_item_ids": [
+          "TetracyclineAntibiotics",
+          "TerjePillsTetracyclineAntibiotics",
+          "TerjePillsParacetamol",
+          "TerjePillsIbuprofen",
+          "TerjePillsNurofen",
+          "TerjePillsAmoxiclav",
+          "TerjePillsPiperacylin",
+          "TerjePillsAmibaktam",
+          "TerjeAmpouleAmoxivan",
+          "TerjeAmpouleKetarol",
+          "TerjeAmpouleFlemoclav",
+          "TerjeAmpouleImipenem",
+          "TerjeInjectorAmoxiclav",
+          "TerjeInjectorTopoizomeraza"
+        ]
+      },
+      "stages": [
+        "Sneezing",
+        "Coughing",
+        "Coughing and health damage above internal value 3"
+      ],
+      "summary": "Warmth can contribute to recovery below a configurable threshold; antibiotic level must match or exceed disease level.",
+      "default_rates": {
+        "recovery_per_sec": 0.005,
+        "natural_heal_threshold": 1.25
+      },
+      "notes": "Feet Warm increases both threshold and recovery rate. Cold Resistance (Immunity) reduces infection growth. Other modifiers can change net recovery."
+    },
+    {
+      "id": "food_poisoning",
+      "name": "Food poisoning",
+      "icon_id": "TERJE_BADGE_POISON",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "treatment": {
+        "config_property": "medAntipoisonLevel",
+        "matching_item_ids": [
+          "CharcoalTablets",
+          "ChelatingTablets",
+          "TerjePillsCharcoalTablets",
+          "TerjePillsPolisorb",
+          "TerjePillsMesalazin",
+          "TerjePillsFtalazol",
+          "TerjeAmpouleMetoclopramid",
+          "TerjeAmpouleHeptral",
+          "TerjeInjectorStomaproxidal"
+        ]
+      },
+      "stages": [
+        "Vomiting, lighter force",
+        "Vomiting, greater force",
+        "Severe vomiting and possible health damage"
+      ],
+      "summary": "Food poison, salmonella, cholera and heavy metal agents feed a shared poison value. Natural recovery occurs even without treatment. Matching or higher antipoison level adds recovery.",
+      "default_rates": {
+        "natural_recovery_per_sec": 0.003,
+        "antidote_multiplier": 1
+      },
+      "notes": "Poison Resistance multiplies recovery, Safe Dinner reduces food poison agent conversion only. At internal level zero the runtime comparison also accepts antipoison level zero; do not extrapolate the visible-stage formula below level 1."
+    },
+    {
+      "id": "biohazard",
+      "name": "Chemical contamination / biohazard",
+      "icon_id": "TERJE_BADGE_BIOHAZARD",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "treatment": {
+        "config_property": "medAntibiohazardLevel",
+        "matching_item_ids": [
+          "TerjePillsRombiopental",
+          "TerjeAmpouleNeirocetal",
+          "AntiChemInjector"
+        ]
+      },
+      "stages": [
+        "Coughing",
+        "Coughing and vomiting",
+        "Health damage above internal value 3; runtime also distinguishes levels 4–5"
+      ],
+      "summary": "Any positive anti-biohazard level increases clearance, even below disease level. Matching or exceeding disease level also doubles the scheduled symptom interval.",
+      "default_rates": {
+        "natural_recovery_per_sec": 0.001,
+        "antidote_multiplier": 3
+      },
+      "notes": "Biohazard Resistance multiplies clearance. Ongoing exposure adds contamination; symptom timers and first symptom exception apply."
+    },
+    {
+      "id": "sepsis",
+      "name": "Sepsis",
+      "icon_id": "TERJE_BADGE_SEPSIS",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+        "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c"
+      ],
+      "status": "verified_runtime_partial",
+      "treatment": {
+        "config_property": "medAntisepsisTimeSec",
+        "matching_item_ids": [
+          "TerjeAmpouleFlemoclav",
+          "TerjeAmpouleImipenem",
+          "TerjeInjectorAmoxiclav",
+          "TerjeInjectorTopoizomeraza"
+        ]
+      },
+      "stages": [
+        "Chance of light pain above 1",
+        "Additional hot symptom above 2",
+        "Health damage and heavy pain above 3"
+      ],
+      "summary": "Sepsis grows while positive and is reduced by an active antisepsis timer, independent of ordinary antibiotic level.",
+      "default_rates": {
+        "growth_per_sec": 0.001,
+        "treatment_recovery_per_sec": 0.01
+      },
+      "notes": "Growth is multiplied by immunity factor clamped 0.2–1. Dirty bandages, sutures and syringes can add infection; source control matters. See wounds and syringe scripts."
+    },
+    {
+      "id": "rabies",
+      "name": "Rabies",
+      "icon_id": "TERJE_BADGE_RABIES",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "status": "verified_runtime_partial",
+      "treatment": {
+        "config_property": "medRabiesAntibioticLevel",
+        "matching_item_ids": [
+          "TerjeAmpouleRabinoline",
+          "TerjeAmpouleRifampicyne",
+          "TerjeInjectorRabinucoline"
+        ]
+      },
+      "stages": [
+        "Hot symptom",
+        "Additional hand shiver",
+        "Additional gasping and health damage"
+      ],
+      "summary": "Rabies-specific treatment must match or exceed disease level. Ordinary antibiotic level is not the rabies treatment channel.",
+      "default_rates": {
+        "growth_per_sec": 0.0001,
+        "recovery_per_sec": 0.001
+      },
+      "notes": "Rabies vaccine halves growth while active and clears values below 1; Rabies Resistance reduces growth. Exact infection entry points still need audit."
+    }
+  ]
+}

@@ -3,14 +3,14 @@
     "repository": "https://github.com/TerjeBruoygard/TerjeMods",
     "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
   },
-  "scope": "Initial selected public-scope item definitions and explicit vanilla overrides in four medicine configuration files; no display names verified; not complete medical catalog.",
+  "scope": "Initial selected public-scope item definitions and explicit vanilla overrides in four medicine configuration files; local inheritance only; not complete medical catalog. Vanilla names are provisional aliases.",
   "entries": [
     {
       "id": "CharcoalTablets",
       "category": "Pills",
       "parent": "Edible_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Charcoal Tablets",
       "raw_config": {
         "medAntipoisonLevel": 1,
         "medAntipoisonTimeSec": 300,
@@ -22,14 +22,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 218
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "ChelatingTablets",
       "category": "Pills",
       "parent": "Edible_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Chelating Tablets",
       "raw_config": {
         "medAntipoisonLevel": 2,
         "medAntipoisonTimeSec": 600,
@@ -41,14 +43,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 228
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "PainkillerTablets",
       "category": "Pills",
       "parent": "Edible_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Painkiller Tablets",
       "raw_config": {
         "medPainkillerLevel": 1,
         "medPainkillerTimeSec": 300,
@@ -60,14 +64,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 239
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "TetracyclineAntibiotics",
       "category": "Pills",
       "parent": "Edible_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Tetracycline",
       "raw_config": {
         "medAntibioticLevel": 1,
         "medAntibioticTimeSec": 300,
@@ -79,14 +85,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 249
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "TerjePillsCharcoalTablets",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "$STR_CfgVehicles_CharcoalTablets0",
-      "display_name": null,
+      "display_name": "Charcoal Tablets",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -116,14 +124,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 260
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "TerjePillsPainkillerTablets",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "$STR_CfgVehicles_PainkillerTablets0",
-      "display_name": null,
+      "display_name": "Painkiller Tablets",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -153,14 +163,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 269
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "TerjePillsTetracyclineAntibiotics",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "$STR_CfgVehicles_TetracyclineAntibiotics0",
-      "display_name": null,
+      "display_name": "Tetracycline",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -190,14 +202,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 278
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "TerjePillsMagnesiumSulfate",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "STR_TERJEMED_MAGNESIUMSULFATE",
-      "display_name": null,
+      "display_name": "Magnesium Sulfate",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -227,14 +241,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 287
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsAdepress",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "STR_TERJEMED_ADEPRESS",
-      "display_name": null,
+      "display_name": "Adepress",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -264,14 +280,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 296
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsB190",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "STR_TERJEMED_B190",
-      "display_name": null,
+      "display_name": "Tablets B190",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -301,14 +319,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 305
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsAnalgin",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_ANALGIN",
-      "display_name": null,
+      "display_name": "Analgin",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -338,14 +358,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 316
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsNimesulid",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_NIMESULID",
-      "display_name": null,
+      "display_name": "Nimesulide",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -375,14 +397,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 325
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsParacetamol",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_PARACETAMOL",
-      "display_name": null,
+      "display_name": "Paracetamol",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -414,14 +438,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 334
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsIbuprofen",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "STR_TERJEMED_IBUPROFEN",
-      "display_name": null,
+      "display_name": "Ibuprofen",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -453,14 +479,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 345
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsNurofen",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_NUROFEN",
-      "display_name": null,
+      "display_name": "Nurofen",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -492,14 +520,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 356
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsAmoxiclav",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_AMOXICLAV",
-      "display_name": null,
+      "display_name": "Amoxiclav",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -529,14 +559,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 367
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsPiperacylin",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_PIPERACYLIN",
-      "display_name": null,
+      "display_name": "Piperacillin",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -566,14 +598,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 376
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsAmibaktam",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_AMIBAKTAM",
-      "display_name": null,
+      "display_name": "Amibactam",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -603,14 +637,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 385
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsPolisorb",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_POLISORB",
-      "display_name": null,
+      "display_name": "Polysorb",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -640,14 +676,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 394
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsMesalazin",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_MESALAZIN",
-      "display_name": null,
+      "display_name": "Mesalazine",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -677,14 +715,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 403
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsFtalazol",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_FTALAZOL",
-      "display_name": null,
+      "display_name": "Phthalazole",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -714,14 +754,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 412
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsNoopept",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_NOOPEPT",
-      "display_name": null,
+      "display_name": "Noopept",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -752,14 +794,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 421
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsVikasol",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_VIKASOL",
-      "display_name": null,
+      "display_name": "Vikasol",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -789,14 +833,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 431
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsIrovit",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_IROVIT",
-      "display_name": null,
+      "display_name": "Irovit",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -826,14 +872,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 440
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsPotassiumIodide",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_POTASIUM_IODIDE",
-      "display_name": null,
+      "display_name": "Potassium Iodide",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -863,14 +911,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 449
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsHexacyanoferrate",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_HEXACYANOFERRATE",
-      "display_name": null,
+      "display_name": "Hexacyanoferrate",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -900,14 +950,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 458
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsMexamine",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_MEXAMINE",
-      "display_name": null,
+      "display_name": "Mexamine",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -937,14 +989,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 467
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsAgteminol",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_AGTEMINOL",
-      "display_name": null,
+      "display_name": "Agteminol",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -974,14 +1028,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 476
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsVenlafaxine",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_VANLAFAXINE",
-      "display_name": null,
+      "display_name": "Venlafaxine",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -1011,14 +1067,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 485
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsRombiopental",
       "category": "Pills",
       "parent": "TerjePills_Capsule",
       "display_name_key": "STR_TERJEMED_ROMBIOPENTAL",
-      "display_name": null,
+      "display_name": "Rombiopental",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -1048,14 +1106,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 494
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsPotassiumCyanide",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_CYANIDE",
-      "display_name": null,
+      "display_name": "Potassium cyanide",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -1084,14 +1144,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 503
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsArsenic",
       "category": "Pills",
       "parent": "TerjePills_Circle",
       "display_name_key": "STR_TERJEMED_ARSENIC",
-      "display_name": null,
+      "display_name": "Arsenic",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -1120,14 +1182,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 511
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjePillsIversan",
       "category": "Pills",
       "parent": "TerjePills_Oval",
       "display_name_key": "STR_TERJEMED_IVERSAN",
-      "display_name": null,
+      "display_name": "Iversan",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -1156,14 +1220,16 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 519
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleAlcohol",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ALCOHOL",
-      "display_name": null,
+      "display_name": "Alcohol",
       "raw_config": {
         "varQuantityInit": 10,
         "varQuantityMin": 0,
@@ -1190,14 +1256,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 71
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleAmoxivan",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_AMOXIVAN",
-      "display_name": null,
+      "display_name": "Amoxivan",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1226,14 +1294,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 84
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleNovacaine",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_NOVOCAINE",
-      "display_name": null,
+      "display_name": "Novacaine",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1262,14 +1332,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 94
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleMetoclopramid",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_METOCLOPRAMID",
-      "display_name": null,
+      "display_name": "Metoclopramid",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1298,14 +1370,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 104
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleNeirox",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_NEIROX",
-      "display_name": null,
+      "display_name": "Neirox",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1333,14 +1407,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 114
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleErythropoetin",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ERYTHROPOIETIN",
-      "display_name": null,
+      "display_name": "Erythropoietin",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1369,14 +1445,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 123
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleAdrenalin",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ADRENALIN",
-      "display_name": null,
+      "display_name": "Adrenalin",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1404,14 +1482,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 133
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpoulePentacin",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_PENTACIN",
-      "display_name": null,
+      "display_name": "Pentacin",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1440,14 +1520,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 143
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleMetralindole",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_METRALINDOLE",
-      "display_name": null,
+      "display_name": "Metralindole",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1476,14 +1558,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 153
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleVaxicam",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_VAXICAM",
-      "display_name": null,
+      "display_name": "Vaxicam",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1511,14 +1595,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 163
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleZerivax",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ZERIVAX",
-      "display_name": null,
+      "display_name": "Zerivax",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1546,14 +1632,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 172
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleRabivax",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_RABIVAX",
-      "display_name": null,
+      "display_name": "Rabivax",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1581,14 +1669,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 182
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleRabinoline",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_RABINOLINE",
-      "display_name": null,
+      "display_name": "Rabinoline",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1617,14 +1707,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 192
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleNeirocetal",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_NEIROCETAL",
-      "display_name": null,
+      "display_name": "Neuroсetal",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1653,14 +1745,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 202
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleKetarol",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_KETAROL",
-      "display_name": null,
+      "display_name": "Ketarol",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1691,14 +1785,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 213
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleFlemoclav",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_FLEMOCLAV",
-      "display_name": null,
+      "display_name": "Flemoclave",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1728,14 +1824,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 225
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleImipenem",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_IMIPENEM",
-      "display_name": null,
+      "display_name": "Imipenem",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1765,14 +1863,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 236
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleMorphine",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_MORPHINE",
-      "display_name": null,
+      "display_name": "Morphinocin",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1801,14 +1901,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 247
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleGexobarbital",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_GEXOBARBITAL",
-      "display_name": null,
+      "display_name": "Hexobarbital",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1837,14 +1939,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 257
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleKetamin",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_KETAMIN",
-      "display_name": null,
+      "display_name": "Ketamine",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1873,14 +1977,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 267
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleHeptral",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_HEPTRAL",
-      "display_name": null,
+      "display_name": "Heptral",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1909,14 +2015,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 277
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleCarboxyme",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_CARBOXYME",
-      "display_name": null,
+      "display_name": "Carboxyme",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1945,14 +2053,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 287
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleActaparoxetine",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ACTAPAROXETINE",
-      "display_name": null,
+      "display_name": "Actaparoxetine",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -1981,14 +2091,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 297
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleAmitriptyline",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_AMITRIPTYLINE",
-      "display_name": null,
+      "display_name": "Amitriptyline",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2017,14 +2129,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 307
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleRifampicyne",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_RIFAMBICYNE",
-      "display_name": null,
+      "display_name": "Rifampicin",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2053,14 +2167,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 317
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleZivirol",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ZIVIROL",
-      "display_name": null,
+      "display_name": "Zivirol Experimental Antidote",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2091,14 +2207,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 327
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpoulePotassiumCyanide",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_CYANIDE",
-      "display_name": null,
+      "display_name": "Potassium cyanide",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2127,14 +2245,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 340
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleArsenic",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_ARSENIC",
-      "display_name": null,
+      "display_name": "Arsenic",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2162,14 +2282,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 350
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleBeladonna",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_BELADONNA",
-      "display_name": null,
+      "display_name": "Belladonna extract",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2198,14 +2320,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 359
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleStrychnine",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_STRYCHNINE",
-      "display_name": null,
+      "display_name": "Strychnine",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2235,14 +2359,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 369
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeAmpouleKonyin",
       "category": "Ampouls",
       "parent": "TerjeAmpouleBase",
       "display_name_key": "STR_TERJEMED_KONYIN",
-      "display_name": null,
+      "display_name": "Konyin",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2271,14 +2397,16 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 380
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "Epinephrine",
       "category": "Injectors",
       "parent": "Inventory_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Epinephrine",
       "raw_config": {
         "medAdrenalinTimeSec": 720,
         "overdosedIncrement": 0.55,
@@ -2289,14 +2417,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 69
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "Morphine",
       "category": "Injectors",
       "parent": "Inventory_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Morphine",
       "raw_config": {
         "medPainkillerLevel": 3,
         "medPainkillerTimeSec": 300,
@@ -2307,14 +2437,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 79
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "AntiChemInjector",
       "category": "Injectors",
       "parent": "Inventory_Base",
       "display_name_key": null,
-      "display_name": null,
+      "display_name": "Anti-Chem Injector",
       "raw_config": {
         "medAntibiohazardLevel": 3,
         "medAntibiohazardTimeSec": 180,
@@ -2325,14 +2457,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 89
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "provisional_alias",
+      "name_source": null
     },
     {
       "id": "TerjeInjectorZivirol",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_ZIVIROL",
-      "display_name": null,
+      "display_name": "Zivirol Experimental Antidote",
       "raw_config": {
         "overdosedIncrement": 2.5,
         "medSkillExpAddToSelf": 250,
@@ -2360,14 +2494,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 99
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorAmoxiclav",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_AMOXICLAV",
-      "display_name": null,
+      "display_name": "Amoxiclav",
       "raw_config": {
         "overdosedIncrement": 0.6,
         "medSkillExpAddToSelf": 100,
@@ -2394,14 +2530,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 112
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorNeirox",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_NEIROX",
-      "display_name": null,
+      "display_name": "Neirox",
       "raw_config": {
         "overdosedIncrement": 0.3,
         "medSkillExpAddToSelf": 100,
@@ -2426,14 +2564,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 123
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorErythropoietin",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_ERYTHROPOIETIN",
-      "display_name": null,
+      "display_name": "Erythropoietin",
       "raw_config": {
         "overdosedIncrement": 0.4,
         "medSkillExpAddToSelf": 100,
@@ -2459,14 +2599,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 132
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorNovichek",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_NOVICHEK",
-      "display_name": null,
+      "display_name": "Novichek",
       "raw_config": {
         "overdosedIncrement": 5,
         "medSkillExpAddToSelf": 10,
@@ -2492,14 +2634,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 142
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorPromidol",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_PROMIDOL",
-      "display_name": null,
+      "display_name": "Promedol",
       "raw_config": {
         "overdosedIncrement": 0.45,
         "medSkillExpAddToSelf": 100,
@@ -2525,14 +2669,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 154
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorTopoizomeraza",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_TOPOIZOMERAZA",
-      "display_name": null,
+      "display_name": "Topoisomerase",
       "raw_config": {
         "overdosedIncrement": 0.65,
         "medSkillExpAddToSelf": 100,
@@ -2559,14 +2705,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 164
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorErytromixelin",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_ERYTROMIXELIN",
-      "display_name": null,
+      "display_name": "Erytromixelin",
       "raw_config": {
         "overdosedIncrement": 0.32,
         "medSkillExpAddToSelf": 100,
@@ -2594,14 +2742,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 175
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorStomaproxidal",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_STOMAPROXIDAL",
-      "display_name": null,
+      "display_name": "Stomaproxidal",
       "raw_config": {
         "overdosedIncrement": 0.68,
         "medSkillExpAddToSelf": 100,
@@ -2627,14 +2777,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 187
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorRabinucoline",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_RABINUCOLINE",
-      "display_name": null,
+      "display_name": "Rabinucoline",
       "raw_config": {
         "overdosedIncrement": 1.46,
         "medSkillExpAddToSelf": 100,
@@ -2660,14 +2812,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 197
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorAmfitalicyne",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_AMFITALICYNE",
-      "display_name": null,
+      "display_name": "Amfitalicyne",
       "raw_config": {
         "overdosedIncrement": 0.6,
         "medSkillExpAddToSelf": 100,
@@ -2693,14 +2847,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 207
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorReanimatal",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_REANIMATAL",
-      "display_name": null,
+      "display_name": "Reanimatal",
       "raw_config": {
         "overdosedIncrement": 1.5,
         "medSkillExpAddToSelf": 100,
@@ -2728,14 +2884,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 217
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeInjectorPropital",
       "category": "Injectors",
       "parent": "TerjeInjectorBase",
       "display_name_key": "STR_TERJEMED_PROPITAL",
-      "display_name": null,
+      "display_name": "Propital",
       "raw_config": {
         "overdosedIncrement": 0.75,
         "medSkillExpAddToSelf": 100,
@@ -2762,14 +2920,16 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 229
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeSalveFinalgon",
       "category": "Salves",
       "parent": "TerjeSalveBase",
       "display_name_key": "STR_TERJEMED_FINALGON",
-      "display_name": null,
+      "display_name": "Finalgon",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2784,14 +2944,16 @@
         "path": "TerjeMedicine/Salves/config.cpp",
         "line": 54
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeSalveCapsicum",
       "category": "Salves",
       "parent": "TerjeSalveBase",
       "display_name_key": "STR_TERJEMED_CAPSICUM",
-      "display_name": null,
+      "display_name": "Capsicum",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2806,14 +2968,16 @@
         "path": "TerjeMedicine/Salves/config.cpp",
         "line": 63
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     },
     {
       "id": "TerjeSalveViprosal",
       "category": "Salves",
       "parent": "TerjeSalveBase",
       "display_name_key": "STR_TERJEMED_VIPROSAL",
-      "display_name": null,
+      "display_name": "Viprosal",
       "raw_config": {
         "varQuantityInit": 5,
         "varQuantityMin": 0,
@@ -2828,7 +2992,9 @@
         "path": "TerjeMedicine/Salves/config.cpp",
         "line": 72
       },
-      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved."
+      "limitations": "Local inheritance only; external classes, other modules and server overrides not resolved.",
+      "name_status": "upstream_localized",
+      "name_source": "TerjeMedicine/stringtable.csv"
     }
   ]
 }
