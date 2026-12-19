@@ -26,7 +26,7 @@ Use stable IDs from the shared data model, schema version, source revision and s
 
 ## Map and seasonal context
 
-Recommendations depend on the selected server, map and in-game season, independently of character skill. IntenZ players report summer, autumn/fall and winter seasons; exact schedules, maps and gameplay overrides have not been verified. Offer those as user-selected context, not automatic claims about the current season. Support unknown and server-specific/custom seasons rather than assuming every server follows the same cycle.
+Recommendations depend on the selected server, map and in-game season, independently of character skill. Support summer, autumn and winter as manual selections. Server-specific schedules and gameplay overrides require verification. Support unknown and server-specific/custom seasons rather than assuming every server follows the same cycle.
 
 Maintain separate environmental profiles with evidence, scope, revision/date and coverage: temperature and weather exposure, food/water availability, clothing and shelter needs, terrain/travel, and other configured mechanics where verified. Map and season selection should be editable without resetting saved character progress. Never derive an in-game season from the real-world date unless a verified server schedule supports it.
 

@@ -1,7 +1,5 @@
 # TerjeMods Wiki
 
-**Easy to learn. Quick to use. Deep enough to master.**
-
 An unofficial, source-code-driven player guide to TerjeMods for DayZ.
 
 ## Motivation
