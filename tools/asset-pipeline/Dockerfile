@@ -17,7 +17,7 @@ RUN curl -fSL --retry 3 "https://github.com/SXDIST/DayZObjectBuilder/releases/do
     && echo "$DZOB_SHA256  /tmp/dzob.zip" | sha256sum -c - \
     && python3 /opt/pipeline/install_addon.py /tmp/dzob.zip && rm /tmp/dzob.zip
 ENV PATH="/opt/blender:$PATH" BLENDER_USER_SCRIPTS=/opt/blender-scripts HOME=/work/home PYTHONUNBUFFERED=1
-COPY pipeline.py probe.py render_codeine.py /opt/pipeline/
+COPY pipeline.py probe.py render_codeine.py vanilla_inventory.py /opt/pipeline/
 WORKDIR /work
 ENTRYPOINT ["python3", "/opt/pipeline/pipeline.py"]
 CMD ["doctor"]

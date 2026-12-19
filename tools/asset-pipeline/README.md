@@ -29,3 +29,12 @@ Run from this directory on the host after approving the thumbnail and GLB:
     git status --short
 
 Use `--image codeine-other-side.png` if that is the reviewed view. The script stores the selected assets, provenance, and pinned model-viewer bundle in the repository and updates the class entry. No push is performed. Commit only reviewed assets and catalog changes; never commit work/. The generated model is a preview with approximate materials, not a game screenshot.
+
+## Private vanilla asset source
+
+Use official DayZ Tools > Extract Game Data on an owned installation. See https://community.bistudio.com/wiki/DayZ:Modding_Basics. Copy only the relevant files into the ignored work/vanilla directory. The candidate Codeine model is dz/gear/medical/painkillers2.p3d; related files include data/painkiller2_co.paa and data/painkiller2.rvmat. Confirm against the installed version.
+
+    mkdir -p work/vanilla
+    docker compose run --rm assets vanilla-scan
+
+The inventory command records paths, hashes and model headers locally. It never publishes or converts vanilla files. The public staging command remains restricted to TerjeMods Codeine. Bohemia's Game Content Usage Rules (https://www.bohemia.net/en/community/game-content-usage-rules) prohibit redistribution of extracted game files; publishing converted vanilla meshes needs explicit clearance. For the wiki, use permitted original in-game screenshots for vanilla item thumbnails unless permission for other formats is established. Do not commit work/ or extracted vanilla files.

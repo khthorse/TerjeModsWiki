@@ -38,13 +38,17 @@ def blender(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan"])
     args = parser.parse_args()
     (WORK / "home").mkdir(parents=True, exist_ok=True)
     if args.command == "doctor":
         run("blender", "--version")
         run("git", "--version")
         blender("doctor")
+        return
+    if args.command == "vanilla-scan":
+        from vanilla_inventory import inspect
+        inspect()
         return
     rev = prepare()
     if args.command == "scan":
