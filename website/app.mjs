@@ -17,7 +17,7 @@ const duration=s=>s==null?"Unknown":s+" s"+(s>=60?" ("+(s/60).toFixed(1).replace
 let items,conditions,medicalConditions,medicalInjuries,tools,icons,source,records,groups;
 
 function getCatalogView(key){
- try{return localStorage.getItem("terje-view-"+key)==="list"?"list":"grid";}
+ try{return localStorage.getItem("terje-view-v2-"+key)==="list"?"list":"grid";}
  catch{return "grid";}
 }
 function viewToggle(key,current,onChange){
@@ -32,7 +32,7 @@ function viewToggle(key,current,onChange){
   button.setAttribute("aria-pressed",String(current===value));
   button.addEventListener("click",()=>{
    if(value===current)return;
-   try{localStorage.setItem("terje-view-"+key,value)}catch{}
+   try{localStorage.setItem("terje-view-v2-"+key,value)}catch{}
    onChange(value);
   });
   group.append(button);
