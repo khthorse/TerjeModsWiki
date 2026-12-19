@@ -17,6 +17,16 @@ This document is the detailed checklist behind Phase 2 (Medical knowledge base) 
 - Preliminary administration notes: injectors apply their configured effects directly; ampoules are used to fill an empty syringe; a loaded syringe applies its selected solution; salves apply topically.
 - Initial source notes are in `medical-first-pass.md`, `medical-condition-treatment.md`, `medical-injuries-surgery.md` and `surgery-equipment-resources.md`.
 
+
+### Infection and sterility — source-level first pass
+
+- Traced operator hand/glove checks separately for bandaging and surgery.
+- Traced independent dirty-equipment rolls and verified the explicit sewing kit, surgical tool, surgical kit and IFAK/AFAK base chances.
+- Traced operator Cleanliness/Sterility and patient Resist Sepsis multipliers.
+- Traced refillable syringe contamination, clean-state transfer during filling, post-injection dirtying, and the direct Terje injector base path.
+- Traced clean-to-dirty timers, grace periods and continuing sepsis checks for bandages, sutures and bandaged sutures.
+- Recorded formulas and unresolved in-game checks in \`infection-sterility.md\`. This is not yet a published workflow guide or final calculator.
+
 ### Partially implemented in the website
 
 - Searchable medicine and item catalogue with preliminary item summaries.
@@ -84,7 +94,7 @@ These are foundations, not completion. Category-level administration notes are n
 
 - [ ] Document each delivery form separately: oral tablets, ampoule + syringe, disposable injector, salve and other relevant item forms.
 - [ ] Verify the exact interaction sequence for filling, loading, using, emptying and reusing syringes.
-- [ ] Verify how much solution an ampoule contains, how many fills it supports, and exactly when its quantity is consumed.
+- [x] Verify the upstream ampoule quantity and syringe-fill consumption: the base ampoule has five quantity units and each fill consumes one; server overrides still need checking.
 - [ ] Explain which syringe types are compatible and whether loaded syringes preserve the selected medicine and amount.
 - [ ] Document direct injector use, target/self-use rules, amount applied, consumption and whether the injector is single-use.
 - [ ] Explain how to disinfect syringes and equipment, what items/actions perform disinfection, and when cleanliness is checked.
@@ -94,16 +104,16 @@ These are foundations, not completion. Category-level administration notes are n
 
 This is a priority research area, not yet a complete user-facing guide or calculator.
 
-- [ ] Trace the operator's hand sterility and glove state through bandaging, surgery, syringe filling and injection. Identify exactly which actions check gloves and which do not.
+- [x] Trace the operator's hand sterility and glove state through bandaging, surgery, syringe filling and injection. Identify exactly which actions check gloves and which do not.
 - [ ] Trace how gloves are acquired, worn, damaged, contaminated, cleaned or disinfected, and whether different glove classes behave differently.
 - [ ] Trace every disinfectant and disinfection action: eligible targets, quantity consumed, resulting clean/dirty state and duration of protection, if any.
-- [ ] Separate operator-hand contamination risk from dirty-tool risk and from target/player infection susceptibility.
-- [ ] Verify the full infection probability formula, including operator sterility, tool cleanliness, target sepsis resistance and server multipliers.
-- [ ] Verify whether the preliminary dirty-equipment chances (sewing kit 80%, bowl 80%, field kit 40%, IFAK/AFAK 20%; disinfected equipment returns zero base chance) are still the correct values at the pinned revision and how the runtime modifies them.
-- [ ] Trace syringe-specific infection risk and the order of infection application relative to medicine effects.
-- [ ] Explain the consequences of dirty bandages, sutures, syringes and surgical equipment, including how ongoing contamination can undermine treatment.
+- [x] Separate operator-hand contamination risk from dirty-tool risk and from target/player infection susceptibility.
+- [x] Verify the upstream bandaging, surgery, syringe and dirty-wound probability formulas, including operator sterility, tool cleanliness, target sepsis resistance and default setting multipliers. Actual server overrides remain unknown.
+- [x] Verify the preliminary dirty-equipment chances (sewing kit 80%, surgical tool 80%, field kit 40%, IFAK/AFAK 20%; clean equipment returns zero base chance) at the pinned revision and how the runtime modifies them.
+- [x] Trace syringe-specific infection risk and the order of infection application relative to medicine effects.
+- [x] Explain the source-level consequences of dirty bandages, sutures, syringes and surgical equipment, including ongoing wound timers and per-use exposure rolls.
 - [ ] Write a practical sterile-workflow guide: prepare equipment, clean/disinfect, glove/hand checks, perform the action, and monitor for infection. Only state steps supported by the game mechanics.
-- [ ] Keep per-action risk and accumulated risk across repeated attempts distinct.
+- [x] Keep per-action risk and accumulated risk across repeated attempts distinct; the formulas are recorded in `infection-sterility.md`.
 
 ## 5. Interactive medical calculators and decision support
 
