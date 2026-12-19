@@ -38,7 +38,7 @@ def blender(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render"])
     args = parser.parse_args()
     (WORK / "home").mkdir(parents=True, exist_ok=True)
     if args.command == "doctor":
@@ -54,7 +54,10 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     inputs = WORK / "inputs" / rev
     records = []
-    for rel in (MODEL, TEXTURE):
+    sources = [MODEL, TEXTURE]
+    if args.command == "render":
+        sources += ["TerjeMedicine/Pills/data/capsule_1_co.paa", "TerjeMedicine/Pills/data/oval_1_co.paa"]
+    for rel in sources:
         path = inputs / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         data = git("show", f"{rev}:{rel}", stdout=subprocess.PIPE).stdout
@@ -65,7 +68,7 @@ def main():
                         "sha256":hashlib.sha256(data).hexdigest()})
         print(rel, data[:4], len(data))
     (output / "inputs.json").write_text(json.dumps({"revision":rev,"class":"TerjePillsPainkillerTablets","inputs":records},indent=2)+"\n")
-    blender("probe", inputs / MODEL, inputs / TEXTURE, output)
+    blender(args.command, inputs / MODEL, inputs / TEXTURE, output)
 
 if __name__ == "__main__":
     main()

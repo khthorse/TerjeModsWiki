@@ -12,3 +12,9 @@ From this directory:
 Doctor checks Blender/add-on registration. Probe fetches the wiki's pinned upstream revision, imports Codeine geometry and decodes its texture separately, then saves diagnostics under work/output/codeine/<revision>/. The scan command inventories medical P3D files. This is not yet a textured render or GLB exporter. No automatic publishing. Verify model/texture compatibility before implementing batch rendering, icon extraction and reviewed uploads.
 
 If the host user does not have UID/GID 1000, set PUID and PGID to id -u and id -g in a local .env file. Build has not been executed yet.
+
+## First textured render candidate
+
+    docker compose run --rm assets render
+
+Generates codeine.png, codeine.glb, render-candidate.blend and render-report.json under work/output/codeine/<revision>/. Uses the tablets hidden selection, source base-color textures and approximate procedural colors. No RVMAT matching yet. Review the image and model before publication. This mode is specific to the first Codeine test and has not yet been executed.

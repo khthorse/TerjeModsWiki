@@ -41,3 +41,7 @@ else:
     img.save()
     bpy.ops.wm.save_as_mainfile(filepath=str(output / "import-diagnostic.blend"))
     print("PROBE OK: geometry and texture imported separately; material binding and rendering not yet verified")
+    if args[0] == "render":
+        sys.path.insert(0, "/opt/pipeline")
+        from render_codeine import render
+        render(meshes, img, texture, output)
