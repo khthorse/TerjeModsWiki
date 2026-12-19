@@ -25,6 +25,7 @@ These are different views of the same knowledge base, not separate copies of the
 - Skill and perk database, progression planner and environment-specific recommendations.
 - Survival guides, including winter maps and solo/group play.
 - Server profiles distinguishing upstream defaults from verified server-specific settings, including IntenZ where evidence is available.
+- Future character profiles with saved stats, profile-aware calculators and personalized progression and equipment recommendations (see [future design](website/character-profiles.md)).
 - Lightweight, mobile-friendly static website suitable for GitHub Pages, offline use and sharing through Discord.
 
 ## Accuracy and development
