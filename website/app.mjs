@@ -297,6 +297,259 @@ function treatmentPanel(c,initial=1){
  updateResults();
  return section;
 }
+function hudColorExamples(id){const icon=icons.find(x=>x.id===id),rule=icon?.hud_color;if(!rule)return null;const row=el("div",undefined,"hud-examples");for(const example of hudDisplayRows(icon)){const color=badgeColor(icon,example.value);const label=example.label+" · "+({warning:"Warning",critical:"Critical",default:"Default"}[color]);row.append(add(el("div",undefined,"hud-example"),coloredBadge(icon,example.value),el("span",label)));}return add(el("section",undefined,"hud-reference"),el("h2","HUD appearance"),row,el("p","Counter icons use example numbers. Colors apply when Core.ColorizedHudBadges is enabled (upstream default). Server settings may differ.","muted"),details("Color rule source",linkSource("TerjeMedicine/Scripts/5_Mission/IngameHud.c",rule.line),linkSource("TerjeCore/Scripts/5_Mission/IngameHud.c",144),linkSource("TerjeCore/Layouts/BadgeTemplate.layout")));}
+function iconHeading(id,node){return add(el("div",undefined,"icon-heading"),iconImage(id),node);}
+function variantSummary(i){const v=visualVariants(variantsFor(i));return v.length>1?v.length+" appearances / class variants":null;}
+
+const approved=v=>v?.status==="verified"&&v.path;
+let viewerModule;
+function modelPreview(v,compact=false){
+ const model=v.presentation?.model;if(!approved(model))return null;
+ const pane=el("div",undefined,"model-pane"+(compact?" model-pane-compact":""));
+ const fallback=()=>thumbnailImage(v)||el("p","3D preview unavailable.","model-fallback");
+ pane.append(el("div","Loading 3D model…","model-loading"));
+ viewerModule??=import(localAsset("assets/vendor/model-viewer.min.js"));
+ viewerModule.then(()=>customElements.whenDefined("model-viewer")).then(()=>{
+  if(!pane.isConnected)return;
+  const viewer=el("model-viewer",undefined,"item-model");
+  viewer.setAttribute("src",localAsset(model.path));
+  viewer.setAttribute("alt",itemName(v)+" interactive 3D model");
+  viewer.setAttribute("camera-controls","");
+  viewer.setAttribute("camera-orbit",model.camera_orbit||"auto auto 100%");
+   viewer.setAttribute("camera-target","auto auto auto");
+  viewer.setAttribute("min-camera-orbit","auto auto 35%");
+  viewer.setAttribute("max-camera-orbit","auto auto 180%");
+  viewer.setAttribute("interaction-prompt","none");
+  viewer.setAttribute("touch-action","pan-y");
+  viewer.setAttribute("shadow-intensity","1");
+  viewer.setAttribute("loading",compact?"lazy":"eager");
+  if(compact)viewer.classList.add("item-model-compact");
+  if(approved(v.presentation?.thumbnail)){
+    const posterPath=localAsset(v.presentation.thumbnail.path);
+    viewer.setAttribute("poster",posterPath);
+    const poster=el("img");
+    poster.slot="poster";
+    poster.className="model-poster";
+    poster.src=posterPath;
+    poster.alt="";
+    poster.setAttribute("aria-hidden","true");
+    viewer.append(poster);
+   }
+  viewer.addEventListener("error",()=>pane.replaceChildren(fallback()),{once:true});
+  pane.replaceChildren(viewer);
+ }).catch(()=>{viewerModule=undefined;pane.replaceChildren(fallback());});
+ return pane;
+}
+function thumbnailImage(v){const t=v.presentation?.thumbnail;if(!approved(t))return null;const img=el("img",undefined,"item-thumbnail");img.src=localAsset(t.path);img.alt=itemName(v);img.loading="lazy";img.addEventListener("error",()=>img.remove());return img;}
+function appearanceSwitcher(i,context="grid"){
+ const variants=visualVariants(variantsFor(i));
+ const available=variants.filter(v=>approved(v.presentation?.thumbnail));
+ const wrapper=el("div",undefined,"appearance-switcher appearance-switcher-"+context);
+ if(!available.length){
+  wrapper.append(uiIcon(catIcons[i.category]||"items"));
+  return wrapper;
+ }
+ const img=el("img",undefined,"item-thumbnail appearance-switcher-image");
+ let selected=0;
+ const show=index=>{
+  const variant=available[index];
+  img.src=localAsset(variant.presentation.thumbnail.path);
+  img.alt=itemName(i);
+ };
+ const cycle=()=>{
+  selected=(selected+1)%available.length;
+  show(selected);
+ };
+ show(selected);
+ wrapper.append(img);
+ if(available.length>1){
+  wrapper.classList.add("has-alternates");
+  wrapper.setAttribute("role","button");
+  wrapper.setAttribute("tabindex","0");
+  wrapper.setAttribute("aria-label","Preview alternate appearance of "+itemName(i));
+  wrapper.addEventListener("pointerenter",event=>{
+   if(event.pointerType==="mouse")show((selected+1)%available.length);
+  });
+  wrapper.addEventListener("pointerleave",event=>{
+   if(event.pointerType==="mouse")show(selected);
+  });
+  wrapper.addEventListener("pointerup",event=>{
+   if(event.pointerType!=="mouse")cycle();
+  });
+  wrapper.addEventListener("keydown",event=>{
+   if(event.key==="Enter"||event.key===" "){
+    event.preventDefault();
+    cycle();
+   }
+  });
+ }
+ return wrapper;
+}
+function appearanceGallery(i){
+ const variants=visualVariants(variantsFor(i));
+ if(variants.length<2&&!variants.some(v=>approved(v.presentation?.thumbnail)||approved(v.presentation?.model)))return null;
+ const g=grid();
+ for(const v of variants){
+  const label=v.presentation?.label||v.id.replace(/^TerjeFirstAidKit(?:Advance|Individual)_/,"").replace(/^TerjeSurgicalTool_/,"");
+  const figure=el("figure",undefined,"variant-figure");
+  const preview=modelPreview(v);
+  if(preview){
+   figure.append(preview);
+  }else{
+   const img=thumbnailImage(v);
+   if(img){img.alt=itemName(v)+" — "+label;figure.append(img);}
+   else figure.append(el("div","Verified item image pending","item-image-pending"));
+  }
+  const caption=add(el("figcaption"),el("strong",label));
+  if(preview)caption.append(el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
+  caption.append(dl([["Class ID",v.id]]));
+  figure.append(caption);g.append(figure);
+ }
+ return add(el("section"),el("h2","In-game appearances"),g);
+}
+function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=appearanceSwitcher(i,"grid");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
+function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
+function listCards(list){const g=grid();for(const r of list)g.append(r.kind==="item"?itemCard(r.data):r.kind==="condition"?conditionCard(r.data):statusTile(r.data));return g;}
+
+function catalogItemCard(i,view){
+ const card=itemCard(i),copy=card.querySelector(".item-copy");
+ if(view==="grid"){
+  card.classList.add("catalog-item-grid");
+  const summary=copy.querySelector("p"),effects=itemEffects(i.raw_config);
+  const names=effects.slice(0,2).map(e=>e.name);
+  if(summary)summary.textContent=names.length?names.join(" · ")+(effects.length>2?" +"+(effects.length-2)+" more":""):itemRiskSummary(i.raw_config)||i.description||"Effect details pending.";
+  const variants=copy.querySelector("small");
+  if(variants)variants.remove();
+  const overdose=itemRisks(i.raw_config).find(r=>r.id==="overdose");
+  if(overdose)copy.append(el("small","Overdose "+overdose.display,"item-compact-risk"));
+ }else{
+  card.classList.add("catalog-item-list");
+  const related=associated(i);
+  if(related.length)copy.append(el("small","Treatment candidates: "+related.map(c=>c.name).join(" · "),"item-related"));
+ }
+ return card;
+}
+function itemAppearanceCell(i){
+ return appearanceSwitcher(i,"list");
+}
+function itemInventoryDetails(i){
+ const rows=itemPropertyRows(variantsFor(i));
+ const block=el("div",undefined,"item-table-inventory");
+ block.append(el("strong","Inventory properties"));
+ for(const row of rows){
+  const labels=row.variants.map(v=>v.presentation?.label||itemVariantLabel(v)).join(" / ");
+  const parts=[
+   row.size?"Size: "+row.size.join(" × ")+" slots":null,
+   row.cargo?"Cargo: "+row.cargo.join(" × ")+" slots":null,
+   row.weight_g==null?null:"Weight: "+row.weight_g+" g",
+   row.quantity_max==null?null:"Quantity: "+(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max
+  ].filter(Boolean);
+  if(parts.length)block.append(el("p",(rows.length>1?labels+" — ":"")+parts.join(" · ")));
+ }
+ return block;
+}
+function itemTableDetails(i){
+ const cell=el("div",undefined,"item-table-details");
+ const guide=itemUseGuide(i);
+ if(guide){
+  cell.append(add(el("div",undefined,"item-table-usage"),el("strong",guide.title),el("p",guide.text)));
+ }else{
+  cell.append(add(el("div",undefined,"item-table-usage item-table-usage-pending"),el("strong","Usage"),el("p","Detailed usage instructions have not been documented for this item yet.")));
+ }
+ const effects=itemEffects(i.raw_config);
+ const effectSection=el("div",undefined,"item-table-effects");
+ effectSection.append(el("strong","Effects"));
+ if(!effects.length)effectSection.append(el("p","No mapped medical effects are currently documented."));
+ for(const effect of effects){
+  const meta=[effect.level==null?null:effect.levelLabel+" "+effect.level,effect.seconds==null?null:"Duration: "+duration(effect.seconds)].filter(Boolean).join(" · ");
+  effectSection.append(add(el("div",undefined,"item-table-effect"),
+   el("strong",effect.name),
+   el("small",meta||"Timed effect","item-table-effect-meta"),
+   el("p",effect.description),
+   el("p",effect.mechanics,"muted")
+  ));
+ }
+ cell.append(effectSection);
+ const related=associated(i);
+ if(related.length){
+  const links=el("div",undefined,"item-table-related");
+  links.append(el("strong","Related conditions"));
+  for(const c of related)links.append(add(el("span"),condLink(c)));
+  cell.append(links);
+ }
+ return cell;
+}
+function itemTableRisks(i){
+ const cell=el("div",undefined,"item-table-risks");
+ const risks=itemRisks(i.raw_config),direct=itemDirectEffects(i.raw_config);
+ if(risks.length){
+  cell.append(el("strong","Risks and harmful effects"));
+  for(const risk of risks)cell.append(add(el("div",undefined,"item-table-risk"),el("strong",risk.name+" · "+risk.display),el("p",risk.description)));
+ }
+ if(direct.length){
+  cell.append(el("strong","Immediate effects"));
+  for(const effect of direct)cell.append(add(el("div",undefined,"item-table-risk"),el("strong",effect.name+" · "+effect.display),el("p",effect.description)));
+ }
+ cell.append(itemInventoryDetails(i));
+ if(!risks.length&&!direct.length)cell.prepend(el("p","No mapped harmful or immediate effects."));
+ return cell;
+}
+function itemListTable(rows){
+ const table=el("table",undefined,"item-list-table");
+ const head=el("thead"),body=el("tbody");
+ head.append(add(el("tr"),...["Item","Appearance(s)","Use & effects","Risks & inventory"].map(label=>el("th",label))));
+ for(const row of rows){
+  const i=row.data;
+  const item=el("td",undefined,"item-table-item");
+  item.append(add(el("h3"),a(itemName(i),"#item/"+encodeURIComponent(i.id))),
+   el("div",cats[i.category]||i.category,"tag"),
+   el("p",i.description||"Description not yet documented."),
+   el("small",i.id));
+  body.append(add(el("tr"),
+   item,
+   add(el("td",undefined,"item-table-appearances"),itemAppearanceCell(i)),
+   add(el("td",undefined,"item-table-detail-cell"),itemTableDetails(i)),
+   add(el("td",undefined,"item-table-risk-cell"),itemTableRisks(i))
+  ));
+ }
+ table.append(head,body);
+ return add(el("div",undefined,"table-scroll item-catalog-scroll"),table);
+}
+function catalogItemPanel(rows,view){
+ if(view==="grid"){
+  const panel=el("div",undefined,"catalog-grid");
+  for(const row of rows)panel.append(catalogItemCard(row.data,"grid"));
+  return panel;
+ }
+ return itemListTable(rows);
+}
+function conditionCatalogCard(c,kind){
+ const card=el("article",undefined,"card condition-card catalog-condition-card");
+ const copy=el("div",undefined,"condition-copy");
+ copy.append(el("div",kind,"tag"),add(el("h3"),condLink(c)),el("p",c.summary||"Detailed explanation pending."));
+ if(c.stages?.length)copy.append(el("small",c.stages.length+" documented severity stages"));
+ card.append(iconImage(c.icon_id),copy);
+ return card;
+}
+function conditionCatalogGrid(){
+ const panel=el("div",undefined,"condition-grid-groups");
+ for(const [heading,kind,entries] of [["Conditions","Condition",medicalConditions],["Injuries","Injury",medicalInjuries]]){
+  if(!entries?.length)continue;
+  const section=el("section",undefined,"condition-grid-section");
+  section.append(el("h2",heading));
+  const cards=el("div",undefined,"catalog-grid condition-catalog-grid");
+  for(const c of entries)cards.append(conditionCatalogCard(c,kind));
+  section.append(cards);
+  panel.append(section);
+ }
+ return panel;
+}
+function showItems(category,view=getCatalogView("items")){
+ const rows=records.filter(r=>r.kind==="item"&&(!category||r.data.category===category));
+ root.replaceChildren(title(category?cats[category]:"Items",rows.length+" item entries"));
+ root.append(catalogControls(itemFilters(category),viewToggle("items",view,next=>showItems(category,next))),catalogItemPanel(rows,view));
+}
+
 function showCondition(c,level=1){
  root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
  const treatment=treatmentPanel(c,level);

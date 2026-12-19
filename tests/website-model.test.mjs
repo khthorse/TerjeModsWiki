@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
@@ -63,4 +64,11 @@ test("direct status penalties are surfaced with units",()=>{
 });
 test("stacking guide distinguishes timed effects and vaccine timers",()=>{
  assert.match(effectStackingMechanics(),/Vaccine timers are set directly/i);
+});
+
+test("website app retains all catalogue rendering entry points",()=>{
+ const app=readFileSync(new URL("../website/app.mjs",import.meta.url),"utf8");
+ for(const name of ["showItems","showConditions","showItem","showSearch","thumbnailImage","appearanceSwitcher","iconHeading","hudColorExamples"]){
+  assert.match(app,new RegExp("\\bfunction\\s+"+name+"\\s*\\("),name+" must be defined");
+ }
 });
