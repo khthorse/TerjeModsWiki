@@ -29,3 +29,8 @@ TerjeRadiation: radiation mechanics and treatments.
 WIKI/en: existing official documentation.
 
 Initial priority is medical item inventory and effect pipeline, then conditions and icons. Treat IntenZ settings as unknown until independently verified.
+
+
+## Medical content plan
+
+See [the detailed medical content and tools backlog](medical-content-backlog.md) for the planned short-form and long-form medicine/condition guides, ampoule and injector instructions, glove/disinfection research, infection-risk model, calculators and validation gates. Keep research notes and structured data ahead of publication; do not infer unknown mechanics.

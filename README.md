@@ -18,8 +18,9 @@ These are different views of the same knowledge base, not separate copies of the
 
 ## Planned features
 
-- Medical encyclopedia, including effects, durations, adverse effects and alternatives.
-- Status icon reference and interactive symptom checker, including simultaneous conditions.
+- Medical encyclopedia with short quick-reference entries and long-form guides covering effects, strengths, durations, adverse effects, alternatives and administration.
+- Condition guides explaining causes, symptoms, progression, treatment and prevention; status icon reference and an evidence-based multi-condition symptom checker.
+- Medical tools for medicine effects, stacking, overdose and verified infection/sterility risk, plus surgery and blood-transfusion compatibility.
 - Skill and perk database, progression planner and environment-specific recommendations.
 - Survival guides, including winter maps and solo/group play.
 - Server profiles distinguishing upstream defaults from verified server-specific settings, including IntenZ where evidence is available.

@@ -46,3 +46,8 @@
 GitHub Pages remains the initial hosting platform. Local profiles and client-side recommendations can work without a backend. This phase is deferred until the core knowledge base and tools are reliable.
 
 Completion means verified coverage, not merely a populated page. Unknowns remain visible.
+
+
+## Detailed medical content backlog
+
+The medical work is intentionally split into research, short-form quick lookup, long-form guides and interactive tools. Track the detailed checklist in [Medical content and tools backlog](research/medical-content-backlog.md). It explicitly covers medicine effects and adverse effects, condition explanations and treatment, ampoule/syringe and injector administration, gloves and disinfection, infection-risk research and calculators. The existing surgery calculator and limited treatment panel are foundations, not completion.
