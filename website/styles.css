@@ -26,3 +26,10 @@
 /* Keep the square item render prominent in the wider desktop viewer frame. */
 .model-poster{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:scale(1.08);transform-origin:center;pointer-events:none}
 @media(max-width:700px){.model-poster{transform:none}}
+
+.item-properties-table{min-width:680px}
+.item-properties-table td{font-variant-numeric:tabular-nums}
+.item-properties-table td:first-child{font-weight:700}
+.item-properties-table td small{display:block;font-weight:400;margin-top:3px}
+.property-variant-count{font-size:11px}
+@media(max-width:700px){.item-properties-table{font-size:12px}.item-properties-table th,.item-properties-table td{padding:8px}}

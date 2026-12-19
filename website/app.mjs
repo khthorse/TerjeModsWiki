@@ -1,4 +1,4 @@
-import {itemEffects,searchRecords,surgery,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {itemEffects,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -102,7 +102,7 @@ function appearanceGallery(i){
   }
   const caption=add(el("figcaption"),el("strong",label));
   if(preview)caption.append(el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
-  caption.append(dl([["Maximum quantity",v.quantity?.max],["Class ID",v.id]]));
+  caption.append(dl([["Class ID",v.id]]));
   figure.append(caption);g.append(figure);
  }
  return add(el("section"),el("h2","In-game appearances"),g);
@@ -111,7 +111,30 @@ function itemCard(i){const effects=itemEffects(i.raw_config),thumb=visualVariant
 function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
 function listCards(list){const g=grid();for(const r of list)g.append(r.kind==="item"?itemCard(r.data):r.kind==="condition"?conditionCard(r.data):statusTile(r.data));return g;}
 function showSearch(){const q=search.value,found=searchRecords(records,q);activeNav("search");root.replaceChildren(title("Search results",found.length+" matches for “"+q+"”"));for(const [kind,label,icon] of [["item","Items","items"],["condition","Conditions","condition"],["icon","Status icons","icons"]]){const rows=found.filter(r=>r.kind===kind);if(!rows.length)continue;const section=el("section",undefined,"search-group");section.append(add(el("h2"),uiIcon(icon),el("span",label+" ("+rows.length+")")),kind==="icon"?statusGrid(rows.map(r=>r.data)):listCards(rows));root.append(section);}if(!found.length)root.append(el("p","No matches. Try an item name, class ID or a broader symptom.","empty"));}
-function showItem(i){const raw=i.raw_config, effects=itemEffects(raw), t=toolFor(i);root.append(title(itemName(i),(cats[i.category]||i.category)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);const es=grid();for(const e of effects)es.append(add(el("div",undefined,"card"),el("h3",e.name),el("p",[e.level==null?null:"Strength "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · "))));root.append(el("h2","What it does"),effects.length?es:el("p","No mapped effect in this preliminary catalog; see raw properties."),dl([["Overdose increment",raw.overdosedIncrement??"Not declared locally"],["Quantity maximum",i.quantity.max],["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"],["Inventory size",i.size?.join(" × ")],["Cargo size",i.cargo?.join(" × ")],["Weight",i.weight_g==null?null:i.weight_g+" g"],["Name evidence",i.name_status]]));const variants=variantsFor(i);if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=associated(i);if(related.length)root.append(el("h2","Related conditions"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),linkSource(i.source.path,i.source.line),el("pre",JSON.stringify(raw,null,2))));}
+function itemVariantLabel(v){
+ const kind=v.presentation?.kind;
+ if(kind==="vanilla_override")return "Vanilla class";
+ if(kind==="optional_visual_replacement")return v.presentation?.label||"TerjeMods replacement";
+ if(kind==="cosmetic_variant")return v.id.split("_").at(-1);
+ return v.presentation?.label||itemName(v);
+}
+function itemPropertiesTable(variants){
+ const rows=itemPropertyRows(variants),table=el("table",undefined,"severity-table item-properties-table");
+ const head=el("thead"),body=el("tbody");
+ head.append(add(el("tr"),...["Variant","Inventory size","Cargo size","Weight","Quantity (initial / max)"].map(x=>el("th",x))));
+ for(const row of rows){
+  const labels=row.variants.map(itemVariantLabel);
+  const name=el("td",labels.join(" / "));
+  if(row.variants.length>1)name.append(el("small",row.variants.length+" cosmetic classes","property-variant-count"));
+  const size=row.size?row.size.join(" × ")+" slots":"Not resolved";
+  const cargo=row.cargo?row.cargo.join(" × ")+" slots":"Not resolved";
+  const weight=row.weight_g==null?"Not resolved":row.weight_g+" g";
+  const quantity=row.quantity_max==null?"Not resolved":(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max;
+  body.append(add(el("tr"),name,el("td",size),el("td",cargo),el("td",weight),el("td",quantity)));
+ }
+ return add(el("div",undefined,"table-scroll"),add(table,head,body));
+}
+function showItem(i){const raw=i.raw_config, effects=itemEffects(raw), t=toolFor(i),variants=variantsFor(i);root.append(title(itemName(i),(cats[i.category]||i.category)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Those values remain marked as not resolved until we add a verified vanilla config source.","muted"));const es=grid();for(const e of effects)es.append(add(el("div",undefined,"card"),el("h3",e.name),el("p",[e.level==null?null:"Strength "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · "))));root.append(el("h2","What it does"),effects.length?es:el("p","No mapped effect in this preliminary catalog; see raw properties."),dl([["Overdose increment",raw.overdosedIncrement??"Not declared locally"],["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"],["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=associated(i);if(related.length)root.append(el("h2","Related conditions"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),linkSource(i.source.path,i.source.line),el("pre",JSON.stringify(raw,null,2))));}
 function showCondition(c,level=1){root.append(iconHeading(c.icon_id,title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));const treatment=treatmentPanel(c,level);if(treatment)root.append(treatment);else{const hud=hudColorExamples(c.icon_id);if(hud)root.append(hud);}root.append(el("h2","Possible symptoms / progression"));if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));else root.append(el("p","Detailed symptom mapping pending."));const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];root.append(el("h2","Related treatment candidates"),el("p","Property-based links; check strength, duration, contraindications and source control. Not a guaranteed cure.","muted"),listCards(records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>ids.includes(v.id)))),details("Explore mechanics and sources",el("pre",JSON.stringify(c.default_rates||c.defaults||{},null,2)),...c.source_paths.map(p=>add(el("p"),linkSource(p)))));}
 function calculator(initial){
  const card=el("section",undefined,"calculator"),controls=el("div",undefined,"controls"),output=el("div",undefined,"calc-results");

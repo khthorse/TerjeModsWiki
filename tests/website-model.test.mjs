@@ -14,3 +14,25 @@ test("sepsis coverage uses a range and concurrent growth",()=>{const x=sepsisCov
 
 import {hudBadgeText,hudDisplayRows} from "../website/model.mjs";
 test("HUD rows follow displayed labels, not just color changes",()=>{assert.equal(hudDisplayRows({type:"DEFAULT",hud_color:{rule:"critical"}}).length,1);assert.deepEqual(hudDisplayRows({type:"LEVELED",hud_color:{rule:"no_override"}}).map(r=>r.label),["I","II","III"]);assert.deepEqual(hudDisplayRows({type:"LEVELED",hud_color:{rule:"critical"}}).map(r=>r.label),["I","II","III"]);assert.deepEqual(hudDisplayRows({type:"COUNTER",hud_color:{rule:"threshold",warning_max:8}}).map(r=>r.value),[1,9]);assert.equal(hudDisplayRows({type:"COUNTER",hud_color:{rule:"critical"}}).length,1);assert.equal(hudBadgeText("DEFAULT",3),"");assert.equal(hudBadgeText("COUNTER",9),"9");assert.equal(hudBadgeText("LEVELED",3),"III");});
+
+import {itemPropertyRows} from "../website/model.mjs";
+test("item properties show visible variants and omit technical bases",()=>{
+ const rows=itemPropertyRows([
+  {id:"technical",size:[2,2],presentation:{kind:"technical_base"}},
+  {id:"vanilla",size:null,weight_g:null,presentation:{kind:"vanilla_override"}},
+  {id:"replacement",size:[1,2],weight_g:20,quantity:{initial:10,max:10},presentation:{kind:"optional_visual_replacement"}}
+ ]);
+ assert.equal(rows.length,2);
+ assert.equal(rows[0].variants[0].id,"vanilla");
+ assert.equal(rows[1].size.join("x"),"1x2");
+ assert.equal(rows[1].weight_g,20);
+ assert.equal(rows[1].quantity_max,10);
+});
+test("cosmetic variants with identical physical properties share one row",()=>{
+ const rows=itemPropertyRows([
+  {id:"kit_Black",size:[4,4],weight_g:500,quantity:{initial:20,max:20},presentation:{kind:"cosmetic_variant"}},
+  {id:"kit_Brown",size:[4,4],weight_g:500,quantity:{initial:20,max:20},presentation:{kind:"cosmetic_variant"}}
+ ]);
+ assert.equal(rows.length,1);
+ assert.deepEqual(rows[0].variants.map(x=>x.id),["kit_Black","kit_Brown"]);
+});

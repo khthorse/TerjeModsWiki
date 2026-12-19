@@ -16,6 +16,26 @@ export function groupCatalog(items){
 // Exclude technical bases from the visual gallery but retain them in raw class data.
 export function visualVariants(variants){return variants.filter(v=>v.presentation?.kind!=="technical_base");}
 
+// Group visible item variants that share the same physical inventory properties.
+// Keep technical base classes out of the player-facing table.
+export function itemPropertyRows(variants){
+  const rows=new Map();
+  for(const item of visualVariants(variants)){
+    const properties={
+      size:Array.isArray(item.size)?item.size:null,
+      cargo:Array.isArray(item.cargo)?item.cargo:null,
+      weight_g:Number.isFinite(item.weight_g)?item.weight_g:null,
+      quantity_initial:Number.isFinite(item.quantity?.initial)?item.quantity.initial:null,
+      quantity_max:Number.isFinite(item.quantity?.max)?item.quantity.max:null
+    };
+    const key=JSON.stringify(properties);
+    if(!rows.has(key))rows.set(key,{...properties,variants:[]});
+    rows.get(key).variants.push(item);
+  }
+  return [...rows.values()];
+}
+
+
 // Sepsis grows even during treatment. This is uninterrupted effect coverage,
 // not a recommendation to take several doses simultaneously.
 export function sepsisCoverage(level,seconds,immunity=0){
