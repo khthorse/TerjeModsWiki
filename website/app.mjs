@@ -1,6 +1,6 @@
 import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
-const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json"];
+const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const localAsset=path=>new URL("../"+path,import.meta.url).href;
 const add=(parent,...nodes)=>{parent.append(...nodes);return parent};
@@ -11,7 +11,7 @@ const dl=rows=>add(el("dl"),...rows.flatMap(r=>field(...r)));
 const details=(label,...nodes)=>add(el("details"),el("summary",label),...nodes);
 const title=(name,sub)=>add(el("section",undefined,"page-heading"),el("h1",name),el("p",sub,"muted"));
 const grid=()=>el("div",undefined,"grid");
-const itemName=i=>i.name||i.id;
+const itemName=i=>i.presentation?.family_name||i.name||i.id;
 const cats={Pills:"Tablets",Ampouls:"Ampoules",Injectors:"Injectors",Salves:"Salves",Tools:"Medical tools",FirstAidKit:"First aid kits",Drinks:"Drinks",FixVanilla:"Vanilla overrides"};
 const pct=x=>(x*100).toFixed(1).replace(/\.0$/,"")+"%";
 const duration=s=>s==null?"Unknown":s+" s"+(s>=60?" ("+(s/60).toFixed(1).replace(/\.0$/,"")+" min)":"");
@@ -347,7 +347,7 @@ function appearanceOptions(i){
    if(!approved(appearance.thumbnail)&&!approved(appearance.model))continue;
    const key=appearance.thumbnail?.path||appearance.model?.path;
    if(seen.has(key))continue;seen.add(key);
-   options.push({...v,presentation:{...p,...appearance,label:appearance.label||p.label||itemName(v)}});
+   options.push({...v,presentation:{...p,...appearance,label:p.state||p.state_labels?.[String(appearance.label||"").toLowerCase()]||appearance.label||p.label||itemName(v),variant:p.variant||"",state:p.state||p.state_labels?.[String(appearance.label||"").toLowerCase()]||""}});
   }
  }
  return options.sort((a,b)=>Number(!!b.presentation.primary)-Number(!!a.presentation.primary));
@@ -374,16 +374,16 @@ function appearanceGallery(i){
  const options=appearanceOptions(i);
  if(!options.length)return null;
  const panel=el("div"),controls=el("div",undefined,"appearance-options"),caption=el("p");
- const buttons=[];
+ const buttons=[],sections=new Map();
  function choose(index){
   const v=options[index];panel.replaceChildren(modelPreview(v)||thumbnailImage(v)||el("p","Preview unavailable"));
-  caption.textContent=v.presentation.label+" · "+v.id;
+  caption.textContent=[v.presentation.variant,v.presentation.label,v.id].filter(Boolean).join(" · ");
   buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===index)));
  }
  for(const [index,v] of options.entries()){
   const b=el("button");b.type="button";b.title=v.presentation.label;
   const img=thumbnailImage(v);if(img)b.append(img);
-  b.append(el("span",v.presentation.label));b.addEventListener("click",()=>choose(index));buttons.push(b);controls.append(b);
+  b.append(el("span",v.presentation.label));b.addEventListener("click",()=>choose(index));buttons.push(b);const variant=v.presentation.variant;if(variant){if(!sections.has(variant)){const section=el("div",undefined,"appearance-variant-group");section.append(el("h3",variant));const row=el("div",undefined,"appearance-options");section.append(row);sections.set(variant,row);controls.append(section);}sections.get(variant).append(b);}else controls.append(b);
  }
  choose(0);
  return add(el("section"),el("h2","In-game appearances"),panel,caption,controls,el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
@@ -539,6 +539,7 @@ function showConditions(view=getCatalogView("conditions")){
 
 function showSearch(){const q=search.value,found=searchRecords(records,q);activeNav("search");root.replaceChildren(title("Search results",found.length+" matches for “"+q+"”"));for(const [kind,label,icon] of [["item","Items","items"],["condition","Conditions","condition"],["icon","Status icons","icons"]]){const rows=found.filter(r=>r.kind===kind);if(!rows.length)continue;const section=el("section",undefined,"search-group");section.append(add(el("h2"),uiIcon(icon),el("span",label+" ("+rows.length+")")),kind==="icon"?statusGrid(rows.map(r=>r.data)):listCards(rows));root.append(section);}if(!found.length)root.append(el("p","No matches. Try an item name, class ID or a broader symptom.","empty"));}
 function itemVariantLabel(v){
+ if(v.presentation?.variant||v.presentation?.state)return [v.presentation.variant,v.presentation.state].filter(Boolean).join(" · ");
  const kind=v.presentation?.kind;
  if(kind==="vanilla_override")return "Vanilla class";
  if(kind==="optional_visual_replacement")return v.presentation?.label||"TerjeMods replacement";
@@ -597,7 +598,7 @@ function calculator(initial){
  t.addEventListener("change",reset);for(const c of [proc,rank.input,speed.input,count.input])c.addEventListener("input",update);card.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Surgery calculator")),add(el("div",undefined,"calc-layout"),controls,output));reset();return card;
 }
 function showHome(){const image=el("img");image.src=localAsset("assets/branding/TerjeMedicine.jpg");image.alt="TerjeMedicine module artwork";root.append(add(el("section",undefined,"home-banner"),add(el("div"),el("div","PLAYER REFERENCE","section-label"),el("h1","TerjeMods Wiki"),el("p","Medical items, injuries, diseases and treatment calculators."),add(el("div",undefined,"quick-actions"),action("Browse items","#items","items",true),action("Find a status icon","#icons","icons"),action("Calculators","#tools","tools"))),image),el("h2","Find a condition by icon"),statusGrid(icons.filter(i=>i.visual&&conditions.some(c=>c.icon_id===i.id))),el("h2","Browse items"),categoryTiles(),el("h2","Calculators"),calculator());}
-function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="item"){const i=items.find(x=>x.id===key);if(i)return showItem(i)}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
+function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="item"){const i=items.find(x=>x.id===key);if(i)return showItem(groups.find(g=>g.variants.some(v=>v.id===key))?.item||i)}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
  if(view==="items"){const category=Object.hasOwn(cats,key)?key:"";showItems(category);return}
  if(view==="conditions"){showConditions();return}
  if(view==="icons"){root.append(title("Medical status icons","Select a status symbol to inspect its condition or effect. Counter badges show representative numbers."),add(el("p",undefined,"hud-legend"),el("span","● Default","legend-default"),el("span","● Warning","legend-warning"),el("span","● Critical","legend-critical"),el("small","Colorized HUD enabled by default; rules vary by icon.")),el("h2","Documented icons"),severityTable(icons.filter(i=>i.hud_color?.rule!=="no_override")),el("h2","Other status indicators"),severityTable(icons.filter(i=>i.hud_color?.rule==="no_override"&&i.type!=="NOTIFIER")),el("h2","Dynamic HUD notifiers"),statusGrid(icons.filter(i=>i.type==="NOTIFIER")));return}
@@ -605,5 +606,5 @@ function route(){search.value="";root.replaceChildren();let [view,id,level]=loca
  if(view==="research"){root.append(title("Sources","Pinned upstream source revision: "+source.commit),a("Original source at pinned revision",source.repository+"/tree/"+source.commit),add(el("p"),a("Project research notes","https://github.com/khthorse/TerjeModsWiki/tree/main/research")));return}
  showHome();
 }
-async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>d.source.commit!==source.commit))throw Error("Dataset revisions do not match");items=docs[0].entries;medicalConditions=docs[1].entries;medicalInjuries=docs[2].entries;conditions=[...medicalConditions,...medicalInjuries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,cats[v.category],v.description,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")}))];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
+async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>d.source.commit!==source.commit))throw Error("Dataset revisions do not match");items=docs[0].entries;const families=docs[5].groups;for(const family of families){for(const item of items){const member=family.members.find(m=>m.id===item.id)||(family.vanilla_family&&item.presentation?.vanilla_family===family.vanilla_family?{variant:item.presentation.label}:null);if(!member)continue;item.presentation={...item.presentation,group_id:family.id,family_name:family.name,variant:member.variant,state:member.state,state_labels:family.states, label:member.variant||member.state||item.presentation?.label};}}medicalConditions=docs[1].entries;medicalInjuries=docs[2].entries;conditions=[...medicalConditions,...medicalInjuries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,cats[v.category],v.description,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")}))];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
 start();
