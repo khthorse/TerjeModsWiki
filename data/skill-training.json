@@ -957,9 +957,58 @@
   },
   "bookRules": {
     "seconds": 15,
-    "stance": ["erect", "crouch"],
-    "requires": "Non-ruined TerjeBookBase with registered skill, living reader with profile, valid inclusive range with positive maximum, positive scaled XP. Default once per profile, skill and class. Delete on accepted read.",
-    "award": "int(xp * Skills.SkillbookExpModifier), bypass ordinary modifiers"
+    "stance": [
+      "erect",
+      "crouch"
+    ],
+    "requires": "Choose a book that matches your current skill level. Both the minimum and maximum levels in the table are included. Hold a non-ruined book and read it for 15 seconds while standing or crouching. By default, each volume gives experience only once per player profile and is consumed when the reading is accepted.",
+    "award": "Skillbooks add experience (XP) to your existing skill. They do not set your skill to a fixed level or lower it. A book that is too easy, too difficult or already learned gives no XP and is not consumed by the standard reading action.",
+    "example": "Fishing Volume 1 gives +300 XP at levels 0–10. Starting from zero XP, it takes you to level 3. At level 10 it still adds 300 XP; at level 11 or higher it is too easy and gives nothing. Save unsuitable books for another player.",
+    "settingsNote": "These are upstream defaults. Servers can change XP rewards, whether a volume can be learned again, and whether books disappear after reading.",
+    "technical": {
+      "awardMode": "additive",
+      "rangeInclusive": true,
+      "minimumScaledXP": 1,
+      "scaledXP": "int(bookXP * Skills.SkillbookExpModifier)",
+      "ordinaryXPModifiers": false,
+      "oncePer": [
+        "profile",
+        "skill",
+        "book class"
+      ],
+      "deleteOn": "accepted reading, when enabled",
+      "outOfMap": "XP can be rejected outside the map after reading is accepted; history and deletion may still occur.",
+      "sources": [
+        {
+          "file": 75,
+          "line": 64
+        },
+        {
+          "file": 75,
+          "line": 91
+        },
+        {
+          "file": 75,
+          "line": 112
+        },
+        {
+          "file": 63,
+          "line": 89
+        },
+        {
+          "file": 63,
+          "line": 133
+        },
+        {
+          "file": 63,
+          "line": 164
+        },
+        {
+          "file": 92,
+          "line": 109
+        }
+      ]
+    }
   },
   "gates": {
     "movement": "Vehicles reset and force fresh baseline. Clear excess on award.",
