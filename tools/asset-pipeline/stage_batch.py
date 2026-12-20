@@ -96,7 +96,7 @@ def stage(batch, wiki=ROOT):
                 pres = {}
                 pres["thumbnail"] = {"status":"verified","path":thumb,"kind":"source_model_render","source_revision":lock["commit"]}
                 pres["model"] = {"status":"verified","path":model,"kind":"source_model_glb","source_revision":lock["commit"],"camera_orbit":orbit}
-                appearances.setdefault(alias, []).append({"id":ident,"label":job.get("state_label") or entries[alias].get("presentation",{}).get("label") or job["display_name"],"primary":bool(d.get("primary")),**pres})
+                appearances.setdefault(alias, []).append({"id":ident,"label":job.get("state_label") or job.get("appearance_label") or entries[alias].get("presentation",{}).get("label") or job["display_name"],"primary":bool(d.get("primary")),**pres})
             staged.append(ident)
         except (ValueError, KeyError, OSError) as exc:
             skipped.append({"id":ident,"reason":str(exc)})
