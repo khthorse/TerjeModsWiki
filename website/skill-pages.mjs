@@ -58,6 +58,20 @@ export function showSkills(root,data,mechanics){
  let grid=h("div",undefined,"grid");for(let skill of data.skills)grid.append(skillCard({skill}));root.append(grid);
  let details=h("details");details.append(h("summary","Cumulative XP thresholds"),table(["Level","Total XP"],data.levels.map((v,i)=>[i+1,v])));root.append(details);
 }
+// One player-facing explanation shared by the catalog, skill and item pages.
+export function skillbookGuide(training){
+ const rules=training.bookRules,section=h("section",undefined,"card skillbook-guide");
+ section.append(h("h3","How skillbooks work"),h("p",rules.requires),h("p",rules.award));
+ if(rules.example)section.append(h("p",rules.example));
+ if(rules.settingsNote)section.append(h("p",rules.settingsNote,"muted"));
+ const technical=rules.technical;
+ if(technical){
+  const details=h("details");details.append(h("summary","Technical details and source evidence"),h("p","XP reward: "+technical.scaledXP+". Ordinary XP gain modifiers do not apply."),h("p",technical.outOfMap));
+  for(const ref of technical.sources||[]){const path=training.files[ref.file];if(path)details.append(h("br"),source(training.commit,path,ref.line));}
+  section.append(details);
+ }
+ return section;
+}
 export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals){
  let s=data.skills.find(x=>x.id===skillId);if(!s)return false;
  let p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
@@ -74,7 +88,7 @@ export function showSkill(root,data,mechanics,sources,skillId,perkId,training,me
   if(training){
    root.append(h("h2","Training activities"),table(["Activity","Base XP","Conditions"],training.events.filter(e=>e.skill===s.id).map(e=>[e.id.replace(/([a-z])([A-Z])/g,"$1 $2"),e.baseXP??"Variable",e.condition])));
    let books=training.books.filter(b=>b[1]===s.id);
-   if(books.length)root.append(h("h2","Skillbooks"),h("p",training.bookRules.requires+" "+training.bookRules.award),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],b[4]])));
+   if(books.length)root.append(h("h2","Skillbooks"),skillbookGuide(training),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],b[4]])));
   }
   root.append(h("h2","Perks"));let grid=h("div",undefined,"grid");for(let perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
  }
