@@ -14,9 +14,24 @@ def digest(data):
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def source_authorization(job, report, policy):
+    def normalize(path):
+        return str(path).replace("\\", "/").lstrip("/").casefold()
+    paths = [job["model_path"], *report.get("private_vanilla_dependencies", [])]
+    paths.extend(t["requested"] for t in report.get("texture_diagnostics", []) if t.get("requested") and normalize(t["requested"]).startswith(("dz/", "terjemedicine/")))
+    sources = {}
+    for path in paths:
+        normalized = normalize(path)
+        rule = next((r for r in policy["sources"] if normalized.startswith(r["prefix"].casefold())), None)
+        if not rule or rule.get("allow_preview") is not True:
+            raise ValueError("Source not authorized by project policy: " + str(path))
+        sources[rule["prefix"]] = rule["holder"]
+    return {"project":policy["project"],"purpose":policy["purpose"],"authorization_basis":policy["authorization_basis"],"sources":sources}
+
 def stage(batch, wiki=ROOT):
     batch, wiki = Path(batch).resolve(), Path(wiki).resolve()
     lock = read(wiki / "research/source-lock.json")
+    policy = read(wiki / "tools/asset-pipeline/release-policy.json")
     manifest = read(batch / "manifest.json")
     decisions_path = batch / "thumbnail-review.json"
     decisions = read(decisions_path) if decisions_path.is_file() else {}
@@ -54,10 +69,7 @@ def stage(batch, wiki=ROOT):
                 raise ValueError("Render is not clean")
             if payload.get("revision") != lock["commit"] or report.get("item_id") != ident:
                 raise ValueError("Render provenance mismatch")
-            if report.get("publication") or report.get("private_vanilla_dependencies") or payload.get("vanilla_root"):
-                raise ValueError("Private or restricted dependencies")
-            if not job["model_path"].lower().startswith("terjemedicine/"):
-                raise ValueError("Not a custom TerjeMedicine model")
+            authorization = source_authorization(job, report, policy)
             # Older reports did not track mixed-source provenance. Require the
             # current geometry inventory as a minimum renderer generation marker.
             if "geometry_selections" not in report:
@@ -78,7 +90,7 @@ def stage(batch, wiki=ROOT):
             dest = "assets/items/" + ident
             thumb, model = dest + "/thumbnail.png", dest + "/model.glb"
             pending[thumb], pending[model] = png, glb
-            pending[dest + "/provenance.json"] = (json.dumps({"revision":lock["commit"],"report":report,"sha256":{thumb:digest(png),model:digest(glb)},"review":"independent PNG and GLB approvals"},indent=2)+"\n").encode()
+            pending[dest + "/provenance.json"] = (json.dumps({"revision":lock["commit"],"report":report,"release_authorization":authorization,"sha256":{thumb:digest(png),model:digest(glb)},"review":"independent PNG and GLB approvals"},indent=2)+"\n").encode()
             for alias in aliases:
                 touched.add(alias)
                 pres = {}
