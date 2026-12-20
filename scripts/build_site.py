@@ -90,6 +90,7 @@ def asset_paths(root):
         for row in load(root / "data" / name)["entries"]:
             presentation = row.get("presentation") or {}
             candidates = [(row.get("visual") or {}, False), (presentation.get("thumbnail") or {}, True), (presentation.get("model") or {}, True)]
+            candidates.extend((variant, False) for variant in row.get("visual_variants", []))
             for candidate, requires_approval in candidates:
                 rel = candidate.get("path")
                 if not rel or (requires_approval and candidate.get("status") != "verified"):
