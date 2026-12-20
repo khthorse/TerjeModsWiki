@@ -81,3 +81,7 @@ Wiki LICENSE.md and CREDITS.md describe CC BY-NC 4.0 and separate third-party re
 - Planner should simulate ordered purchases, requirements, spending, retention and activation from W06. Keep planned changes isolated.
 - Active character editor should accept current skill levels and effective tiers directly, including zero and unknown. Flag inconsistent selections without inventing purchases, XP history or unspent points. Keep absent modules distinct. Comparisons should align IDs and show active-tier differences in text. Calculator controls should consume these effective tiers with labeled selectors and optional icon previews.
 - Cache only approved revisioned files locally. Keep names and status text usable offline when artwork is absent. Use visible focus, adequate touch targets, decorative alt text for redundant images and text equivalents for colors.
+
+## Implementation and review gate
+
+The existing W12 audit now also emits exact RGBA PNG crops and a private review gallery. Explicit host approval stages identical candidate bytes, records the pinned revision and SHA256, and enables website publication. Ambiguous, unreferenced atlas entries are excluded. The 45 books are projected from W09/W12 into the common catalog; the renderer resolves their inherited vanilla model through the host config index and applies their individual original cover textures. The website uses the shared approval pipeline. No PNG or GLB has been visually approved during this implementation turn. See tools/asset-pipeline/README.md for commands.
