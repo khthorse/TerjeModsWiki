@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": {
-    "repository": "TerjeBruoygard/TerjeMods",
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
     "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
   },
   "purpose": "Presentation grouping only; class IDs and gameplay properties remain distinct. Vanilla color members must be discovered from local game config.",
