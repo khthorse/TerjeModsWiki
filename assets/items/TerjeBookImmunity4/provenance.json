@@ -1,0 +1,114 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeBookImmunity4",
+    "aliases": [
+      "TerjeBookImmunity4"
+    ],
+    "display_name": "4. Professional Immunity Strategies",
+    "category": "Skillbooks",
+    "model_path": "DZ/gear/books/Book_kniga.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "camoGround",
+        "texture": "TerjeMedicine\\Books\\data\\book_immunity4_co.paa",
+        "material": null,
+        "faces": 178
+      }
+    ],
+    "omitted_wearable_selections": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\books\\data\\book_kniga_co.paa",
+        "resolved": "/vanilla/DZ/gear/books/data/book_kniga_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 152047,
+        "sha256": "ee11e6f6a85708477cd033f6e9cf87b9208b175e0e739f007d5fb9df11da2c5b",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Books\\data\\book_immunity4_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Books/data/book_immunity4_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 430282,
+        "sha256": "88de0b01d911f3c32945b1d09df6dd1cc08a4be92c046ff01ad8eb815dc39cc4",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 178,
+      "zbytek": 178
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.32139381766319275,
+      0.8830222487449646,
+      0.3420201539993286
+    ],
+    "thumbnail_orientation": {
+      "theta": 200,
+      "phi": 70,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-160.0deg 70.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.5,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "DZ/gear/books/Book_kniga.p3d",
+      "dz\\gear\\books\\data\\book.rvmat",
+      "dz\\gear\\books\\data\\book_kniga_co.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ",
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeBookImmunity4/thumbnail.png": "460ad721969cc55f764f6fc060013586367f1e44eb4ea1d34f380bb4a6cdb05b",
+    "assets/items/TerjeBookImmunity4/model.glb": "ea5e66daa76fdb3264e9a082e5aa6f66bde27e50c3be7fc253359a3a9c3b3bbc"
+  },
+  "review": "independent PNG and GLB approvals"
+}

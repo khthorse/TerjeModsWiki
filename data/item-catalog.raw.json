@@ -12439,6 +12439,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookImmunity1",
+            "label": "1. Immunity for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookImmunity1"
       }
     },
     {
@@ -12482,6 +12518,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookImmunity2",
+            "label": "2. Immunity Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookImmunity2"
       }
     },
     {
@@ -12525,6 +12597,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookImmunity3",
+            "label": "3. Advanced Immunity Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookImmunity3"
       }
     },
     {
@@ -12568,6 +12676,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookImmunity4",
+            "label": "4. Professional Immunity Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookImmunity4"
       }
     },
     {
@@ -12611,6 +12755,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookImmunity5",
+            "label": "5. Expert-Level Immunity",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookImmunity5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookImmunity5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookImmunity5"
       }
     },
     {
@@ -12654,6 +12834,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMedicine1",
+            "label": "1. Medicine for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMedicine1"
       }
     },
     {
@@ -12697,6 +12913,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMedicine2",
+            "label": "2. Medicine Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMedicine2"
       }
     },
     {
@@ -12740,6 +12992,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMedicine3",
+            "label": "3. Advanced Medicine Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMedicine3"
       }
     },
     {
@@ -12783,6 +13071,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMedicine4",
+            "label": "4. Professional Medicine Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMedicine4"
       }
     },
     {
@@ -12826,6 +13150,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMedicine5",
+            "label": "5. Expert-Level Medicine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMedicine5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMedicine5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMedicine5"
       }
     },
     {
@@ -12869,6 +13229,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookAthletic1",
+            "label": "1. Athletics for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookAthletic1"
       }
     },
     {
@@ -12912,6 +13308,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookAthletic2",
+            "label": "2. Athletics Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookAthletic2"
       }
     },
     {
@@ -12955,6 +13387,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookAthletic3",
+            "label": "3. Advanced Athletics Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookAthletic3"
       }
     },
     {
@@ -12998,6 +13466,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookAthletic4",
+            "label": "4. Professional Athletics Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookAthletic4"
       }
     },
     {
@@ -13041,6 +13545,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookAthletic5",
+            "label": "5. Expert-Level Athletics",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookAthletic5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookAthletic5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookAthletic5"
       }
     },
     {
@@ -13084,6 +13624,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookFishing1",
+            "label": "1. Fishing for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookFishing1"
       }
     },
     {
@@ -13127,6 +13703,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookFishing2",
+            "label": "2. Fishing Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookFishing2"
       }
     },
     {
@@ -13170,6 +13782,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookFishing3",
+            "label": "3. Advanced Fishing Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookFishing3"
       }
     },
     {
@@ -13213,6 +13861,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookFishing4",
+            "label": "4. Professional Fishing Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookFishing4"
       }
     },
     {
@@ -13256,6 +13940,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookFishing5",
+            "label": "5. Expert-Level Fishing",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookFishing5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookFishing5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookFishing5"
       }
     },
     {
@@ -13299,6 +14019,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookHunting1",
+            "label": "1. Hunting for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookHunting1"
       }
     },
     {
@@ -13342,6 +14098,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookHunting2",
+            "label": "3. Advanced Hunting Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookHunting2"
       }
     },
     {
@@ -13385,6 +14177,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookHunting3",
+            "label": "2. Hunting Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookHunting3"
       }
     },
     {
@@ -13428,6 +14256,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookHunting4",
+            "label": "4. Professional Hunting Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookHunting4"
       }
     },
     {
@@ -13471,6 +14335,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookHunting5",
+            "label": "5. Expert-Level Hunting",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookHunting5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookHunting5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookHunting5"
       }
     },
     {
@@ -13514,6 +14414,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMetabolism1",
+            "label": "1. Nutrition for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMetabolism1"
       }
     },
     {
@@ -13557,6 +14493,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMetabolism2",
+            "label": "2. Nutrition Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMetabolism2"
       }
     },
     {
@@ -13600,6 +14572,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMetabolism3",
+            "label": "3. Advanced Nutrition Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMetabolism3"
       }
     },
     {
@@ -13643,6 +14651,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMetabolism4",
+            "label": "4. Professional Nutrition Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMetabolism4"
       }
     },
     {
@@ -13686,6 +14730,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookMetabolism5",
+            "label": "5. Expert-Level Nutrition",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookMetabolism5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookMetabolism5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookMetabolism5"
       }
     },
     {
@@ -13729,6 +14809,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStealth1",
+            "label": "1. Stealth for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStealth1"
       }
     },
     {
@@ -13772,6 +14888,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStealth2",
+            "label": "2. Stealth Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStealth2"
       }
     },
     {
@@ -13815,6 +14967,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStealth3",
+            "label": "3. Advanced Stealth Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStealth3"
       }
     },
     {
@@ -13858,6 +15046,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStealth4",
+            "label": "4. Professional Stealth Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStealth4"
       }
     },
     {
@@ -13901,6 +15125,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStealth5",
+            "label": "5. Expert-Level Stealth",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStealth5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStealth5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStealth5"
       }
     },
     {
@@ -13944,6 +15204,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStrength1",
+            "label": "1. Strength for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStrength1"
       }
     },
     {
@@ -13987,6 +15283,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStrength2",
+            "label": "2. Strength Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStrength2"
       }
     },
     {
@@ -14030,6 +15362,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStrength3",
+            "label": "3. Advanced Strength Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStrength3"
       }
     },
     {
@@ -14073,6 +15441,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStrength4",
+            "label": "4. Professional Strength Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStrength4"
       }
     },
     {
@@ -14116,6 +15520,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookStrength5",
+            "label": "5. Expert-Level Strength",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookStrength5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookStrength5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookStrength5"
       }
     },
     {
@@ -14159,6 +15599,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookSurvival1",
+            "label": "1. Survival for Beginners",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival1/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival1/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival1/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival1/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookSurvival1"
       }
     },
     {
@@ -14202,6 +15678,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookSurvival2",
+            "label": "2. Survival Fundamentals",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival2/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival2/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival2/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival2/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookSurvival2"
       }
     },
     {
@@ -14245,6 +15757,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookSurvival3",
+            "label": "3. Advanced Survival Techniques",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival3/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival3/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival3/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival3/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookSurvival3"
       }
     },
     {
@@ -14288,6 +15836,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookSurvival4",
+            "label": "4. Professional Survival Strategies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival4/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival4/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival4/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival4/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookSurvival4"
       }
     },
     {
@@ -14331,6 +15915,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBookSurvival5",
+            "label": "5. Expert-Level Survival",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival5/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBookSurvival5/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival5/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBookSurvival5/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeBookSurvival5"
       }
     }
   ],

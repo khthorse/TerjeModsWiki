@@ -1,0 +1,114 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeBookHunting1",
+    "aliases": [
+      "TerjeBookHunting1"
+    ],
+    "display_name": "1. Hunting for Beginners",
+    "category": "Skillbooks",
+    "model_path": "DZ/gear/books/Book_kniga.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "camoGround",
+        "texture": "TerjeSkills\\Books\\data\\book_hunting1_co.paa",
+        "material": null,
+        "faces": 178
+      }
+    ],
+    "omitted_wearable_selections": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\books\\data\\book_kniga_co.paa",
+        "resolved": "/vanilla/DZ/gear/books/data/book_kniga_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 152047,
+        "sha256": "ee11e6f6a85708477cd033f6e9cf87b9208b175e0e739f007d5fb9df11da2c5b",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "TerjeSkills\\Books\\data\\book_hunting1_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeSkills/Books/data/book_hunting1_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 491053,
+        "sha256": "88a26f60d4af0fc98fcc428c9f88fd31682662b19dec4059ae1576bdb2a3bd6c",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 178,
+      "zbytek": 178
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.32139381766319275,
+      0.8830222487449646,
+      0.3420201539993286
+    ],
+    "thumbnail_orientation": {
+      "theta": 200,
+      "phi": 70,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-160.0deg 70.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.498,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "DZ/gear/books/Book_kniga.p3d",
+      "dz\\gear\\books\\data\\book.rvmat",
+      "dz\\gear\\books\\data\\book_kniga_co.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ",
+      "terjeskills/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeBookHunting1/thumbnail.png": "19fd272c08061d120d4ea52bab2eded3bde91b32c93aa921fb58afe4c2eb9f03",
+    "assets/items/TerjeBookHunting1/model.glb": "f81b4e5d08c7c1c03a1a016a9c3d8a6877e0191316065a905ccf44bd3572ef62"
+  },
+  "review": "independent PNG and GLB approvals"
+}
