@@ -15,6 +15,9 @@ DATASETS = (
     "medicine-settings.raw.json",
 )
 PUBLIC_DATA = (
+    "skills.raw.json",
+    "skill-mechanics.json",
+    "skill-sources.json",
     "appearance-groups.json",
     "item-catalog.raw.json",
     "medical-conditions.json",
@@ -29,6 +32,8 @@ PUBLIC_FILES = (
     "website/styles.css",
     "website/app.mjs",
     "website/model.mjs",
+    "website/skills.mjs",
+    "website/skill-pages.mjs",
     "LICENSE.md",
     "CREDITS.md",
     "assets/branding/General.png",
@@ -60,6 +65,25 @@ def validate(root):
         docs[name] = {row["id"]: row for row in rows}
         print(f"{name}: {len(ids)} entries")
 
+    skill_data = load(root / "data/skills.raw.json")
+    mechanics = load(root / "data/skill-mechanics.json")
+    routes = load(root / "data/skill-sources.json")
+    for doc in (skill_data, mechanics, routes):
+        require(doc["commit"] == lock["commit"], "Skill dataset revision mismatch")
+    levels = skill_data["levels"]
+    require(len(levels) == 50 and levels == sorted(set(levels)) and levels[0] > 0, "Invalid XP thresholds")
+    ids = [s["id"] for s in skill_data["skills"]]
+    require(len(ids) == len(set(ids)) == 10, "Invalid skill IDs")
+    for skill in skill_data["skills"]:
+        perks = skill["perks"]
+        require(len({p["id"] for p in perks}) == len(perks), "Duplicate perk IDs")
+        for perk in perks:
+            n = perk["stagesCount"]
+            require(n > 0 and all(len(perk[k]) == n for k in ("values", "requiredSkillLevels", "requiredPerkPoints")), "Invalid tier arrays")
+            require(all(0 <= v <= len(levels) for v in perk["requiredSkillLevels"]) and perk["requiredSkillLevels"] == sorted(perk["requiredSkillLevels"]), "Invalid tier levels")
+            require(all(isinstance(v, int) and v >= 0 for v in perk["requiredPerkPoints"]), "Invalid tier costs")
+    for key, refs in routes["routes"].items():
+        require(all(0 <= f < len(routes["files"]) and l > 0 for f,l in refs), f"Invalid skill source: {key}")
     families = load(root / "data/appearance-groups.json")
     require(families["source"] == {"commit":lock["commit"],"repository":lock["repository"]}, "Appearance group source mismatch")
     items = docs["item-catalog.raw.json"]
