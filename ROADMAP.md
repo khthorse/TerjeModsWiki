@@ -149,3 +149,9 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Add cross-skill training and skillbook catalogues from existing research datasets, plus medical procedures and radiation entry points.
 - [x] Reserve clearly labeled planned routes for crafting, equipment, environment, Electronics, server profiles and revision history.
 - [ ] Verify navigation on desktop/mobile and replace planned pages as verified datasets become available.
+
+### Skill visual implementation
+
+- [x] Extend W12 audit with PNG extraction, private review and explicit approval staging; integrate published sprite registry in website and build validation.
+- [x] Register all 45 skillbooks and add reusable synchronization, detail links and targeted batch rendering support.
+- [ ] Run extraction and book rendering on the maintainer host; visually approve and commit assets. Validate desktop/mobile display and planner state icons.
