@@ -60,3 +60,7 @@ See the [agreed priorities and W13–W19 queue](ROADMAP.md#agreed-implementation
 The site now uses a section registry with expandable Medicine, Skills & perks, Survival and Electronics menus, plus standalone Radiation, My character, Server profiles, Calculators, What's new and Sources. Training and skillbook catalogues reuse W09/W12 data; medical procedures and radiation reuse the existing condition and calculator components. Planned sections are explicitly labeled and do not claim gameplay coverage. Original hash routes remain valid. Mobile navigation uses a collapsible menu.
 
 Survival / Equipment now has its first reviewed camping item, the sleeping bag. Wiki classification is independent of upstream source categories; original item links and appearances are preserved. See [sleeping bag mechanics](research/hud-notifiers.md#sleeping-bags-and-rest-equipment).
+
+### Skill visuals and books
+
+The W12 extractor now supports exact native PNG generation, private review and hash-checked publication. Skill/perk cards and character tools consume approved original sprites. All 45 skillbooks are searchable catalog entries with linked XP/level requirements and slots for reviewed thumbnails and interactive models. The existing Asset Studio supports a targeted Skillbooks batch using the inherited vanilla book model and original cover textures. Visual extraction/rendering and maintainer approval are pending; see [asset pipeline instructions](tools/asset-pipeline/README.md).
