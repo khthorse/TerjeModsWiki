@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {showActiveCharacter,showCharacter,setSkillVisuals,skillbookGuide} from "../website/skill-pages.mjs";
+import {showActiveCharacter,showCharacter,setSkillVisuals,skillbookGuide,showSkill,pageSources,trainingTable} from "../website/skill-pages.mjs";
 
 const read=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
 const data=read("skills.raw"), mechanics=read("skill-mechanics"), visuals=read("skill-visuals");
@@ -9,7 +9,7 @@ const data=read("skills.raw"), mechanics=read("skill-mechanics"), visuals=read("
 // Minimal DOM harness: exercise actual rendering/event callbacks and persistence.
 // CSS and browser layout still need browser verification.
 class Element{
- constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.dataset={};this.open=false;this._text="";this._value="";}
+ constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.dataset={};this.style={};this.open=false;this._text="";this._value="";}
  set textContent(v){this._text=String(v);this.children=[];}
  get textContent(){return this._text+this.children.map(x=>x.textContent).join("");}
  set value(v){this._value=String(v);}
@@ -17,11 +17,14 @@ class Element{
  append(...xs){this.children.push(...xs);}
  replaceChildren(...xs){this._text="";this.children=xs;}
  setAttribute(k,v){this.attrs[k]=String(v);}
+ focus(){this.focused=true;}
+ scrollIntoView(){this.scrolled=true;}
  checkValidity(){return this.value===""||this.type!=="number"||(Number.isInteger(Number(this.value))&&Number(this.value)>=Number(this.min??0)&&(!this.max||Number(this.value)<=Number(this.max)));}
 }
 function setup(){
  const storage=new Map();
  globalThis.document={createElement:tag=>new Element(tag)};
+ globalThis.Node=Element;
  globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
  setSkillVisuals(visuals);
  return new Element("main");
@@ -131,4 +134,34 @@ test("skillbook guide explains additive XP, inclusive bounds and source evidence
  assert.deepEqual(training.books.find(b=>b[0]==="TerjeBookFishing1").slice(1,5),["fish",0,10,300]);
  assert(all(guide,n=>n.tagName==="A"&&n.href.includes("ActionTerjeReadSkillbook.c#L112")).length);
  assert(all(guide,n=>n.tagName==="A"&&n.href.includes("TerjePlayerSkillsAccessor.c#L133")).length);
+});
+
+test("skill pages provide fast icon navigation, readable XP activities and bottom references",()=>{
+ const root=setup(), training=read("skill-training"), sources=read("skill-sources"), medical=read("medical-skill-interactions");
+ assert(showSkill(root,data,mechanics,sources,"immunity",null,training,medical,visuals));
+ const nav=cls(root,"skill-quick-grid")[0];
+ assert.equal(nav.children.length,10);
+ assert.equal(nav.children.filter(x=>x.dataset.current==="true").length,1);
+ assert.equal(nav.children.find(x=>x.dataset.current==="true").attrs["aria-current"],"page");
+ assert(all(nav,x=>x.tagName==="IMG").length===10);
+ assert(all(root,x=>x.tagName==="A"&&x.href==="#skills").length);
+ assert.match(root.textContent,/Training activities are actions or recovery milestones/);
+ assert.match(root.textContent,/Recover from bruises/);
+ assert.match(root.textContent,/XP award cooldown: 15 min/);
+ assert.doesNotMatch(root.textContent,/Positive gainForce accumulates deltaTime/);
+ const bottom=root.children.at(-1);
+ assert.equal(bottom.className,"page-sources");
+ assert(all(bottom,x=>x.tagName==="A"&&x.href.includes("TerjePlayerModifierImmunity.c#L33")).length);
+ assert.equal(all(root,x=>x.tagName==="A"&&x.href?.startsWith("https://github.com/")).length,all(bottom,x=>x.tagName==="A"&&x.href?.startsWith("https://github.com/")).length);
+ const first=cls(root,"source-note")[0];first.onclick();
+ assert(all(bottom,x=>x.focused&&x.scrolled).length===1);
+ for(const event of training.events){assert(event.player.activity);assert(event.player.description);}
+ const perkRoot=setup();assert(showSkill(perkRoot,data,mechanics,sources,"immunity",data.skills[0].perks[0].id,training,medical,visuals));assert.equal(perkRoot.children.at(-1).className,"page-sources");
+});
+test("page references deduplicate matching paths and lines",()=>{
+ setup();const notes=pageSources(data.commit);
+ const a=notes.cite([["a.c",1],["a.c",2]]),b=notes.cite([["a.c",1]]);
+ assert.equal(a.textContent,"[1][2]");assert.equal(b.textContent,"[1]");
+ const section=notes.section();assert.equal(all(section,x=>x.tagName==="LI").length,2);
+ b.children[0].onclick();assert(all(section,x=>x.focused&&x.scrolled).length===1);
 });
