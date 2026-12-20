@@ -33,9 +33,12 @@ jobs:
       - name: Test website models
         run: |
           node --check website/app.mjs
+          node --check website/skill-pages.mjs
           node --test tests/website-model.test.mjs
       - name: Test research tools
-        run: python -m unittest discover -s tests
+        run: |
+          python -m unittest discover -s tests
+          python scripts/sync_skillbooks.py --check
       - name: Validate data and package static site
         run: python scripts/build_site.py
       - name: Upload Pages artifact
