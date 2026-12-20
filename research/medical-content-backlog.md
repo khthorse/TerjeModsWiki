@@ -103,6 +103,9 @@ These are foundations, not completion. Category-level administration notes are n
 
 ## 4. Gloves, disinfection and infection risk
 
+- [x] W01 traced DayZ recipe doses, wound action priority, zombie/animal overrides, consumable increments, immunity lookup and progression boundaries. See [evidence and remaining checks](infection-sterility.md#10-remaining-research-and-validation), [defaults](infection-defaults.json) and [21 calculation checks](infection-model.cjs).
+- [ ] Confirm loaded DayZ scripts and effective immunity registration. Test target consumption, glove changes and post-injection cleanness on a named build.
+
 This is a priority research area, not yet a complete user-facing guide or calculator.
 
 - [x] Trace the operator's hand sterility and glove state through bandaging, surgery, syringe filling and injection. Identify exactly which actions check gloves and which do not.
