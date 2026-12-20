@@ -139,6 +139,10 @@ test("condition coverage follows changing disease tiers and actual caps",()=>{
  assert.equal(recoveryTime(m("z_virus"),10,null),1111.5);
  assert.equal(recoveryTime(m("influenza"),5,3),null);
  assert.equal(recoveryTime(m("rabies"),4,3),null);
+ assert.equal(recoveryTime(m("radiation"),3,1),null);
+ assert.equal(recoveryTime(m("radiation"),2,1),null);
+ assert(recoveryTime(m("radiation"),2,2)>0);
+ assert.equal(recoveryTime(m("radiation"),5,3),null);
  assert(recoveryTime(m("influenza"),2,2)>0);
  assert(recoveryTime(m("rabies"),2,2)>0);
  assert(recoveryTime(m("food_poisoning"),5,3)>0);
