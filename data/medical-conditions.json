@@ -261,7 +261,7 @@
       "recovery_calculator": {
         "kind": "zvirus",
         "max": 10,
-        "tick": 1,
+        "tick": 0.5,
         "decay": 0.01,
         "growth": 0.001,
         "assumptions": "No vaccine, immunity bonus or new infection. Virus growth continues during antidote treatment.",
