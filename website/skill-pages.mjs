@@ -34,33 +34,139 @@ export function skillCard({skill,perk}){
  let card=h("article",undefined,"card");card.append(iconLabel(skill,perk,link(perk?.displayNameEn||skill.displayNameEn,"#skill/"+skill.id+(perk?"/"+perk.id:""))),h("p",perk?skill.displayNameEn+" · "+perk.stagesCount+" tiers":skill.perks.length+" perks · "+skill.perkPointsPerLevel+" points / level"),h("p",perk?.descriptionEn||skill.descriptionEn));return card;
 }
 function table(headers,rows){let t=h("table",undefined,"severity-table"),head=h("thead"),tr=h("tr");headers.forEach(x=>tr.append(h("th",x)));head.append(tr);let body=h("tbody");for(let row of rows){let r=h("tr");row.forEach(x=>{let td=h("td");if(x instanceof Node)td.append(x);else td.textContent=String(x);r.append(td)});body.append(r)}t.append(head,body);let wrap=h("div");wrap.style.overflowX="auto";wrap.append(t);return wrap}
+// Shared comparison on both editors and the skills overview.
+function characterModeGuide(current){
+ const section=h("section",undefined,"character-mode-guide");
+ section.setAttribute("aria-label","Choose the right character tool");
+ section.append(h("h2","My character or progression planner?"));
+ const modes=h("div",undefined,"character-mode-options");
+ for(const mode of [
+  {id:"character",title:"My character",subtitle:"Your actual character",description:"Record the skill levels and active perk tiers you currently have in DayZ. Use this when you want to understand your current abilities. You do not need to know your XP, previously purchased tiers or remaining points.",action:"Open My character"},
+  {id:"planner",title:"Progression planner",subtitle:"Your possible future character",description:"Experiment with target levels, perk purchases and available points. See which tiers you can afford, which level unlocks them, and which purchased tiers remain active if your skill level drops.",action:"Open progression planner"}
+ ]){
+  const card=h("div",undefined,"character-mode-option");
+  const heading=h("div",undefined,"character-mode-heading");heading.append(h("h3",mode.title));if(current===mode.id){card.dataset.current="true";heading.append(h("span","Current page","character-mode-current"));}
+  card.append(heading,h("strong",mode.subtitle),h("p",mode.description));
+  if(current!==mode.id){const a=link(mode.action,"#"+mode.id);a.className="action";card.append(a);}
+  modes.append(card);
+ }
+ section.append(modes,h("p","Example: if you have Medicine level 15 today but want to plan a level 30 build, record level 15 in My character and experiment with level 30 in the planner. The two profiles are saved separately in this browser; changing one does not change the other or your in-game character.","character-mode-note"),h("p","Both tools use upstream default rules. Integration of recorded character stats into gameplay calculators is planned; it is not yet automatic.","muted character-mode-note"));
+ return section;
+}
 export function showSkills(root,data,mechanics){
- root.append(h("h1","Skills & progression"),h("p","Upstream defaults · 10 skills · 121 perks with optional Radiation. Server settings may differ."),link("My character","#character"),h("br"),link("Progression planner","#planner"),h("br"),link("Beginner guides","#guides"));
+ root.append(h("h1","Skills & progression"),h("p","Upstream defaults · 10 skills · 121 perks with optional Radiation. Server settings may differ."),characterModeGuide(),link("Beginner guides","#guides"));
  let grid=h("div",undefined,"grid");for(let skill of data.skills)grid.append(skillCard({skill}));root.append(grid);
  let details=h("details");details.append(h("summary","Cumulative XP thresholds"),table(["Level","Total XP"],data.levels.map((v,i)=>[i+1,v])));root.append(details);
 }
-export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals){
- let s=data.skills.find(x=>x.id===skillId);if(!s)return false;
- let p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
- root.append(link("All skills","#skills"),iconLabel(s,p,h("h1",p?.displayNameEn||s.displayNameEn)),h("p",p?.descriptionEn||s.descriptionEn),h("p","Upstream defaults · "+s.id+(p?":"+p.id:""),"muted"));
- if(p){
-  root.append(link(s.displayNameEn,"#skill/"+s.id));
-  if(p.requires)root.append(h("p","Requires optional module: "+p.requires));
-  root.append(h("h2","Unlock requirements"),table(["Tier","Skill level","Point cost","Configured value"],p.values.map((v,i)=>[i+1,p.requiredSkillLevels[i],p.requiredPerkPoints[i],v])),h("p","Configured values are not universal percentages. Only the highest active purchased tier applies."),h("h2","Runtime behavior"),h("p",mechanics.operations[s.id+":"+p.id]||"Runtime operation not verified."),h("h2","Source evidence"),source(data.commit,p.path||s.path));
-  const interaction=medical?.operations?.[s.id+":"+p.id];if(interaction)root.append(h("h3","Medical interaction"),h("p",interaction.role+" — "+interaction.rule));
-  for(let [f,l] of sources.routes[s.id+":"+p.id]||[])root.append(h("br"),source(data.commit,sources.files[f],l));
- }else{
-  root.append(h("p","Maximum level "+data.levels.length+" · "+s.perkPointsPerLevel+" points per level"),h("h2","Experience sources"),h("p",mechanics.xpBeforeGlobalModifiers[s.id]||"Unknown"),h("p","Before global XP multipliers; action conditions and server settings apply."),source(data.commit,s.path));
-  for(let m of s.modifiers)root.append(h("h3",m.textEn),h("p",mechanics.operations[s.id+":"+m.id]||"Configured per-level value: "+m.value));
-  if(training){
-   root.append(h("h2","Training activities"),table(["Activity","Base XP","Conditions"],training.events.filter(e=>e.skill===s.id).map(e=>[e.id.replace(/([a-z])([A-Z])/g,"$1 $2"),e.baseXP??"Variable",e.condition])));
-   let books=training.books.filter(b=>b[1]===s.id);
-   if(books.length)root.append(h("h2","Skillbooks"),h("p",training.bookRules.requires+" "+training.bookRules.award),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],b[4]])));
+// One player-facing explanation shared by the catalog, skill and item pages.
+// Local footnotes deliberately do not change location.hash, which drives wiki routes.
+export function pageSources(commit){
+ const entries=[],byKey=new Map();
+ function cite(refs){
+  const group=h("sup",undefined,"source-footnotes");
+  for(const [path,line] of refs){
+   if(!path)continue;
+   const key=path+":"+(line??"");
+   let entry=byKey.get(key);
+   if(!entry){entry={path,line,number:entries.length+1};entries.push(entry);byKey.set(key,entry);}
+   const marker=h("button","["+entry.number+"]","source-note");marker.type="button";
+   marker.setAttribute("aria-label","Go to source "+entry.number);
+   marker.onclick=()=>{entry.node?.focus({preventScroll:true});entry.node?.scrollIntoView({block:"center"});};
+   group.append(marker);
   }
-  root.append(h("h2","Perks"));let grid=h("div",undefined,"grid");for(let perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
+  return group;
  }
- root.append(h("p"),link("Plan your character","#planner"));return true;
+ function section(){
+  const result=h("section",undefined,"page-sources");result.append(h("h2","Sources & evidence"),h("p","Numbered references link to the original code at the pinned upstream revision.","muted"));
+  const list=h("ol");
+  for(const entry of entries){const row=h("li");row.tabIndex=-1;row.append(source(commit,entry.path,entry.line));entry.node=row;list.append(row);}
+  result.append(list);return result;
+ }
+ return {cite,section};
 }
+function withRefs(node,refs,notes){if(notes&&refs.length)node.append(notes.cite(refs));return node;}
+function indexedRefs(files,refs){return (refs||[]).map(([file,line])=>[files[file],line]).filter(([path])=>path);}
+export function trainingIntro(training){
+ const box=h("div",undefined,"training-intro");
+ box.append(h("p",training.playerGuide?.intro||"Training activities are ways to earn experience (XP) in a skill."),h("p",training.playerGuide?.defaults||"Base XP uses upstream defaults; server settings may change rewards.","muted"));return box;
+}
+export function trainingTable(training,skillId,notes){
+ const rows=training.events.filter(e=>e.skill===skillId).map(e=>{
+  const activity=h("span",e.player?.activity||e.id);
+  withRefs(activity,indexedRefs(training.files,e.awardLines),notes);
+  const description=h("div");
+  description.append(h("span",e.player?.description||"Player-facing explanation pending."));
+  if(e.cooldownSeconds>0)description.append(h("small","XP award cooldown: "+e.cooldownSeconds/60+" min","training-cooldown"));
+  return [activity,e.baseXP??"Varies",description];
+ });
+ return table(["Activity","Base XP","When you earn XP"],rows);
+}
+function skillNavigation(data,current,isPerk){
+ const nav=h("nav",undefined,"skill-quick-nav");nav.setAttribute("aria-label","Skill navigation");
+ const back=link("← Skill overview","#skills");back.className="action";nav.append(back);
+ const grid=h("div",undefined,"skill-quick-grid");
+ for(const skill of data.skills){
+  const item=link("","#skill/"+skill.id);item.className="skill-quick-item";item.title=skill.displayNameEn;
+  if(skill.id===current){item.dataset.current="true";if(!isPerk)item.setAttribute("aria-current","page");}
+  const img=skillIcon(skill);if(img)item.append(img);
+  item.append(h("span",skill.displayNameEn));grid.append(item);
+ }
+ nav.append(grid);return nav;
+}
+// Both skillbook tables use the same approved item thumbnail renderer.
+export function skillbookCell(id,visuals,thumbnailForBook){
+ const entry=link("","#item/"+encodeURIComponent(id));entry.className="skillbook-cell";
+ const thumbnail=thumbnailForBook?.(id);if(thumbnail)entry.append(thumbnail);
+ entry.append(h("span",visuals?.books?.[id]?.displayName||id));
+ return entry;
+}
+export function skillbookGuide(training,notes){
+ const rules=training.bookRules,section=h("section",undefined,"card skillbook-guide");
+ section.append(h("h3","How skillbooks work"),h("p",rules.requires),h("p",rules.award));
+ if(rules.example)section.append(h("p",rules.example));
+ if(rules.settingsNote)section.append(h("p",rules.settingsNote,"muted"));
+ const technical=rules.technical;
+ if(technical){
+  const details=h("details");details.append(h("summary","Technical details and source evidence"),h("p","XP reward: "+technical.scaledXP+". Ordinary XP gain modifiers do not apply."),h("p",technical.outOfMap));
+  const refs=(technical.sources||[]).map(ref=>[training.files[ref.file],ref.line]).filter(([path])=>path);
+  if(notes){withRefs(section.children[2],refs,notes);}
+  else for(const [path,line] of refs)details.append(h("br"),source(training.commit,path,line));
+  section.append(details);
+ }
+ return section;
+}
+export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals,thumbnailForBook){
+ const s=data.skills.find(x=>x.id===skillId);if(!s)return false;
+ const p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
+ const notes=pageSources(data.commit);
+ const refs=id=>indexedRefs(sources.files,sources.routes[s.id+":"+id]);
+ root.append(skillNavigation(data,s.id,!!p),iconLabel(s,p,h("h1",p?.displayNameEn||s.displayNameEn)),withRefs(h("p",p?.descriptionEn||s.descriptionEn),[[p?.path||s.path]],notes),h("p","Upstream defaults","muted"));
+ if(p){
+  root.append(link("← "+s.displayNameEn,"#skill/"+s.id));
+  if(p.requires)root.append(h("p","Requires optional module: "+p.requires));
+  root.append(h("h2","Unlock requirements"),table(["Tier","Skill level","Point cost","Configured value"],p.values.map((v,i)=>[i+1,p.requiredSkillLevels[i],p.requiredPerkPoints[i],v])),h("p","Configured values are not universal percentages. Only the highest active purchased tier applies."),h("h2","Runtime behavior"),withRefs(h("p",mechanics.operations[s.id+":"+p.id]||"Runtime operation not verified."),refs(p.id),notes));
+  const interaction=medical?.operations?.[s.id+":"+p.id];if(interaction)root.append(h("h3","Medical interaction"),withRefs(h("p",interaction.role+" — "+interaction.rule),refs(p.id),notes));
+ }else{
+  root.append(h("p","Maximum level "+data.levels.length+" · "+s.perkPointsPerLevel+" points per level"),h("h2","How to level this skill"),h("p",training?.playerGuide?.summaries?.[s.id]||"Earn experience through the activities below."));
+  if(s.modifiers.some(m=>m.enabled)){
+   root.append(h("h2","Benefits of higher skill levels"));
+   for(const m of s.modifiers.filter(m=>m.enabled)){
+    const copy=training?.playerGuide?.modifiers?.[s.id+":"+m.id];
+    root.append(h("h3",copy?.[0]||m.textEn),withRefs(h("p",copy?.[1]||"Configured per-level modifier: "+m.value),[[s.path],...refs(m.id)],notes));
+    const operation=mechanics.operations[s.id+":"+m.id];
+    if(operation){const detail=h("details");detail.append(h("summary","Technical calculation"),h("p",operation));root.append(detail);}
+   }
+  }
+  if(training){
+   root.append(h("h2","Training activities"),trainingIntro(training),trainingTable(training,s.id,notes));
+   const books=training.books.filter(b=>b[1]===s.id);
+   if(books.length)root.append(h("h2","Skillbooks"),skillbookGuide(training,notes),table(["Book","Min level","Max level","XP"],books.map(b=>[skillbookCell(b[0],visuals,thumbnailForBook),b[2],b[3],withRefs(h("span",String(b[4])),[[training.files[b[5]],b[6]]],notes)])));
+  }
+  root.append(h("h2","Perks"));const grid=h("div",undefined,"grid");for(const perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
+ }
+ root.append(link("Plan your character","#planner"),notes.section());return true;
+}
+
 // Shared accordion layout; each skill owns its controls and refreshes only its
 // own body. No skill selector and no shared selected-skill state.
 function characterSections(root,data,render){
@@ -123,7 +229,7 @@ function perkDescription(skill,perk,mechanics){
 }
 export function showCharacter(root,data,mechanics){
  const profile=loadProfile(data),status=h("p","Changes are stored in this browser.");
- root.append(h("h1","Character progression planner"),h("p","Plan purchases across all ten skills. Points are skill-local; default budgets assume uninterrupted leveling. Purchased and active tiers can differ."),link("Enter your current character instead","#character"));
+ root.append(h("h1","Character progression planner"),h("p","Plan purchases across all ten skills. Points are skill-local; default budgets assume uninterrupted leveling. Purchased and active tiers can differ."),characterModeGuide("planner"));
  function save(){try{persist(profile);status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
  characterSettings(root,profile,save,rad=>{
   if(!rad.checked&&data.skills.some(s=>s.perks.some(p=>p.requires==="TerjeRadiation"&&profile.skills[s.id]?.purchases?.[p.id]>0))){rad.checked=true;status.textContent="Remove purchased Radiation tiers before disabling module.";return;}
@@ -177,7 +283,7 @@ export function loadActiveCharacter(data){
 }
 export function showActiveCharacter(root,data,mechanics){
  const profile=loadActiveCharacter(data),status=h("p","Changes are stored in this browser.");
- root.append(h("h1","My character"),h("p","Record your current skill levels and active perk tiers. Open any skill below to edit it; every category stays on this page. Unknown is not the same as inactive. Values use upstream defaults."),link("Plan future perk purchases instead","#planner"));
+ root.append(h("h1","My character"),h("p","Record your current skill levels and active perk tiers. Open any skill below to edit it; every category stays on this page. Unknown is not the same as inactive. Values use upstream defaults."),characterModeGuide("character"));
  function save(){try{localStorage.setItem(activeKey,JSON.stringify(profile));status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
  characterSettings(root,profile,save,rad=>{profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();layout.refreshAll();},status);
  const layout=characterSections(root,data,render);

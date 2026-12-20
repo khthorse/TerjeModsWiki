@@ -43,7 +43,25 @@
         "recovery_per_sec": 0.005,
         "natural_heal_threshold": 1.25
       },
-      "notes": "Feet Warm increases both threshold and recovery rate. Cold Resistance (Immunity) reduces infection growth. Other modifiers can change net recovery."
+      "notes": "Feet Warm increases both threshold and recovery rate. Cold Resistance (Immunity) reduces infection growth. Other modifiers can change net recovery.",
+      "recovery_calculator": {
+        "kind": "influenza",
+        "max": 5,
+        "tick": 1,
+        "decay": 0.005,
+        "growth": 0.001,
+        "warmThreshold": 1.25,
+        "warmFactor": 0.2,
+        "growthThreshold": 0.5,
+        "assumptions": "Warm enough to maintain a heat buffer, no new cold exposure or transferred agents, no vaccination, no immunity or perk bonuses. Internal values 4 and above exceed strength III, even though the HUD still displays III.",
+        "sourceLines": [
+          113,
+          130,
+          144
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c"
+      }
     },
     {
       "id": "food_poisoning",
@@ -78,7 +96,22 @@
         "natural_recovery_per_sec": 0.003,
         "antidote_multiplier": 1
       },
-      "notes": "Poison Resistance multiplies recovery, Safe Dinner reduces food poison agent conversion only. At internal level zero the runtime comparison also accepts antipoison level zero; do not extrapolate the visible-stage formula below level 1."
+      "notes": "Poison Resistance multiplies recovery, Safe Dinner reduces food poison agent conversion only. At internal level zero the runtime comparison also accepts antipoison level zero; do not extrapolate the visible-stage formula below level 1.",
+      "recovery_calculator": {
+        "kind": "poison",
+        "max": 5,
+        "tick": 1,
+        "decay": 0.003,
+        "medicineMultiplier": 1,
+        "assumptions": "No new poisoning agents or Poison Resistance bonus. Natural decay continues, and a matching medicine adds extra clearance.",
+        "sourceLines": [
+          84,
+          94,
+          99
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c"
+      }
     },
     {
       "id": "biohazard",
@@ -107,7 +140,23 @@
         "natural_recovery_per_sec": 0.001,
         "antidote_multiplier": 3
       },
-      "notes": "Biohazard Resistance multiplies clearance. Ongoing exposure adds contamination; symptom timers and first symptom exception apply."
+      "notes": "Biohazard Resistance multiplies clearance. Ongoing exposure adds contamination; symptom timers and first symptom exception apply.",
+      "recovery_calculator": {
+        "kind": "biohazard",
+        "max": 5,
+        "tick": 1,
+        "decay": 0.001,
+        "medicineMultiplier": 3,
+        "assumptions": "Out of the contamination source, no new exposure and no Biohazard Resistance bonus. All positive antidote strengths accelerate recovery.",
+        "sourceLines": [
+          70,
+          82,
+          92,
+          96
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c"
+      }
     },
     {
       "id": "sepsis",
@@ -168,7 +217,23 @@
         "growth_per_sec": 0.0001,
         "recovery_per_sec": 0.001
       },
-      "notes": "Rabies vaccine halves growth while active and clears values below 1; Rabies Resistance reduces growth. Exact infection entry points still need audit."
+      "notes": "Rabies vaccine halves growth while active and clears values below 1; Rabies Resistance reduces growth. Exact infection entry points still need audit.",
+      "recovery_calculator": {
+        "kind": "rabies",
+        "max": 5,
+        "tick": 1,
+        "decay": 0.001,
+        "growth": 0.0001,
+        "growthThreshold": 0.1,
+        "assumptions": "No vaccination, immunity or resistance bonus, and no new exposure. Internal values 4 and above exceed strength III, even though the HUD still displays III.",
+        "sourceLines": [
+          69,
+          78,
+          81
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c"
+      }
     },
     {
       "id": "z_virus",
@@ -192,6 +257,21 @@
           "TerjeAmpouleZivirol",
           "TerjeInjectorZivirol"
         ]
+      },
+      "recovery_calculator": {
+        "kind": "zvirus",
+        "max": 10,
+        "tick": 1,
+        "decay": 0.01,
+        "growth": 0.001,
+        "assumptions": "No vaccine, immunity bonus or new infection. Virus growth continues during antidote treatment.",
+        "sourceLines": [
+          42,
+          54,
+          59
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c"
       }
     },
     {
@@ -248,14 +328,17 @@
       "source_paths": [
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
         "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
-        "TerjeMedicine/Scripts/3_Game/Constants.c"
+        "TerjeMedicine/Scripts/3_Game/Constants.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+        "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c"
       ],
       "stages": [
         "Levels 2–5 below 80, 50, 20, 10",
         "<20 possible laughter",
         "<5 health loss"
       ],
-      "summary": "Brain agents become degradation lasting count × 5, then are removed. Avoid psionic exposure and critical sleep depletion. Antidepressant replaces common restoration with medical rate × (level + 1). irnmind modifies gain and degradation.",
+      "summary": "Mental health is a reserve from 0 to 100. Antidepressants restore it over time at every depletion level; stronger antidepressants increase the recovery rate. Remove sources of ongoing mental degradation to allow recovery.",
       "hud_key": "TERJE_NOTIFIER_MIND",
       "treatment": {
         "config_property": "medAntidepresantLevel",
@@ -267,7 +350,12 @@
           "TerjeAmpouleActaparoxetine",
           "TerjeAmpouleAmitriptyline",
           "TerjeInjectorAmfitalicyne"
-        ]
+        ],
+        "severity_rule": "all_strengths_restore",
+        "strength_rule_source": {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 65
+        }
       },
       "notifier_levels": [
         {
@@ -307,7 +395,54 @@
         "medicated_per_second": 0.02,
         "critical_below": 5
       },
-      "notifier_unit": "% mental health"
+      "notifier_unit": "% mental health",
+      "notes": "Antidepressant strength does not need to match the mind HUD level. A new antidepressant must be at least as strong as an already active antidepressant to replace its strength and extend its timer. Sleep recovery and the Iron Mind perk can also affect mental health.",
+      "evidence_refs": [
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 37,
+          "label": "Mind HUD levels"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 51,
+          "label": "Antidepressant timer and restoration rate"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 75,
+          "label": "Iron Mind and ongoing degradation"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 130,
+          "label": "Critical health damage"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+          "line": 108,
+          "label": "Incoming strength compared with active medicine, not HUD severity"
+        },
+        {
+          "path": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+          "line": 30,
+          "label": "Duration stacking"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+          "line": 508,
+          "label": "Mental health clamping"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+          "line": 431,
+          "label": "Default restoration settings"
+        }
+      ],
+      "player_symptoms": [
+        "Below 20% mental health: involuntary laughter can occur.",
+        "Below 5%: ongoing health loss while damage is allowed."
+      ]
     },
     {
       "id": "sleep",
@@ -392,7 +527,11 @@
             "line": 412
           }
         ]
-      }
+      },
+      "player_symptoms": [
+        "Below 50 sleep reserve points: shock is forced to zero.",
+        "Below 10 points: critical fatigue can cause health loss and other configurable losses."
+      ]
     },
     {
       "id": "coma",

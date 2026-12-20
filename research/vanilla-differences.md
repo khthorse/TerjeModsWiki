@@ -1,14 +1,16 @@
 # Coming from Vanilla DayZ
 
-**You can still carve wooden hooks.** With TerjeSkills defaults, you need the first active Fishing **Craftsman** tier. Finding a different knife will not unlock the recipe.
+> **Rules vary by server.** This guide uses the default TerjeMods settings. Server owners can change perk requirements, starting XP, action times and medical effects. Check your server’s rules before spending perk points.
+
+**Can you still carve wooden hooks?** Yes. By default, TerjeSkills requires Fishing **Craftsman** tier 1. A server can allow crafting without perks or disable Craftsman entirely. With the perk enabled and crafting allowed at rank zero, both hooks start at 10% condition. Disabling the perk skips the quality adjustment too.
 
 ## Quick reference
 
 The first two gameplay columns describe the pinned scripts. The last column is advice. Modules and server settings matter.
 
-| Familiar vanilla action | What changes | What to try |
+| Familiar vanilla action | What changes by default | What to try |
 |---|---|---|
-| Carve two wooden hooks with a short stick and a listed tool | Craftsman also gates the bone hook, improvised rod and fish net trap | Find a rod or borrow tackle. Reach Fishing 1 and spend a point |
+| Carve two wooden hooks with a short stick and a listed tool | Unless the server waives the requirement, Craftsman also gates the bone hook, improvised rod and fish net trap | Find a rod or borrow tackle. Reach Fishing 1 and spend a point |
 | Make a stone or bone knife against a rock | Survival Bushcrafter applies to the rock action and inventory recipes | Save a cutting tool until you unlock it |
 | Make a hand drill | Oak uses Ancestral Technologies. Birch and palm are separate recipe classes | Check the bark and your map before blaming the perk |
 | Dig worms in cold areas | Farming's cold ground perk bypasses the cold time multiplier as well as the garden placement cold check | Check Farming even if you only want bait |

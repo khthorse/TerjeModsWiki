@@ -75,6 +75,18 @@ The condition page now distinguishes critical thresholds from knockout revival t
 
 Both character views now use independent expandable sections for all ten skills instead of a single skill dropdown. The headers show level and recorded/active perk counts (current character) or remaining points (planner); expand or collapse any combination. Existing local-storage profile keys and revision checks are unchanged. Unknown observations remain distinct from inactive tiers and from hypothetical purchased tiers. Original perk icons use inactive appearance for zero/unknown, with explicit state labels; verified runtime descriptions and configured level modifiers are visible in each section. Full gameplay formula evaluation and server-profile integration remain separate work. Automated DOM-harness tests exercise section independence, profile preservation, Radiation toggling and level-loss behavior; browser layout still requires visual review.
 
+The skills overview and both character tools explain the distinction between observed current levels/active tiers and hypothetical purchases/point budgets, with a concrete example and links between the two. Profiles remain independent; automatic gameplay calculator integration is not yet implemented.
+
+Skillbook pages share a plain-language reading guide, with an additive XP example, level eligibility, consumption rules and expandable technical source evidence. See research/skill-training.md for the verification against the pinned implementation and limitations for server overrides.
+
+### Skill encyclopedia navigation and readable training
+
+Skill and perk pages share a compact ten-skill icon navigator, an overview link, and numbered footnotes leading to a single source list at the bottom. Training activities now explain XP rewards in player-facing language; all 48 researched activity conditions and exact award references remain in the training dataset. The Training and Skillbooks catalogues reuse the same presentation and local footnotes. Skillbook detail pages also place reading evidence at the bottom. Technical skill-level calculations remain accessible separately. Other wiki sections retain their existing source layouts pending a broader presentation review.
+
+Skill encyclopedia book tables and the skillbook catalogue reuse the same verified item thumbnails and clickable book cells. Reading guidance describes only source-supported behavior and relevant configurable defaults; anecdotal server behavior is not presented as a mechanic.
+
+The mind depletion selector keeps all valid antidepressant strengths selectable across HUD levels I–V, displaying estimated restoration and remaining mind after one configured effect. Stronger antidepressants restore faster, but incoming strength is compared with the currently active medicine rather than the HUD severity. See the pinned mind treatment research in research/hud-notifiers.md.
+
 ### Coming from Vanilla DayZ
 
 [Compare familiar actions](research/vanilla-differences.md) before spending scarce materials or perk points. The guide covers wooden hooks, knives, wound care and recovery, with separate notes for server-dependent behavior.

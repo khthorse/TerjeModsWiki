@@ -114,8 +114,36 @@
       "title": "Coming from Vanilla DayZ",
       "sections": [
         {
+          "title": "Rules vary by server",
+          "text": "This guide uses the default TerjeMods settings. Server owners can change perk requirements, starting XP, action times and medical effects. Check your server’s rules before spending perk points.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              107
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              197
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              158
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              399
+            ]
+          ],
+          "differences": [
+            "craft-wooden-hook",
+            "spawn",
+            "skin-time",
+            "blood"
+          ]
+        },
+        {
           "title": "Quick reference for a fresh spawn",
-          "text": "Check your perks before using your last stick. Fishing Craftsman covers the rod and hooks. Survival Bushcrafter covers stone and bone knives. Ancestral Technologies covers the oak hand drill. Each first tier costs one point at skill level 1 under upstream defaults. Starting XP, character selection and enabled perks can vary.",
+          "text": "Check your perks before using your last stick. By default, Fishing Craftsman covers the rod and hooks. Survival Bushcrafter covers stone and bone knives. Ancestral Technologies covers the oak hand drill. Each first tier costs one point at skill level 1 under upstream defaults. Starting XP, character selection and enabled perks can vary.",
           "sources": [
             [
               "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
@@ -142,8 +170,8 @@
           ]
         },
         {
-          "title": "Why the wooden hook option is missing",
-          "text": "In vanilla, one short stick and a listed tool such as a screwdriver make two hooks. TerjeSkills keeps those inputs and normally requires active Craftsman. Tier 1 produces 35% condition. The server can allow crafting without perks, giving 10% at rank zero with the perk registered. Try finding a rod first or ask another survivor for tackle.",
+          "title": "Do wooden hooks require Craftsman?",
+          "text": "In vanilla, one short stick and a listed tool such as a screwdriver make two hooks. By default, TerjeSkills requires Craftsman tier 1, which gives both hooks 35% condition. If your server allows crafting without perks while Craftsman is enabled, you can make them at rank zero with 10% condition. If the server disables Craftsman entirely, its requirement and quality adjustment both disappear.",
           "sources": [
             [
               "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
@@ -156,6 +184,18 @@
             [
               "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
               1
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c",
+              1
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              107
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              197
             ]
           ],
           "differences": [

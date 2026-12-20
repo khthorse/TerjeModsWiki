@@ -1,5 +1,5 @@
-import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard} from "./skill-pages.mjs";
-import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
+import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -127,7 +127,7 @@ function showPlannedSection(page){
 }
 function showTrainingCatalogue(books=false){
  root.append(title(books?"Skillbooks":"Training","Verified upstream defaults; server settings and active perks may affect results."));
- if(books)root.append(el("p",skillTraining.bookRules.requires),el("p",skillTraining.bookRules.award));
+ if(!books)root.append(trainingIntro(skillTraining));
  const filter=el("select");filter.setAttribute("aria-label","Filter by skill");
  const all=el("option","All skills");all.value="";filter.append(all);
  for(const skill of skillData.skills){const option=el("option",skill.displayNameEn);option.value=skill.id;filter.append(option);}
@@ -135,18 +135,21 @@ function showTrainingCatalogue(books=false){
  root.append(add(el("label","Skill: "),filter),panel);
  function draw(){
   panel.replaceChildren();
+  const notes=pageSources(skillTraining.commit);if(books)panel.append(skillbookGuide(skillTraining,notes));
+  let count=0;
   for(const skill of skillData.skills.filter(x=>!filter.value||x.id===filter.value)){
-   const rows=books?skillTraining.books.filter(b=>b[1]===skill.id).map(b=>[b[0],b[2]+"–"+b[3],b[4]]):skillTraining.events.filter(e=>e.skill===skill.id).map(e=>[e.id.replace(/([a-z])([A-Z])/g,"$1 $2"),e.baseXP??"Variable",e.condition]);
-   if(!rows.length)continue;
+   if(!books){if(skillTraining.events.some(e=>e.skill===skill.id)){panel.append(add(el("h2"),a(skill.displayNameEn,"#skill/"+encodeURIComponent(skill.id))),trainingTable(skillTraining,skill.id,notes));count++;}continue;}
+   const rows=skillTraining.books.filter(b=>b[1]===skill.id);
+   if(!rows.length)continue;count++;
    const table=el("table",undefined,"severity-table"),head=el("thead"),body=el("tbody");
-   head.append(add(el("tr"),...(books?["Book","Eligible levels","Base XP"]:["Activity","Base XP","Conditions"]).map(x=>el("th",x))));
+   head.append(add(el("tr"),...["Book","Eligible levels","Base XP"].map(x=>el("th",x))));
    for(const row of rows){
-    if(books){const item=items.find(i=>i.id===row[0]);const cell=el("td");const label=skillVisuals?.books?.[row[0]]?.displayName||row[0];const entry=el("div",undefined,"skillbook-cell");if(item){const thumb=thumbnailImage(item);if(thumb)entry.append(thumb);entry.append(a(label,"#item/"+encodeURIComponent(item.id)));}else entry.append(el("span",label));cell.append(entry);body.append(add(el("tr"),cell,...row.slice(1).map(x=>el("td",String(x)))));}
-    else body.append(add(el("tr"),...row.map(x=>el("td",String(x)))));
+    const cell=add(el("td"),skillbookCell(row[0],skillVisuals,bookThumbnail));body.append(add(el("tr"),cell,el("td",row[2]+"–"+row[3]),add(el("td",String(row[4])),notes.cite([[skillTraining.files[row[5]],row[6]]]))));
    }
    panel.append(add(el("h2"),a(skill.displayNameEn,"#skill/"+encodeURIComponent(skill.id))),add(el("div",undefined,"table-scroll"),add(table,head,body)));
   }
-  if(!panel.children.length)panel.append(el("p","No verified entries for this skill."));
+  if(!count)panel.append(el("p","No verified entries for this skill."));
+  if(count||books)panel.append(notes.section());
  }
  filter.addEventListener("change",draw);draw();
 }
@@ -191,9 +194,10 @@ function treatmentPanel(c,initial=1){
  const results=el("div",undefined,"calc-results treatment-results");
  const modifiersPanel=el("section",undefined,"treatment-modifiers");
  const candidateHeading=el("h4","Related treatment candidates");
- const candidateHelp=el("p","Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
+ const candidateHelp=el("p",c.id==="mind"?"Every antidepressant strength works at every mind depletion level. Stronger medicine restores mental health faster, while duration determines how much is restored. The estimates assume no ongoing mental loss or other recovery bonuses.":"Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
  let selectedSeverity=severityLevels.includes(initial)?initial:1;
  let selectedItemId=null;
+ const bruiseCount=el("input");bruiseCount.type="number";bruiseCount.min="1";bruiseCount.max=String(c.recovery_calculator?.max||16);bruiseCount.step="1";bruiseCount.value="1";bruiseCount.setAttribute("aria-label","Number of bruises shown in HUD");
 
  const immunity=el("input");
  immunity.type="range";
@@ -203,6 +207,15 @@ function treatmentPanel(c,initial=1){
  immunity.value="0";
  const immunityValue=el("output","0%");
 
+ function mindEstimate(effect){
+  const range=notifierLevels.find(x=>x.level===selectedSeverity);
+  return mindRecovery(range,effect.level,effect.seconds,c.recovery_defaults);
+ }
+ function mindRange(est){
+  const fmt=x=>String(Number(x.toFixed(2)));
+  if(est.minAfter===est.maxAfter)return fmt(est.minAfter)+"%";
+  return fmt(est.minAfter)+"–"+(est.maxAfterInclusive?"":"<")+fmt(est.maxAfter)+"%";
+ }
  function eligibility(item){
   if(!prop)return {available:false,reason:"Treatment rule not mapped"};
   const effect=treatmentEffect(item.raw_config,prop);
@@ -210,6 +223,10 @@ function treatmentPanel(c,initial=1){
   const value=effect.level;
   if(prop.endsWith("Level")){
    if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment strength"};
+   if(c.id==="mind"){
+    const estimate=mindEstimate(effect);
+    return {available:true,reason:"Strength "+romans[value]+" · "+Number(estimate.gain.toFixed(2))+" points restoration",projection:"After effect: "+mindRange(estimate)};
+   }
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
    if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · recovery only; level "+selectedSeverity+" suppresses symptoms"};
    if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
@@ -239,13 +256,28 @@ function treatmentPanel(c,initial=1){
   const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
   if(strength!=null)grid.append(metric(c.id==="hemostasis"?"Effective strength":"Treatment strength",String(strength)));
   grid.append(
-   metric("Effect duration",duration(seconds)),
-   metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
+   metric("Effect duration per application",duration(seconds)),
+   metric("Overdose load added per application",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
   );
   if(c.id==="mind"&&seconds>0&&strength>0&&c.recovery_defaults){
-   const range=notifierLevels.find(x=>x.level===selectedSeverity),rate=c.recovery_defaults.medicated_per_second*(strength+1),gain=rate*seconds;
-   grid.append(metric("Restoration per second",rate.toFixed(3)),metric("Potential restoration",gain.toFixed(2)+" points"),metric("Time to full at medicated rate",duration((100-range.max)/rate)+"–"+duration((100-range.min)/rate)));
-   results.append(grid,el("p","Default rates, no Iron Mind bonus or ongoing degradation. Time assumes uninterrupted medication; one effect may expire before full recovery. Restoration is capped at 100. No dosing recommendation.","muted"));
+   const est=mindEstimate({level:strength,seconds});
+   grid.append(metric("Restoration per second",est.rate.toFixed(3)+" points"),metric("Restoration during effect",est.gain.toFixed(2)+" points"),metric("Estimated mind after effect",mindRange(est)));
+   if(est.rate>0)grid.append(metric("Time to full with continuous effect",duration(Math.ceil(est.minSeconds))+"–"+duration(Math.ceil(est.maxSeconds))));
+   if(est.rate>0){const lo=Math.ceil(est.minSeconds/seconds),hi=Math.ceil(est.maxSeconds/seconds);grid.append(metric("Applications for continuous coverage",lo===hi?String(lo):lo+"–"+hi));}
+   const coverage=est.fullRecovery==="all"?"One configured effect can reach full mind from this entire range.":est.fullRecovery==="some"?"One configured effect can reach full mind from part of this range.":"One configured effect cannot reach full mind from this range, but still restores mental health.";
+   results.append(grid,el("p",coverage),el("p","Estimates use one configured application, no existing antidepressant, no Pharmacology or Iron Mind bonus, no sleep recovery and no ongoing degradation. Restoration caps at 100. Time to full assumes continuous effect at the same rate.","muted"));
+  }else if(c.recovery_calculator&&seconds>0){
+   const model=c.recovery_calculator;
+   const count=Math.max(1,Math.min(model.max,Number(bruiseCount.value)||1));
+   const range=c.id==="hematoma"?{min:count-1+1e-7,max:count,max_inclusive:true}:c.id==="concussion"?{min:1+1e-7,max:model.max,max_inclusive:true}:{min:selectedSeverity,max:selectedSeverity===3?model.max:selectedSeverity+1,max_inclusive:selectedSeverity===3};
+   const est=treatmentCoverage(model,range,strength,seconds);
+   const timeText=est.minSeconds===null?"Not achieved":est.maxSeconds===null?"From "+duration(est.minSeconds)+"; upper range not cleared":est.minSeconds===est.maxSeconds?duration(est.minSeconds):duration(est.minSeconds)+" – "+duration(est.maxSeconds);
+   const countText=est.minApplications===null?"Not achieved":est.maxApplications===null?"From "+est.minApplications+"; upper range not cleared":est.minApplications===est.maxApplications?String(est.minApplications):est.minApplications+"–"+est.maxApplications;
+   grid.append(metric("Estimated time to zero",timeText),metric("Applications for continuous coverage",countText));
+   results.append(grid,el("p","Starting internal value: "+(c.id==="hematoma"?"More than "+(count-1)+" to "+count: c.id==="concussion"?"Above 1 to 3":range.min+" to "+(range.max_inclusive?"":"below ")+range.max)+". The HUD does not reveal the exact value.","muted"),el("p",model.assumptions,"muted"));
+   if(est.maxSeconds===null)results.append(el("p","Some or all of the selected range does not clear with this medicine under these assumptions. Recheck the condition and its hidden severity; no finite application count is calculated for those values.","character-warning"));
+   if(model.naturalDecay)results.append(el("p","Recovery continues without medicine at "+model.naturalDecay+" internal points per second. The count estimates continuous accelerated recovery, not the minimum medicine required."));
+   results.append(el("p","These estimates use nominal game update intervals. Applications are full configured effect units needed to maintain uninterrupted coverage, not instructions to consume them together. Health loss and survival during treatment are not simulated.","muted"));
   }else if(c.id==="sepsis"&&seconds>0){
    const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
    grid.append(
@@ -260,6 +292,7 @@ function treatmentPanel(c,initial=1){
   }else{
    results.append(grid,el("p",c.id==="hemostasis"?`Configured strength is ${raw[prop]}. The game caps it at 1, which halves wound bleeding while active. Duration shown is the configured time.`:c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
   }
+  results.append(el("p","Treatment strength is the configured medicine tier (where applicable). Effect duration is active time for one full configured application, before perks or existing effects. Overdose load is a game stat, not a percentage; it accumulates and decays independently of treatment. A coverage count does not establish a safe repeat-treatment interval.","muted"));
  }
 
  function selectItem(id){
@@ -306,6 +339,7 @@ function treatmentPanel(c,initial=1){
     el("small",cats[item.category]||item.category),
     el("span",state.reason,"treatment-candidate-status")
    );
+   if(state.projection)info.append(el("small",state.projection,"treatment-candidate-status"));
    card.append(preview,info);
    candidateGrid.append(card);
   }
@@ -316,7 +350,7 @@ function treatmentPanel(c,initial=1){
   if(!hasSeverity)return;
   severityPanel.append(
    el("h4","Select condition severity"),
-   el("p",hasNotifierLevels?"Choose the matching notifier. Each level represents a range of remaining mental health.":"Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
+   el("p",hasNotifierLevels?"Choose the matching notifier. Each level shows a range of remaining mental health, not the medicine strength required.":"Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
   );
   const tiles=el("div",undefined,"treatment-severity-grid");
   for(const level of severityLevels){
@@ -352,6 +386,7 @@ function treatmentPanel(c,initial=1){
     el("p","This condition uses one status icon in the HUD. The game does not display selectable severity levels for it.","muted")
    );
   }else if(icon.type==="COUNTER"){
+   if(c.id==="hematoma"){statusPanel.append(el("h4","Number of bruises"),add(el("label","HUD counter: "),bruiseCount),el("p","Enter the count shown in game; each displayed bruise can already be partially healed.","muted"));bruiseCount.addEventListener("input",updateResults);return;}
    const examples=el("div",undefined,"treatment-status-examples");
    for(const row of hudDisplayRows(icon)){
     examples.append(add(el("div",undefined,"treatment-status-example"),coloredBadge(icon,row.value),el("span",row.label)));
@@ -463,6 +498,7 @@ function modelPreview(v,compact=false){
  }).catch(()=>{viewerModule=undefined;pane.replaceChildren(fallback());});
  return pane;
 }
+function bookThumbnail(id){const item=items.find(i=>i.id===id);return item?thumbnailImage(item):null;}
 function thumbnailImage(v){const t=v.presentation?.thumbnail;if(!approved(t))return null;const img=el("img",undefined,"item-thumbnail");img.src=localAsset(t.path);img.alt=itemName(v);img.loading="lazy";img.addEventListener("error",()=>img.remove());return img;}
 function appearanceOptions(i){
  const variants=visualVariants(variantsFor(i));
@@ -692,7 +728,7 @@ function itemPropertiesTable(variants){
  }
  return add(el("div",undefined,"table-scroll"),add(table,head,body));
 }
-function showItem(i){const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),itemCategory(i)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(itemSection(i)==="skillbooks"){const b=skillTraining.books.find(b=>b[0]===i.id);if(b){const skill=skillData.skills.find(x=>x.id===b[1]);root.append(el("h2","Reading requirements"),dl([["Skill",skill?.displayNameEn||b[1]],["Eligible skill levels",b[2]+"–"+b[3]+" inclusive"],["Base XP",b[4]],["Reading time",skillTraining.bookRules.seconds+" s"]]),el("p",skillTraining.bookRules.requires),el("p",skillTraining.bookRules.award),action("All skillbooks","#skillbooks","research"),action("Skill details","#skill/"+b[1],"research"));}}if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));if(i.gameplay){root.append(el("h2","Gameplay mechanics"),el("p",i.gameplay.summary),el("h3","How to use"),el("p",i.gameplay.usage),add(el("ul"),...i.gameplay.facts.map(x=>el("li",x))),details("Gameplay source evidence",...i.gameplay.sources.map(([p,l])=>add(el("p"),linkSource(p,l)))));}
+function showItem(i){const bookNotes=itemSection(i)==="skillbooks"?pageSources(skillTraining.commit):null;const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),itemCategory(i)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(itemSection(i)==="skillbooks"){const b=skillTraining.books.find(b=>b[0]===i.id);if(b){const skill=skillData.skills.find(x=>x.id===b[1]);root.append(el("h2","Reading requirements"),dl([["Skill",skill?.displayNameEn||b[1]],["Eligible skill levels",b[2]+"–"+b[3]+" inclusive"],["Base XP",b[4]],["Reading time",skillTraining.bookRules.seconds+" s"]]),add(el("p","Book configuration"),bookNotes.cite([[skillTraining.files[b[5]],b[6]]])),skillbookGuide(skillTraining,bookNotes),action("All skillbooks","#skillbooks","research"),action("Skill details","#skill/"+b[1],"research"));}}if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));if(i.gameplay){root.append(el("h2","Gameplay mechanics"),el("p",i.gameplay.summary),el("h3","How to use"),el("p",i.gameplay.usage),add(el("ul"),...i.gameplay.facts.map(x=>el("li",x))),details("Gameplay source evidence",...i.gameplay.sources.map(([p,l])=>add(el("p"),linkSource(p,l)))));}
 const alternatives=sharedEffectItems(i,items);
 if(alternatives.length){
   const list=el("ul");
@@ -702,9 +738,11 @@ if(alternatives.length){
   }
   root.append(details("Other items with a shared effect",el("p","Compare strength, route and risks before substituting. Other effects can differ."),list));
 }
-root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Unresolved values are not assumed to be zero.","muted"));for(const e of effects){const meta=[e.level==null?null:e.levelLabel+" "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · ");effectGrid.append(add(el("article",undefined,"card effect-card"),el("h3",e.name),el("small",meta||"Timed effect"),el("p",e.description),el("p",e.mechanics,"muted")));}if(itemSection(i)==="items"||effects.length)root.append(el("h2","Medical effects"),el("p","Times are base values. Dose, perks, active timers and server settings can change the result.","muted"),effects.length?effectGrid:el("p","No mapped positive medical effect is declared in this class. Check the adverse effects and raw configuration below."));if(risks.length){for(const r of risks){riskGrid.append(add(el("article",undefined,"card risk-card"),el("h3",r.name),el("strong",r.display),el("p",r.description)));}root.append(el("h2","Overdose and harmful effects"),riskGrid,details("How overdose works",el("p",overdoseMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",1)));}if(direct.length){for(const d of direct)directGrid.append(add(el("article",undefined,"card"),el("h3",d.name),el("strong",d.display),el("p",d.description)));root.append(el("h2","Immediate status changes"),directGrid);}if(effects.length||risks.length||direct.length)root.append(details("How effect strength and duration stack",el("p",effectStackingMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",3),linkSource("TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",22)));root.append(dl([...(t||itemSection(i)==="items"?[["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"]]:[]),["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=conditions.filter(c=>associated(i).includes(c)||i.gameplay?.related_conditions?.includes(c.id));if(related.length)root.append(el("h2","Related conditions and injuries"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),linkSource(i.source.path,i.source.line),el("pre",JSON.stringify(raw,null,2))));}
+root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Unresolved values are not assumed to be zero.","muted"));for(const e of effects){const meta=[e.level==null?null:e.levelLabel+" "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · ");effectGrid.append(add(el("article",undefined,"card effect-card"),el("h3",e.name),el("small",meta||"Timed effect"),el("p",e.description),el("p",e.mechanics,"muted")));}if(itemSection(i)==="items"||effects.length)root.append(el("h2","Medical effects"),el("p","Times are base values. Dose, perks, active timers and server settings can change the result.","muted"),effects.length?effectGrid:el("p","No mapped positive medical effect is declared in this class. Check the adverse effects and raw configuration below."));if(risks.length){for(const r of risks){riskGrid.append(add(el("article",undefined,"card risk-card"),el("h3",r.name),el("strong",r.display),el("p",r.description)));}root.append(el("h2","Overdose and harmful effects"),riskGrid,details("How overdose works",el("p",overdoseMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",1)));}if(direct.length){for(const d of direct)directGrid.append(add(el("article",undefined,"card"),el("h3",d.name),el("strong",d.display),el("p",d.description)));root.append(el("h2","Immediate status changes"),directGrid);}if(effects.length||risks.length||direct.length)root.append(details("How effect strength and duration stack",el("p",effectStackingMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",3),linkSource("TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",22)));root.append(dl([...(t||itemSection(i)==="items"?[["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"]]:[]),["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=conditions.filter(c=>associated(i).includes(c)||i.gameplay?.related_conditions?.includes(c.id));if(related.length)root.append(el("h2","Related conditions and injuries"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),...(bookNotes?[]:[linkSource(i.source.path,i.source.line)]),el("pre",JSON.stringify(raw,null,2))));if(bookNotes)root.append(bookNotes.section());}
 function showCondition(c,level=1){
  root.append(add(el("div",undefined,"icon-heading"),conditionIcon(c),title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
+ const symptoms=c.player_symptoms||c.stages;
+ if(symptoms?.length)root.append(el("h2",c.wiki_icon?"State progression":"Symptoms & progression"),add(el("ul"),...symptoms.map(x=>el("li",x))));
  const treatment=treatmentPanel(c,level);
  if(treatment)root.append(treatment);
  else{
@@ -721,19 +759,19 @@ function showCondition(c,level=1){
  if(c.related_perk)root.append(action("CPR perk requirements","#skill/"+c.related_perk.skill+"/"+c.related_perk.perk,"research"));
  const supportive=records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>v.gameplay?.related_conditions?.includes(c.id)));
  if(supportive.length)root.append(el("h2","Supportive equipment"),el("p","These items can help create conditions for recovery; they are not direct medicines.","muted"),listCards(supportive));
- root.append(el("h2",c.wiki_icon?"State progression":"Possible symptoms / progression"));
- if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));
- else root.append(el("p","Detailed symptom mapping pending."));
+ const surgeryProcedure={bullet_wound:"bullet",stab_wound:"stab",internal_injury:"internal"}[c.id];
+ if(surgeryProcedure)root.append(el("h2","Estimate surgical treatment"),el("p","These injuries need a successful procedure rather than a fixed number of medicine applications. Choose your equipment and perks to estimate success and supply usage."),calculator(undefined,surgeryProcedure));
  if(c.settings_defaults?.length)root.append(el("h2","Server settings"),el("p","Upstream defaults; a server can override these.","muted"),dl(c.settings_defaults.map(s=>[s.id,typeof s.value==="boolean"?(s.value?"Enabled":"Disabled"):String(s.value)+(/Time/.test(s.id)?" s":"")])));
  if(c.limitations?.length)root.append(details("Research limitations",add(el("ul"),...c.limitations.map(x=>el("li",x)))));
  const refs=c.evidence_refs?.map(e=>add(el("p"),el("span",e.label+" · "),linkSource(e.path,e.line)))||c.source_paths.map(p=>add(el("p"),linkSource(p)));
+ if(c.recovery_calculator)for(const line of c.recovery_calculator.sourceLines)refs.push(add(el("p"),el("span","Recovery calculation · "),linkSource(c.recovery_calculator.source,line)));
  if(c.thresholds?.dependency){const d=c.thresholds.dependency;refs.push(add(el("p"),a("Vanilla PlayerConstants",d.repository+"/blob/"+d.commit+"/"+d.path+"#L"+d.lines[0])));}
  root.append(details("Explore mechanics and sources",...(c.default_rates||c.defaults?[el("pre",JSON.stringify(c.default_rates||c.defaults,null,2))]:[]),...refs));
 }
-function calculator(initial){
+function calculator(initial,initialProcedure="bullet"){
  const card=el("section",undefined,"calculator"),controls=el("div",undefined,"controls"),output=el("div",undefined,"calc-results");
  const select=(name,opts,value)=>{const s=el("select");for(const [v,l] of opts){const o=el("option",l);o.value=v;s.append(o)}s.value=value;controls.append(add(el("label",name),s));return s;};
- const t=select("Equipment",tools.map(x=>[x.id,x.name]),initial||tools[2].id),proc=select("Procedure",[["internal","Internal organs"],["bullet","Bullet removal"],["stab","Stab wound"]],"bullet");
+ const t=select("Equipment",tools.map(x=>[x.id,x.name]),initial||tools[2].id),proc=select("Procedure",[["internal","Internal organs"],["bullet","Bullet removal"],["stab","Stab wound"]],initialProcedure);
  function range(name,max,value,format){const input=el("input");input.type="range";input.min="0";input.max=String(max);input.step="1";input.value=String(value);const out=el("output",format(value)),head=add(el("span",undefined,"range-head"),el("span",name),out),ticks=add(el("span",undefined,"range-ticks"),el("span","0"),el("span",String(max)));controls.append(add(el("label"),head,input,ticks));return {input,out,ticks,format};}
  const rank=range("Perk for selected procedure",6,0,v=>v?"Tier "+v:"No perk"),speed=range("Surgeon speed perk",6,0,v=>v?"Tier "+v:"No perk"),count=range("Available attempts",1,1,v=>String(v));
  function metric(label,value,prob,primary=false){const r=add(el("div",undefined,"result"+(primary?" primary-result":"")),el("small",label),el("div",value,"metric"));if(prob!==undefined){const bar=el("progress");bar.className="meter";bar.max=1;bar.value=prob;bar.setAttribute("aria-label",label);r.append(bar);}return r;}
@@ -742,7 +780,7 @@ function calculator(initial){
  t.addEventListener("change",reset);for(const c of [proc,rank.input,speed.input,count.input])c.addEventListener("input",update);card.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Surgery calculator")),add(el("div",undefined,"calc-layout"),controls,output));reset();return card;
 }
 function showHome(){const image=el("img");image.src=localAsset("assets/branding/TerjeMedicine.jpg");image.alt="TerjeMedicine module artwork";root.append(add(el("section",undefined,"home-banner"),add(el("div"),el("div","PLAYER REFERENCE","section-label"),el("h1","TerjeMods Wiki"),el("p","Medical items, conditions, skills, guides and treatment calculators."),add(el("div",undefined,"quick-actions"),action("Browse items","#items","items",true),action("Beginner guides","#guides","research"),action("Skills","#skills","research"),action("Find a status icon","#icons","icons"),action("Calculators","#tools","tools"))),image),el("h2","Find a condition by icon"),statusGrid(icons.filter(i=>i.visual&&conditions.some(c=>c.icon_id===i.id))),el("h3","Other medical states"),editorialConditionGrid(),el("h2","Browse medical items"),categoryTiles(),action("Survival equipment","#equipment","items"),el("h2","Calculators"),calculator());}
-function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="skills")return showSkills(root,skillData,skillMechanics);if(view==="character")return showActiveCharacter(root,skillData,skillMechanics);if(view==="planner")return showCharacter(root,skillData,skillMechanics);if(view==="guides")return showGuides(root,beginnerGuides,key);if(view==="skill"&&showSkill(root,skillData,skillMechanics,skillSources,key,level,skillTraining,medicalSkills,skillVisuals))return;if(view==="item"){const i=items.find(x=>x.id===key);if(i){activeNav(itemSection(i));return showItem(groups.find(g=>g.variants.some(v=>v.id===key))?.item||i)}}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));if(i.description)root.append(el("p",i.description));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
+function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="skills")return showSkills(root,skillData,skillMechanics);if(view==="character")return showActiveCharacter(root,skillData,skillMechanics);if(view==="planner")return showCharacter(root,skillData,skillMechanics);if(view==="guides")return showGuides(root,beginnerGuides,key);if(view==="skill"&&showSkill(root,skillData,skillMechanics,skillSources,key,level,skillTraining,medicalSkills,skillVisuals,bookThumbnail))return;if(view==="item"){const i=items.find(x=>x.id===key);if(i){activeNav(itemSection(i));return showItem(groups.find(g=>g.variants.some(v=>v.id===key))?.item||i)}}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));if(i.description)root.append(el("p",i.description));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
  if(view==="equipment"){showEquipment();return}
  if(view==="items"){const category=Object.hasOwn(cats,key)?key:"";showItems(category);return}
  if(view==="conditions"){showConditions();return}

@@ -43,7 +43,11 @@
           "TerjeInjectorReanimatal",
           "TerjeInjectorPropital"
         ]
-      }
+      },
+      "player_symptoms": [
+        "Pain can restrict shock recovery and cause visual symptoms.",
+        "Matching painkillers suppress symptoms while active; injuries can maintain the underlying pain."
+      ]
     },
     {
       "id": "hematoma",
@@ -68,7 +72,27 @@
           "TerjeSalveCapsicum",
           "TerjeSalveViprosal"
         ]
-      }
+      },
+      "recovery_calculator": {
+        "kind": "hematoma",
+        "max": 16,
+        "tick": 1,
+        "decay": 0.01,
+        "naturalDecay": 0.003,
+        "assumptions": "No new bruises or Bruises Recovery perk. The HUD rounds up the fractional bruise count, so the exact remaining healing time is a range.",
+        "sourceLines": [
+          29,
+          33,
+          43,
+          52
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c"
+      },
+      "player_symptoms": [
+        "Bruises accumulate as a counter in the HUD.",
+        "Above 3 internal bruise points, health loss increases with the excess."
+      ]
     },
     {
       "id": "concussion",
@@ -91,7 +115,27 @@
           "TerjeAmpouleNeirox",
           "TerjeInjectorNeirox"
         ]
-      }
+      },
+      "recovery_calculator": {
+        "kind": "concussion",
+        "max": 3,
+        "tick": 3,
+        "decay": 0.01,
+        "naturalDecay": 0.002,
+        "assumptions": "No new concussion damage. The concussion badge is active above 1 internal point; complete recovery means reaching zero.",
+        "sourceLines": [
+          29,
+          33,
+          37,
+          42
+        ],
+        "target": 0,
+        "source": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c"
+      },
+      "player_symptoms": [
+        "Above 1 internal point: shock can decrease.",
+        "Above 2 points: a chance of unconsciousness on the concussion update."
+      ]
     },
     {
       "id": "bullet_wound",
@@ -110,7 +154,11 @@
         "health_loss_per_second_per_wound": 0.01,
         "surgery_pain_floor": 3.5
       },
-      "medicine_links": null
+      "medicine_links": null,
+      "player_symptoms": [
+        "Ongoing blood and health loss while a bullet remains.",
+        "Removal requires successful bullet surgery."
+      ]
     },
     {
       "id": "stab_wound",
@@ -129,7 +177,11 @@
         "health_loss_per_second_per_wound": 0.01,
         "surgery_pain_floor": 2.5
       },
-      "medicine_links": null
+      "medicine_links": null,
+      "player_symptoms": [
+        "Heavy bleeding and health loss while the wound is open.",
+        "Bandaging stops the open wound state; surgery can convert the wound to sutures."
+      ]
     },
     {
       "id": "internal_injury",
@@ -147,7 +199,11 @@
         "health_loss_per_second": 0.1,
         "surgery_pain_floor": 4.5
       },
-      "medicine_links": null
+      "medicine_links": null,
+      "player_symptoms": [
+        "Blood and health loss, and coughing.",
+        "The injury persists until successfully treated by internal surgery."
+      ]
     },
     {
       "id": "bandaged_wound",
@@ -166,7 +222,11 @@
         "clean_to_dirty_seconds": 300,
         "dirty_progress_multiplier": 0.25
       },
-      "medicine_links": null
+      "medicine_links": null,
+      "player_symptoms": [
+        "Bandages become dirty over time.",
+        "Dirty bandages slow healing and may contribute to sepsis."
+      ]
     },
     {
       "id": "sutured_wound",
@@ -188,7 +248,11 @@
         "bandaged_clean_to_dirty_seconds": 600,
         "bandaged_dirty_progress_multiplier": 0.5
       },
-      "medicine_links": null
+      "medicine_links": null,
+      "player_symptoms": [
+        "Sutures gradually heal but can become dirty.",
+        "Bandaging sutures changes their healing timer and dirt progression."
+      ]
     },
     {
       "id": "hemostasis",
@@ -207,7 +271,10 @@
           "TerjePillsVikasol",
           "TerjeInjectorErytromixelin"
         ]
-      }
+      },
+      "player_symptoms": [
+        "This is a treatment effect, not an injury. It reduces wound blood loss while active."
+      ]
     },
     {
       "id": "blood_regeneration",
@@ -231,7 +298,10 @@
           "TerjeInjectorErythropoietin",
           "TerjeInjectorErytromixelin"
         ]
-      }
+      },
+      "player_symptoms": [
+        "This is a treatment effect, not an injury. It increases blood restoration while active."
+      ]
     }
   ]
 }
