@@ -417,6 +417,41 @@ def main():
 
     overrides = apply_materials(meshes, job, exact, by_name, warnings, missing)
 
+    # Preserve named face selections as evidence; overlapping groups are normal.
+    components = {}
+    for obj in meshes:
+        for group in obj.vertex_groups:
+            members = {v.index for v in obj.data.vertices
+                       if any(g.group == group.index and g.weight > 0 for g in v.groups)}
+            count = sum(all(v in members for v in p.vertices) for p in obj.data.polygons)
+            if count:
+                components[group.name] = components.get(group.name, 0) + count
+    hidden = set(job.get("hidden_components", []))
+    if hidden:
+        import bmesh
+        if not hidden.issubset(components):
+            fail("Unknown named selections: " + str(sorted(hidden - components.keys())))
+        for obj in meshes:
+            ids = {g.index for g in obj.vertex_groups if g.name in hidden}
+            # Match complete faces, not arbitrary shared vertices.
+            memberships = [{g.group for g in v.groups if g.weight > 0} & ids for v in obj.data.vertices]
+            remove = [p.index for p in obj.data.polygons
+                      if set.intersection(*(memberships[v] for v in p.vertices))]
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in remove], context="FACES")
+            bm.to_mesh(obj.data)
+            bm.free()
+            obj.data.update()
+        for obj in list(meshes):
+            if not obj.data.polygons:
+                meshes.remove(obj)
+                bpy.data.objects.remove(obj, do_unlink=True)
+        if not meshes:
+            fail("State hides all geometry")
+        bpy.context.view_layer.update()
+
     corners = [
         obj.matrix_world @ Vector(corner)
         for obj in meshes for corner in obj.bound_box
@@ -541,6 +576,8 @@ def main():
         "category": job.get("category"),
         "model_path": job["model_path"],
         "hidden_selection_overrides": overrides,
+        "geometry_selections": components,
+        "hidden_components": sorted(hidden),
         "camera_view_blender_z_up": view,
         "thumbnail_orientation": orientation,
         "viewer_camera_orbit": camera_orbit(view),
