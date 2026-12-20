@@ -33,7 +33,7 @@ export function skillRecords(data,mechanics){
 export function skillCard({skill,perk}){
  let card=h("article",undefined,"card");card.append(iconLabel(skill,perk,link(perk?.displayNameEn||skill.displayNameEn,"#skill/"+skill.id+(perk?"/"+perk.id:""))),h("p",perk?skill.displayNameEn+" · "+perk.stagesCount+" tiers":skill.perks.length+" perks · "+skill.perkPointsPerLevel+" points / level"),h("p",perk?.descriptionEn||skill.descriptionEn));return card;
 }
-function table(headers,rows){let t=h("table",undefined,"severity-table"),head=h("thead"),tr=h("tr");headers.forEach(x=>tr.append(h("th",x)));head.append(tr);let body=h("tbody");for(let row of rows){let r=h("tr");row.forEach(x=>r.append(h("td",String(x))));body.append(r)}t.append(head,body);let wrap=h("div");wrap.style.overflowX="auto";wrap.append(t);return wrap}
+function table(headers,rows){let t=h("table",undefined,"severity-table"),head=h("thead"),tr=h("tr");headers.forEach(x=>tr.append(h("th",x)));head.append(tr);let body=h("tbody");for(let row of rows){let r=h("tr");row.forEach(x=>{let td=h("td");if(x instanceof Node)td.append(x);else td.textContent=String(x);r.append(td)});body.append(r)}t.append(head,body);let wrap=h("div");wrap.style.overflowX="auto";wrap.append(t);return wrap}
 export function showSkills(root,data,mechanics){
  root.append(h("h1","Skills & progression"),h("p","Upstream defaults · 10 skills · 121 perks with optional Radiation. Server settings may differ."),link("My character","#character"),h("br"),link("Progression planner","#planner"),h("br"),link("Beginner guides","#guides"));
  let grid=h("div",undefined,"grid");for(let skill of data.skills)grid.append(skillCard({skill}));root.append(grid);
@@ -55,7 +55,7 @@ export function showSkill(root,data,mechanics,sources,skillId,perkId,training,me
   if(training){
    root.append(h("h2","Training activities"),table(["Activity","Base XP","Conditions"],training.events.filter(e=>e.skill===s.id).map(e=>[e.id.replace(/([a-z])([A-Z])/g,"$1 $2"),e.baseXP??"Variable",e.condition])));
    let books=training.books.filter(b=>b[1]===s.id);
-   if(books.length)root.append(h("h2","Skillbooks"),h("p",training.bookRules.requires+" "+training.bookRules.award),table(["Book","Min level","Max level","XP"],books.map(b=>[visuals?.books?.[b[0]]?.displayName||b[0],b[2],b[3],b[4]])));
+   if(books.length)root.append(h("h2","Skillbooks"),h("p",training.bookRules.requires+" "+training.bookRules.award),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],b[4]])));
   }
   root.append(h("h2","Perks"));let grid=h("div",undefined,"grid");for(let perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
  }
