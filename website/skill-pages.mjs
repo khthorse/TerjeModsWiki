@@ -63,7 +63,7 @@ export function showSkill(root,data,mechanics,sources,skillId,perkId,training,me
 }
 // Shared accordion layout; each skill owns its controls and refreshes only its
 // own body. No skill selector and no shared selected-skill state.
-function characterSections(root,data,mode,render){
+function characterSections(root,data,render){
  const toolbar=h("div",undefined,"character-toolbar"),list=h("div",undefined,"character-sections"),sections=new Map();
  toolbar.append(button("Expand all",()=>{for(const {section} of sections.values())section.open=true;}),button("Collapse all",()=>{for(const {section} of sections.values())section.open=false;}));
  root.append(toolbar,list);
@@ -87,10 +87,23 @@ function characterSettings(root,profile,onName,onRadiation,status){
  status.className="character-save-status muted";status.setAttribute("role","status");
  bar.append(label,radLabel,status);root.append(bar);
 }
-function numberField(label,value,min,max,onChange,placeholder=""){
- const field=h("label",undefined,"character-field"),input=h("input");input.type="number";input.min=min;input.step="1";if(max!==null)input.max=max;input.value=value??"";input.placeholder=placeholder;input.setAttribute("aria-label",label);
- input.onchange=()=>{if(!input.checkValidity()){input.value=value??"";return;}onChange(input.value===""?null:Number(input.value));};
- field.append(h("span",label),input);return field;
+function numberField(label,value,min,max,onChange,placeholder="",allowUnknown=true){
+ const field=h(max===null?"label":"div",undefined,"character-field"),input=h("input");input.type="number";input.min=min;input.step="1";if(max!==null)input.max=max;input.value=value??"";input.placeholder=placeholder;input.setAttribute("aria-label",label);
+ input.onchange=()=>{if(!input.checkValidity()||(!allowUnknown&&input.value==="")){input.value=value??"";return;}onChange(input.value===""?null:Number(input.value));};
+ field.append(h("span",label));
+ if(max===null){field.append(input);return field;}
+ const stepper=h("div",undefined,"character-level-stepper");
+ function step(delta){
+  // From an unknown observation, + starts at the first positive level.
+  // Never turn unknown into zero without an explicit user action.
+  const current=input.value===""?min:Number(input.value);
+  if(!Number.isInteger(current))return;
+  onChange(Math.max(min,Math.min(max,current+delta)));
+ }
+ const minus=button("−",()=>step(-1)),plus=button("+",()=>step(1));
+ minus.setAttribute("aria-label","Decrease "+label.toLowerCase());plus.setAttribute("aria-label","Increase "+label.toLowerCase());
+ minus.disabled=value!==null&&value<=min;plus.disabled=value!==null&&value>=max;
+ stepper.append(minus,input,plus);field.append(stepper);return field;
 }
 function modifierSummary(skill,level,mechanics){
  const mods=skill.modifiers.filter(m=>m.enabled);
@@ -98,7 +111,7 @@ function modifierSummary(skill,level,mechanics){
  const section=h("section",undefined,"character-modifiers");section.append(h("h3","Skill-level effects"));
  for(const m of mods){
   const row=h("div",undefined,"character-modifier"),value=level===null?"Unknown":String(Number((m.value*level).toFixed(8)));
-  row.append(h("strong",m.textEn||m.id),h("span",value+" · configured modifier","character-value"),h("small",mechanics?.operations?.[skill.id+":"+m.id]||"Runtime operation not yet documented.","muted"));section.append(row);
+  row.append(h("strong",m.textEn||m.id),h("span",level===null?"Unknown · skill level not recorded":value+" · configured modifier","character-value"),h("small",mechanics?.operations?.[skill.id+":"+m.id]||"Runtime operation not yet documented.","muted"));section.append(row);
  }
  return section;
 }
@@ -109,21 +122,21 @@ function perkDescription(skill,perk,mechanics){
  return box;
 }
 export function showCharacter(root,data,mechanics){
- const profile=loadProfile(data),status=h("p","Saved in this browser.");
+ const profile=loadProfile(data),status=h("p","Changes are stored in this browser.");
  root.append(h("h1","Character progression planner"),h("p","Plan purchases across all ten skills. Points are skill-local; default budgets assume uninterrupted leveling. Purchased and active tiers can differ."),link("Enter your current character instead","#character"));
  function save(){try{persist(profile);status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
  characterSettings(root,profile,save,rad=>{
   if(!rad.checked&&data.skills.some(s=>s.perks.some(p=>p.requires==="TerjeRadiation"&&profile.skills[s.id]?.purchases?.[p.id]>0))){rad.checked=true;status.textContent="Remove purchased Radiation tiers before disabling module.";return;}
   profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();layout.refreshAll();
  },status);
- const layout=characterSections(root,data,"planner",render);
+ const layout=characterSections(root,data,render);
  function render(skill,body,meta){
   const entry=profile.skills[skill.id]??={level:0,purchases:{},budget:null};
   let plan;try{plan=skillPlan(data,skill,entry.level,entry.purchases,profile.modules,entry.budget);}catch(error){meta.textContent="Profile needs review";body.replaceChildren(h("p",error.message,"muted"));return;}
   const refresh=()=>{save();layout.refresh(skill);};
   meta.textContent="Level "+entry.level+" / "+data.levels.length+" · "+plan.remaining+" points left";
   const controls=h("div",undefined,"character-controls");
-  controls.append(numberField("Skill level",entry.level,0,data.levels.length,v=>{if(v!==null){entry.level=v;refresh();}}));
+  controls.append(numberField("Skill level",entry.level,0,data.levels.length,v=>{entry.level=v;refresh();},"",false));
   const xp=h("input");xp.type="number";xp.min=0;xp.step=1;xp.placeholder="Cumulative XP";xp.setAttribute("aria-label",skill.displayNameEn+" cumulative XP");
   const xpField=h("label",undefined,"character-field");xpField.append(h("span","Set level from XP"),xp);controls.append(xpField,button("Apply XP",()=>{try{if(xp.value==="")throw Error("Enter cumulative XP.");entry.level=skillLevel(data,Number(xp.value));refresh();}catch(e){status.textContent=e.message;}}));
   controls.append(numberField("Total point budget override",entry.budget,0,null,v=>{entry.budget=v;refresh();},"Default"));
@@ -163,11 +176,11 @@ export function loadActiveCharacter(data){
  return {schema:1,revision:data.commit,name:"My character",modules:[...defaultModules],settings:"upstream defaults",skills:{}};
 }
 export function showActiveCharacter(root,data,mechanics){
- const profile=loadActiveCharacter(data),status=h("p","Saved in this browser.");
+ const profile=loadActiveCharacter(data),status=h("p","Changes are stored in this browser.");
  root.append(h("h1","My character"),h("p","Record your current skill levels and active perk tiers. Open any skill below to edit it; every category stays on this page. Unknown is not the same as inactive. Values use upstream defaults."),link("Plan future perk purchases instead","#planner"));
  function save(){try{localStorage.setItem(activeKey,JSON.stringify(profile));status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
  characterSettings(root,profile,save,rad=>{profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();layout.refreshAll();},status);
- const layout=characterSections(root,data,"active",render);
+ const layout=characterSections(root,data,render);
  function render(skill,body,meta){
   const entry=profile.skills[skill.id]??={level:null,activeTiers:{}};
   entry.activeTiers??={};

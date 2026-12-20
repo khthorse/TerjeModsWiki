@@ -164,3 +164,9 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
 - [x] W14 first pass — [Coming from Vanilla DayZ](research/vanilla-differences.md), 63 reviewed comparisons, scanner and tests.
 - [ ] W13 crafting inventory and stable recipe ID mapping. Recheck W14 bait, arrows, wetness, construction and loot against matched configs and a dedicated server. Expand the selected-file scan and review leads before publication.
+
+### Character UI refinement
+
+- [x] Replace single-skill dropdowns in current character and planner with ten independent expandable skill sections, summary counts, original icons, clear tier controls and runtime descriptions.
+- [x] Retain distinct existing local-storage profiles and add behavior regression tests for multi-skill editing, unknown/inactive state, optional Radiation and inactive purchased tiers after level loss.
+- [ ] Visually check desktop/mobile layout and connect verified formula adapters to selected current-character and server-profile inputs; do not present raw configured values as calculated gameplay results.
