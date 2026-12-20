@@ -1,0 +1,5322 @@
+{
+  "schema": 1,
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+  "sourceSha256": {
+    "TerjeCore/config.cpp": "2bddeaddc82834a59c2fa803a11b65bd3d3466f71d73071a33cd696ed637e076",
+    "TerjeMedicine/Books/config.cpp": "af6c2af6aa7e37edbeb6747a1f6df9fb936a51475524c06b4becbeedcbc12f6b",
+    "TerjeMedicine/Books/stringtable.csv": "3f9aba03320587b7ed0a3dd2e149b511d14b51506171e406642aeb4ded5293f4",
+    "TerjeMedicine/immunity.hpp": "644d8e2bd7e71b6eb100fe78ed9e5620fc5408437fef1eb0e40333ce252769e3",
+    "TerjeMedicine/medicine.hpp": "4019a4285ac3e3bffde3d58a7734e38f5aa2aff51574a65d7c8f0d4d24f6c7ed",
+    "TerjeRadiation/config.cpp": "19c4d9eabb92ab421173b194efc5bfefc209a8cae9a6ac92798fdb35190cdab9",
+    "TerjeSkills/Books/config.cpp": "319591120f1bf2e8958737a295e72c4c6e18bde19a36b418ac3fb824257d4d92",
+    "TerjeSkills/Books/stringtable.csv": "34d40554d9ad9e73c867ccce2de5d2de666dcae0e31acd24dad274fde82ceced",
+    "TerjeSkills/Layouts/TerjeBlankLayout.layout": "55815cfdd5e7622e6449687a606d2a67b4ff394dc2783cd124f617d3c6048be8",
+    "TerjeSkills/Layouts/TerjePerkLayout.layout": "70df5839e3ed5ce21afd41634416bb342801e5dd5ccb53eaf9eab13ff0297902",
+    "TerjeSkills/Layouts/TerjePerkTooltip.layout": "e06eb7f4f4bba52373c936fb19a2a8d7529ad4b82bdb901146be4c6f8cb7316e",
+    "TerjeSkills/Layouts/TerjeSkillLayout.layout": "0403c69f79039821df60a873958c232417f8123e2a79d5f0d63dbe374b16ad3a",
+    "TerjeSkills/Layouts/TerjeSkillTooltip.layout": "8efb41951e668237e46d3536368512d45684950e7e94e1633cd48ed6848d3924",
+    "TerjeSkills/Scripts/5_Mission/ItemManager.c": "968e5ec561d10b436b43d87116a7bbe2676ffed4e964193341c9afd3460cd902",
+    "TerjeSkills/Scripts/5_Mission/RightArea.c": "fab4305fd02fb35e3a461f61b145e747d3011ab462e8bbdc715bf96ef337462d",
+    "TerjeSkills/Scripts/5_Mission/TerjePerkTooltip.c": "7f03c8984218d300d545373312d52c512a44881d03d750938cd9f5a1a1fcfcd5",
+    "TerjeSkills/Scripts/5_Mission/TerjeSkillTooltip.c": "594ffecc6231de058dfee6447d4fe630ad61ea50b6778e32b2f61d4e7d29d2e5",
+    "TerjeSkills/Scripts/5_Mission/TerjeSkillWidget.c": "a7bdb2132cf935bc60da869a5850f99dec282d0b4ff00a1023d30e80dd5dd7ab",
+    "TerjeSkills/Scripts/5_Mission/TerjeSkillsContainer.c": "f113cc153c0d278b4648bbf56d0af653a765f2abdd61964b70dd7c32f9cf3add",
+    "TerjeSkills/Textures/Icons/PerkBorders.edds": "b7f30d1c2b063fc309d67c543038dc1d9198fc2b0cb1b62471959878aa5341a9",
+    "TerjeSkills/Textures/Icons/PerkBorders.imageset": "9a212238c940bc98012e623b1c96f0434a6851ad1918a294181392ac426ebf90",
+    "TerjeSkills/Textures/Icons/PerkLevels.edds": "bbd8b412167b82e9fd18487822ed8fa1ad12d0009cdfc59f74bfe2716bfa46cf",
+    "TerjeSkills/Textures/Icons/PerkLevels.imageset": "c9ee97d152135451e5cc9e2f79a4c5bd2f44e49b3c2eb67b0ce3a75d41b33311",
+    "TerjeSkills/Textures/Icons/TerjePerk.edds": "0883a4fa3fcd44211256210ad3441575fd71db78527c8b69dc7823adb79e3283",
+    "TerjeSkills/Textures/Icons/TerjePerk.imageset": "94cc60848f38c3a3187546173d34d5ffb69decec84f19669126a0bbc379d82fd",
+    "TerjeSkills/Textures/Icons/TerjePerkBlack.edds": "79e91f4ea515b7a890feb94b53a24c3ff961324e98b66f95925063df4999cdea",
+    "TerjeSkills/Textures/Icons/TerjePerkBlack.imageset": "0c77cc66fdf2f2ac7fefa6c6363e7eedcd924762cc00f6f13d40d4ebf059ee9d",
+    "TerjeSkills/Textures/Icons/TerjeSkills.edds": "5e064b9fcfa9466ceb790d6648eb1d67788a2f517d0535321489ac41413f2818",
+    "TerjeSkills/Textures/Icons/TerjeSkills.imageset": "019473f6a796edea0ebda23d4a8dc23043499d5ddb16e6dcaa9b1aeb07fccf16",
+    "TerjeSkills/athletic.hpp": "d26a9aaaa9e429d15721c7c6e5ba4a1ba363f74729e6195eb2a25b81e0f1d4e2",
+    "TerjeSkills/config.cpp": "321bed24f0830459ec7f9c2fe95fd2bdc1f2daa551d8aad986d1adb2ba5c9477",
+    "TerjeSkills/farming.hpp": "463c4c477be2ab8cef73a6d0a010edfac4e2c6af840d2058ade05dcacefa87b3",
+    "TerjeSkills/fishing.hpp": "3a92ca3632382eda2f7e2059dfeacc95ec8fb3f309566feec8f2fde805ccbbfb",
+    "TerjeSkills/hunting.hpp": "e220843001c3d9b641a4b0497b93a669730ce20dddae12f889e4b196ec7b06e4",
+    "TerjeSkills/metabolism.hpp": "d2575c5abd5e97fa7b4934efda8efcabdbf669b4cf545909ada0df074515a4db",
+    "TerjeSkills/stealth.hpp": "5137c0c4a175562d5a2bbad40eebfc376524d2c409ded00cc005f472272ede6e",
+    "TerjeSkills/strength.hpp": "4925f9180fa284d2efe244be7f3fdc79249675bb6fc504ffd5db2526207e6459",
+    "TerjeSkills/survival.hpp": "2a3faa12ca364eecb7c9157973b508eac48562cae45ed31e5ba50c8eafb6461d"
+  },
+  "review": "pending",
+  "publicationEligible": false,
+  "extraction": "RGBA audit only, PNG pending",
+  "textureFormat": "EDDS ENF1 BGRA8",
+  "sets": {
+    "TerjeSkills_icon": {
+      "imageset": "TerjeSkills/Textures/Icons/TerjeSkills.imageset",
+      "texture": "TerjeSkills/Textures/Icons/TerjeSkills.edds",
+      "size": [
+        1024,
+        1024
+      ],
+      "sprites": {
+        "ts_athletic": {
+          "rect": [
+            169,
+            11,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            205
+          ],
+          "rgbaSha256": "d3de18c793c9ba59d70170fe658f15e43d3b7ac67432d2453f02d9c2f67131c4"
+        },
+        "ts_strength": {
+          "rect": [
+            13,
+            12,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            121
+          ],
+          "rgbaSha256": "264f12e3c8375264130f2d67ef2857f982813a7c23b394f5ea86f8e8290c27c0"
+        },
+        "ts_metablsm": {
+          "rect": [
+            170,
+            632,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            207
+          ],
+          "rgbaSha256": "019f581c207d408bccccae35c882e716348c700785196ce4ff13f8589aa0bf08"
+        },
+        "ts_stealth": {
+          "rect": [
+            13,
+            792,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            231
+          ],
+          "rgbaSha256": "ab09b9a66ca1356c6ae2aa1bcf05641ccaae62b981c0fa68c8d0352663da7f7f"
+        },
+        "ts_survival": {
+          "rect": [
+            342,
+            473,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            244
+          ],
+          "rgbaSha256": "348613224cfca903d732315cb61f29d2265aa893dbcbe94f9b8572d34730d97e"
+        },
+        "ts_immun": {
+          "rect": [
+            506,
+            310,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            224
+          ],
+          "rgbaSha256": "c42e9135960eb177bbd75249727dc5749505f996dfb9a593499af9e7333ceae6"
+        },
+        "ts_med": {
+          "rect": [
+            169,
+            313,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            216
+          ],
+          "rgbaSha256": "ed25e9244f17a9429f11096e6f1fc9fc562530584ddc46352ecded41b6e6e0be"
+        },
+        "ts_hunting": {
+          "rect": [
+            495,
+            11,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            229
+          ],
+          "rgbaSha256": "84bac98fd22a52e0d8460ecad78054b7ef9e34ee9517076b576223b3e27ab0ae"
+        },
+        "ts_fishing": {
+          "rect": [
+            326,
+            11,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            198
+          ],
+          "rgbaSha256": "6050f452bb811eb37b1497ba3858aab242cd56e717ec936e45333b69831d053e"
+        },
+        "ts_farming": {
+          "rect": [
+            502,
+            471,
+            128,
+            128
+          ],
+          "alpha": [
+            0,
+            255,
+            236
+          ],
+          "rgbaSha256": "4ad4561257b01520249a7221e17799122f27cfa64ef5cb36a10efcd276df124b"
+        }
+      },
+      "ambiguous": {}
+    },
+    "TerjeSkillBorders_icon": {
+      "imageset": "TerjeSkills/Textures/Icons/PerkBorders.imageset",
+      "texture": "TerjeSkills/Textures/Icons/PerkBorders.edds",
+      "size": [
+        512,
+        128
+      ],
+      "sprites": {
+        "ts_ui_perk_border0": {
+          "rect": [
+            4,
+            23,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            3
+          ],
+          "rgbaSha256": "f9208c6158e577d6a71c81fef6baad3cd5185ce17770e52bcf723a7160326d5b"
+        },
+        "ts_ui_perk_border1": {
+          "rect": [
+            88,
+            23,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            39
+          ],
+          "rgbaSha256": "fa99be93758cf0d86e0f836db527f9e4b741099f5b4269d81f4b6e1a8cab86dd"
+        },
+        "ts_ui_perk_border2": {
+          "rect": [
+            172,
+            23,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            3
+          ],
+          "rgbaSha256": "79f704731e3005f2737d7a92ce3a8b2fe1b8e7dd403acd1348702cd867e1ff83"
+        },
+        "ts_ui_perk_border3": {
+          "rect": [
+            256,
+            23,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            35
+          ],
+          "rgbaSha256": "f7a2946309a2705b0e304571ad534040005ab8dcb963ad4943700e00d7acfd65"
+        },
+        "ts_ui_skill_reset": {
+          "rect": [
+            429,
+            23,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            185
+          ],
+          "rgbaSha256": "c0cefe3bfd9be39af46e25095600cefde69c5d613857c8fbd4797918e8d819ce"
+        }
+      },
+      "ambiguous": {}
+    },
+    "TerjePerkLevels_icon": {
+      "imageset": "TerjeSkills/Textures/Icons/PerkLevels.imageset",
+      "texture": "TerjeSkills/Textures/Icons/PerkLevels.edds",
+      "size": [
+        512,
+        256
+      ],
+      "sprites": {
+        "L1": {
+          "rect": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "0475f81c09f8e1ff66d7ed44eeeca7e4243b0ebfcf72539b1c07f502337dd86c"
+        },
+        "L2": {
+          "rect": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "8d4046d52b3d2c4e00dd10f1c84b697a4d6320d14681063a3e6b90bef0ea51e8"
+        },
+        "L3": {
+          "rect": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "1e7c89f2752ddef900e9ad17dedf5060a5f66facb10e16fadc33d07cb10a161c"
+        },
+        "L4": {
+          "rect": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "d720e847c70941bc4e1e9b0792292ee0677273503ebc19bff9f600eab8b1227f"
+        },
+        "L5": {
+          "rect": [
+            320,
+            0,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "2200a97efc5f4251aeab2a5410a727078fdaf93eb8cb1dcd92df05ef36f474a8"
+        },
+        "L6": {
+          "rect": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "45a58824f1aa526d38ddea4e43e5d688de4f89f9153bca2b24de0144ef389c53"
+        },
+        "L7": {
+          "rect": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "a0a570133449214cd005aae3c8b49baf42055f412a8e494838b4a840647b4e78"
+        },
+        "L8": {
+          "rect": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "1502f0c65c0d8f610f3f3f66b62db1b99be45ac44f54c47cb5b0ec372679cf9a"
+        },
+        "L9": {
+          "rect": [
+            240,
+            80,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "0477aa4682f321a67e049be05856dcdaab39ca275ace1e77dc75a40a37c43519"
+        },
+        "L10": {
+          "rect": [
+            320,
+            80,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "1ae731d84e77700cfd2a782a4eb1bafc9413a569b95b311a2c39a3e2253d0fff"
+        },
+        "L_NONE": {
+          "rect": [
+            80,
+            160,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            0,
+            1
+          ],
+          "rgbaSha256": "c65206769723a13afe80c0d925531639ceef9c2eb97eee3b1b542739ec40597f"
+        },
+        "L_MAX": {
+          "rect": [
+            0,
+            160,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            2
+          ],
+          "rgbaSha256": "ffdb184fdfa9acfe2dfb39c12b74998de9a1ceeea1e9e6bb532c17ad8071f0c6"
+        }
+      },
+      "ambiguous": {}
+    },
+    "TerjePerk_icon": {
+      "imageset": "TerjeSkills/Textures/Icons/TerjePerk.imageset",
+      "texture": "TerjeSkills/Textures/Icons/TerjePerk.edds",
+      "size": [
+        2048,
+        2048
+      ],
+      "sprites": {
+        "tp_quickfeet": {
+          "rect": [
+            201,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "6daa3f06744d7a50f917b03827e085da820e5086a820314f59b51ba5ebfa06cc"
+        },
+        "tp_marathoner": {
+          "rect": [
+            201,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            11
+          ],
+          "rgbaSha256": "022cf651c9ab2abf55502ac66ff87640db25cf454118427e8a9380416252b103"
+        },
+        "tp_properbreathing": {
+          "rect": [
+            17,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            3
+          ],
+          "rgbaSha256": "9dcd6f20bb5430a041eacc5fee8e64b53c70f3a106f1831cc0bf0f4418373901"
+        },
+        "tp_swimmer": {
+          "rect": [
+            201,
+            17,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            10
+          ],
+          "rgbaSha256": "fe25ce5c8bb2b2cce2033e6e45a17c6576ab8590912c19a177f01449c873b345"
+        },
+        "tp_stairmaster": {
+          "rect": [
+            385,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            3
+          ],
+          "rgbaSha256": "940956570b629055a5fc250bd06c83f37ecfac1218ce5b4ebd886a906b64ba81"
+        },
+        "tp_nopanting": {
+          "rect": [
+            293,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            5
+          ],
+          "rgbaSha256": "b064d90d0b2fa2c195cd4036f76941ab366109b84abc573db350bb78047ad121"
+        },
+        "tp_hydrationctr": {
+          "rect": [
+            17,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "07e34937dceaa3b591d2e856993a16216be5a2526ed80fe027f2e0467e4e6c12"
+        },
+        "tp_energyctr": {
+          "rect": [
+            1121,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            3
+          ],
+          "rgbaSha256": "a034ca180c0b66f9398d8ee75c63b3f3ff98d48fdf855f8365be6c2d7557fd0f"
+        },
+        "tp_enduring": {
+          "rect": [
+            753,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "6f4351c8185a2ef52eb2760f4b6f65b878fbc5c0d9a46b4ec676c7721c4547c3"
+        },
+        "tp_stuntman": {
+          "rect": [
+            385,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            219,
+            255,
+            6
+          ],
+          "rgbaSha256": "c10e7f9599a9366f80cb8d855477092cfc8a5f13aaa945aab86af76d7e711a21"
+        },
+        "tp_strongbones": {
+          "rect": [
+            477,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            4
+          ],
+          "rgbaSha256": "e4e501d9fe9192db24dc4329d2edbc0ad4bafded2f0c1909c8fd091c02e0a0c4"
+        },
+        "tp_climber": {
+          "rect": [
+            109,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "ce985c2987c00bd2b07e7ca07520f8f7d6514349e8cd6e31ab3ab2be99173da3"
+        },
+        "tp_heavyweight": {
+          "rect": [
+            936,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "ce52cdeefcb4390e40bc4e643ac9aaa612c4c061325edbfb2ea3467f99557238"
+        },
+        "tp_strongman": {
+          "rect": [
+            385,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "6a047a118626c1748d5ccfa0363ffac44962200743a8519e3893f064eb22a16f"
+        },
+        "tp_jumper": {
+          "rect": [
+            937,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            8
+          ],
+          "rgbaSha256": "963262f4cb002a8b68c538357bec655a144d46a9d257f0d55a02ce6b75297abd"
+        },
+        "tp_masterdefense": {
+          "rect": [
+            661,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            211,
+            255,
+            13
+          ],
+          "rgbaSha256": "2f0e2ea0cfc88bface3abd48ffa742590f1a3b18cbfac087fd3f2a72523123a3"
+        },
+        "tp_masterevasion": {
+          "rect": [
+            937,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            5
+          ],
+          "rgbaSha256": "50b705918039f0ad36d4c40d33c07fe907444f7591c8da9cba9188854a857f7e"
+        },
+        "tp_gustysquall": {
+          "rect": [
+            477,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "eb7404616e8ed1cb0ebf835a3278fd06b2f1265d8121a7933b4f0ffb74abd861"
+        },
+        "tp_crushingsquall": {
+          "rect": [
+            109,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            210,
+            255,
+            7
+          ],
+          "rgbaSha256": "a65418a6f80abb5662027a580375de78e17c93ecb68c12f496c9507fcfa271ec"
+        },
+        "tp_heavyonslaught": {
+          "rect": [
+            477,
+            15,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            7
+          ],
+          "rgbaSha256": "d66b1192c5e4bbdb42cba355528f7d96d73cdb7d571f70612c3161f7229b8c35"
+        },
+        "tp_destronslaught": {
+          "rect": [
+            293,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            216,
+            255,
+            5
+          ],
+          "rgbaSha256": "e166ddf32e3de626005bf0ae5b6d3125992d47c515528ad3011e1509b6f908b0"
+        },
+        "tp_stronghands": {
+          "rect": [
+            569,
+            197,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            6
+          ],
+          "rgbaSha256": "a39a40426d7cd7cb42814ddb14b4b61a89c1033d1b05b59a70bbb1a955dd9cf9"
+        },
+        "tp_masterstroke": {
+          "rect": [
+            661,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            209,
+            255,
+            7
+          ],
+          "rgbaSha256": "84890163711107f134a4ddac06e38a6426d63ce125215e8e8099d28581ccfc7f"
+        },
+        "tp_lightarmor": {
+          "rect": [
+            845,
+            15,
+            80,
+            80
+          ],
+          "alpha": [
+            195,
+            255,
+            5
+          ],
+          "rgbaSha256": "7f3ad87a10b4f9426d67a3e507eb1597ba6a54f91427912d059c3656a581cad1"
+        },
+        "tp_armordissector": {
+          "rect": [
+            661,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            5
+          ],
+          "rgbaSha256": "78540607721ba9a6cd16514a7528408652b68dba7f52c42d486191e4a8f6f85f"
+        },
+        "tp_bonecrusher": {
+          "rect": [
+            569,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "496f12d9d0f06089dfb39fe1c80bfaf4885f538b4654981dcd9ff577a6a98646"
+        },
+        "tp_mastersword": {
+          "rect": [
+            845,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "cf012258aa2a80f6f9cd3c7591ade79c11c2406119b72afe26742b43cef11281"
+        },
+        "tp_pilrecognition": {
+          "rect": [
+            845,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            9
+          ],
+          "rgbaSha256": "49a9cb978e28ab463fb6a3c363b9af749d89897023db8e5c2de1505f126d994b"
+        },
+        "tp_cleanliness": {
+          "rect": [
+            384,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            5
+          ],
+          "rgbaSha256": "086011ab6bb3e0272390abd5d73409dfef9234621577e5e764b1e61e182b9376"
+        },
+        "tp_surgerystab": {
+          "rect": [
+            1122,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            6
+          ],
+          "rgbaSha256": "332a6733e7b4f1735107352530bd294ba25dc4997331605d72d0756b8d1eb12c"
+        },
+        "tp_surgerybullet": {
+          "rect": [
+            1028,
+            555,
+            80,
+            80
+          ],
+          "alpha": [
+            104,
+            255,
+            8
+          ],
+          "rgbaSha256": "31d3bb09a38d24e22ed46106750b5cd1846dc7988bd0ba0048db21bb5cb4a32b"
+        },
+        "tp_bringinglife": {
+          "rect": [
+            569,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            220,
+            255,
+            15
+          ],
+          "rgbaSha256": "1aa70c1f1b769858245454c704177a73ccbba438c85f702a01817b23945b5faa"
+        },
+        "tp_ampoulerecognition": {
+          "rect": [
+            476,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            5
+          ],
+          "rgbaSha256": "8dabced1dd6fa5d64ea16a8ff4fde1a2a201f4df2bb8b79d2f46ef233f899cf5"
+        },
+        "tp_injectorrecognition": {
+          "rect": [
+            753,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            225,
+            255,
+            5
+          ],
+          "rgbaSha256": "957cab3929da5c5cc2d03abbdb32ee1bf05ab802d617bf0234c03ba4b9d076dd"
+        },
+        "tp_pharmacologist": {
+          "rect": [
+            661,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            7
+          ],
+          "rgbaSha256": "d9b9d20c3f1a8c82baee40ae07e7e190b2ce13fc0459a25e9eb345a460e28767"
+        },
+        "tp_expertantibiotics": {
+          "rect": [
+            17,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            7
+          ],
+          "rgbaSha256": "7979cdfdff8def3b7bafd400c55fa8ea8099b3703ba5cefddd5f58e914d6b0c8"
+        },
+        "tp_masterdressing": {
+          "rect": [
+            1767,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "b7972c812d316d3c3925f88bb6d8fa5f54f9818a1f0cd4a233fdf319789caa99"
+        },
+        "tp_surgeon": {
+          "rect": [
+            18,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            15
+          ],
+          "rgbaSha256": "1055ecf5936a7db1f221e82d061b59c89971f5431ba5ddcd69e252918a47dbb1"
+        },
+        "tp_immunomodulator": {
+          "rect": [
+            293,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            7
+          ],
+          "rgbaSha256": "322bdcb00869030b93f49dbb49d989122a5a4ce0a86703cff550b8e415d7abe3"
+        },
+        "tp_anesthesiolog": {
+          "rect": [
+            937,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            17
+          ],
+          "rgbaSha256": "c535f6e56d7ba3e2281864e4cbd9a348b015329f0b366805f16c9974ea7bf968"
+        },
+        "tp_surgeryinternal": {
+          "rect": [
+            201,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            8
+          ],
+          "rgbaSha256": "db025fc3da1f6514ec2d01f4e61fb9e52e657d1339db364d3c4975b4c1fc53a9"
+        },
+        "tp_coldresist": {
+          "rect": [
+            936,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            226,
+            255,
+            9
+          ],
+          "rgbaSha256": "b7c642dfbc2adb814659766206d617ca34c8a1e9cc6efbcd5b7cc9eb472602a4"
+        },
+        "tp_poisonresist": {
+          "rect": [
+            845,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            7
+          ],
+          "rgbaSha256": "e3a497df27a988d5d6a9abdf7db71f45e874412bd5bf0d7f3840f4f4f75d0a0f"
+        },
+        "tp_hematomarecovery": {
+          "rect": [
+            1864,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            217,
+            255,
+            26
+          ],
+          "rgbaSha256": "1650f7bcee3a767e602ad52443e0ea65abccea7009f53da67d6ad6dd8aa72cea"
+        },
+        "tp_woundhealing": {
+          "rect": [
+            109,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            223,
+            255,
+            6
+          ],
+          "rgbaSha256": "74cc256851ef3b642aed05b24cf8cc608cfb8972ced86be113549d409fa09e29"
+        },
+        "tp_intoxicresist": {
+          "rect": [
+            293,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            7
+          ],
+          "rgbaSha256": "83355e715c5fff4e1d8854a6e945002ea22117e21b72298ff9ae0f9ff7fe886a"
+        },
+        "tp_fastsleep": {
+          "rect": [
+            201,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "ed576331ed147051b135bbca8ed66e65ac5dfc70d6eb8189996533d20d04066f"
+        },
+        "tp_ironmind": {
+          "rect": [
+            385,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            218,
+            255,
+            7
+          ],
+          "rgbaSha256": "21bbfb8d32423d4622f3d6d3f038a620eea471ec021d0a43f9b9563cf88b1def"
+        },
+        "tp_recoveryshock": {
+          "rect": [
+            661,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "c1b374acd896746da0c3abcf9c138cf0849716fc3dcc400f231486958be7fbbd"
+        },
+        "tp_impactresist": {
+          "rect": [
+            753,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            4
+          ],
+          "rgbaSha256": "229c5fe89d17fbf6a9ac393bfeb4e35994ac08fbfcfe0b04b603381d185b8c7e"
+        },
+        "tp_durableleather": {
+          "rect": [
+            1772,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            111,
+            255,
+            4
+          ],
+          "rgbaSha256": "60f815476bec5893cbf220d96496816b0a02e6c919011e94735365edb80f3fc5"
+        },
+        "tp_reszmbvirus": {
+          "rect": [
+            1587,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            6
+          ],
+          "rgbaSha256": "55d3bc68b48d89ed0a75c02195ed1e9ed10f3577edfe210fd2d0277478d13af9"
+        },
+        "tp_resistsepsis": {
+          "rect": [
+            1860,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            120,
+            255,
+            4
+          ],
+          "rgbaSha256": "00fe8127bba6fbfe27d886338005353e8c3273fcf584cf4d1b2e7bfc9a718546"
+        },
+        "tp_feetwarm": {
+          "rect": [
+            569,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            115,
+            255,
+            9
+          ],
+          "rgbaSha256": "9fd42eb523315e6e7d4d79d397ded43684524ba4e3ea369c924c56cc3e293f78"
+        },
+        "tp_lowpaintr": {
+          "rect": [
+            109,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            4
+          ],
+          "rgbaSha256": "49a6d83bbfa9bab64dca395a8b35013c181761d8e29d73c320287f8e8b91b1c0"
+        },
+        "tp_thermoregulation": {
+          "rect": [
+            1211,
+            375,
+            80,
+            80
+          ],
+          "alpha": [
+            122,
+            255,
+            4
+          ],
+          "rgbaSha256": "bf1105ed03e1679ef9e6bd9043d9b6753859052d6c449606a8efdd0da32df8c6"
+        },
+        "tp_safelaunch": {
+          "rect": [
+            845,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            9
+          ],
+          "rgbaSha256": "4d111a60ee9fbc79bf287dfd3423aebe978d90a15875bf00104c1dc60113d67b"
+        },
+        "tp_radiationresist": {
+          "rect": [
+            661,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "ab345ee34987416b2a31e95c859508ddff5dfdd3875c833e3f24ed9261a82379"
+        },
+        "tp_radiationregen": {
+          "rect": [
+            1306,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            107,
+            255,
+            4
+          ],
+          "rgbaSha256": "8805cd5ffe355dd203c86c1d9bbac88b8c1cb93ab99b73866835845e868401b8"
+        },
+        "tp_quickhealing": {
+          "rect": [
+            568,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            4
+          ],
+          "rgbaSha256": "a7cdcece0b859d07f9ec04ace495ef03a9755a8c11b40bde5abb3ebf60437517"
+        },
+        "tp_bloodregen": {
+          "rect": [
+            1303,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            163,
+            255,
+            5
+          ],
+          "rgbaSha256": "7ac1ed1ef8bc87a917834f818998cc96f94adfafa811f313844a40e2a15b3194"
+        },
+        "tp_incrcalorie": {
+          "rect": [
+            1674,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            7
+          ],
+          "rgbaSha256": "632010b2f4bd4ef621c08e076d7c3972422d89b06ac13364da43fe271a83eb3f"
+        },
+        "tp_incrhydration": {
+          "rect": [
+            1211,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            120,
+            255,
+            4
+          ],
+          "rgbaSha256": "7e70720042a51635bd276729303f5087c8a2f92132ad13f195209334c60dcca4"
+        },
+        "tp_energysaving": {
+          "rect": [
+            203,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            208,
+            255,
+            17
+          ],
+          "rgbaSha256": "6ec61d743a5758e4dfbd0bc92c590525efdd932e1256a4d522c781a55607749f"
+        },
+        "tp_watersaving": {
+          "rect": [
+            573,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            4
+          ],
+          "rgbaSha256": "90ad6a511e579e2656aa7c5e700ef7b140ac051fc9827c7fac7f0f9780e564f5"
+        },
+        "tp_energycontrol": {
+          "rect": [
+            1215,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "43702fd218d29c213e2be2764f2464b2fd7830b3f0be005730db90f51e532470"
+        },
+        "tp_hydrationcontrol": {
+          "rect": [
+            1029,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            92,
+            255,
+            7
+          ],
+          "rgbaSha256": "deee92bc1ae1a172d8589e836941eb66ef7cfbde2bd5ddfa10a94ca60132533e"
+        },
+        "tp_enregycontain": {
+          "rect": [
+            18,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            127,
+            255,
+            4
+          ],
+          "rgbaSha256": "cf92f7bf9847879ba65e91de8673f3a1cfd3d0325475ef541e89c0368049bdd8"
+        },
+        "tp_watercontain": {
+          "rect": [
+            480,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            103,
+            255,
+            14
+          ],
+          "rgbaSha256": "5fcf622640833bc48ada1222d46c7b11b600794c557ecb75931ac6afc96b8091"
+        },
+        "tp_energycold": {
+          "rect": [
+            1673,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            7
+          ],
+          "rgbaSha256": "be56b0316c8df891bfa99b972afcd411d88c84674e0f53fdd0efbb268efcc0bc"
+        },
+        "tp_hydrationcold": {
+          "rect": [
+            1581,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            235,
+            255,
+            7
+          ],
+          "rgbaSha256": "f488d3a3f06b7607fd68cbc610f24c6d8ceb2af2204d1fbea95beaea03abf710"
+        },
+        "tp_resistwater": {
+          "rect": [
+            1029,
+            467,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            4
+          ],
+          "rgbaSha256": "5f35668f6702747179970e497945374bf7f8b850bd3674bfc0d17ce2bb91b422"
+        },
+        "tp_resisthunger": {
+          "rect": [
+            1220,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            103,
+            255,
+            4
+          ],
+          "rgbaSha256": "f4aa5ecd97c89d189b50b1e43d009f167c16df7b8d7e4b7446a3780bbbe2ccf1"
+        },
+        "tp_quiestep": {
+          "rect": [
+            1124,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            120,
+            255,
+            4
+          ],
+          "rgbaSha256": "82c5a1d3f70d45c7d1992e826fb308eba94775e415fd74d515fc5de4613bec7f"
+        },
+        "tp_coldblooded": {
+          "rect": [
+            479,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "ecdb4e60a6e8833eb2d0e2643c987381388f69df040b756a5d7e3951160297e9"
+        },
+        "tp_quietshooter": {
+          "rect": [
+            1769,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            112,
+            255,
+            4
+          ],
+          "rgbaSha256": "e0446bc3661975ce875a3ce0b8414c7317f259ea6d32003ab51bfc0c13d51a3b"
+        },
+        "tp_fittingequipment": {
+          "rect": [
+            1036,
+            828,
+            80,
+            80
+          ],
+          "alpha": [
+            77,
+            255,
+            12
+          ],
+          "rgbaSha256": "5a915ff6123ae7f151f9f99b541648fa7e33b677e15baed2a7c2da13f726daf0"
+        },
+        "tp_invisibleman": {
+          "rect": [
+            387,
+            737,
+            80,
+            80
+          ],
+          "alpha": [
+            127,
+            255,
+            10
+          ],
+          "rgbaSha256": "ff12c201b5540963a2c329b7ed23d243fb43ef2912060ad007f109bf9efed1a8"
+        },
+        "tp_catvision": {
+          "rect": [
+            569,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            217,
+            255,
+            6
+          ],
+          "rgbaSha256": "9f3e856d3dd9311503857bfd8613943cdf77ce99bfa8de303462d26a071921ef"
+        },
+        "tp_silentexecut": {
+          "rect": [
+            1950,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "18dd471964cf7678f6a0c8066bf863ccc0d7d10f8d00bd25a36231eebb0dee79"
+        },
+        "tp_silentkiller": {
+          "rect": [
+            477,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "9cdabb23023cf3e6f96cbe4832c13da78f8c28e4b9a835fba066ef7ccae412b6"
+        },
+        "tp_invisiblestep": {
+          "rect": [
+            1217,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "1b78b01fa62cd0b32db12101f544b523fd61536c13af8e8082fcde73d04aa850"
+        },
+        "tp_shadowtrack": {
+          "rect": [
+            1490,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            9
+          ],
+          "rgbaSha256": "8d6b2849f9062fec1360f51caa6ca8ece73fce59deb502826940b26cfa70bfaa"
+        },
+        "tp_ninja": {
+          "rect": [
+            1032,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "6d7c85b066945e576defbaca67176e1b9765c14567b18b2116cfc86286de43e9"
+        },
+        "tp_wolfinstinct": {
+          "rect": [
+            1684,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            189,
+            255,
+            33
+          ],
+          "rgbaSha256": "536baad94970bfe2432e188d89d50779977cab206deaf6481144451a41b9aacf"
+        },
+        "tp_friendbear": {
+          "rect": [
+            662,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            184,
+            255,
+            54
+          ],
+          "rgbaSha256": "440e29b795a011d549863855212a18417f4fc6fa7ea453ec7d9f98d564b7eb69"
+        },
+        "tp_startingfire": {
+          "rect": [
+            201,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            4
+          ],
+          "rgbaSha256": "5ed30db10c54d7bf92adb011fc4db106016963ed76b427e31e47c50d6d604174"
+        },
+        "tp_freezeresist": {
+          "rect": [
+            1679,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            206,
+            255,
+            6
+          ],
+          "rgbaSha256": "5d719fe0be59c4a5499800bbea9aa7d397f7060b4fc9dc1309a8abc3e6fa76dc"
+        },
+        "tp_roughfeet": {
+          "rect": [
+            939,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            113,
+            255,
+            7
+          ],
+          "rgbaSha256": "7253d9a3d15c48dfb10116e490f6ab80a6fef8f6d7563569fe265f54edcda024"
+        },
+        "tp_roughhands": {
+          "rect": [
+            662,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            7
+          ],
+          "rgbaSha256": "806703a076b981fb112a3378570b3585d482e8fa44e3cb06171f269bde153355"
+        },
+        "tp_ancestechno": {
+          "rect": [
+            293,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "42fa5bef1ffa2423aad79a03cb5ae6ebeaa2d69b37353b260da33983b9955989"
+        },
+        "tp_maintainingfire": {
+          "rect": [
+            17,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "a74cff9b1895751bceafa96af6981454144305f6704714679b9cc00776c68569"
+        },
+        "tp_caches": {
+          "rect": [
+            1581,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            115,
+            255,
+            4
+          ],
+          "rgbaSha256": "6c97f4d56eec0c0728b639c44ad8d7e838085d02bf4b8203c2896b743a694665"
+        },
+        "tp_durablematerial": {
+          "rect": [
+            201,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            209,
+            255,
+            39
+          ],
+          "rgbaSha256": "ccf3436e9a6d076a803629c33ea4e3a7971289ecc4273e6f0c91c53538296b4c"
+        },
+        "tp_expert": {
+          "rect": [
+            1858,
+            647,
+            80,
+            80
+          ],
+          "alpha": [
+            118,
+            255,
+            4
+          ],
+          "rgbaSha256": "01fa43414b0bdbd02609bd7066c6a1560833e4d2bde36c0557ae13144ebbd5c4"
+        },
+        "tp_durableequip": {
+          "rect": [
+            1402,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            115,
+            255,
+            9
+          ],
+          "rgbaSha256": "890af4f172eb36720e95320011e92b6dd4bfe7f16d8440ebab93ed4f081bd8f8"
+        },
+        "tp_wmlover": {
+          "rect": [
+            753,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "0c7307af72549d458100884c9e3f119ef399493eee66b4e4319bbbffa35a2832"
+        },
+        "tp_survinstinct": {
+          "rect": [
+            1767,
+            18,
+            80,
+            80
+          ],
+          "alpha": [
+            106,
+            255,
+            4
+          ],
+          "rgbaSha256": "cecb7acc5621fc71d5bc278a77bb5b40b3a4435f6b58b570fed8a9d1660aae7f"
+        },
+        "tp_thickblood": {
+          "rect": [
+            1398,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            3
+          ],
+          "rgbaSha256": "4a590572ffede468bfab0209e3185ff1bf7fc862e2bc7ad4918ac51a55f983ea"
+        },
+        "tp_mushpremonition": {
+          "rect": [
+            1127,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            234,
+            255,
+            3
+          ],
+          "rgbaSha256": "d4dd1aabfa1f6f726065fddd4880fb63fe4227f703a14baa3c7aeeae37fbe505"
+        },
+        "tp_rabiesres": {
+          "rect": [
+            1675,
+            17,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            3
+          ],
+          "rgbaSha256": "1bc266093a8e3fe82969633f0d592cf548013ef7e2daca73d8cd4f29bce52236"
+        },
+        "tp_meathunt": {
+          "rect": [
+            202,
+            919,
+            80,
+            80
+          ],
+          "alpha": [
+            100,
+            255,
+            5
+          ],
+          "rgbaSha256": "732299d0d03d1edfc85cc9d4963938af42495030d679d7addd4e6b8b37562391"
+        },
+        "tp_quickcutm": {
+          "rect": [
+            293,
+            737,
+            80,
+            80
+          ],
+          "alpha": [
+            131,
+            255,
+            5
+          ],
+          "rgbaSha256": "a99e330bdf0bfc0ff70e807eda6e8a776a0c309d57e952edb4d0604e6262cacf"
+        },
+        "tp_masterknife": {
+          "rect": [
+            1956,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            3
+          ],
+          "rgbaSha256": "9d568a292dd1c67e50ac5bebe76097a0de8cb83631b7919635a58ea9e3af55a5"
+        },
+        "tp_trapexpert": {
+          "rect": [
+            753,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "7d73cbba8c97004a0d7a8fd15bc1dcd3daba51178c09a06ef59841ffefcebeca"
+        },
+        "tp_prhides": {
+          "rect": [
+            109,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            21
+          ],
+          "rgbaSha256": "d1b96ea6918a482486d61107f23c0e97d3fe619c37179c73a9bea7e1a724ec19"
+        },
+        "tp_exphunter": {
+          "rect": [
+            758,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            3
+          ],
+          "rgbaSha256": "2c079854fcaff140de4d6ee2a62889f48f68110e70c528cc24f91bec66b0190b"
+        },
+        "tp_removrot": {
+          "rect": [
+            1490,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "fea0ed32158ff7b9ea47767e63d17564e99852628064122252cbb949bd11b94b"
+        },
+        "tp_knwanatomy": {
+          "rect": [
+            1861,
+            18,
+            80,
+            80
+          ],
+          "alpha": [
+            102,
+            255,
+            7
+          ],
+          "rgbaSha256": "85eb204208119f1561c80961b5bd978a2513873965e97bf2123003ee41fc33e8"
+        },
+        "tp_pathfindr": {
+          "rect": [
+            1956,
+            919,
+            80,
+            80
+          ],
+          "alpha": [
+            116,
+            255,
+            4
+          ],
+          "rgbaSha256": "87f316f69b78f3e6062fd42e56d1020cf1a1e20c64eeea19357fef4232e21aec"
+        },
+        "tp_mastfile": {
+          "rect": [
+            1588,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "cb43e5c8ec570112819a16a2b3afdab2bcc679a516cbaf616ee7d405ca0ead91"
+        },
+        "tp_quickclean": {
+          "rect": [
+            294,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "91081bf9196a00432d4b126120e492a4bc27608801b82ea5180cf94b5befd788"
+        },
+        "tp_straightarms": {
+          "rect": [
+            664,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            3
+          ],
+          "rgbaSha256": "e347ac3e2674b13c64d66e6e100af4de9d05b38fd06a602df4aaec19b4f286d7"
+        },
+        "tp_mastrtrap": {
+          "rect": [
+            845,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "2f95c287ecd48d05462576c46cfd3bb06aa0fa21a785525ec463119255d0125e"
+        },
+        "tp_skillfishman": {
+          "rect": [
+            1028,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            6
+          ],
+          "rgbaSha256": "4bc7fcb18492b5aac1956a91041678b0ee6b1687d1b1a7d902d3a230ec1909a0"
+        },
+        "tp_fishmanluck": {
+          "rect": [
+            386,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            3
+          ],
+          "rgbaSha256": "d44a22a528e0d7402ae759d6697276cf64c331f9357d34277bcfb4b46ed291f0"
+        },
+        "tp_tensioncontr": {
+          "rect": [
+            850,
+            919,
+            80,
+            80
+          ],
+          "alpha": [
+            108,
+            255,
+            13
+          ],
+          "rgbaSha256": "9dc6a500a9d1951545bc1b5cdc341ff6908390c1f415d5d9f7e6d3bc23eb982f"
+        },
+        "tp_tacklerepaip": {
+          "rect": [
+            1858,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            6
+          ],
+          "rgbaSha256": "af05e2fa80a17a58261a161cb02b0a9c1421386a89c9424afd0127e46d476a25"
+        },
+        "tp_reliablegear": {
+          "rect": [
+            942,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "ed2ff661101dd1fadf3d7b8131b7cdf6fd64eb4dbbee083c3ceed884394f5c83"
+        },
+        "tp_luckmagnet": {
+          "rect": [
+            1219,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "d1cd5de241445167e5bc02254ab2ea23baa7b7d4ca982042925671f701f72a56"
+        },
+        "tp_cleanwizard": {
+          "rect": [
+            1766,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            221,
+            255,
+            21
+          ],
+          "rgbaSha256": "73456963e260b5517be54ce00370e3483582e64bbaa8936932d7ddfd737f0cec"
+        },
+        "tp_wormhunter": {
+          "rect": [
+            1404,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "6a6e2098ae78a47deb07f55f6c74b7b87fd55ff2d6e259a1cba1598e18b75113"
+        },
+        "tp_craftsman": {
+          "rect": [
+            571,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            103,
+            255,
+            4
+          ],
+          "rgbaSha256": "57ee8d844c501f7108835f479c41bedd2e48fa6cd39c223ca912246f84393290"
+        },
+        "tp_stethoscope": {
+          "rect": [
+            1119,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "3cb69bfdb8dfc8321adcb61d422b77b1ada725e19b05bf3ef124ab507918cea0"
+        },
+        "tp_biohazard": {
+          "rect": [
+            753,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            4
+          ],
+          "rgbaSha256": "3f8de4860ec5e7a716225ffe8161cfdf81120248122d07033fc58c2c449189ec"
+        },
+        "tp_survcrafts": {
+          "rect": [
+            1496,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            4
+          ],
+          "rgbaSha256": "30b4892a088145eac5110de49ac44100ab0ee1631101f5e770d2cf8dad187a95"
+        },
+        "tp_remrotv": {
+          "rect": [
+            942,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "f8d31cf096fe9891a987e4e7c24f31e8b811b7a2cb2c5adb83d44f192bb2e82d"
+        },
+        "tp_richsoil": {
+          "rect": [
+            850,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            3
+          ],
+          "rgbaSha256": "9d5796d58dae8f06853b6e3a36edab80524c0478d1d86fdcd36fa51f42735707"
+        },
+        "tp_quickdig": {
+          "rect": [
+            296,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            5
+          ],
+          "rgbaSha256": "3fb8acb87a89784c57ba49521abe67159c6e61337e8183db6700c309deb07a38"
+        },
+        "tp_fastgrow": {
+          "rect": [
+            201,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "99693ee10b05fafd942425b5590661b3c5d58e577036286f462452ddaf6d2c7e"
+        },
+        "tp_richhrv": {
+          "rect": [
+            18,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            6
+          ],
+          "rgbaSha256": "9dd15ef00e8d0958e027680258d80c02821256779c4f158108f095d4209f93c3"
+        },
+        "tp_freshhrv": {
+          "rect": [
+            109,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            5
+          ],
+          "rgbaSha256": "d7e73acfaa72783e9c8a4769d21fcd3ace02e5f3b3db39e017a908ebfcf500e5"
+        },
+        "tp_toughcrp": {
+          "rect": [
+            386,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            5
+          ],
+          "rgbaSha256": "835738453a061437d9581821fd04cf43ef3b7d6ab9f42b787e6ac63a49478b95"
+        },
+        "tp_wtrbal": {
+          "rect": [
+            479,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            3
+          ],
+          "rgbaSha256": "fd69b599196472b36c704f37e8cf5a3ec21b3e81b9b9cb6db77e69387e0e4e12"
+        },
+        "tp_weathprf": {
+          "rect": [
+            571,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            5
+          ],
+          "rgbaSha256": "3854a2a22069e16c6dfa1ba113a8bbc76234e2675d279f452b12f91c851ca438"
+        },
+        "tp_hothouse": {
+          "rect": [
+            664,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "29d792dda9d7d570b3408a2748bdd65f13c8ac14abb38472054dc06439295eea"
+        },
+        "tp_seedgain": {
+          "rect": [
+            757,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "d6dec9072967b73bf416bc009c2169fcb1b08f73c5cdc192bf909f31d704f43e"
+        },
+        "tp_coldgrnd": {
+          "rect": [
+            1035,
+            1010,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "dd788c925210ffc7cee60e5c68b9a8cb823822a1a3d65d3fab3cd3058c84099e"
+        }
+      },
+      "ambiguous": {
+        "tp_ownershiptools": [
+          {
+            "rect": [
+              109,
+              376,
+              80,
+              80
+            ],
+            "alpha": [
+              230,
+              255,
+              7
+            ],
+            "rgbaSha256": "018d7367272227453be13d4bd51fcf92f9e8f6e12563738efdfa0310830af193"
+          },
+          {
+            "rect": [
+              937,
+              287,
+              80,
+              80
+            ],
+            "alpha": [
+              0,
+              255,
+              13
+            ],
+            "rgbaSha256": "947da51c701c76baf68446aea968d6e63e5320b93e023d9eadf0b829ebb134f3"
+          }
+        ]
+      }
+    },
+    "TerjePerkBlack_icon": {
+      "imageset": "TerjeSkills/Textures/Icons/TerjePerkBlack.imageset",
+      "texture": "TerjeSkills/Textures/Icons/TerjePerkBlack.edds",
+      "size": [
+        2048,
+        2048
+      ],
+      "sprites": {
+        "tp_quickfeet": {
+          "rect": [
+            201,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "f344a93bb8a761ca3ed08d520767907278e44a9f95abf3ab9936285e93a3899a"
+        },
+        "tp_marathoner": {
+          "rect": [
+            201,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            11
+          ],
+          "rgbaSha256": "c2b9ad1a6ecd92cb39fd3aff36500391d1954af9c5ccc128284880e033ceb881"
+        },
+        "tp_properbreathing": {
+          "rect": [
+            17,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            3
+          ],
+          "rgbaSha256": "abd8b848dbdf22acb4cefaa3866a739a2cee37a9d9cc318ea2cc16c8b3500591"
+        },
+        "tp_swimmer": {
+          "rect": [
+            201,
+            17,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            10
+          ],
+          "rgbaSha256": "6dfd482abda11de3e2e156cc80bee94bf39df2a6ecad68891140be8e98c045bd"
+        },
+        "tp_stairmaster": {
+          "rect": [
+            385,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            3
+          ],
+          "rgbaSha256": "013394c7d9bc30ac124a6d207304aaaa5b85df4bb7ecfb68e3f15352afc970c3"
+        },
+        "tp_nopanting": {
+          "rect": [
+            293,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            5
+          ],
+          "rgbaSha256": "70d1631a8bf80be2a21379e1ca92c9e07aae2f67a206444a34fd17f29ef06838"
+        },
+        "tp_hydrationctr": {
+          "rect": [
+            17,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "9b8a465985b6ff4740b2e6d1788f4d959efff56fde13685d6258c3196eb0f126"
+        },
+        "tp_energyctr": {
+          "rect": [
+            1121,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            3
+          ],
+          "rgbaSha256": "466ec3c05cf9b6dacd8ae51ef8b564f8abf3f3065d220a28391f85e8af3cdab8"
+        },
+        "tp_enduring": {
+          "rect": [
+            753,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "4cb0cfcab10d868592db99ea32c4b9431b0548667e77755fdf61070367266117"
+        },
+        "tp_stuntman": {
+          "rect": [
+            385,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            219,
+            255,
+            6
+          ],
+          "rgbaSha256": "dc3fb66882b298d2e3d93aae6dd0f8dfe027a668b591f96dce7e5d48ba964929"
+        },
+        "tp_strongbones": {
+          "rect": [
+            477,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            4
+          ],
+          "rgbaSha256": "36cfb590a0792416a8c771a85a8f2dd73f6d4307a18b22c1fe7f68bf7bf8fc5a"
+        },
+        "tp_climber": {
+          "rect": [
+            109,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "ac715f2d784b1d545e384c97f00cc2a92e2e550f9f68b86793ce01cd266d559b"
+        },
+        "tp_heavyweight": {
+          "rect": [
+            936,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "084587d878d2882880aa5896ce33b422abee6f73cc7f32a55b61e9e72d068cf9"
+        },
+        "tp_strongman": {
+          "rect": [
+            385,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "f2fe81d6faa57a6483ee03b6333a6380fca0dfc2ce2520c9ebb7a142454be810"
+        },
+        "tp_jumper": {
+          "rect": [
+            937,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            8
+          ],
+          "rgbaSha256": "a0031697a9a58ddaa282dddd7d32a7154182c1305e32b0699f0167f7d86c87e1"
+        },
+        "tp_masterdefense": {
+          "rect": [
+            661,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            211,
+            255,
+            13
+          ],
+          "rgbaSha256": "1e2c1566d64cc4dc11f9f7439ff57a8581781aac90a399825b6459442f49861b"
+        },
+        "tp_masterevasion": {
+          "rect": [
+            937,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            5
+          ],
+          "rgbaSha256": "220a22236b8f3c9d32c54895d74632938e271b6a98e7199b0da9b98b0a8d9ad0"
+        },
+        "tp_gustysquall": {
+          "rect": [
+            477,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "bdde37e872131401cbb9941c401e40348593a273e4f689857f52b7b56c9bac32"
+        },
+        "tp_crushingsquall": {
+          "rect": [
+            109,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            210,
+            255,
+            7
+          ],
+          "rgbaSha256": "adc04ebb1175e6e0d7f3cb35dfb4eb475823c8516bbb5398aee24de7aeb5e394"
+        },
+        "tp_heavyonslaught": {
+          "rect": [
+            477,
+            15,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            7
+          ],
+          "rgbaSha256": "f798bc03c4a1ce121e86583b9db390b626f550927965dd57584ca835d2b99203"
+        },
+        "tp_destronslaught": {
+          "rect": [
+            293,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            216,
+            255,
+            5
+          ],
+          "rgbaSha256": "cd4d3a8d0e5e5cd22af2a7e181bfd8ab4b6e4f0d5d116eca6d982163091596f1"
+        },
+        "tp_stronghands": {
+          "rect": [
+            569,
+            197,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            6
+          ],
+          "rgbaSha256": "194ede8dee96ea4eca1fb9239a951749fa21fef81d61313c12de876d5044e63d"
+        },
+        "tp_masterstroke": {
+          "rect": [
+            661,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            209,
+            255,
+            7
+          ],
+          "rgbaSha256": "80903e905ae4725d4b027732be7eab88982d8a87608871cedc7f2bf9d6d0c98c"
+        },
+        "tp_lightarmor": {
+          "rect": [
+            845,
+            15,
+            80,
+            80
+          ],
+          "alpha": [
+            195,
+            255,
+            5
+          ],
+          "rgbaSha256": "ac6d1a040cbbbb219c3d45fafb12fab1e542f5a9c87d3120c7cb87d96d52a4b2"
+        },
+        "tp_armordissector": {
+          "rect": [
+            661,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            5
+          ],
+          "rgbaSha256": "6e0746fb28e6540e4b73fde5a327b69d68912c4954fb59434fc0766f6bf0a536"
+        },
+        "tp_bonecrusher": {
+          "rect": [
+            569,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "6dfbca61a38fceac8e599a06418117f01260ff4f6839415336f94a8271907af4"
+        },
+        "tp_mastersword": {
+          "rect": [
+            845,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "2452fd45938015d90c4c441f822fa4b1b255075389595ed9a64279e68ea32a9a"
+        },
+        "tp_pilrecognition": {
+          "rect": [
+            845,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            9
+          ],
+          "rgbaSha256": "5d8532344d0eff3a47d2ff9079600244b608a7053710cee6bbb1fbccbb153586"
+        },
+        "tp_cleanliness": {
+          "rect": [
+            384,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            5
+          ],
+          "rgbaSha256": "711b976dfee0b55213a04221851fc77115d763f6115b576800b40fc5a55934c6"
+        },
+        "tp_surgerystab": {
+          "rect": [
+            1122,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            6
+          ],
+          "rgbaSha256": "7725ee856d68e20efbdcda97c3be806061dfeea17f7d5191624c704388f3b068"
+        },
+        "tp_surgerybullet": {
+          "rect": [
+            1028,
+            555,
+            80,
+            80
+          ],
+          "alpha": [
+            104,
+            255,
+            8
+          ],
+          "rgbaSha256": "a2b87c67894a3290f42cb04ce551769507d487ed3454f50713e4ab3c4dcc5d36"
+        },
+        "tp_bringinglife": {
+          "rect": [
+            569,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            220,
+            255,
+            15
+          ],
+          "rgbaSha256": "978678557ad51766c4e1c30660bbf23e7b54b6a2d6c322b046142d5d0f59260b"
+        },
+        "tp_ampoulerecognition": {
+          "rect": [
+            476,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            5
+          ],
+          "rgbaSha256": "e879897d4ab3ce99734b03dc068545e2769a84daaffe9ddf6c36f5a1e6168367"
+        },
+        "tp_injectorrecognition": {
+          "rect": [
+            753,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            225,
+            255,
+            5
+          ],
+          "rgbaSha256": "532537838531d5bb1f183c7d0f6da0321c5ca336009a9d1f7eb630e01bde8a6e"
+        },
+        "tp_pharmacologist": {
+          "rect": [
+            661,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            7
+          ],
+          "rgbaSha256": "3377f8ff534d9819bc1c3e78cfdefbfe8ca9269bbee8df13ccfbfbefc763f9f4"
+        },
+        "tp_expertantibiotics": {
+          "rect": [
+            17,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            7
+          ],
+          "rgbaSha256": "971c4413b62bc04311a8a8b194d36446511729593b3f6d4adc0e7bec117c28ac"
+        },
+        "tp_masterdressing": {
+          "rect": [
+            1767,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "b57cffa5f1e4848d81f69a78361f66cde4be0d93c309fef60f5236d28ceaf1cc"
+        },
+        "tp_surgeon": {
+          "rect": [
+            18,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            15
+          ],
+          "rgbaSha256": "1b9daf1f1c1f8f08157a8c63eb1b6114af418278a36ea07c126a741ad6606934"
+        },
+        "tp_immunomodulator": {
+          "rect": [
+            293,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            7
+          ],
+          "rgbaSha256": "13b881742cd9281b32df6d02e67d4fe5c8a727ed2de814507217294fc4bb6bd6"
+        },
+        "tp_anesthesiolog": {
+          "rect": [
+            937,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            17
+          ],
+          "rgbaSha256": "a1a2308856b52d7d3d2dcb00b046aa8f7541e4cf073544efc446ed2294c688f6"
+        },
+        "tp_surgeryinternal": {
+          "rect": [
+            201,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            8
+          ],
+          "rgbaSha256": "9c3f6b2a83b8c29dcb97062315fe64b6ea8ea05ba6918587d0c8210ae03230e7"
+        },
+        "tp_coldresist": {
+          "rect": [
+            936,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            226,
+            255,
+            9
+          ],
+          "rgbaSha256": "6cfa282a648ed1cc66c5018a5ba1dd0d62d09c8e1c88981c3e4b0a694f489844"
+        },
+        "tp_poisonresist": {
+          "rect": [
+            845,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            7
+          ],
+          "rgbaSha256": "18433ca57d1f8c674b7eba75bb8a5bb9aead1c2c871c8f907984a00d7b336e15"
+        },
+        "tp_hematomarecovery": {
+          "rect": [
+            1864,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            217,
+            255,
+            26
+          ],
+          "rgbaSha256": "b30a06cb5aa45ed16249fec7ca85741ede036ae46cebb3c41f0f3305eb0edf35"
+        },
+        "tp_woundhealing": {
+          "rect": [
+            109,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            223,
+            255,
+            6
+          ],
+          "rgbaSha256": "e50abfc149500c159161a558459496e662649ab2a4cbc777ac414c501249ae7b"
+        },
+        "tp_intoxicresist": {
+          "rect": [
+            293,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            7
+          ],
+          "rgbaSha256": "8ae0da57cfb969041db78124acfe866d347f04f0974694adedbbbb4d6d4ed706"
+        },
+        "tp_fastsleep": {
+          "rect": [
+            201,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "0761547345a98839155bfd4db50467436f2aa8a212c5c62b129f319e26c0b856"
+        },
+        "tp_ironmind": {
+          "rect": [
+            385,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            218,
+            255,
+            7
+          ],
+          "rgbaSha256": "d0daee3594697f62bfb716854a1ccc98313f15ca8fd7c6e4a6e7a5e115b016e1"
+        },
+        "tp_recoveryshock": {
+          "rect": [
+            661,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "9db3b8c37621819e4ba26c418e325d2b1da08ef5ac0bc5866fbe97cd8d4aa242"
+        },
+        "tp_impactresist": {
+          "rect": [
+            753,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            4
+          ],
+          "rgbaSha256": "a8ce559db3d8c9aebb0b1e637a4a3dee4894cb66cb079517fe18deac3864524d"
+        },
+        "tp_durableleather": {
+          "rect": [
+            1772,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            111,
+            255,
+            4
+          ],
+          "rgbaSha256": "c34445933a2574df100fc772cb1dc4f565fe88e7a6f8db56f117bb43c4c309a9"
+        },
+        "tp_reszmbvirus": {
+          "rect": [
+            1587,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            6
+          ],
+          "rgbaSha256": "c1d79f4b5e571c22a9f41e63001e8861b5f65c4db79d944636200c08bf35b294"
+        },
+        "tp_resistsepsis": {
+          "rect": [
+            1860,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            120,
+            255,
+            4
+          ],
+          "rgbaSha256": "0972370f1b3c32eee48a20bdf6f76f2d74bc06bec7100e55c51f2b23997c3ab2"
+        },
+        "tp_feetwarm": {
+          "rect": [
+            569,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            115,
+            255,
+            9
+          ],
+          "rgbaSha256": "0c70f1353bf480b36d488584464f9184a2041ba8e9ad5dbcb560f8e6f3d24662"
+        },
+        "tp_lowpaintr": {
+          "rect": [
+            109,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            4
+          ],
+          "rgbaSha256": "ae285fa9521702f0fd6ee837257813188c901fe03d173bad14e7151c677aa7e5"
+        },
+        "tp_thermoregulation": {
+          "rect": [
+            1211,
+            375,
+            80,
+            80
+          ],
+          "alpha": [
+            122,
+            255,
+            4
+          ],
+          "rgbaSha256": "00d12e54ddf02b6ef46ed99dae9c047ba8be9515e9f7fe118de0ee68646ac686"
+        },
+        "tp_safelaunch": {
+          "rect": [
+            845,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            9
+          ],
+          "rgbaSha256": "1e0906c8b592b574d54ec547eca8999425d3c44f899f6fa2f61e163f28759089"
+        },
+        "tp_radiationresist": {
+          "rect": [
+            661,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "f45a0b6e55cec4a1420b0d31ec3679ff4ae86a38a8d6b8aef072c0e380a90872"
+        },
+        "tp_radiationregen": {
+          "rect": [
+            1306,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            107,
+            255,
+            4
+          ],
+          "rgbaSha256": "3966d3875d8bb6a1c4ad7ba4d4e8a79beb40148127a167b9844b2d9dcb2d7eb6"
+        },
+        "tp_quickhealing": {
+          "rect": [
+            568,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            4
+          ],
+          "rgbaSha256": "2293503c42c9df1f29bc3debe76161aae3055ed5dc50c8c0a556f3494f4b8c00"
+        },
+        "tp_bloodregen": {
+          "rect": [
+            1303,
+            376,
+            80,
+            80
+          ],
+          "alpha": [
+            163,
+            255,
+            5
+          ],
+          "rgbaSha256": "34b6ec2e068c8941ea1292fe98d291b3117ef5c948a9ac4f24f74b1027ecf8c5"
+        },
+        "tp_incrcalorie": {
+          "rect": [
+            1674,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            7
+          ],
+          "rgbaSha256": "d13afab2f3aabe4d6d171fddbf696bb49d72e9517514d6f5e4d5581f8ef60f3f"
+        },
+        "tp_incrhydration": {
+          "rect": [
+            1211,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            120,
+            255,
+            4
+          ],
+          "rgbaSha256": "985698c2e0f513d621cf2b903af9038a961426ad267c1f867cfff9ac9cdda286"
+        },
+        "tp_energysaving": {
+          "rect": [
+            203,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            208,
+            255,
+            17
+          ],
+          "rgbaSha256": "71fb581355cdb82dc40a492bf2ce20268983c6569d8dfc7e94b258a121a13bd7"
+        },
+        "tp_watersaving": {
+          "rect": [
+            573,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            4
+          ],
+          "rgbaSha256": "b340db57698e30ebb5e9a7b7d8c51c2a5e1920add4dc8d1eb880f34400b73ae2"
+        },
+        "tp_energycontrol": {
+          "rect": [
+            1215,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "15c292b06e8208815e68ef1534fab382afe5aeae19af6f1c5a24285780e01838"
+        },
+        "tp_hydrationcontrol": {
+          "rect": [
+            1029,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            92,
+            255,
+            7
+          ],
+          "rgbaSha256": "727459bbd0f30bfc9b22961adb37431663fbf5a82e875ff0b5572e94a2ea16aa"
+        },
+        "tp_enregycontain": {
+          "rect": [
+            18,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            127,
+            255,
+            4
+          ],
+          "rgbaSha256": "898ba30d37289b1de349795daa7c17b71066fb777c3d7a7b6528f617ee9177c6"
+        },
+        "tp_watercontain": {
+          "rect": [
+            480,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            103,
+            255,
+            14
+          ],
+          "rgbaSha256": "ab74b104a4063014424a4a1bc8a16d84ae652b182b99a4b9db047b1de1517f05"
+        },
+        "tp_energycold": {
+          "rect": [
+            1673,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            7
+          ],
+          "rgbaSha256": "86a41d7a18e2a1d74cf586bc3f89fa4c3257e4fa91133e14186d7358cedd653e"
+        },
+        "tp_hydrationcold": {
+          "rect": [
+            1581,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            235,
+            255,
+            7
+          ],
+          "rgbaSha256": "757d39839700322f1f47e404a4436a8ae2a1cd6f21e6e1d6979e50130ac53068"
+        },
+        "tp_resistwater": {
+          "rect": [
+            1029,
+            467,
+            80,
+            80
+          ],
+          "alpha": [
+            0,
+            255,
+            4
+          ],
+          "rgbaSha256": "0f0bd7dd87437e194c6d0e22e425b24e6f3db0cd463d113135271759b6e9d951"
+        },
+        "tp_resisthunger": {
+          "rect": [
+            1220,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            103,
+            255,
+            4
+          ],
+          "rgbaSha256": "3c6838b5a642cfc15bcac283593efe8e60df7d8c5e906fa5f072397b29a423b9"
+        },
+        "tp_quiestep": {
+          "rect": [
+            1124,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            120,
+            255,
+            4
+          ],
+          "rgbaSha256": "405eb2bd30b2d9f641e62b5264465f1a1875b7525bd4c948818e1e81368b3108"
+        },
+        "tp_coldblooded": {
+          "rect": [
+            479,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "c88e2153e2078c89cc44c9eb655b21762a9ebd0d43b115e83c821855ef0aea4d"
+        },
+        "tp_quietshooter": {
+          "rect": [
+            1769,
+            286,
+            80,
+            80
+          ],
+          "alpha": [
+            112,
+            255,
+            4
+          ],
+          "rgbaSha256": "104a2a6a18fbf5e0063a4ddecca025db9dd387dbf880a0d114d046696d81e05d"
+        },
+        "tp_fittingequipment": {
+          "rect": [
+            1036,
+            828,
+            80,
+            80
+          ],
+          "alpha": [
+            77,
+            255,
+            12
+          ],
+          "rgbaSha256": "68ad5c2ecdcc02be0a0a97db2ba0f128c424f1ee1bc4663119fe12e48ba7f0ab"
+        },
+        "tp_invisibleman": {
+          "rect": [
+            387,
+            737,
+            80,
+            80
+          ],
+          "alpha": [
+            127,
+            255,
+            10
+          ],
+          "rgbaSha256": "5951ab9180526f264ad2e22217f386866eff8299e82b455aac96ac53131c7afb"
+        },
+        "tp_catvision": {
+          "rect": [
+            569,
+            16,
+            80,
+            80
+          ],
+          "alpha": [
+            217,
+            255,
+            6
+          ],
+          "rgbaSha256": "a0641cd6ad5b61c56956b6502a07b9566765d7aad7500e7092e7f398e6f3211c"
+        },
+        "tp_silentexecut": {
+          "rect": [
+            1950,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "8c5d02c88536faaaf49fd6e7b2b737fe9d73eb0fc52b970f93cc27a10d633821"
+        },
+        "tp_silentkiller": {
+          "rect": [
+            477,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "b1b8d8ab9508f55fdebadd5cafbc1f5914c4a13e89fecaf965a29c9a19215318"
+        },
+        "tp_invisiblestep": {
+          "rect": [
+            1217,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            4
+          ],
+          "rgbaSha256": "98ba3e7231c9213c3004b7e196b880e23445a29e135e71b04f2e3db37c65d7aa"
+        },
+        "tp_shadowtrack": {
+          "rect": [
+            1490,
+            466,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            9
+          ],
+          "rgbaSha256": "ff08e1c40eb11866f72c42ecec3ab641382f2ee39f203daaf2eba9214eeb7b01"
+        },
+        "tp_ninja": {
+          "rect": [
+            1032,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "555d38cb580072a7e010d7d8c97fc3832eae13f32b6d9fc48a2c85608b6c8c50"
+        },
+        "tp_wolfinstinct": {
+          "rect": [
+            1684,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            189,
+            255,
+            33
+          ],
+          "rgbaSha256": "191e1a1a1533fd424fc0d309fc2298f66d37bf675aa8a4479c97fddd613a6e8f"
+        },
+        "tp_friendbear": {
+          "rect": [
+            662,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            184,
+            255,
+            54
+          ],
+          "rgbaSha256": "060133a9c6c15802840bd9072740cec03b9b20c4a0eb5647aafdd3fc084fd555"
+        },
+        "tp_startingfire": {
+          "rect": [
+            201,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            4
+          ],
+          "rgbaSha256": "0c3be53223730f47309e35758ef87ece392c755138f7be7128a03d150137be94"
+        },
+        "tp_freezeresist": {
+          "rect": [
+            1679,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            206,
+            255,
+            6
+          ],
+          "rgbaSha256": "09219f559fbb91b5bbce36510eed04d90c86437bc8b148e1ff87efef84e67edd"
+        },
+        "tp_roughfeet": {
+          "rect": [
+            939,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            113,
+            255,
+            7
+          ],
+          "rgbaSha256": "4497c917434383db34d04d12e4a093ffc6914d03cd91bcde6375378e3f0f001a"
+        },
+        "tp_roughhands": {
+          "rect": [
+            662,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            7
+          ],
+          "rgbaSha256": "f66e6d8147c0c3f2c1a7ea45cf21f4205cb33ef50576f8023f16fe5e120abfdd"
+        },
+        "tp_ancestechno": {
+          "rect": [
+            293,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "642ba09369ddb6c08f0143a973288ede2069a32402c8c8926ab833ec7205a898"
+        },
+        "tp_maintainingfire": {
+          "rect": [
+            17,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "61655f174fb1aad21bd96a3a99cac35debdbc63fe44bf2ba353484f0cbea1099"
+        },
+        "tp_caches": {
+          "rect": [
+            1581,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            115,
+            255,
+            4
+          ],
+          "rgbaSha256": "658483a78aa48767dd23e4753f691d82b7890d8f847e2ef8f0b4c9c268448f04"
+        },
+        "tp_durablematerial": {
+          "rect": [
+            201,
+            646,
+            80,
+            80
+          ],
+          "alpha": [
+            209,
+            255,
+            39
+          ],
+          "rgbaSha256": "770abeee3aee28515b93d71fcf7abbdbdaacfb2e778aede155635e593a0fcf15"
+        },
+        "tp_expert": {
+          "rect": [
+            1858,
+            647,
+            80,
+            80
+          ],
+          "alpha": [
+            118,
+            255,
+            4
+          ],
+          "rgbaSha256": "173254c44658c4e4a2e698a976bcd756ef83cca993a8c82b02934846820722d5"
+        },
+        "tp_durableequip": {
+          "rect": [
+            1402,
+            736,
+            80,
+            80
+          ],
+          "alpha": [
+            115,
+            255,
+            9
+          ],
+          "rgbaSha256": "f670dfd1a29b011390075aa4d408f8128e134840cfa33838a5ebfe123daacd20"
+        },
+        "tp_wmlover": {
+          "rect": [
+            753,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "1fb5e3996366adaf2fc95080f1381c794f4403e79a22a674cc61710665281f4c"
+        },
+        "tp_survinstinct": {
+          "rect": [
+            1767,
+            18,
+            80,
+            80
+          ],
+          "alpha": [
+            106,
+            255,
+            4
+          ],
+          "rgbaSha256": "30b952ae3b0b4639d9735809f8011bfeb5e16bf32593c65a50ade598cb41b218"
+        },
+        "tp_thickblood": {
+          "rect": [
+            1398,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            3
+          ],
+          "rgbaSha256": "3b10ef7f22e0875547fb7501667f86aa176ab6215c7e19e10ec0bda72e9e14e6"
+        },
+        "tp_mushpremonition": {
+          "rect": [
+            1127,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            234,
+            255,
+            3
+          ],
+          "rgbaSha256": "4fd0556b3ec3d947a9e15e476ff89844c978ba8446486962326ada0ff7fe0422"
+        },
+        "tp_rabiesres": {
+          "rect": [
+            1675,
+            17,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            3
+          ],
+          "rgbaSha256": "6ae0576f07db26318608595d62654f13a6c212da5d26cfa5235f1a470f8c6f81"
+        },
+        "tp_meathunt": {
+          "rect": [
+            202,
+            919,
+            80,
+            80
+          ],
+          "alpha": [
+            100,
+            255,
+            5
+          ],
+          "rgbaSha256": "1a589a6199891d36faaab19edd3b444fec6b828d5ba97512c33481d84f2095fb"
+        },
+        "tp_quickcutm": {
+          "rect": [
+            293,
+            737,
+            80,
+            80
+          ],
+          "alpha": [
+            131,
+            255,
+            5
+          ],
+          "rgbaSha256": "33ee12477c366a5b4291ca43ab911b86393fcb1636c8428ad87bf02d78a7d0fe"
+        },
+        "tp_masterknife": {
+          "rect": [
+            1956,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            3
+          ],
+          "rgbaSha256": "92f826e8a023a1e28ec78b18eb450c358af14eb3bff975db32512c5f9ff55305"
+        },
+        "tp_trapexpert": {
+          "rect": [
+            753,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            3
+          ],
+          "rgbaSha256": "cfeb2f57653a2357437e7fa7ea6187929ae3fd53d226e1abea986c104d297e5d"
+        },
+        "tp_prhides": {
+          "rect": [
+            109,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            21
+          ],
+          "rgbaSha256": "6510efa519f697a5e7ef1bbd0718ee2206def5682bb14171f4e683d2bf39b022"
+        },
+        "tp_exphunter": {
+          "rect": [
+            758,
+            827,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            3
+          ],
+          "rgbaSha256": "467d8102df1468f2b9e61f8ad3fe64d3f36134d9d39b2a30b9f43f049fb4d15a"
+        },
+        "tp_removrot": {
+          "rect": [
+            1490,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "f79e57b3ce833d0a5e102260674e9d69bb39bd728720d58175f2592b4853e3b1"
+        },
+        "tp_knwanatomy": {
+          "rect": [
+            1861,
+            18,
+            80,
+            80
+          ],
+          "alpha": [
+            102,
+            255,
+            7
+          ],
+          "rgbaSha256": "b431bee419e65ffafa9cc4a2054e50503ce9e056e813e970794c55ae4ba5b5e5"
+        },
+        "tp_pathfindr": {
+          "rect": [
+            1956,
+            919,
+            80,
+            80
+          ],
+          "alpha": [
+            116,
+            255,
+            4
+          ],
+          "rgbaSha256": "4ca246ec18b33587f4ccc9f0a7cd96fbc7945d1b3102f03e00ce75f788dd95e2"
+        },
+        "tp_mastfile": {
+          "rect": [
+            1588,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "ab09f1e48c66db8fdea3d49000781ac4b36d07f3d1384b825a64e7d4194ef3c6"
+        },
+        "tp_quickclean": {
+          "rect": [
+            294,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "1cc338a6064c51c1ec364e855692ee530c3d33b5d4fd6f5a0513b1373163033a"
+        },
+        "tp_straightarms": {
+          "rect": [
+            664,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            232,
+            255,
+            3
+          ],
+          "rgbaSha256": "27778f94b3efb5142be187ae88a9e2e00b5eb1dd34eb52ee59cf2366e098171d"
+        },
+        "tp_mastrtrap": {
+          "rect": [
+            845,
+            196,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "24302cb130bcda4d42fac81d93f78df78704ad0bf017587ed8318462d3272999"
+        },
+        "tp_skillfishman": {
+          "rect": [
+            1028,
+            106,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            6
+          ],
+          "rgbaSha256": "c2843663cc45f7c2c0af864e20c446a06b7b7bd762cc1d7c1c935c9d96128c02"
+        },
+        "tp_fishmanluck": {
+          "rect": [
+            386,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            231,
+            255,
+            3
+          ],
+          "rgbaSha256": "e5fb4c0a76efdfd8c8aed86df5fc69032ca189748bc03d2f3e5d83d3728a1b6d"
+        },
+        "tp_tensioncontr": {
+          "rect": [
+            850,
+            919,
+            80,
+            80
+          ],
+          "alpha": [
+            108,
+            255,
+            13
+          ],
+          "rgbaSha256": "a390f1fb91dbcee01e04a75d194c12564c3a1aa0a3a0d713209635b1de841aa7"
+        },
+        "tp_tacklerepaip": {
+          "rect": [
+            1858,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            233,
+            255,
+            6
+          ],
+          "rgbaSha256": "55a4555320bcab44c7cabadcaa99ada1cf6aaa09ffe08f6ee2956e0a95f1ecfd"
+        },
+        "tp_reliablegear": {
+          "rect": [
+            942,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "01f85a551d4b2f83f00fa156e73142db32539b44aa6c936b0cb021fbe3934ee5"
+        },
+        "tp_luckmagnet": {
+          "rect": [
+            1219,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "79978299d8388c9e219d3cd7815d6ff8c3681c6636b5f4d97945bd636e494c95"
+        },
+        "tp_cleanwizard": {
+          "rect": [
+            1766,
+            107,
+            80,
+            80
+          ],
+          "alpha": [
+            221,
+            255,
+            21
+          ],
+          "rgbaSha256": "56fcab9229b830b7c5e1943cb91554001d052ad486397e3d7457018e70ea5939"
+        },
+        "tp_wormhunter": {
+          "rect": [
+            1404,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            3
+          ],
+          "rgbaSha256": "c2c52c79823deddd5932f7ae09cd7cdcb59d88901c11c63f954e02bde2ba3fb5"
+        },
+        "tp_craftsman": {
+          "rect": [
+            571,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            103,
+            255,
+            4
+          ],
+          "rgbaSha256": "9f1183e415f45994b67d2b5c650cf1153e7e98be262bb45843bd65e0ce62ea15"
+        },
+        "tp_stethoscope": {
+          "rect": [
+            1119,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "b71ef25291288f80becd163ed8875f67683c03e72e065a3c048a85214d865930"
+        },
+        "tp_biohazard": {
+          "rect": [
+            753,
+            556,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            4
+          ],
+          "rgbaSha256": "6e1b76bdfc4b577a91886f7c86ae58ff8cb6307b4c21350f28923f1a626d1488"
+        },
+        "tp_survcrafts": {
+          "rect": [
+            1496,
+            918,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            4
+          ],
+          "rgbaSha256": "2bcae0b081512a457ed26017cb926f2b803a442d39ca2c6cfe5080d5593648a5"
+        },
+        "tp_remrotv": {
+          "rect": [
+            942,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "15659825bbbc7a0ccca772b43efe0d83fb8117837a805329dca2aae2c1359bd3"
+        },
+        "tp_richsoil": {
+          "rect": [
+            850,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            224,
+            255,
+            3
+          ],
+          "rgbaSha256": "63169fa903ec31396b379aa803b0a5152d39c0b7d966adfbbb8c45b5701ff0fa"
+        },
+        "tp_quickdig": {
+          "rect": [
+            296,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            5
+          ],
+          "rgbaSha256": "b8ea4618778b5b392e9e237bad5fc1dfde20d4b443f7984487b8a9c28fd11093"
+        },
+        "tp_fastgrow": {
+          "rect": [
+            201,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "a5841c9c9a7b57039adc788f2f83f05322d97d08d5ac7e499ded4eca2b8a4e3b"
+        },
+        "tp_richhrv": {
+          "rect": [
+            18,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            6
+          ],
+          "rgbaSha256": "6bdcf581b84fa2407b43d83c5c8d3e2b035432b2a3f6eb7b01a91865ac76c5b9"
+        },
+        "tp_freshhrv": {
+          "rect": [
+            109,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            230,
+            255,
+            5
+          ],
+          "rgbaSha256": "9d9063b608724b20334eec33ac1a93dfd1890c4fd61532ffca1d93d79d133d55"
+        },
+        "tp_toughcrp": {
+          "rect": [
+            386,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            5
+          ],
+          "rgbaSha256": "3e6e2cc08aa3966bd502e17c41773ad952e00d11df7c083f3af22ccf9ab597f3"
+        },
+        "tp_wtrbal": {
+          "rect": [
+            479,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            3
+          ],
+          "rgbaSha256": "ee9c1d211cbcf81d5ef9f658875c88306524eee6744615c78a071fb6e7c4b5af"
+        },
+        "tp_weathprf": {
+          "rect": [
+            571,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            228,
+            255,
+            5
+          ],
+          "rgbaSha256": "d4524affe6a2b9e87ef3e3cf1f98e8049dd21b98cf098b2c61e0a66c04584d91"
+        },
+        "tp_hothouse": {
+          "rect": [
+            664,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "dc1260cf077380a8cb403aa2690725d55a92ede8bef78de88c9f03104e2eac84"
+        },
+        "tp_seedgain": {
+          "rect": [
+            757,
+            1008,
+            80,
+            80
+          ],
+          "alpha": [
+            227,
+            255,
+            4
+          ],
+          "rgbaSha256": "942b3aa960d4632ccb58ded7b55d08c8f8dce33c3640bfb6daf2a2ac0282e43b"
+        },
+        "tp_coldgrnd": {
+          "rect": [
+            1035,
+            1010,
+            80,
+            80
+          ],
+          "alpha": [
+            229,
+            255,
+            3
+          ],
+          "rgbaSha256": "557e3763a361b335563a780f69933a109692243d5efa1a498ce88d905bc5ded0"
+        }
+      },
+      "ambiguous": {
+        "tp_ownershiptools": [
+          {
+            "rect": [
+              109,
+              376,
+              80,
+              80
+            ],
+            "alpha": [
+              230,
+              255,
+              7
+            ],
+            "rgbaSha256": "38d9f116f0db0c908b22675f3fe01bc0e2aabfb03240cc1d180602809571ea1a"
+          },
+          {
+            "rect": [
+              937,
+              287,
+              80,
+              80
+            ],
+            "alpha": [
+              0,
+              255,
+              13
+            ],
+            "rgbaSha256": "0fb7c662c3ded7583149bafc7d17b89061f102bb0877f5b77cd96ba30479b398"
+          }
+        ]
+      }
+    }
+  },
+  "skills": {
+    "immunity": {
+      "config": "TerjeMedicine/immunity.hpp",
+      "icon": "TerjeSkills_icon/ts_immun",
+      "perks": {
+        "coldres": {
+          "enabled": "TerjePerk_icon/tp_coldresist",
+          "disabled": "TerjePerkBlack_icon/tp_coldresist"
+        },
+        "poisonres": {
+          "enabled": "TerjePerk_icon/tp_poisonresist",
+          "disabled": "TerjePerkBlack_icon/tp_poisonresist"
+        },
+        "biohzres": {
+          "enabled": "TerjePerk_icon/tp_biohazard",
+          "disabled": "TerjePerkBlack_icon/tp_biohazard"
+        },
+        "hematomrec": {
+          "enabled": "TerjePerk_icon/tp_hematomarecovery",
+          "disabled": "TerjePerkBlack_icon/tp_hematomarecovery"
+        },
+        "whealing": {
+          "enabled": "TerjePerk_icon/tp_woundhealing",
+          "disabled": "TerjePerkBlack_icon/tp_woundhealing"
+        },
+        "intoxicres": {
+          "enabled": "TerjePerk_icon/tp_intoxicresist",
+          "disabled": "TerjePerkBlack_icon/tp_intoxicresist"
+        },
+        "fsleep": {
+          "enabled": "TerjePerk_icon/tp_fastsleep",
+          "disabled": "TerjePerkBlack_icon/tp_fastsleep"
+        },
+        "irnmind": {
+          "enabled": "TerjePerk_icon/tp_ironmind",
+          "disabled": "TerjePerkBlack_icon/tp_ironmind"
+        },
+        "recshock": {
+          "enabled": "TerjePerk_icon/tp_recoveryshock",
+          "disabled": "TerjePerkBlack_icon/tp_recoveryshock"
+        },
+        "impactres": {
+          "enabled": "TerjePerk_icon/tp_impactresist",
+          "disabled": "TerjePerkBlack_icon/tp_impactresist"
+        },
+        "durleath": {
+          "enabled": "TerjePerk_icon/tp_durableleather",
+          "disabled": "TerjePerkBlack_icon/tp_durableleather"
+        },
+        "zmbvirres": {
+          "enabled": "TerjePerk_icon/tp_reszmbvirus",
+          "disabled": "TerjePerkBlack_icon/tp_reszmbvirus"
+        },
+        "sepsisres": {
+          "enabled": "TerjePerk_icon/tp_resistsepsis",
+          "disabled": "TerjePerkBlack_icon/tp_resistsepsis"
+        },
+        "ftwarm": {
+          "enabled": "TerjePerk_icon/tp_feetwarm",
+          "disabled": "TerjePerkBlack_icon/tp_feetwarm"
+        },
+        "svdinner": {
+          "enabled": "TerjePerk_icon/tp_safelaunch",
+          "disabled": "TerjePerkBlack_icon/tp_safelaunch"
+        },
+        "qhealing": {
+          "enabled": "TerjePerk_icon/tp_quickhealing",
+          "disabled": "TerjePerkBlack_icon/tp_quickhealing"
+        },
+        "bloodreg": {
+          "enabled": "TerjePerk_icon/tp_bloodregen",
+          "disabled": "TerjePerkBlack_icon/tp_bloodregen"
+        },
+        "thkblood": {
+          "enabled": "TerjePerk_icon/tp_thickblood",
+          "disabled": "TerjePerkBlack_icon/tp_thickblood"
+        },
+        "rabres": {
+          "enabled": "TerjePerk_icon/tp_rabiesres",
+          "disabled": "TerjePerkBlack_icon/tp_rabiesres"
+        },
+        "lowpain": {
+          "enabled": "TerjePerk_icon/tp_lowpaintr",
+          "disabled": "TerjePerkBlack_icon/tp_lowpaintr"
+        },
+        "radres": {
+          "enabled": "TerjePerk_icon/tp_radiationresist",
+          "disabled": "TerjePerkBlack_icon/tp_radiationresist",
+          "config": "TerjeRadiation/config.cpp",
+          "requires": "TerjeRadiation"
+        },
+        "radregen": {
+          "enabled": "TerjePerk_icon/tp_radiationregen",
+          "disabled": "TerjePerkBlack_icon/tp_radiationregen",
+          "config": "TerjeRadiation/config.cpp",
+          "requires": "TerjeRadiation"
+        }
+      }
+    },
+    "med": {
+      "config": "TerjeMedicine/medicine.hpp",
+      "icon": "TerjeSkills_icon/ts_med",
+      "perks": {
+        "surgsw": {
+          "enabled": "TerjePerk_icon/tp_surgerystab",
+          "disabled": "TerjePerkBlack_icon/tp_surgerystab"
+        },
+        "surgbw": {
+          "enabled": "TerjePerk_icon/tp_surgerybullet",
+          "disabled": "TerjePerkBlack_icon/tp_surgerybullet"
+        },
+        "surgint": {
+          "enabled": "TerjePerk_icon/tp_surgeryinternal",
+          "disabled": "TerjePerkBlack_icon/tp_surgeryinternal"
+        },
+        "cleanstr": {
+          "enabled": "TerjePerk_icon/tp_cleanliness",
+          "disabled": "TerjePerkBlack_icon/tp_cleanliness"
+        },
+        "pharmac": {
+          "enabled": "TerjePerk_icon/tp_pharmacologist",
+          "disabled": "TerjePerkBlack_icon/tp_pharmacologist"
+        },
+        "mastdress": {
+          "enabled": "TerjePerk_icon/tp_masterdressing",
+          "disabled": "TerjePerkBlack_icon/tp_masterdressing"
+        },
+        "surgeon": {
+          "enabled": "TerjePerk_icon/tp_surgeon",
+          "disabled": "TerjePerkBlack_icon/tp_surgeon"
+        },
+        "brnlife": {
+          "enabled": "TerjePerk_icon/tp_crushingsquall",
+          "disabled": "TerjePerkBlack_icon/tp_crushingsquall"
+        },
+        "pillrecog": {
+          "enabled": "TerjePerk_icon/tp_pilrecognition",
+          "disabled": "TerjePerkBlack_icon/tp_pilrecognition"
+        },
+        "amplrecog": {
+          "enabled": "TerjePerk_icon/tp_ampoulerecognition",
+          "disabled": "TerjePerkBlack_icon/tp_ampoulerecognition"
+        },
+        "injrecog": {
+          "enabled": "TerjePerk_icon/tp_injectorrecognition",
+          "disabled": "TerjePerkBlack_icon/tp_injectorrecognition"
+        },
+        "stethscp": {
+          "enabled": "TerjePerk_icon/tp_stethoscope",
+          "disabled": "TerjePerkBlack_icon/tp_stethoscope"
+        },
+        "expantib": {
+          "enabled": "TerjePerk_icon/tp_expertantibiotics",
+          "disabled": "TerjePerkBlack_icon/tp_expertantibiotics"
+        },
+        "anestlog": {
+          "enabled": "TerjePerk_icon/tp_anesthesiolog",
+          "disabled": "TerjePerkBlack_icon/tp_anesthesiolog"
+        }
+      }
+    },
+    "athlc": {
+      "config": "TerjeSkills/athletic.hpp",
+      "icon": "TerjeSkills_icon/ts_athletic",
+      "perks": {
+        "quickf": {
+          "enabled": "TerjePerk_icon/tp_quickfeet",
+          "disabled": "TerjePerkBlack_icon/tp_quickfeet"
+        },
+        "marathon": {
+          "enabled": "TerjePerk_icon/tp_marathoner",
+          "disabled": "TerjePerkBlack_icon/tp_marathoner"
+        },
+        "pbreath": {
+          "enabled": "TerjePerk_icon/tp_properbreathing",
+          "disabled": "TerjePerkBlack_icon/tp_properbreathing"
+        },
+        "swimmer": {
+          "enabled": "TerjePerk_icon/tp_swimmer",
+          "disabled": "TerjePerkBlack_icon/tp_swimmer"
+        },
+        "ladder": {
+          "enabled": "TerjePerk_icon/tp_stairmaster",
+          "disabled": "TerjePerkBlack_icon/tp_stairmaster"
+        },
+        "npant": {
+          "enabled": "TerjePerk_icon/tp_nopanting",
+          "disabled": "TerjePerkBlack_icon/tp_nopanting"
+        },
+        "enduring": {
+          "enabled": "TerjePerk_icon/tp_enduring",
+          "disabled": "TerjePerkBlack_icon/tp_enduring"
+        },
+        "stuntman": {
+          "enabled": "TerjePerk_icon/tp_stuntman",
+          "disabled": "TerjePerkBlack_icon/tp_stuntman"
+        },
+        "strbones": {
+          "enabled": "TerjePerk_icon/tp_bonecrusher",
+          "disabled": "TerjePerkBlack_icon/tp_bonecrusher"
+        }
+      }
+    },
+    "farm": {
+      "config": "TerjeSkills/farming.hpp",
+      "icon": "TerjeSkills_icon/ts_farming",
+      "perks": {
+        "richhrv": {
+          "enabled": "TerjePerk_icon/tp_richhrv",
+          "disabled": "TerjePerkBlack_icon/tp_richhrv"
+        },
+        "freshhrv": {
+          "enabled": "TerjePerk_icon/tp_freshhrv",
+          "disabled": "TerjePerkBlack_icon/tp_freshhrv"
+        },
+        "fastgrow": {
+          "enabled": "TerjePerk_icon/tp_fastgrow",
+          "disabled": "TerjePerkBlack_icon/tp_fastgrow"
+        },
+        "quickdig": {
+          "enabled": "TerjePerk_icon/tp_quickdig",
+          "disabled": "TerjePerkBlack_icon/tp_quickdig"
+        },
+        "toughcrp": {
+          "enabled": "TerjePerk_icon/tp_toughcrp",
+          "disabled": "TerjePerkBlack_icon/tp_toughcrp"
+        },
+        "wtrbal": {
+          "enabled": "TerjePerk_icon/tp_wtrbal",
+          "disabled": "TerjePerkBlack_icon/tp_wtrbal"
+        },
+        "weathprf": {
+          "enabled": "TerjePerk_icon/tp_weathprf",
+          "disabled": "TerjePerkBlack_icon/tp_weathprf"
+        },
+        "hothouse": {
+          "enabled": "TerjePerk_icon/tp_hothouse",
+          "disabled": "TerjePerkBlack_icon/tp_hothouse"
+        },
+        "seedgain": {
+          "enabled": "TerjePerk_icon/tp_seedgain",
+          "disabled": "TerjePerkBlack_icon/tp_seedgain"
+        },
+        "richsoil": {
+          "enabled": "TerjePerk_icon/tp_richsoil",
+          "disabled": "TerjePerkBlack_icon/tp_richsoil"
+        },
+        "remrotv": {
+          "enabled": "TerjePerk_icon/tp_remrotv",
+          "disabled": "TerjePerkBlack_icon/tp_remrotv"
+        },
+        "coldgrnd": {
+          "enabled": "TerjePerk_icon/tp_coldgrnd",
+          "disabled": "TerjePerkBlack_icon/tp_coldgrnd"
+        }
+      }
+    },
+    "fish": {
+      "config": "TerjeSkills/fishing.hpp",
+      "icon": "TerjeSkills_icon/ts_fishing",
+      "perks": {
+        "masterf": {
+          "enabled": "TerjePerk_icon/tp_mastfile",
+          "disabled": "TerjePerkBlack_icon/tp_mastfile"
+        },
+        "quickclean": {
+          "enabled": "TerjePerk_icon/tp_quickclean",
+          "disabled": "TerjePerkBlack_icon/tp_quickclean"
+        },
+        "strgarms": {
+          "enabled": "TerjePerk_icon/tp_straightarms",
+          "disabled": "TerjePerkBlack_icon/tp_straightarms"
+        },
+        "mastrap": {
+          "enabled": "TerjePerk_icon/tp_mastrtrap",
+          "disabled": "TerjePerkBlack_icon/tp_mastrtrap"
+        },
+        "skfishman": {
+          "enabled": "TerjePerk_icon/tp_skillfishman",
+          "disabled": "TerjePerkBlack_icon/tp_skillfishman"
+        },
+        "fishmluck": {
+          "enabled": "TerjePerk_icon/tp_fishmanluck",
+          "disabled": "TerjePerkBlack_icon/tp_fishmanluck"
+        },
+        "reliabgear": {
+          "enabled": "TerjePerk_icon/tp_reliablegear",
+          "disabled": "TerjePerkBlack_icon/tp_reliablegear"
+        },
+        "wormhunt": {
+          "enabled": "TerjePerk_icon/tp_wormhunter",
+          "disabled": "TerjePerkBlack_icon/tp_wormhunter"
+        },
+        "craftsman": {
+          "enabled": "TerjePerk_icon/tp_craftsman",
+          "disabled": "TerjePerkBlack_icon/tp_craftsman"
+        },
+        "remrotf": {
+          "enabled": "TerjePerk_icon/tp_cleanwizard",
+          "disabled": "TerjePerkBlack_icon/tp_cleanwizard"
+        }
+      }
+    },
+    "hunt": {
+      "config": "TerjeSkills/hunting.hpp",
+      "icon": "TerjeSkills_icon/ts_hunting",
+      "perks": {
+        "meathunt": {
+          "enabled": "TerjePerk_icon/tp_meathunt",
+          "disabled": "TerjePerkBlack_icon/tp_meathunt"
+        },
+        "quickcut": {
+          "enabled": "TerjePerk_icon/tp_quickcutm",
+          "disabled": "TerjePerkBlack_icon/tp_quickcutm"
+        },
+        "mknife": {
+          "enabled": "TerjePerk_icon/tp_masterknife",
+          "disabled": "TerjePerkBlack_icon/tp_masterknife"
+        },
+        "trapexp": {
+          "enabled": "TerjePerk_icon/tp_trapexpert",
+          "disabled": "TerjePerkBlack_icon/tp_trapexpert"
+        },
+        "plmaster": {
+          "enabled": "TerjePerk_icon/tp_prhides",
+          "disabled": "TerjePerkBlack_icon/tp_prhides"
+        },
+        "exphunter": {
+          "enabled": "TerjePerk_icon/tp_exphunter",
+          "disabled": "TerjePerkBlack_icon/tp_exphunter"
+        },
+        "knwanatomy": {
+          "enabled": "TerjePerk_icon/tp_knwanatomy",
+          "disabled": "TerjePerkBlack_icon/tp_knwanatomy"
+        },
+        "remvrot": {
+          "enabled": "TerjePerk_icon/tp_removrot",
+          "disabled": "TerjePerkBlack_icon/tp_removrot"
+        },
+        "pathfindr": {
+          "enabled": "TerjePerk_icon/tp_pathfindr",
+          "disabled": "TerjePerkBlack_icon/tp_pathfindr"
+        }
+      }
+    },
+    "mtblsm": {
+      "config": "TerjeSkills/metabolism.hpp",
+      "icon": "TerjeSkills_icon/ts_metablsm",
+      "perks": {
+        "incalorie": {
+          "enabled": "TerjePerk_icon/tp_incrcalorie",
+          "disabled": "TerjePerkBlack_icon/tp_incrcalorie"
+        },
+        "incrhydr": {
+          "enabled": "TerjePerk_icon/tp_incrhydration",
+          "disabled": "TerjePerkBlack_icon/tp_incrhydration"
+        },
+        "enrgsave": {
+          "enabled": "TerjePerk_icon/tp_energysaving",
+          "disabled": "TerjePerkBlack_icon/tp_energysaving"
+        },
+        "watrsave": {
+          "enabled": "TerjePerk_icon/tp_watersaving",
+          "disabled": "TerjePerkBlack_icon/tp_watersaving"
+        },
+        "enrgcontr": {
+          "enabled": "TerjePerk_icon/tp_energycontrol",
+          "disabled": "TerjePerkBlack_icon/tp_energycontrol"
+        },
+        "hydrcontr": {
+          "enabled": "TerjePerk_icon/tp_hydrationcontrol",
+          "disabled": "TerjePerkBlack_icon/tp_hydrationcontrol"
+        },
+        "enrgconta": {
+          "enabled": "TerjePerk_icon/tp_enregycontain",
+          "disabled": "TerjePerkBlack_icon/tp_enregycontain"
+        },
+        "watrconta": {
+          "enabled": "TerjePerk_icon/tp_watercontain",
+          "disabled": "TerjePerkBlack_icon/tp_watercontain"
+        },
+        "reswater": {
+          "enabled": "TerjePerk_icon/tp_resistwater",
+          "disabled": "TerjePerkBlack_icon/tp_resistwater"
+        },
+        "reshunger": {
+          "enabled": "TerjePerk_icon/tp_resisthunger",
+          "disabled": "TerjePerkBlack_icon/tp_resisthunger"
+        },
+        "wmlover": {
+          "enabled": "TerjePerk_icon/tp_wmlover",
+          "disabled": "TerjePerkBlack_icon/tp_wmlover"
+        }
+      }
+    },
+    "stlth": {
+      "config": "TerjeSkills/stealth.hpp",
+      "icon": "TerjeSkills_icon/ts_stealth",
+      "perks": {
+        "qtstep": {
+          "enabled": "TerjePerk_icon/tp_quiestep",
+          "disabled": "TerjePerkBlack_icon/tp_quiestep"
+        },
+        "coldbldd": {
+          "enabled": "TerjePerk_icon/tp_coldblooded",
+          "disabled": "TerjePerkBlack_icon/tp_coldblooded"
+        },
+        "qshooter": {
+          "enabled": "TerjePerk_icon/tp_quietshooter",
+          "disabled": "TerjePerkBlack_icon/tp_quietshooter"
+        },
+        "fitequip": {
+          "enabled": "TerjePerk_icon/tp_fittingequipment",
+          "disabled": "TerjePerkBlack_icon/tp_fittingequipment"
+        },
+        "invisman": {
+          "enabled": "TerjePerk_icon/tp_invisibleman",
+          "disabled": "TerjePerkBlack_icon/tp_invisibleman"
+        },
+        "catvis": {
+          "enabled": "TerjePerk_icon/tp_catvision",
+          "disabled": "TerjePerkBlack_icon/tp_catvision"
+        },
+        "wolfinst": {
+          "enabled": "TerjePerk_icon/tp_wolfinstinct",
+          "disabled": "TerjePerkBlack_icon/tp_wolfinstinct"
+        },
+        "bearfrnd": {
+          "enabled": "TerjePerk_icon/tp_friendbear",
+          "disabled": "TerjePerkBlack_icon/tp_friendbear"
+        },
+        "silentkilr": {
+          "enabled": "TerjePerk_icon/tp_silentkiller",
+          "disabled": "TerjePerkBlack_icon/tp_silentkiller"
+        },
+        "ninja": {
+          "enabled": "TerjePerk_icon/tp_ninja",
+          "disabled": "TerjePerkBlack_icon/tp_ninja"
+        },
+        "shadowtrc": {
+          "enabled": "TerjePerk_icon/tp_shadowtrack",
+          "disabled": "TerjePerkBlack_icon/tp_shadowtrack"
+        }
+      }
+    },
+    "strng": {
+      "config": "TerjeSkills/strength.hpp",
+      "icon": "TerjeSkills_icon/ts_strength",
+      "perks": {
+        "hvweight": {
+          "enabled": "TerjePerk_icon/tp_heavyweight",
+          "disabled": "TerjePerkBlack_icon/tp_heavyweight"
+        },
+        "jumper": {
+          "enabled": "TerjePerk_icon/tp_jumper",
+          "disabled": "TerjePerkBlack_icon/tp_jumper"
+        },
+        "mrdefence": {
+          "enabled": "TerjePerk_icon/tp_masterdefense",
+          "disabled": "TerjePerkBlack_icon/tp_masterdefense"
+        },
+        "mrevasion": {
+          "enabled": "TerjePerk_icon/tp_masterevasion",
+          "disabled": "TerjePerkBlack_icon/tp_masterevasion"
+        },
+        "lattkspeed": {
+          "enabled": "TerjePerk_icon/tp_gustysquall",
+          "disabled": "TerjePerkBlack_icon/tp_gustysquall"
+        },
+        "lattkforce": {
+          "enabled": "TerjePerk_icon/tp_crushingsquall",
+          "disabled": "TerjePerkBlack_icon/tp_crushingsquall"
+        },
+        "hattkspeed": {
+          "enabled": "TerjePerk_icon/tp_heavyonslaught",
+          "disabled": "TerjePerkBlack_icon/tp_heavyonslaught"
+        },
+        "hattkforce": {
+          "enabled": "TerjePerk_icon/tp_destronslaught",
+          "disabled": "TerjePerkBlack_icon/tp_destronslaught"
+        },
+        "ltarmor": {
+          "enabled": "TerjePerk_icon/tp_lightarmor",
+          "disabled": "TerjePerkBlack_icon/tp_lightarmor"
+        },
+        "strhands": {
+          "enabled": "TerjePerk_icon/tp_stronghands",
+          "disabled": "TerjePerkBlack_icon/tp_stronghands"
+        },
+        "mrstroke": {
+          "enabled": "TerjePerk_icon/tp_masterstroke",
+          "disabled": "TerjePerkBlack_icon/tp_masterstroke"
+        }
+      }
+    },
+    "surv": {
+      "config": "TerjeSkills/survival.hpp",
+      "icon": "TerjeSkills_icon/ts_survival",
+      "perks": {
+        "startfire": {
+          "enabled": "TerjePerk_icon/tp_startingfire",
+          "disabled": "TerjePerkBlack_icon/tp_startingfire"
+        },
+        "coldres": {
+          "enabled": "TerjePerk_icon/tp_freezeresist",
+          "disabled": "TerjePerkBlack_icon/tp_freezeresist"
+        },
+        "rghfeet": {
+          "enabled": "TerjePerk_icon/tp_roughfeet",
+          "disabled": "TerjePerkBlack_icon/tp_roughfeet"
+        },
+        "rghhands": {
+          "enabled": "TerjePerk_icon/tp_roughhands",
+          "disabled": "TerjePerkBlack_icon/tp_roughhands"
+        },
+        "anctech": {
+          "enabled": "TerjePerk_icon/tp_ancestechno",
+          "disabled": "TerjePerkBlack_icon/tp_ancestechno"
+        },
+        "maintngfire": {
+          "enabled": "TerjePerk_icon/tp_maintainingfire",
+          "disabled": "TerjePerkBlack_icon/tp_maintainingfire"
+        },
+        "durequip": {
+          "enabled": "TerjePerk_icon/tp_durableequip",
+          "disabled": "TerjePerkBlack_icon/tp_durableequip"
+        },
+        "bushcraft": {
+          "enabled": "TerjePerk_icon/tp_survcrafts",
+          "disabled": "TerjePerkBlack_icon/tp_survcrafts"
+        },
+        "expert": {
+          "enabled": "TerjePerk_icon/tp_expert",
+          "disabled": "TerjePerkBlack_icon/tp_expert"
+        },
+        "stashes": {
+          "enabled": "TerjePerk_icon/tp_caches",
+          "disabled": "TerjePerkBlack_icon/tp_caches"
+        },
+        "survinst": {
+          "enabled": "TerjePerk_icon/tp_survinstinct",
+          "disabled": "TerjePerkBlack_icon/tp_survinstinct"
+        },
+        "mushprem": {
+          "enabled": "TerjePerk_icon/tp_mushpremonition",
+          "disabled": "TerjePerkBlack_icon/tp_mushpremonition"
+        }
+      }
+    }
+  },
+  "states": {
+    "icon": {
+      "active > 0": "enabled",
+      "otherwise": "disabled",
+      "tooltip": "enabled"
+    },
+    "badge": {
+      "atlas": "TerjePerkLevels_icon",
+      "zero": "L_NONE",
+      "purchasedMax": "L_MAX",
+      "other": "L{min(purchased,10)}"
+    },
+    "border": {
+      "atlas": "TerjeSkillBorders_icon",
+      "prefix": "ts_ui_perk_border",
+      "fullyActive": "active == purchased and purchased > 0",
+      "index": "2 * fullyActive + canUpgrade",
+      "reset": "ts_ui_skill_reset"
+    },
+    "highlight": "canUpgrade",
+    "tooltipColors": {
+      "unpurchased": "#a0a0a0",
+      "active": "#61d77c",
+      "reducedOrInactive": "#c63b40",
+      "upgrade": "#ffd700",
+      "requirements": "#0094ff"
+    }
+  },
+  "bookBase": {
+    "chain": [
+      "TerjeBookBase",
+      "ItemBook",
+      "Book_Base"
+    ],
+    "vanillaEvidence": "local vanilla-config-index.json, build unpinned",
+    "model": "DZ/gear/books/Book_kniga.p3d",
+    "selection": "camoGround",
+    "damageMaterials": [
+      "DZ\\gear\\books\\Data\\book.rvmat",
+      "DZ\\gear\\books\\Data\\book_damage.rvmat",
+      "DZ\\gear\\books\\Data\\book_destruct.rvmat"
+    ],
+    "materialOverride": null,
+    "extraction": "cover hash only"
+  },
+  "books": {
+    "TerjeBookAthletic1": {
+      "skill": "athlc",
+      "displayName": "1. Athletics for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_athletic1_co.paa",
+      "sha256": "82fd75cc6a5f483031f07cc69fe8c51ded770564eb83e6a7829d1d01328dc403"
+    },
+    "TerjeBookAthletic2": {
+      "skill": "athlc",
+      "displayName": "2. Athletics Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_athletic2_co.paa",
+      "sha256": "0b7b118d2086f0473d5014bb68bdfd221af52c6c9d3077bce7c53b12f814ecda"
+    },
+    "TerjeBookAthletic3": {
+      "skill": "athlc",
+      "displayName": "3. Advanced Athletics Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_athletic3_co.paa",
+      "sha256": "af1aee98a7f31b46db71e94d35a547cabcd6ee19cbafe86b1a02d16adcc625f6"
+    },
+    "TerjeBookAthletic4": {
+      "skill": "athlc",
+      "displayName": "4. Professional Athletics Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_athletic4_co.paa",
+      "sha256": "e37b2f6b1a62498f3b34d334a8547e307c6e5a171a49ad348ec0a1d490a999b6"
+    },
+    "TerjeBookAthletic5": {
+      "skill": "athlc",
+      "displayName": "5. Expert-Level Athletics",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_athletic5_co.paa",
+      "sha256": "d9f5987d24a6787f9f95431de2b82d4b8437f0640a3a3e7fc09a7e28aeb78974"
+    },
+    "TerjeBookFishing1": {
+      "skill": "fish",
+      "displayName": "1. Fishing for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_fishing1_co.paa",
+      "sha256": "b80ff404169c7940b52916f43b4999947fe21859aa87bd71f54bba448bf9f618"
+    },
+    "TerjeBookFishing2": {
+      "skill": "fish",
+      "displayName": "2. Fishing Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_fishing2_co.paa",
+      "sha256": "945a5d5cc03ac3417231721a1a6138178b91b5a8fda9670af6a2aa7f1a7f2477"
+    },
+    "TerjeBookFishing3": {
+      "skill": "fish",
+      "displayName": "3. Advanced Fishing Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_fishing3_co.paa",
+      "sha256": "0a6ef346906551f811dff100b85d3125c350c06eb5c4012ea7d34af8eb929335"
+    },
+    "TerjeBookFishing4": {
+      "skill": "fish",
+      "displayName": "4. Professional Fishing Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_fishing4_co.paa",
+      "sha256": "0397509b5c8573879f346a17fddbb487806c015f7a10cab612e33edc9790b44e"
+    },
+    "TerjeBookFishing5": {
+      "skill": "fish",
+      "displayName": "5. Expert-Level Fishing",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_fishing5_co.paa",
+      "sha256": "40ac86f3056a3dfd1da572c8f87c3fad56a352160a9df482283414272a3a0e3f"
+    },
+    "TerjeBookHunting1": {
+      "skill": "hunt",
+      "displayName": "1. Hunting for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_hunting1_co.paa",
+      "sha256": "88a26f60d4af0fc98fcc428c9f88fd31682662b19dec4059ae1576bdb2a3bd6c"
+    },
+    "TerjeBookHunting2": {
+      "skill": "hunt",
+      "displayName": "3. Advanced Hunting Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_hunting2_co.paa",
+      "sha256": "835486bca191c3b10307195df01090eda062eb89d8e809af236b6826a7ebce31"
+    },
+    "TerjeBookHunting3": {
+      "skill": "hunt",
+      "displayName": "2. Hunting Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_hunting3_co.paa",
+      "sha256": "a9ed5dd57f712982f0177f6fe01cc466b48405f06595dd61bc9c6735c0eb23c6"
+    },
+    "TerjeBookHunting4": {
+      "skill": "hunt",
+      "displayName": "4. Professional Hunting Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_hunting4_co.paa",
+      "sha256": "35ff6c8ba4875e1bd3ef93ce5c82806328eee8f93704cd154c12e2ae6a444ecc"
+    },
+    "TerjeBookHunting5": {
+      "skill": "hunt",
+      "displayName": "5. Expert-Level Hunting",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_hunting5_co.paa",
+      "sha256": "ce0142496dd12056f75ce2012f7a2a5cfd4ffd06f3e306208f7fded4bd0c8f39"
+    },
+    "TerjeBookMetabolism1": {
+      "skill": "mtblsm",
+      "displayName": "1. Nutrition for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_metabolism1_co.paa",
+      "sha256": "1b72435f2e3a2daf2ab723a446dc6c7394ec0ef66dc3fa5f6dd24dd35a02eff7"
+    },
+    "TerjeBookMetabolism2": {
+      "skill": "mtblsm",
+      "displayName": "2. Nutrition Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_metabolism2_co.paa",
+      "sha256": "1dbcf7fb933b9e3ee70ad54f37e0911c2653d3ae7dd067f60d38d5089b686e56"
+    },
+    "TerjeBookMetabolism3": {
+      "skill": "mtblsm",
+      "displayName": "3. Advanced Nutrition Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_metabolism3_co.paa",
+      "sha256": "6b4572e184ebaca9aa4322979d2947e70bd7ac7f6bb2ffb0037398b4870ddce7"
+    },
+    "TerjeBookMetabolism4": {
+      "skill": "mtblsm",
+      "displayName": "4. Professional Nutrition Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_metabolism4_co.paa",
+      "sha256": "f1acefa88f3d48dc98c594723b0caba1bb2abf5acc1e99cba37cf8ac718c052f"
+    },
+    "TerjeBookMetabolism5": {
+      "skill": "mtblsm",
+      "displayName": "5. Expert-Level Nutrition",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_metabolism5_co.paa",
+      "sha256": "74dd0da2f43d40fe5668b934ebda6b20be0106390c7154406d8eec2f8d20618b"
+    },
+    "TerjeBookStealth1": {
+      "skill": "stlth",
+      "displayName": "1. Stealth for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_stealth1_co.paa",
+      "sha256": "973e5a80f6afef15f8a3ee83054542427b4157323f5b5975e8897ba02fd2090d"
+    },
+    "TerjeBookStealth2": {
+      "skill": "stlth",
+      "displayName": "2. Stealth Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_stealth2_co.paa",
+      "sha256": "acd712ef3dadb928d9ee8c5555033c844e10ceda76b1539a98b19fc5df6ce7e2"
+    },
+    "TerjeBookStealth3": {
+      "skill": "stlth",
+      "displayName": "3. Advanced Stealth Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_stealth3_co.paa",
+      "sha256": "f8495cb20331dc7e412ad9f2acad6d98bd352553f602e27bad03de552bce9dfb"
+    },
+    "TerjeBookStealth4": {
+      "skill": "stlth",
+      "displayName": "4. Professional Stealth Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_stealth4_co.paa",
+      "sha256": "9c7b0306b80d34f557c6799355a64685c5cda60edfcca3c378717c6755ccaae0"
+    },
+    "TerjeBookStealth5": {
+      "skill": "stlth",
+      "displayName": "5. Expert-Level Stealth",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_stealth5_co.paa",
+      "sha256": "8ad0535cee80c64d13c2d76ab2e8ffce09e813295cfe20675d2e30fea8f77bce"
+    },
+    "TerjeBookStrength1": {
+      "skill": "strng",
+      "displayName": "1. Strength for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_strength1_co.paa",
+      "sha256": "611518470b3ca3278ed33f534cf9fa76dd87c1dcdc74c11007adf91cb0dd8a14"
+    },
+    "TerjeBookStrength2": {
+      "skill": "strng",
+      "displayName": "2. Strength Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_strength2_co.paa",
+      "sha256": "3472914d0127c43a04a8ab499a24e6a3a5e73260273c933d078b2703b0b7ae57"
+    },
+    "TerjeBookStrength3": {
+      "skill": "strng",
+      "displayName": "3. Advanced Strength Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_strength3_co.paa",
+      "sha256": "d23a7c6dde1d1124244a9054b46c2f8081bc1810ea5b6b2fcfd152f9f40bfa9b"
+    },
+    "TerjeBookStrength4": {
+      "skill": "strng",
+      "displayName": "4. Professional Strength Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_strength4_co.paa",
+      "sha256": "6c68b3771dba6438b7faf6ffe6d86aff8e265fb21dd0c6106bbdbd8d10766037"
+    },
+    "TerjeBookStrength5": {
+      "skill": "strng",
+      "displayName": "5. Expert-Level Strength",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_strength5_co.paa",
+      "sha256": "bc9bf84b383448c240879e51539c52c5e67aa079988ed79d07f6c443f099cf88"
+    },
+    "TerjeBookSurvival1": {
+      "skill": "surv",
+      "displayName": "1. Survival for Beginners",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_survival1_co.paa",
+      "sha256": "78feb2618ae55e8602a3ecba336a7ad242346f71e921e88386e1bc4f7097bf44"
+    },
+    "TerjeBookSurvival2": {
+      "skill": "surv",
+      "displayName": "2. Survival Fundamentals",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_survival2_co.paa",
+      "sha256": "8a96b090fa5561d03c2c9c92c5be3bcff7b651cee67aac88a547af0e19b1f6ca"
+    },
+    "TerjeBookSurvival3": {
+      "skill": "surv",
+      "displayName": "3. Advanced Survival Techniques",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_survival3_co.paa",
+      "sha256": "1e385f829ff0682c165b06afe61c585cfbc34857fac18b22dfcf509dc237c3cd"
+    },
+    "TerjeBookSurvival4": {
+      "skill": "surv",
+      "displayName": "4. Professional Survival Strategies",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_survival4_co.paa",
+      "sha256": "13413be97a33f757c98c010bf24badc5a47d555c51739b82b9d34954e3433586"
+    },
+    "TerjeBookSurvival5": {
+      "skill": "surv",
+      "displayName": "5. Expert-Level Survival",
+      "config": "TerjeSkills/Books/config.cpp",
+      "cover": "TerjeSkills/Books/data/book_survival5_co.paa",
+      "sha256": "2289ef8d0a410ae194cd7751800908592f4ab8cc4b2fdc31fa1129504f0a8b29"
+    },
+    "TerjeBookImmunity1": {
+      "skill": "immunity",
+      "displayName": "1. Immunity for Beginners",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_immunity1_co.paa",
+      "sha256": "74f169ad97dc5d3160742686ebe45a8ccb04fcc3b15160dfea7b5ab8ab683563"
+    },
+    "TerjeBookImmunity2": {
+      "skill": "immunity",
+      "displayName": "2. Immunity Fundamentals",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_immunity2_co.paa",
+      "sha256": "f1f7269304253d128b1ed82d3dea58c2e61c799b1bd57e768bd40bbd6ae51c51"
+    },
+    "TerjeBookImmunity3": {
+      "skill": "immunity",
+      "displayName": "3. Advanced Immunity Techniques",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_immunity3_co.paa",
+      "sha256": "d4e4d7691a8276c706d86c409c054e2654ad9c5ad18b0633a7a953f3bdfbd823"
+    },
+    "TerjeBookImmunity4": {
+      "skill": "immunity",
+      "displayName": "4. Professional Immunity Strategies",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_immunity4_co.paa",
+      "sha256": "88de0b01d911f3c32945b1d09df6dd1cc08a4be92c046ff01ad8eb815dc39cc4"
+    },
+    "TerjeBookImmunity5": {
+      "skill": "immunity",
+      "displayName": "5. Expert-Level Immunity",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_immunity5_co.paa",
+      "sha256": "4d0ac847e046902eb9ba07d9f3be9b58fa1bd753d227a2087ffb192ecac85f77"
+    },
+    "TerjeBookMedicine1": {
+      "skill": "med",
+      "displayName": "1. Medicine for Beginners",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_medicine1_co.paa",
+      "sha256": "599d7049f34e7dd0c00fd3e63fb80076fb04dfb7e8d7ab5b99eff0f9f184c54f"
+    },
+    "TerjeBookMedicine2": {
+      "skill": "med",
+      "displayName": "2. Medicine Fundamentals",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_medicine2_co.paa",
+      "sha256": "8dafb3a6727cd536a066f9604c916b33d7fa98b9fb955617e16f41a5df7defac"
+    },
+    "TerjeBookMedicine3": {
+      "skill": "med",
+      "displayName": "3. Advanced Medicine Techniques",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_medicine3_co.paa",
+      "sha256": "dfbd89dcee470cda7fb23cfb9b0e87c2a33fc019595ccd1c2d27526ef85c42ca"
+    },
+    "TerjeBookMedicine4": {
+      "skill": "med",
+      "displayName": "4. Professional Medicine Strategies",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_medicine4_co.paa",
+      "sha256": "f486df48f5ea351a64c2476c7affe21b0907ea6fc9622e66535bbdc3b812e5a0"
+    },
+    "TerjeBookMedicine5": {
+      "skill": "med",
+      "displayName": "5. Expert-Level Medicine",
+      "config": "TerjeMedicine/Books/config.cpp",
+      "cover": "TerjeMedicine/Books/data/book_medicine5_co.paa",
+      "sha256": "0d0a3a20e8dc574ae366b7c0ee9ce584898ef9cabc8f1b322a86e093cccd602b"
+    }
+  }
+}
