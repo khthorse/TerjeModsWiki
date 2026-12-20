@@ -5,6 +5,23 @@ const button=(text,fn)=>{let e=h("button",text,"action");e.type="button";e.oncli
 const source=(commit,path,line)=>link(path+(line?":"+line:""),"https://github.com/TerjeBruoygard/TerjeMods/blob/"+commit+"/"+path+(line?"#L"+line:""));
 const key="terje-character-profile-v1";
 const defaultModules=["TerjeMedicine","TerjeSkills","TerjeRadiation"];
+let visualData;
+export function setSkillVisuals(data){visualData=data;}
+function sprite(ref,cls="skill-sprite"){
+ const record=visualData?.publication?.sprites?.[ref];
+ if(!record||visualData.publication.revision!==visualData.commit)return null;
+ const img=h("img",undefined,cls);img.src=new URL("../"+record.path,import.meta.url).href;img.alt="";img.loading="lazy";img.width=record.width;img.height=record.height;return img;
+}
+function skillIcon(skill,perk,state){
+ const entry=visualData?.skills?.[skill.id];
+ const ref=perk?entry?.perks?.[perk.id]?.[state===0?"disabled":"enabled"]:entry?.icon;
+ return sprite(ref);
+}
+function iconLabel(skill,perk,node,state){
+ const label=h("div",undefined,"skill-icon-label"),img=skillIcon(skill,perk,state);
+ if(img)label.append(img);label.append(node);return label;
+}
+
 export function loadProfile(data){
  try{let p=JSON.parse(localStorage.getItem(key));if(p?.schema===1&&p.revision===data.commit&&p.skills&&Array.isArray(p.modules))return p}catch{}
  return {schema:1,revision:data.commit,name:"My character",modules:[...defaultModules],settings:"upstream defaults",skills:{}};
@@ -14,7 +31,7 @@ export function skillRecords(data,mechanics){
  return data.skills.flatMap(s=>[{kind:"skill",data:{skill:s},searchText:[s.id,s.displayNameEn,s.descriptionEn,mechanics.xpBeforeGlobalModifiers[s.id]].join(" ")},...s.perks.map(p=>({kind:"skill",data:{skill:s,perk:p},searchText:[s.displayNameEn,p.id,p.symbol,p.displayNameEn,p.descriptionEn,mechanics.operations[s.id+":"+p.id]].join(" ")}))]);
 }
 export function skillCard({skill,perk}){
- let card=h("article",undefined,"card");card.append(link(perk?.displayNameEn||skill.displayNameEn,"#skill/"+skill.id+(perk?"/"+perk.id:"")),h("p",perk?skill.displayNameEn+" · "+perk.stagesCount+" tiers":skill.perks.length+" perks · "+skill.perkPointsPerLevel+" points / level"),h("p",perk?.descriptionEn||skill.descriptionEn));return card;
+ let card=h("article",undefined,"card");card.append(iconLabel(skill,perk,link(perk?.displayNameEn||skill.displayNameEn,"#skill/"+skill.id+(perk?"/"+perk.id:""))),h("p",perk?skill.displayNameEn+" · "+perk.stagesCount+" tiers":skill.perks.length+" perks · "+skill.perkPointsPerLevel+" points / level"),h("p",perk?.descriptionEn||skill.descriptionEn));return card;
 }
 function table(headers,rows){let t=h("table",undefined,"severity-table"),head=h("thead"),tr=h("tr");headers.forEach(x=>tr.append(h("th",x)));head.append(tr);let body=h("tbody");for(let row of rows){let r=h("tr");row.forEach(x=>r.append(h("td",String(x))));body.append(r)}t.append(head,body);let wrap=h("div");wrap.style.overflowX="auto";wrap.append(t);return wrap}
 export function showSkills(root,data,mechanics){
@@ -25,7 +42,7 @@ export function showSkills(root,data,mechanics){
 export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals){
  let s=data.skills.find(x=>x.id===skillId);if(!s)return false;
  let p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
- root.append(link("All skills","#skills"),h("h1",p?.displayNameEn||s.displayNameEn),h("p",p?.descriptionEn||s.descriptionEn),h("p","Upstream defaults · "+s.id+(p?":"+p.id:""),"muted"));
+ root.append(link("All skills","#skills"),iconLabel(s,p,h("h1",p?.displayNameEn||s.displayNameEn)),h("p",p?.descriptionEn||s.descriptionEn),h("p","Upstream defaults · "+s.id+(p?":"+p.id:""),"muted"));
  if(p){
   root.append(link(s.displayNameEn,"#skill/"+s.id));
   if(p.requires)root.append(h("p","Requires optional module: "+p.requires));
@@ -67,7 +84,7 @@ export function showCharacter(root,data,mechanics){
   for(let m of s.modifiers)panel.append(h("p",m.id+": "+plan.modifiers[m.id]+" raw modifier"));
   let grid=h("div",undefined,"grid");
   for(let p of s.perks.filter(p=>plan.states[p.id])){
-   let state=plan.states[p.id],card=h("article",undefined,"card");card.append(link(p.displayNameEn,"#skill/"+s.id+"/"+p.id),h("p","Purchased "+state.purchased+"/"+p.stagesCount+" · Active "+state.active),h("p",state.active?"Active configured value: "+state.value:"No active tier"),h("p",state.purchased<p.stagesCount?"Next: level "+p.requiredSkillLevels[state.purchased]+", "+p.requiredPerkPoints[state.purchased]+" point(s)":"All tiers purchased"));
+   let state=plan.states[p.id],card=h("article",undefined,"card");card.append(iconLabel(s,p,link(p.displayNameEn,"#skill/"+s.id+"/"+p.id),state.active),h("p","Purchased "+state.purchased+"/"+p.stagesCount+" · Active "+state.active),h("p",state.active?"Active configured value: "+state.value:"No active tier"),h("p",state.purchased<p.stagesCount?"Next: level "+p.requiredSkillLevels[state.purchased]+", "+p.requiredPerkPoints[state.purchased]+" point(s)":"All tiers purchased"));
    let minus=button("−",()=>{entry.purchases[p.id]=state.purchased-1;if(!entry.purchases[p.id])delete entry.purchases[p.id];save();draw()});minus.disabled=!state.purchased;
    let plus=button("+",()=>{entry.purchases[p.id]=state.purchased+1;save();draw()});plus.disabled=!canPurchase(p,state,entry.level,plan.remaining);card.append(minus,plus);grid.append(card);
   }
@@ -113,7 +130,7 @@ export function showActiveCharacter(root,data){
    for(const [value,text] of [["","Unknown"],["0","Inactive"],...perk.values.map((_,i)=>[String(i+1),"Tier "+(i+1)])]){let option=h("option",text);option.value=value;select.append(option)}
    select.value=entry.activeTiers[perk.id]??"";select.onchange=()=>{entry.activeTiers[perk.id]=select.value===""?null:Number(select.value);save();draw()};
    const state=activePerkInput(data,skill.id,perk.id,entry.activeTiers[perk.id],profile.modules);
-   card.append(link(perk.displayNameEn,"#skill/"+skill.id+"/"+perk.id),h("p",state.status==="active"?"Active configured value: "+state.value:state.status),select);
+   card.append(iconLabel(skill,perk,link(perk.displayNameEn,"#skill/"+skill.id+"/"+perk.id),state.active),h("p",state.status==="active"?"Active configured value: "+state.value:state.status),select);
    if(state.active>0&&entry.level!==null&&entry.level<perk.requiredSkillLevels[state.active-1])card.append(h("p","Tier exceeds default level requirement; verify server settings."));
    grid.append(card);
   }
