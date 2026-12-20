@@ -452,7 +452,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Antipoison",
+      "description": "Accelerates shared poison recovery when treatment strength meets or exceeds disease level.",
+      "effect_id": "antipoison"
     },
     {
       "id": "TERJE_BADGE_SALVE",
@@ -477,7 +480,9 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Salve",
+      "description": "A topical salve effect is active; the icon alone does not identify the treated injury."
     },
     {
       "id": "TERJE_BADGE_PAINKILLER",
@@ -502,7 +507,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Painkiller",
+      "description": "Suppresses pain symptoms when strength meets or exceeds pain level; does not repair injuries.",
+      "effect_id": "painkiller"
     },
     {
       "id": "TERJE_BADGE_HEMOSTATIC",
@@ -534,7 +542,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood3.png"
-      }
+      },
+      "display_name": "Hemostasis",
+      "description": "Halves Terje wound bleeding while active; does not close wounds or prevent separate direct health loss.",
+      "effect_id": "hemostasis"
     },
     {
       "id": "TERJE_BADGE_BLOODREGEN",
@@ -566,7 +577,10 @@
         "evidence": "WIKI/en/Medicine/README.md",
         "limitations": "Documentation illustration, not independently matched pixel-for-pixel against HUD atlas.",
         "source_path": "WIKI/images/blood4.png"
-      }
+      },
+      "display_name": "Blood regeneration",
+      "description": "Adds blood per second according to active strength and server regeneration multiplier.",
+      "effect_id": "blood_regeneration"
     },
     {
       "id": "TERJE_BADGE_DISINFECTED",
@@ -591,7 +605,9 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Disinfected",
+      "description": "The character's disinfection timer is active; this is not a guarantee that equipment or wounds are sterile."
     },
     {
       "id": "TERJE_BADGE_BANDAGED_CLEAN",
@@ -716,7 +732,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Antidepressant",
+      "description": "Increases mental health restoration while active; ongoing degradation may still outweigh recovery.",
+      "effect_id": "antidepressant"
     },
     {
       "id": "TERJE_BADGE_ANTIBIOTIC",
@@ -741,7 +760,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Antibiotic",
+      "description": "Supports influenza recovery when strength meets or exceeds disease level.",
+      "effect_id": "antibiotic"
     },
     {
       "id": "TERJE_BADGE_ANTISEPSIS",
@@ -766,7 +788,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Antisepsis",
+      "description": "Reduces sepsis while active; dirty wounds or equipment can still add infection.",
+      "effect_id": "antisepsis"
     },
     {
       "id": "TERJE_BADGE_Z_ANTIDOT",
@@ -791,7 +816,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Zombie-virus antidote",
+      "description": "Reduces zombie-virus load while active; does not prevent new exposure.",
+      "effect_id": "zombie_antidote"
     },
     {
       "id": "TERJE_BADGE_ADRENALIN",
@@ -816,7 +844,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Adrenaline",
+      "description": "Maintains adrenaline effect; knockout revival depends on server settings.",
+      "effect_id": "adrenaline"
     },
     {
       "id": "TERJE_BADGE_CONTUSSIONHEAL",
@@ -841,7 +872,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Concussion recovery",
+      "description": "Temporarily accelerates concussion recovery according to server settings.",
+      "effect_id": "concussion_recovery"
     },
     {
       "id": "TERJE_BADGE_ANTIBIOHAZARD",
@@ -866,7 +900,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Anti-biohazard",
+      "description": "Any positive strength improves clearance; matching disease level also suppresses scheduled symptoms.",
+      "effect_id": "anti_biohazard"
     },
     {
       "id": "TERJE_BADGE_VACINA_A",
@@ -891,7 +928,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Influenza vaccine",
+      "description": "Halves influenza progression while active and can clear low infection values.",
+      "effect_id": "influenza_vaccine"
     },
     {
       "id": "TERJE_BADGE_VACINA_B",
@@ -916,7 +956,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Zombie-virus vaccine",
+      "description": "Halves zombie-virus progression while active and can clear very low infection values.",
+      "effect_id": "zombie_vaccine"
     },
     {
       "id": "TERJE_BADGE_VACINA_C",
@@ -941,7 +984,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Rabies vaccine",
+      "description": "Halves rabies progression while active and can clear low infection values.",
+      "effect_id": "rabies_vaccine"
     },
     {
       "id": "TERJE_BADGE_RABIES_CURE",
@@ -966,7 +1012,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Rabies treatment",
+      "description": "Rabies-specific treatment must meet or exceed current disease level.",
+      "effect_id": "rabies_treatment"
     },
     {
       "id": "TERJE_BADGE_GAIN_IMMUNITY",
@@ -991,7 +1040,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Internal immunity gain",
+      "description": "Increases internal immunity according to configured strength and server settings.",
+      "effect_id": "internal_immunity"
     },
     {
       "id": "TERJE_BADGE_GAIN_HEALTH",
@@ -1016,7 +1068,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Health regeneration",
+      "description": "Adds health regeneration scaled by missing health and server settings.",
+      "effect_id": "health_regeneration"
     },
     {
       "id": "TERJE_BADGE_RADIATION",
@@ -1067,7 +1122,10 @@
         "width": 70,
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
-      }
+      },
+      "display_name": "Anti-radiation",
+      "description": "Improves radiation buffer clearance and changes sickness recovery; effectiveness depends on strength and disease level.",
+      "effect_id": "anti_radiation"
     },
     {
       "id": "TERJE_NOTIFIER_MIND",
@@ -1148,7 +1206,67 @@
           "height": 70,
           "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
         }
-      ]
+      ],
+      "notifier_color": {
+        "source": {
+          "repository": "BohemiaInteractive/DayZ-Script-Diff",
+          "commit": "e3dda95b2b9730bdc0dba931abb35304b484bbfc",
+          "path": "scripts/5_mission/gui/ingamehud.c",
+          "line": 486
+        },
+        "levels": [
+          {
+            "level": 1,
+            "color": "default",
+            "rgb": [
+              220,
+              220,
+              220
+            ]
+          },
+          {
+            "level": 2,
+            "color": "default",
+            "rgb": [
+              220,
+              220,
+              220
+            ]
+          },
+          {
+            "level": 3,
+            "color": "warning",
+            "rgb": [
+              220,
+              220,
+              0
+            ]
+          },
+          {
+            "level": 4,
+            "color": "critical",
+            "rgb": [
+              220,
+              0,
+              0
+            ]
+          },
+          {
+            "level": 5,
+            "color": "critical",
+            "rgb": [
+              220,
+              0,
+              0
+            ],
+            "blink_rgb": [
+              255,
+              255,
+              255
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "TERJE_NOTIFIER_SLEEPING",
@@ -1229,7 +1347,67 @@
           "height": 70,
           "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
         }
-      ]
+      ],
+      "notifier_color": {
+        "source": {
+          "repository": "BohemiaInteractive/DayZ-Script-Diff",
+          "commit": "e3dda95b2b9730bdc0dba931abb35304b484bbfc",
+          "path": "scripts/5_mission/gui/ingamehud.c",
+          "line": 486
+        },
+        "levels": [
+          {
+            "level": 1,
+            "color": "default",
+            "rgb": [
+              220,
+              220,
+              220
+            ]
+          },
+          {
+            "level": 2,
+            "color": "default",
+            "rgb": [
+              220,
+              220,
+              220
+            ]
+          },
+          {
+            "level": 3,
+            "color": "warning",
+            "rgb": [
+              220,
+              220,
+              0
+            ]
+          },
+          {
+            "level": 4,
+            "color": "critical",
+            "rgb": [
+              220,
+              0,
+              0
+            ]
+          },
+          {
+            "level": 5,
+            "color": "critical",
+            "rgb": [
+              220,
+              0,
+              0
+            ],
+            "blink_rgb": [
+              255,
+              255,
+              255
+            ]
+          }
+        ]
+      }
     }
   ],
   "hud_color_settings": {
