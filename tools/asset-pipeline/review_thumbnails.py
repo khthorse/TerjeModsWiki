@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import subprocess
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -14,9 +15,9 @@ PAGE = """<!doctype html><meta charset=utf-8><title>TerjeMods thumbnail review</
 <style>
 *{box-sizing:border-box}body{margin:0;background:#151819;color:#eee;font:15px system-ui}header{position:sticky;top:0;background:#202526;padding:14px 24px;z-index:1}button,input,select{font:inherit;padding:8px;background:#303738;color:#eee;border:1px solid #596364;border-radius:5px}button{cursor:pointer}main{padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.card{background:#222829;border:2px solid #394444;border-radius:8px;padding:10px;min-width:0}.card[data-state=approved]{border-color:#58a878}.card[data-state=reject]{border-color:#cf6969}.card[data-state=rerender]{border-color:#d7ae57}.card img{width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#323839 0% 25%,#252a2b 0% 50%) 50%/24px 24px;cursor:zoom-in}.card h3{font-size:15px;margin:6px 0;overflow-wrap:anywhere}.muted{color:#abb8b8;font-size:12px;overflow-wrap:anywhere}.buttons{display:flex;gap:4px;flex-wrap:wrap}.buttons button{padding:5px;font-size:12px}dialog{background:#202526;color:white;border:1px solid #596364;max-width:95vw;max-height:95vh}dialog img{display:block;max-width:85vw;max-height:75vh;object-fit:contain}#error{color:#ff9e9e}button:disabled{opacity:.4} .selected{outline:2px solid white}
 </style>
-<header><h2 style="margin:0 0 10px">Thumbnail review</h2><span id="counts"></span> <input id="query" placeholder="Search items..."> <select id="filter"><option value="all">All</option><option value="pending">Unreviewed</option><option value="warning">Render warnings</option><option value="model-pending">3D unreviewed</option><option value="model-rerender">3D rerender</option><option value="model-approved">3D approved</option><option value="model-reject">3D rejected</option><option value="approved">Approved</option><option value="reject">Rejected</option><option value="rerender">Rerender</option></select> <button id="bulk">Approve visible clean renders</button><button id="renderqueue">Render queued items</button> <select id="device"><option value="gpu">GPU (NVIDIA)</option><option value="cpu">CPU</option></select> <span id="renderstatus"></span><pre id="renderlog" hidden style="max-height:180px;overflow:auto;white-space:pre-wrap"></pre><p class="muted">Click a thumbnail to enlarge. In preview: A approve, R reject, F rerender, arrow keys navigate. Thumbnail and 3D approvals are independent; nothing is published.</p><div id="error"></div></header><main></main><dialog><button id="close">Close</button> <button id="prev">Previous</button> <button id="next">Next</button><h3 id="name"></h3><img id="large"><p id="info"></p><button id="orient">Adjust orientation in 3D</button><section id="editor" hidden><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><model-viewer id="viewer" camera-controls disable-pan interaction-prompt="none" field-of-view="1deg" min-field-of-view="1deg" max-field-of-view="1deg" style="width:420px;height:420px;background:#353a3b"></model-viewer><div><label>Azimuth ° <input id="theta" type="number" step="0.1" value="45"></label><br><label>Polar angle ° <input id="phi" type="number" min="0.1" max="179.9" step="0.1" value="65"></label><br><label>Roll ° <input id="roll" type="number" min="-180" max="180" step="0.1" value="0"></label><br><button id="rollminus">Roll −90°</button><button id="rollplus">Roll +90°</button><br><button id="applynumbers">Apply numbers</button><button id="copyview">Copy angles</button><button id="pasteview">Paste angles</button><button id="samegeometry">Queue same model orientations</button><label><input id="opaque" type="checkbox"> Solid preview (ignore material transparency)</label><p>Drag to orbit, adjust roll to make the item upright. Solid preview affects this editor only.</p><button id="saveview">Save view &amp; queue rerender</button><button id="resetview">Reset view</button><p id="viewstatus"></p><p id="materialinfo"></p><div id="modelactions"></div></div></div></section><div id="actions"></div></dialog>
+<header><h2 style="margin:0 0 10px">Thumbnail review</h2><span id="counts"></span> <input id="query" placeholder="Search items..."> <select id="filter"><option value="all">All</option><option value="pending">Unreviewed</option><option value="warning">Render warnings</option><option value="model-pending">3D unreviewed</option><option value="model-rerender">3D rerender</option><option value="model-approved">3D approved</option><option value="model-reject">3D rejected</option><option value="approved">Approved</option><option value="reject">Rejected</option><option value="rerender">Rerender</option></select> <button id="bulk">Approve visible clean renders</button><button id="renderqueue">Render queued items</button> <select id="device"><option value="gpu">GPU (NVIDIA)</option><option value="cpu">CPU</option></select> <button id="showlog">Render log</button><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><progress id="renderprogress" max="1" value="0" style="width:min(380px,45vw);height:18px"></progress><span id="renderstatus" role="status">Ready</span></div><p class="muted">Click a thumbnail to enlarge. In preview: A approve, R reject, F rerender, arrow keys navigate. Thumbnail and 3D approvals are independent; nothing is published.</p><div id="error"></div></header><main></main><dialog id="logdialog" style="width:min(900px,92vw)"><button id="closelog">Close log</button><h3>Render output</h3><pre id="renderlog" style="max-height:65vh;overflow:auto;white-space:pre-wrap"></pre></dialog><dialog id="itemdialog"><button id="close">Close</button> <button id="prev">Previous</button> <button id="next">Next</button><h3 id="name"></h3><img id="large"><p id="info"></p><button id="orient">Adjust orientation in 3D</button><section id="editor" hidden><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><model-viewer id="viewer" camera-controls disable-pan interaction-prompt="none" field-of-view="1deg" min-field-of-view="1deg" max-field-of-view="1deg" style="width:420px;height:420px;background:#353a3b"></model-viewer><div><label>Azimuth ° <input id="theta" type="number" step="0.1" value="45"></label><br><label>Polar angle ° <input id="phi" type="number" min="0.1" max="179.9" step="0.1" value="65"></label><br><label>Roll ° <input id="roll" type="number" min="-180" max="180" step="0.1" value="0"></label><br><button id="rollminus">Roll −90°</button><button id="rollplus">Roll +90°</button><br><button id="applynumbers">Apply numbers</button><button id="copyview">Copy angles</button><button id="pasteview">Paste angles</button><button id="samegeometry">Queue same model orientations</button><label><input id="opaque" type="checkbox"> Solid preview (ignore material transparency)</label><p>Drag to orbit, adjust roll to make the item upright. Solid preview affects this editor only.</p><button id="saveview">Save view &amp; queue rerender</button><button id="resetview">Reset view</button><p id="viewstatus"></p><p id="materialinfo"></p><div id="modelactions"></div></div></div></section><div id="actions"></div></dialog>
 <script type="module" src="/viewer.js"></script><script>
-let rows=[], visible=[], current=null; const $=id=>document.getElementById(id), main=document.querySelector('main'), dialog=document.querySelector('dialog');
+let rows=[], visible=[], current=null; const $=id=>document.getElementById(id), main=document.querySelector('main'), dialog=$('itemdialog');
 const node=(tag,t)=>{let n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n};
 function matches(r){let f=$('filter').value,q=$('query').value.toLowerCase();return (f==='all'||(f==='warning'?r.status==='needs-review'||r.status==='failed':f.startsWith('model-')?r.model_decision===f.slice(6):r.decision===f))&&[r.id,r.name,r.category,...r.aliases].join(' ').toLowerCase().includes(q)}
 function buttons(r){let d=node('div');d.className='buttons';for(let [v,l] of [['approved','Approve'],['reject','Reject'],['rerender','Rerender'],['pending','Reset']]){let b=node('button',l);b.disabled=v==='approved'&&!r.image;b.onclick=()=>save([{id:r.id,decision:v,fingerprint:r.fingerprint}]);d.append(b)}return d}
@@ -67,10 +68,12 @@ $('copyview').onclick=()=>{try{copied=numbers();$('viewstatus').textContent='Ang
 $('pasteview').onclick=()=>{if(!copied)return;for(let k of ['theta','phi','roll'])$(k).value=copied[k];applyNumbers()};
 $('saveview').onclick=()=>{try{let o=applyNumbers();save([{id:current.id,decision:'rerender',fingerprint:current.fingerprint,orientation:o}])}catch(e){alert(e.message)}};
 $('samegeometry').onclick=()=>{try{let o=applyNumbers();let batch=rows.filter(r=>r.model&&r.image&&r.model_path&&r.model_path.toLowerCase()===current.model_path.toLowerCase());if(confirm('Queue '+batch.length+' appearances sharing this model? Existing approvals will be replaced.'))save(batch.map(r=>({id:r.id,decision:'rerender',fingerprint:r.fingerprint,orientation:o})))}catch(e){alert(e.message)}};
-document.addEventListener('keydown',e=>{if(!dialog.open||!current||e.ctrlKey||e.altKey||e.metaKey||!$('editor').hidden)return;let v={a:'approved',r:'reject',f:'rerender'}[e.key.toLowerCase()];if(v){e.preventDefault();if(v!=='approved'||current.image)save([{id:current.id,decision:v,fingerprint:current.fingerprint}])}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+document.addEventListener('keydown',e=>{if($('logdialog').open||!dialog.open||!current||e.ctrlKey||e.altKey||e.metaKey||!$('editor').hidden)return;let v={a:'approved',r:'reject',f:'rerender'}[e.key.toLowerCase()];if(v){e.preventDefault();if(v!=='approved'||current.image)save([{id:current.id,decision:v,fingerprint:current.fingerprint}])}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 $('renderqueue').onclick=async()=>{if(!confirm('Render all queued items using '+$('device').value.toUpperCase()+'?'))return;try{rendering=true;draw();let res=await fetch('/render',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:$('device').value})});if(!res.ok)throw Error(await res.text());pollRender()}catch(e){rendering=false;draw();alert(e.message)}};
-async function pollRender(){try{let res=await fetch('/render-status');if(!res.ok)throw Error('Cannot read render status');let r=await res.json();$('renderstatus').textContent=r.message;$('renderlog').hidden=false;$('renderlog').textContent=r.log;$('renderlog').scrollTop=$('renderlog').scrollHeight;rendering=r.running;if(rendering){setTimeout(pollRender,1000)}else{rows=await (await fetch('/rows')).json();draw();if(dialog.open)dialog.close()}}catch(e){$('renderstatus').textContent=e.message;setTimeout(pollRender,2000)}}
-fetch('/render-status').then(r=>r.json()).then(r=>{if(r.running){rendering=true;draw();pollRender()}});
+$('showlog').onclick=()=>{$('logdialog').showModal();$('renderlog').scrollTop=$('renderlog').scrollHeight};$('closelog').onclick=()=>$('logdialog').close();
+function showRender(r){let p=$('renderprogress');p.max=r.total||1;if(r.running&&!r.total)p.removeAttribute('value');else p.value=r.completed||0;$('renderstatus').textContent=(r.total?r.completed+'/'+r.total+' queued · ':'')+r.message;$('renderlog').textContent=r.log;if($('logdialog').open)$('renderlog').scrollTop=$('renderlog').scrollHeight}
+async function pollRender(){try{let res=await fetch('/render-status');if(!res.ok)throw Error('Cannot read render status');let r=await res.json();showRender(r);rendering=r.running;if(rendering){setTimeout(pollRender,1000)}else{rows=await (await fetch('/rows')).json();draw();if(dialog.open)dialog.close()}}catch(e){$('renderstatus').textContent=e.message;setTimeout(pollRender,2000)}}
+fetch('/render-status').then(r=>r.json()).then(r=>{showRender(r);if(r.running){rendering=true;draw();pollRender()}});
 fetch('/rows').then(r=>{if(!r.ok)throw Error('Unable to load manifest');return r.json()}).then(r=>{rows=r;draw()}).catch(e=>$('error').textContent=e.message);
 </script>"""
 
@@ -114,7 +117,9 @@ def serve(root, port):
     lock = Lock()
     here = Path(__file__).resolve().parent
     default_root = here / "work/output/models" / json.loads((here.parents[1]/"research/source-lock.json").read_text())["commit"]
-    render = {"running": False, "message": "Ready", "log": ""}
+    render = {"running": False, "message": "Ready", "log": "", "total": 0, "completed": 0}
+    queued_ids = set()
+    started_ids = set()
     def worker(device):
         command = ["docker", "compose", "-f", "compose.yaml"]
         if device == "gpu":
@@ -125,10 +130,21 @@ def serve(root, port):
                 for line in proc.stdout:
                     with lock:
                         render["log"] = (render["log"] + line)[-24000:]
+                        match = re.search(r"\[(\d+)/(\d+)\]\s+(?:RENDER|RESUME SKIP|REUSE APPROVED)\s+(\S+)", line)
+                        if match:
+                            render["completed"] = len(started_ids)
+                            ident = match.group(3)
+                            if ident in queued_ids:
+                                started_ids.add(ident)
+                                render["message"] = "Processing " + ident
+                            else:
+                                render["message"] = "Checking batch"
                 code = proc.wait()
             with lock:
                 reload_rows()
-                render["message"] = "Render finished" if code == 0 else f"Render exited with code {code}"
+                render["completed"] = len(started_ids)
+                remaining = sum(r["decision"] == "rerender" or r["model_decision"] == "rerender" for r in snapshot())
+                render["message"] = (f"Render finished; {remaining} still queued" if remaining else "Render finished") if code == 0 else f"Render exited with code {code}"
         except Exception as e:
             with lock:
                 render["message"] = str(e)
@@ -173,7 +189,9 @@ def serve(root, port):
                         device = changes.get("device")
                         if device not in ("cpu", "gpu"): raise ValueError("Invalid render device")
                         if not any(r["decision"] == "rerender" or r["model_decision"] == "rerender" for r in snapshot()): raise ValueError("No queued items")
-                        render.update(running=True, message="Rendering queued items...", log="")
+                        queued_ids.clear(); started_ids.clear()
+                        queued_ids.update(r["id"] for r in snapshot() if r["decision"] == "rerender" or r["model_decision"] == "rerender")
+                        render.update(running=True, message="Starting renderer...", log="", total=len(queued_ids), completed=0)
                         threading.Thread(target=worker, args=(device,), daemon=True).start()
                         self.send_json(dict(render))
                         return
