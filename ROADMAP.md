@@ -162,4 +162,5 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Publish reviewed original skill/perk sprites (267) and all 45 skillbook PNG/GLB pairs; deployment succeeded for both asset commits.
 - [x] Resolve coma/knockout wiki symbol separately from genuine HUD sprites; document actual screen text, thresholds, revival methods and setting defaults.
 - [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
-- [ ] Next: W13 crafting and W14 vanilla-vs-mod changes, with reusable extraction and source evidence.
+- [x] W14 first pass — [Coming from Vanilla DayZ](research/vanilla-differences.md), 63 reviewed comparisons, scanner and tests.
+- [ ] W13 crafting inventory and stable recipe ID mapping. Recheck W14 bait, arrows, wetness, construction and loot against matched configs and a dedicated server. Expand the selected-file scan and review leads before publication.

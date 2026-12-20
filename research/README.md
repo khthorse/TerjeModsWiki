@@ -42,3 +42,7 @@ See the [W08 quality audit](quality-audit.md) for the reviewed baseline, correct
 ## Definition of done
 
 Every mechanic change must preserve written research with pinned source evidence, structured values and units, reusable extraction code where practical (or an explicit reason it needs manual analysis), player-facing explanation, and regression validation. Update the roadmap and README. Distinguish extracted declarations from runtime-verified semantics. Review upstream changes before publication. See [HUD notifier research](hud-notifiers.md).
+
+## Vanilla comparisons (W14)
+
+[Method, pinned revisions and guide](vanilla-differences.md) · [Reviewed records](../data/vanilla-differences.json) · [Unverified leads](vanilla-candidates.json). Recheck both sides on revision changes. Run `node --test tests/vanilla-differences.test.mjs` and use the optional checkout replay before refreshing evidence. Keep recipe details with W13.
