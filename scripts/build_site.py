@@ -15,6 +15,7 @@ DATASETS = (
     "medicine-settings.raw.json",
 )
 PUBLIC_DATA = (
+    "appearance-groups.json",
     "item-catalog.raw.json",
     "medical-conditions.json",
     "medical-injuries.json",
@@ -59,7 +60,11 @@ def validate(root):
         docs[name] = {row["id"]: row for row in rows}
         print(f"{name}: {len(ids)} entries")
 
+    families = load(root / "data/appearance-groups.json")
+    require(families["source"] == {"commit":lock["commit"],"repository":lock["repository"]}, "Appearance group source mismatch")
     items = docs["item-catalog.raw.json"]
+    members = [m["id"] for g in families["groups"] for m in g["members"]]
+    require(len(members) == len(set(members)) and set(members) <= set(items), "Invalid appearance group members")
     icons = docs["medical-icons.raw.json"]
     require(set(docs["medical-items.raw.json"]) <= set(items), "Missing medical items in catalog")
     conditions = docs["medical-conditions.json"]
