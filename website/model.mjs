@@ -190,6 +190,66 @@ export function treatmentEffect(raw,property){
   return effect;
 }
 
+// Mind notifier levels describe the remaining reserve, not a required
+// medicine strength. Estimate restoration during one configured effect,
+// without other gains/losses or active perk bonuses.
+export function mindRecovery(range,strength,seconds,defaults){
+ const {min,max,max_inclusive}=range;
+ const base=defaults.medicated_per_second;
+ if(![min,max,base,seconds].every(Number.isFinite)||min<0||max>100||min>max||base<0||seconds<=0||!Number.isInteger(strength)||strength<1||strength>3)throw Error("Invalid mind recovery inputs");
+ const rate=base*(strength+1),gain=rate*seconds;
+ const minAfter=Math.min(100,min+gain),maxAfter=Math.min(100,max+gain);
+ return {rate,gain,minAfter,maxAfter,maxAfterInclusive:!!max_inclusive||max+gain>100,
+  minSeconds:rate>0?(100-max)/rate:null,maxSeconds:rate>0?(100-min)/rate:null,
+  fullRecovery:minAfter>=100?"all":maxAfter>=100&&(max+gain>100||max_inclusive)?"some":"none"};
+}
+
+// Estimate continuous medicine coverage using the pinned modifier's nominal
+// fixed tick, including changing integer disease levels and concurrent growth.
+// This excludes further exposure, existing timers, perks and real tick jitter.
+export function recoveryTime(model,start,strength){
+ const {kind,max,tick,decay,growth=0,growthThreshold=0,warmThreshold,warmFactor,medicineMultiplier=1}=model;
+ if(![start,max,tick,decay].every(Number.isFinite)||start<0||start>max||tick<=0||decay<=0)throw Error("Invalid recovery inputs");
+ if(["influenza","rabies","poison","biohazard","radiation"].includes(kind)&&(!Number.isInteger(strength)||strength<1||strength>3))throw Error("Invalid medicine strength");
+ let value=start,elapsed=0;
+ for(let n=0;value>1e-9&&n<100000;n++){
+  const before=value;
+  switch(kind){
+   case "influenza":
+    if(value<warmThreshold)value-=warmFactor*decay*tick;
+    else if(value>growthThreshold)value+=growth*tick;
+    if(strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
+    break;
+   case "rabies":
+    if(value>growthThreshold)value+=growth*tick;
+    if(strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
+    break;
+   case "poison": {
+    const level=Math.trunc(value);
+    value-=decay*tick;
+    if(strength>=level)value-=(strength-level+1)*decay*medicineMultiplier*tick;
+    break;
+   }
+   case "biohazard":value-=decay*(1+strength*medicineMultiplier)*tick;break;
+   case "zvirus":value+=(growth-decay)*tick;break;
+   case "radiation":value-=(strength-Math.trunc(value)+1)*decay*tick;break;
+   case "hematoma":case "concussion":value-=decay*tick;break;
+   default:throw Error("Unknown recovery model");
+  }
+  value=Math.max(0,Math.min(max,value));elapsed+=tick;
+  // For these models, a stationary/increasing value cannot cross downwards
+  // under unchanged assumptions. Report no clearance rather than a huge time.
+  if(value>=before&&value>0)return null;
+ }
+ return value<=1e-9?elapsed:null;
+}
+export function treatmentCoverage(model,range,strength,seconds){
+ if(!Number.isFinite(seconds)||seconds<=0||!range||range.min>range.max)throw Error("Invalid treatment coverage inputs");
+ const low=range.min,high=range.max_inclusive===false?Math.max(low,range.max-1e-7):range.max;
+ const minSeconds=recoveryTime(model,low,strength),maxSeconds=recoveryTime(model,high,strength);
+ return {minSeconds,maxSeconds,minApplications:minSeconds===null?null:Math.ceil(minSeconds/seconds),maxApplications:maxSeconds===null?null:Math.ceil(maxSeconds/seconds)};
+}
+
 export function sharedEffectItems(item,entries){
   const channels=item.pharmacology?.channels || [];
   return entries.filter(other=>other.id!==item.id && other.scope!==0 &&

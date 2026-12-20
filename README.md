@@ -71,6 +71,26 @@ Asset Studio's local interactive preview now opens with closer, aspect-aware cam
 
 The condition page now distinguishes critical thresholds from knockout revival targets, documents CPR/adrenaline/defibrillator routes, displays upstream setting defaults and links original sources. The existing heartbeat symbol is explicitly wiki-only; the actual game presentation is optional centered unconscious-screen text, not a dedicated verified HUD sprite. See [HUD research](research/hud-notifiers.md#medical-coma-and-knockout-presentation-and-revival).
 
+### Character editor and progression planner
+
+Both character views now use independent expandable sections for all ten skills instead of a single skill dropdown. The headers show level and recorded/active perk counts (current character) or remaining points (planner); expand or collapse any combination. Existing local-storage profile keys and revision checks are unchanged. Unknown observations remain distinct from inactive tiers and from hypothetical purchased tiers. Original perk icons use inactive appearance for zero/unknown, with explicit state labels; verified runtime descriptions and configured level modifiers are visible in each section. Full gameplay formula evaluation and server-profile integration remain separate work. Automated DOM-harness tests exercise section independence, profile preservation, Radiation toggling and level-loss behavior; browser layout still requires visual review.
+
+The skills overview and both character tools explain the distinction between observed current levels/active tiers and hypothetical purchases/point budgets, with a concrete example and links between the two. Profiles remain independent; automatic gameplay calculator integration is not yet implemented.
+
+Skillbook pages share a plain-language reading guide, with an additive XP example, level eligibility, consumption rules and expandable technical source evidence. See research/skill-training.md for the verification against the pinned implementation and limitations for server overrides.
+
+### Skill encyclopedia navigation and readable training
+
+Skill and perk pages share a compact ten-skill icon navigator, an overview link, and numbered footnotes leading to a single source list at the bottom. Training activities now explain XP rewards in player-facing language; all 48 researched activity conditions and exact award references remain in the training dataset. The Training and Skillbooks catalogues reuse the same presentation and local footnotes. Skillbook detail pages also place reading evidence at the bottom. Technical skill-level calculations remain accessible separately. Other wiki sections retain their existing source layouts pending a broader presentation review.
+
+Skill encyclopedia book tables and the skillbook catalogue reuse the same verified item thumbnails and clickable book cells. Reading guidance describes only source-supported behavior and relevant configurable defaults; anecdotal server behavior is not presented as a mechanic.
+
+The mind depletion selector keeps all valid antidepressant strengths selectable across HUD levels I–V, displaying estimated restoration and remaining mind after one configured effect. Stronger antidepressants restore faster, but incoming strength is compared with the currently active medicine rather than the HUD severity. See the pinned mind treatment research in research/hud-notifiers.md.
+
+### Condition and injury recovery estimates
+
+The existing treatment selector now estimates continuous medicine coverage and recovery time for influenza, food poisoning, biohazard, rabies, zombie virus, bruises, concussion and radiation after its buffer is removed. Mind and sepsis retain their specialized calculations. Surgical injury pages embed the appropriate existing surgery calculator. Symptoms appear before treatment; duration, strength, overdose and adverse effects are explained in context. See [recovery calculator research](research/medical-recovery-calculators.md) for assumptions, hidden severity ranges, exact source paths and remaining models.
+
 ### Crafting research
 
 See the [crafting inventory](research/crafting.md) for ingredient and output lookup, skill effects, server recipes and evidence limits. The Crafting menu remains planned.

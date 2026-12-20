@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
+import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,mindRecovery,recoveryTime,treatmentCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
 test("surgery closes remaining probability gap",()=>{const t={procedures:{bullet:{base_success:.1,base_seconds:120}}};assert.equal(surgery(t,"bullet",6,6,2).p,1);assert.equal(surgery(t,"bullet",6,6,2).seconds,30);assert.ok(Math.abs(surgery(t,"bullet",0,0,2).atLeastOne-.19)<1e-10);assert.equal(surgery(t,"bullet",0,0,0).expected,0);assert.throws(()=>surgery(t,"bullet",7,0,1));});
 test("effect extraction ignores caps and retains distinct channels",()=>{assert.deepEqual(itemEffects({medAntibioticMaxTimeSec:1800,medAntibioticLevel:3,medAntibioticTimeSec:60,medAntisepsisTimeSec:30}).map(x=>x.name),["Antibiotic","Antisepsis"]);});
 test("search accepts multiple words and case",()=>assert.equal(searchRecords([{searchText:"Amoxiclav injector antibiotic"},{searchText:"Amoxiclav tablet"}],"AMOX injector").length,1));
@@ -103,4 +103,54 @@ test("hemostasis preserves fractional strength and caps only values above one",(
   assert.equal(effect.level,expected);
   assert.equal(effect.seconds,300);
  }
+});
+
+test("all antidepressant strengths restore mind at every HUD level",()=>{
+ const condition=JSON.parse(readFileSync(new URL("../data/medical-conditions.json",import.meta.url),"utf8")).entries.find(c=>c.id==="mind");
+ const items=JSON.parse(readFileSync(new URL("../data/item-catalog.raw.json",import.meta.url),"utf8")).entries;
+ assert.equal(condition.treatment.severity_rule,"all_strengths_restore");
+ for(const id of condition.treatment.matching_item_ids){
+  const effect=treatmentEffect(items.find(x=>x.id===id).raw_config,condition.treatment.config_property);
+  assert(effect);
+  for(const range of condition.notifier_levels){
+   const result=mindRecovery(range,effect.level,effect.seconds,condition.recovery_defaults);
+   assert(result.rate>0&&result.gain>0);
+   assert(result.minAfter>=range.min&&result.maxAfter<=100);
+  }
+ }
+ const critical=condition.notifier_levels[4];
+ const weak=mindRecovery(critical,1,150,condition.recovery_defaults);
+ assert.deepEqual([weak.rate,weak.gain,weak.minAfter,weak.maxAfter,weak.maxAfterInclusive,weak.fullRecovery],[.04,6,6,16,false,"none"]);
+ const strong=mindRecovery(critical,3,600,condition.recovery_defaults);
+ assert.deepEqual([strong.rate,strong.gain,strong.minAfter,strong.maxAfter],[.08,48,48,58]);
+ const high=mindRecovery(condition.notifier_levels[0],3,600,condition.recovery_defaults);
+ assert.equal(high.minAfter,100);assert.equal(high.maxAfter,100);assert.equal(high.fullRecovery,"all");
+ const app=readFileSync(new URL("../website/app.mjs",import.meta.url),"utf8");
+ assert.match(app,/if\(c.id==="mind"\)\{\s*const estimate=mindEstimate\(effect\);\s*return \{available:true/);
+});
+
+test("condition coverage follows changing disease tiers and actual caps",()=>{
+ const entries=["medical-conditions","medical-injuries"].flatMap(name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8")).entries);
+ const m=id=>entries.find(c=>c.id===id).recovery_calculator;
+ assert.equal(recoveryTime(m("hematoma"),3,null),300);
+ assert.equal(recoveryTime(m("concussion"),3,null),300);
+ assert.equal(recoveryTime(m("biohazard"),2,1),500);
+ assert.equal(recoveryTime(m("biohazard"),2,3),200);
+ assert.equal(recoveryTime(m("z_virus"),10,null),1111.5);
+ assert.equal(recoveryTime(m("influenza"),5,3),null);
+ assert.equal(recoveryTime(m("rabies"),4,3),null);
+ assert.equal(recoveryTime(m("radiation"),3,1),null);
+ assert.equal(recoveryTime(m("radiation"),2,1),null);
+ assert(recoveryTime(m("radiation"),2,2)>0);
+ assert.equal(recoveryTime(m("radiation"),5,3),null);
+ assert(recoveryTime(m("influenza"),2,2)>0);
+ assert(recoveryTime(m("rabies"),2,2)>0);
+ assert(recoveryTime(m("food_poisoning"),5,3)>0);
+ assert(recoveryTime(m("food_poisoning"),2,3)<recoveryTime(m("food_poisoning"),2,2));
+ const br=treatmentCoverage(m("hematoma"),{min:2.0000001,max:3},null,100);
+ assert.deepEqual([br.minApplications,br.maxApplications],[3,3]);
+ const severe=treatmentCoverage(m("rabies"),{min:3,max:5},3,300);
+ assert(severe.minApplications>0);assert.equal(severe.maxApplications,null);
+ assert.throws(()=>recoveryTime(m("rabies"),6,3));
+ assert.throws(()=>treatmentCoverage(m("biohazard"),{min:1,max:2},1,0));
 });

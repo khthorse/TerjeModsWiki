@@ -141,510 +141,996 @@
       "id": "run",
       "baseXP": 10,
       "condition": "Three-second displacement samples, erect sprint/run capped at 30/15 m. Strictly over 100 m. Other stances or movement reset.",
-      "files": [61],
+      "files": [
+        61
+      ],
       "awardLines": [
-        [61, 57]
-      ]
+        [
+          61,
+          57
+        ]
+      ],
+      "player": {
+        "activity": "Run or sprint",
+        "description": "Gain XP after more than 100 m of credited running or sprinting while upright. Other movement or stances reset the counter."
+      }
     },
     {
       "skill": "stlth",
       "id": "sneak",
       "baseXP": 10,
       "condition": "Three-second crouch or raised crouch sprint/run/walk capped at 15/10/5 m. Strictly over 30 m. Idle crouch holds. Leaving stance resets.",
-      "files": [62],
+      "files": [
+        62
+      ],
       "awardLines": [
-        [62, 58]
-      ]
+        [
+          62,
+          58
+        ]
+      ],
+      "player": {
+        "activity": "Move while crouching",
+        "description": "Gain XP after more than 30 m of credited crouched movement. Standing up resets the counter; staying still while crouched preserves it."
+      }
     },
     {
       "skill": "stlth",
       "id": "finisher",
       "baseXP": 10,
       "condition": "Successful base finisher evaluation on dedicated server, U < 1.",
-      "files": [83],
+      "files": [
+        83
+      ],
       "awardLines": [
-        [83, 62]
-      ]
+        [
+          83,
+          62
+        ]
+      ],
+      "player": {
+        "activity": "Successful stealth finisher",
+        "description": "Awarded after a successful finisher; the default XP chance is 100%."
+      }
     },
     {
       "skill": "strng",
       "id": "light",
       "baseXP": 15,
       "condition": "Eligible light melee hit.",
-      "files": [59],
+      "files": [
+        59
+      ],
       "chance": 0.1,
       "awardLines": [
-        [59, 89]
-      ]
+        [
+          59,
+          89
+        ]
+      ],
+      "player": {
+        "activity": "Land a light melee hit",
+        "description": "Eligible light hits have a 10% chance to grant XP."
+      }
     },
     {
       "skill": "strng",
       "id": "heavy",
       "baseXP": 30,
       "condition": "Eligible Heavy melee hit.",
-      "files": [59],
+      "files": [
+        59
+      ],
       "chance": 0.5,
       "awardLines": [
-        [59, 68]
-      ]
+        [
+          59,
+          68
+        ]
+      ],
+      "player": {
+        "activity": "Land a heavy melee hit",
+        "description": "Eligible heavy hits have a 50% chance to grant XP."
+      }
     },
     {
       "skill": "strng",
       "id": "wood",
       "baseXP": 10,
       "condition": "CreatePrimaryItems with main item.",
-      "files": [77],
+      "files": [
+        77
+      ],
       "chance": 0.2,
       "awardLines": [
-        [77, 13]
-      ]
+        [
+          77,
+          13
+        ]
+      ],
+      "player": {
+        "activity": "Gather wood",
+        "description": "Each eligible wood-production event has a 20% chance to grant XP."
+      }
     },
     {
       "skill": "strng",
       "id": "planks",
       "baseXP": 10,
       "condition": "ActionSawPlanks server finish.",
-      "files": [77],
+      "files": [
+        77
+      ],
       "chance": 0.2,
       "awardLines": [
-        [77, 36]
-      ]
+        [
+          77,
+          36
+        ]
+      ],
+      "player": {
+        "activity": "Saw planks",
+        "description": "Each completed plank-sawing action has a 20% chance to grant XP."
+      }
     },
     {
       "skill": "mtblsm",
       "id": "stomach",
       "baseXP": null,
       "condition": "Positive profile energy and water times amount and respective settings, weighted 0.001 and 0.0002. Check when timer >3 s then reset timer. Carry below 1, otherwise award int(buffer) and clear.",
-      "files": [51],
+      "files": [
+        51
+      ],
       "awardLines": [
-        [51, 16]
-      ]
+        [
+          51,
+          16
+        ]
+      ],
+      "player": {
+        "activity": "Eat and drink",
+        "description": "XP depends on energy and water consumed. Small amounts accumulate until at least 1 XP can be awarded."
+      }
     },
     {
       "skill": "surv",
       "id": "ignite",
       "baseXP": 50,
       "condition": "Finish with target item, roll passes and Streatman_CanIgnite succeeds. Otherwise see ignitionFailure.",
-      "files": [71],
+      "files": [
+        71
+      ],
       "awardLines": [
-        [71, 71]
-      ]
+        [
+          71,
+          71
+        ]
+      ],
+      "player": {
+        "activity": "Successfully light a fire",
+        "description": "Complete a fire-lighting attempt and successfully ignite the target."
+      }
     },
     {
       "skill": "surv",
       "id": "ignitionFailure",
       "baseXP": 10,
       "condition": "Completed roll or ignition check failed with target present. No award for simply cancelling.",
-      "files": [71],
+      "files": [
+        71
+      ],
       "awardLines": [
-        [71, 71]
-      ]
+        [
+          71,
+          71
+        ]
+      ],
+      "player": {
+        "activity": "Failed fire-lighting attempt",
+        "description": "A completed but unsuccessful attempt with a target still present awards XP. Cancelling does not."
+      }
     },
     {
       "skill": "surv",
       "id": "infected",
       "baseXP": 5,
       "condition": "Player or root player credited by EEKilled.",
-      "files": [91],
+      "files": [
+        91
+      ],
       "awardLines": [
-        [91, 59]
-      ]
+        [
+          91,
+          59
+        ]
+      ],
+      "player": {
+        "activity": "Kill an infected",
+        "description": "Awarded when the kill is credited to your character."
+      }
     },
     {
       "skill": "surv",
       "id": "cook",
       "baseXP": 5,
       "condition": "Dedicated stick update result 1, food not burned, hierarchy player available.",
-      "files": [46],
+      "files": [
+        46
+      ],
       "awardLines": [
-        [46, 16]
-      ]
+        [
+          46,
+          16
+        ]
+      ],
+      "player": {
+        "activity": "Cook food on a stick",
+        "description": "Awarded for a qualifying completed stick-cooking update when the food is not burned."
+      }
     },
     {
       "skill": "surv",
       "id": "lifetime",
       "baseXP": 100,
       "condition": "Lifetime callback seconds since respawn divisible by 3600.",
-      "files": [89],
+      "files": [
+        89
+      ],
       "awardLines": [
-        [89, 280]
-      ]
+        [
+          89,
+          280
+        ]
+      ],
+      "player": {
+        "activity": "Stay alive",
+        "description": "Awarded at each qualifying hourly lifetime checkpoint after respawn."
+      }
     },
     {
       "skill": "surv",
       "id": "craft",
       "baseXP": 10,
       "condition": "Registered recipe or environmental knife helper, perk gate and gainExperience true.",
-      "files": [53, 65, 64],
+      "files": [
+        53,
+        65,
+        64
+      ],
       "awardLines": [
-        [64, 48]
-      ]
+        [
+          64,
+          48
+        ]
+      ],
+      "player": {
+        "activity": "Craft survival equipment",
+        "description": "Complete an eligible recipe or environmental knife action with the required perk, unless the server bypasses the perk gate."
+      }
     },
     {
       "skill": "farm",
       "id": "plot",
       "baseXP": 25,
       "condition": "Finish garden or greenhouse plot action.",
-      "files": [66],
+      "files": [
+        66
+      ],
       "awardLines": [
-        [66, 72],
-        [66, 138]
-      ]
+        [
+          66,
+          72
+        ],
+        [
+          66,
+          138
+        ]
+      ],
+      "player": {
+        "activity": "Dig a garden plot",
+        "description": "Complete a garden plot or greenhouse plot action."
+      }
     },
     {
       "skill": "farm",
       "id": "plant",
       "baseXP": 10,
       "condition": "Plant seed server execution after base call.",
-      "files": [72],
+      "files": [
+        72
+      ],
       "awardLines": [
-        [72, 25]
-      ]
+        [
+          72,
+          25
+        ]
+      ],
+      "player": {
+        "activity": "Plant seeds",
+        "description": "Awarded when the planting action executes."
+      }
     },
     {
       "skill": "farm",
       "id": "water",
       "baseXP": 10,
       "condition": "Slot or plant OnEndServer with m_WasActionStarted.",
-      "files": [76],
+      "files": [
+        76
+      ],
       "awardLines": [
-        [76, 15],
-        [76, 34]
-      ]
+        [
+          76,
+          15
+        ],
+        [
+          76,
+          34
+        ]
+      ],
+      "player": {
+        "activity": "Water crops or planting slots",
+        "description": "Awarded when a started watering action ends; no harvest is required."
+      }
     },
     {
       "skill": "farm",
       "id": "fertilize",
       "baseXP": 10,
       "condition": "Slot OnEndServer with m_WasActionStarted.",
-      "files": [68],
+      "files": [
+        68
+      ],
       "awardLines": [
-        [68, 15]
-      ]
+        [
+          68,
+          15
+        ]
+      ],
+      "player": {
+        "activity": "Fertilize a planting slot",
+        "description": "Awarded when a started fertilizing action ends."
+      }
     },
     {
       "skill": "farm",
       "id": "harvest",
       "baseXP": 60,
       "condition": "Finish with m_Plant present after base call.",
-      "files": [70],
+      "files": [
+        70
+      ],
       "awardLines": [
-        [70, 15]
-      ]
+        [
+          70,
+          15
+        ]
+      ],
+      "player": {
+        "activity": "Harvest crops",
+        "description": "Complete a harvest with a plant present. XP is independent of crop quantity."
+      }
     },
     {
       "skill": "fish",
       "id": "catch",
       "baseXP": 50,
       "condition": "Dedicated non-null retained catch, int(base x rod). Failed roll or null result gives zero on traced path.",
-      "files": [69],
+      "files": [
+        69
+      ],
       "awardLines": [
-        [69, 77]
-      ]
+        [
+          69,
+          77
+        ]
+      ],
+      "player": {
+        "activity": "Catch fish",
+        "description": "Awarded for a successfully retained catch. Standard rod: 50 XP; improvised rod: 25 XP. Failed catches award no XP on the verified path."
+      }
     },
     {
       "skill": "fish",
       "id": "prepare",
       "baseXP": null,
       "condition": "PrepareFish with configured body and live player, processing formula.",
-      "files": [56],
+      "files": [
+        56
+      ],
       "awardLines": [
-        [56, 85]
-      ]
+        [
+          56,
+          85
+        ]
+      ],
+      "player": {
+        "activity": "Prepare fish",
+        "description": "XP depends on the fish species, knife and processing multiplier. A configured 25-XP fish gives 50 XP with a hunting knife under default settings."
+      }
     },
     {
       "skill": "fish",
       "id": "craft",
       "baseXP": 10,
       "condition": "Craftsman recipe passing helper gates.",
-      "files": [52, 64],
+      "files": [
+        52,
+        64
+      ],
       "awardLines": [
-        [64, 48]
-      ]
+        [
+          64,
+          48
+        ]
+      ],
+      "player": {
+        "activity": "Craft fishing equipment",
+        "description": "Complete an eligible fishing recipe with the Craftsman perk, unless the server bypasses the perk gate."
+      }
     },
     {
       "skill": "hunt",
       "id": "kill",
       "baseXP": null,
       "condition": "Dead animal, unprocessed award, live killer via player, root or last source root. Sum int(kill x killMod) and int(head x headMod) if last qualifying hit Zone_Head.",
-      "files": [80],
+      "files": [
+        80
+      ],
       "awardLines": [
-        [80, 153]
-      ]
+        [
+          80,
+          153
+        ]
+      ],
+      "player": {
+        "activity": "Kill an animal",
+        "description": "XP depends on the animal. A qualifying final head hit can add extra XP."
+      }
     },
     {
       "skill": "hunt",
       "id": "infected",
       "baseXP": null,
       "condition": "Requires positive configured kill XP and kill factor. No stock infected value found.",
-      "files": [91],
+      "files": [
+        91
+      ],
       "awardLines": [
-        [91, 69]
-      ]
+        [
+          91,
+          69
+        ]
+      ],
+      "player": {
+        "activity": "Kill an infected (custom configuration)",
+        "description": "Only grants Hunting XP when an infected class has positive configured Hunting XP. No stock value was verified."
+      }
     },
     {
       "skill": "hunt",
       "id": "skin",
       "baseXP": null,
       "condition": "Finish on AnimalBase, living player. Processing formula.",
-      "files": [73],
+      "files": [
+        73
+      ],
       "awardLines": [
-        [73, 86]
-      ]
+        [
+          73,
+          86
+        ]
+      ],
+      "player": {
+        "activity": "Skin an animal",
+        "description": "XP depends on the animal, tool and processing multiplier."
+      }
     },
     {
       "skill": "hunt",
       "id": "prepare",
       "baseXP": null,
       "condition": "Chicken, rabbit or fox recipe, living player and spawn cache present. Processing formula.",
-      "files": [55],
+      "files": [
+        55
+      ],
       "awardLines": [
-        [55, 216]
-      ]
+        [
+          55,
+          216
+        ]
+      ],
+      "player": {
+        "activity": "Prepare small game",
+        "description": "Complete a supported chicken, rabbit or fox preparation recipe. XP depends on the animal and tool."
+      }
     },
     {
       "skill": "med",
       "id": "bandage",
       "baseXP": 50,
       "condition": "Item root operator in ApplyBandage or ChangeBandage.",
-      "files": [25],
+      "files": [
+        25
+      ],
       "awardLines": [
-        [25, 84],
-        [25, 238]
-      ]
+        [
+          25,
+          84
+        ],
+        [
+          25,
+          238
+        ]
+      ],
+      "player": {
+        "activity": "Apply or replace a bandage",
+        "description": "XP goes to the person performing a qualifying bandage application or replacement."
+      }
     },
     {
       "skill": "med",
       "id": "stub",
       "baseXP": 500,
       "condition": "Successful stub surgery, operator.",
-      "files": [25],
+      "files": [
+        25
+      ],
       "awardLines": [
-        [25, 449]
-      ]
+        [
+          25,
+          449
+        ]
+      ],
+      "player": {
+        "activity": "Treat a stab wound surgically",
+        "description": "XP goes to the operator after successful surgery."
+      }
     },
     {
       "skill": "med",
       "id": "bullet",
       "baseXP": 750,
       "condition": "Successful bullet surgery, operator.",
-      "files": [25],
+      "files": [
+        25
+      ],
       "awardLines": [
-        [25, 368]
-      ]
+        [
+          25,
+          368
+        ]
+      ],
+      "player": {
+        "activity": "Remove a bullet surgically",
+        "description": "XP goes to the operator after successful surgery."
+      }
     },
     {
       "skill": "med",
       "id": "viscera",
       "baseXP": 1000,
       "condition": "Successful viscera surgery, operator.",
-      "files": [25],
+      "files": [
+        25
+      ],
       "awardLines": [
-        [25, 294]
-      ]
+        [
+          25,
+          294
+        ]
+      ],
+      "player": {
+        "activity": "Treat internal organ injuries surgically",
+        "description": "XP goes to the operator after successful surgery."
+      }
     },
     {
       "skill": "med",
       "id": "collect",
       "baseXP": 50,
       "condition": "Collect blood finish.",
-      "files": [27],
+      "files": [
+        27
+      ],
       "awardLines": [
-        [27, 13],
-        [27, 31]
-      ]
+        [
+          27,
+          13
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "player": {
+        "activity": "Collect blood",
+        "description": "Complete a blood collection action."
+      }
     },
     {
       "skill": "med",
       "id": "give",
       "baseXP": 50,
       "condition": "Give blood finish.",
-      "files": [28],
+      "files": [
+        28
+      ],
       "awardLines": [
-        [28, 13],
-        [28, 31]
-      ]
+        [
+          28,
+          13
+        ],
+        [
+          28,
+          31
+        ]
+      ],
+      "player": {
+        "activity": "Give a blood transfusion",
+        "description": "Complete a blood transfusion."
+      }
     },
     {
       "skill": "med",
       "id": "saline",
       "baseXP": 25,
       "condition": "Give saline finish.",
-      "files": [29],
+      "files": [
+        29
+      ],
       "awardLines": [
-        [29, 13],
-        [29, 31]
-      ]
+        [
+          29,
+          13
+        ],
+        [
+          29,
+          31
+        ]
+      ],
+      "player": {
+        "activity": "Give saline",
+        "description": "Complete a saline infusion."
+      }
     },
     {
       "skill": "med",
       "id": "splint",
       "baseXP": 100,
       "condition": "Apply splint finish.",
-      "files": [30],
+      "files": [
+        30
+      ],
       "awardLines": [
-        [30, 13],
-        [30, 31]
-      ]
+        [
+          30,
+          13
+        ],
+        [
+          30,
+          31
+        ]
+      ],
+      "player": {
+        "activity": "Apply a splint",
+        "description": "Complete a splint application."
+      }
     },
     {
       "skill": "med",
       "id": "test",
       "baseXP": 50,
       "condition": "Blood test callback.",
-      "files": [32],
+      "files": [
+        32
+      ],
       "awardLines": [
-        [32, 19],
-        [32, 41]
-      ]
+        [
+          32,
+          19
+        ],
+        [
+          32,
+          41
+        ]
+      ],
+      "player": {
+        "activity": "Test blood type",
+        "description": "Awarded on the qualifying blood-test callback."
+      }
     },
     {
       "skill": "med",
       "id": "consumable",
       "baseXP": null,
       "condition": "Operator via hierarchy root, int(medSkillExpAddToSelf) if >=1 on effects application. Syringe reads solution class.",
-      "files": [0, 35],
+      "files": [
+        0,
+        35
+      ],
       "awardLines": [
-        [0, 53]
-      ]
+        [
+          0,
+          53
+        ]
+      ],
+      "player": {
+        "activity": "Administer medicine",
+        "description": "Some medicines award Medicine XP to the person applying them. The amount depends on the medicine; not every dose gives XP."
+      }
     },
     {
       "skill": "immunity",
       "id": "vitamins",
       "baseXP": 5,
       "condition": "Positive gainForce accumulates deltaTime until >=60 s then clears. Inactive branch pauses.",
-      "files": [14],
+      "files": [
+        14
+      ],
       "awardLines": [
-        [14, 33]
-      ]
+        [
+          14,
+          33
+        ]
+      ],
+      "player": {
+        "activity": "Use immunity-boosting medicine",
+        "description": "Earn 5 XP for every 60 accumulated seconds with a positive immunity-boost effect. Time pauses when the boost is inactive."
+      }
     },
     {
       "skill": "immunity",
       "id": "hematoma",
       "baseXP": 10,
       "condition": "Integer count decreases, once per qualifying update.",
-      "files": [13],
+      "files": [
+        13
+      ],
       "awardLines": [
-        [13, 76]
-      ]
+        [
+          13,
+          76
+        ]
+      ],
+      "player": {
+        "activity": "Recover from bruises (hematomas)",
+        "description": "Earn XP when the number of bruises decreases; one award per qualifying update, even if several disappear together."
+      }
     },
     {
       "skill": "immunity",
       "id": "biohazard",
       "baseXP": 100,
       "cooldownSeconds": 600,
-      "files": [11],
+      "files": [
+        11
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [11, 183]
-      ]
+        [
+          11,
+          183
+        ]
+      ],
+      "player": {
+        "activity": "Recover from chemical poisoning",
+        "description": "Earn XP when chemical poisoning falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "contusion",
       "baseXP": 50,
       "cooldownSeconds": null,
-      "files": [12],
+      "files": [
+        12
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [12, 69]
-      ]
+        [
+          12,
+          69
+        ]
+      ],
+      "player": {
+        "activity": "Recover from a concussion",
+        "description": "Earn XP when concussion falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "influenza",
       "baseXP": 120,
       "cooldownSeconds": 900,
-      "files": [15],
+      "files": [
+        15
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [15, 202]
-      ]
+        [
+          15,
+          202
+        ]
+      ],
+      "player": {
+        "activity": "Recover from influenza",
+        "description": "Earn XP when influenza falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "pain",
       "baseXP": 25,
       "cooldownSeconds": 300,
-      "files": [18],
+      "files": [
+        18
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [18, 168]
-      ]
+        [
+          18,
+          168
+        ]
+      ],
+      "player": {
+        "activity": "Recover from pain",
+        "description": "Earn XP when pain falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "poison",
       "baseXP": 80,
       "cooldownSeconds": 900,
-      "files": [19],
+      "files": [
+        19
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [19, 160]
-      ]
+        [
+          19,
+          160
+        ]
+      ],
+      "player": {
+        "activity": "Recover from food poisoning",
+        "description": "Earn XP when poisoning falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "rabies",
       "baseXP": 150,
       "cooldownSeconds": 1200,
-      "files": [20],
+      "files": [
+        20
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [20, 140]
-      ]
+        [
+          20,
+          140
+        ]
+      ],
+      "player": {
+        "activity": "Recover from rabies",
+        "description": "Earn XP when rabies falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "sepsis",
       "baseXP": 100,
       "cooldownSeconds": 900,
-      "files": [21],
+      "files": [
+        21
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [21, 99]
-      ]
+        [
+          21,
+          99
+        ]
+      ],
+      "player": {
+        "activity": "Recover from sepsis",
+        "description": "Earn XP when sepsis falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "zVirus",
       "baseXP": 250,
       "cooldownSeconds": 1800,
-      "files": [24],
+      "files": [
+        24
+      ],
       "condition": "Cross from >=1 to <1",
       "awardLines": [
-        [24, 129]
-      ]
+        [
+          24,
+          129
+        ]
+      ],
+      "player": {
+        "activity": "Recover from zombie virus",
+        "description": "Earn XP when zombie virus falls below its first severity threshold."
+      }
     },
     {
       "skill": "immunity",
       "id": "brokenLegs",
       "baseXP": 100,
       "cooldownSeconds": 1800,
-      "files": [23],
+      "files": [
+        23
+      ],
       "condition": "Conscious, splinted to no fracture",
       "awardLines": [
-        [23, 494]
-      ]
+        [
+          23,
+          494
+        ]
+      ],
+      "player": {
+        "activity": "Recover from broken legs",
+        "description": "Earn XP when a splinted fracture heals while your character is conscious."
+      }
     },
     {
       "skill": "immunity",
       "id": "radiation",
       "baseXP": 100,
       "cooldownSeconds": 900,
-      "files": [38],
+      "files": [
+        38
+      ],
       "condition": "Positive radiationLevel and value below 1",
       "awardLines": [
-        [38, 153]
-      ]
+        [
+          38,
+          153
+        ]
+      ],
+      "player": {
+        "activity": "Recover from radiation sickness",
+        "description": "Earn XP when a previously positive radiation sickness level drops below 1. Requires TerjeRadiation."
+      }
     }
   ],
   "repeat": "Per qualifying callback unless cooldown or book history applies. No generic failure payment. See ignitionFailure and started gardening actions.",
   "processing": "int(int(bodyXP * processingSetting) * toolFactor). Missing tool factor = 1.",
   "recipes": {
-    "fish.craftsman": ["CraftFishingRod", "CraftFishNetTrap", "CraftBoneHook", "CraftWoodenHook"],
-    "surv.anctech": ["CraftHandDrillKit"],
-    "surv.bushcraft": ["CraftArrow", "CraftArrowBone", "CraftBaseBallBatBarbed", "CraftBaseBallBatNailed", "CraftBoneKnife", "CraftStoneKnife", "CraftSpearStone", "CraftGhillieAttachment", "CraftGhillieBushrag", "CraftGhillieHood", "CraftGhillieSuit", "CraftGhillieTop", "CraftImprovisedLeatherBag", "CraftLeatherCourierBag", "CraftLeatherSack", "CraftSpearBone", "ActionCraftStoneKnifeEnv", "ActionCraftBoneKnifeEnv"]
+    "fish.craftsman": [
+      "CraftFishingRod",
+      "CraftFishNetTrap",
+      "CraftBoneHook",
+      "CraftWoodenHook"
+    ],
+    "surv.anctech": [
+      "CraftHandDrillKit"
+    ],
+    "surv.bushcraft": [
+      "CraftArrow",
+      "CraftArrowBone",
+      "CraftBaseBallBatBarbed",
+      "CraftBaseBallBatNailed",
+      "CraftBoneKnife",
+      "CraftStoneKnife",
+      "CraftSpearStone",
+      "CraftGhillieAttachment",
+      "CraftGhillieBushrag",
+      "CraftGhillieHood",
+      "CraftGhillieSuit",
+      "CraftGhillieTop",
+      "CraftImprovisedLeatherBag",
+      "CraftLeatherCourierBag",
+      "CraftLeatherSack",
+      "CraftSpearBone",
+      "ActionCraftStoneKnifeEnv",
+      "ActionCraftBoneKnifeEnv"
+    ]
   },
   "animals": {
     "Animal_UrsusArctos": {
@@ -881,85 +1367,670 @@
     "TerjePillsArsenic": "TerjePillsBase",
     "TerjePillsIversan": "TerjePillsBase"
   },
-  "bookColumns": ["class", "skill", "minInclusive", "maxInclusive", "xp", "file", "line"],
+  "bookColumns": [
+    "class",
+    "skill",
+    "minInclusive",
+    "maxInclusive",
+    "xp",
+    "file",
+    "line"
+  ],
   "books": [
-    ["TerjeBookImmunity1", "immunity", 0, 10, 300, 2, 25],
-    ["TerjeBookImmunity2", "immunity", 10, 20, 600, 2, 36],
-    ["TerjeBookImmunity3", "immunity", 20, 30, 1200, 2, 47],
-    ["TerjeBookImmunity4", "immunity", 30, 40, 3000, 2, 58],
-    ["TerjeBookImmunity5", "immunity", 40, 50, 6000, 2, 69],
-    ["TerjeBookMedicine1", "med", 0, 10, 300, 2, 80],
-    ["TerjeBookMedicine2", "med", 10, 20, 600, 2, 91],
-    ["TerjeBookMedicine3", "med", 20, 30, 1200, 2, 102],
-    ["TerjeBookMedicine4", "med", 30, 40, 3000, 2, 113],
-    ["TerjeBookMedicine5", "med", 40, 50, 6000, 2, 124],
-    ["TerjeBookAthletic1", "athlc", 0, 10, 300, 42, 25],
-    ["TerjeBookAthletic2", "athlc", 10, 20, 600, 42, 36],
-    ["TerjeBookAthletic3", "athlc", 20, 30, 1200, 42, 47],
-    ["TerjeBookAthletic4", "athlc", 30, 40, 3000, 42, 58],
-    ["TerjeBookAthletic5", "athlc", 40, 50, 6000, 42, 69],
-    ["TerjeBookFishing1", "fish", 0, 10, 300, 42, 80],
-    ["TerjeBookFishing2", "fish", 10, 20, 600, 42, 91],
-    ["TerjeBookFishing3", "fish", 20, 30, 1200, 42, 102],
-    ["TerjeBookFishing4", "fish", 30, 40, 3000, 42, 113],
-    ["TerjeBookFishing5", "fish", 40, 50, 6000, 42, 124],
-    ["TerjeBookHunting1", "hunt", 0, 10, 300, 42, 135],
-    ["TerjeBookHunting2", "hunt", 10, 20, 600, 42, 146],
-    ["TerjeBookHunting3", "hunt", 20, 30, 1200, 42, 157],
-    ["TerjeBookHunting4", "hunt", 30, 40, 3000, 42, 168],
-    ["TerjeBookHunting5", "hunt", 40, 50, 6000, 42, 179],
-    ["TerjeBookMetabolism1", "mtblsm", 0, 10, 300, 42, 190],
-    ["TerjeBookMetabolism2", "mtblsm", 10, 20, 600, 42, 201],
-    ["TerjeBookMetabolism3", "mtblsm", 20, 30, 1200, 42, 212],
-    ["TerjeBookMetabolism4", "mtblsm", 30, 40, 3000, 42, 223],
-    ["TerjeBookMetabolism5", "mtblsm", 40, 50, 6000, 42, 234],
-    ["TerjeBookStealth1", "stlth", 0, 10, 300, 42, 245],
-    ["TerjeBookStealth2", "stlth", 10, 20, 600, 42, 256],
-    ["TerjeBookStealth3", "stlth", 20, 30, 1200, 42, 267],
-    ["TerjeBookStealth4", "stlth", 30, 40, 3000, 42, 278],
-    ["TerjeBookStealth5", "stlth", 40, 50, 6000, 42, 289],
-    ["TerjeBookStrength1", "strng", 0, 10, 300, 42, 300],
-    ["TerjeBookStrength2", "strng", 10, 20, 600, 42, 311],
-    ["TerjeBookStrength3", "strng", 20, 30, 1200, 42, 322],
-    ["TerjeBookStrength4", "strng", 30, 40, 3000, 42, 333],
-    ["TerjeBookStrength5", "strng", 40, 50, 6000, 42, 344],
-    ["TerjeBookSurvival1", "surv", 0, 10, 300, 42, 355],
-    ["TerjeBookSurvival2", "surv", 10, 20, 600, 42, 366],
-    ["TerjeBookSurvival3", "surv", 20, 30, 1200, 42, 377],
-    ["TerjeBookSurvival4", "surv", 30, 40, 3000, 42, 388],
-    ["TerjeBookSurvival5", "surv", 40, 50, 6000, 42, 399]
+    [
+      "TerjeBookImmunity1",
+      "immunity",
+      0,
+      10,
+      300,
+      2,
+      25
+    ],
+    [
+      "TerjeBookImmunity2",
+      "immunity",
+      10,
+      20,
+      600,
+      2,
+      36
+    ],
+    [
+      "TerjeBookImmunity3",
+      "immunity",
+      20,
+      30,
+      1200,
+      2,
+      47
+    ],
+    [
+      "TerjeBookImmunity4",
+      "immunity",
+      30,
+      40,
+      3000,
+      2,
+      58
+    ],
+    [
+      "TerjeBookImmunity5",
+      "immunity",
+      40,
+      50,
+      6000,
+      2,
+      69
+    ],
+    [
+      "TerjeBookMedicine1",
+      "med",
+      0,
+      10,
+      300,
+      2,
+      80
+    ],
+    [
+      "TerjeBookMedicine2",
+      "med",
+      10,
+      20,
+      600,
+      2,
+      91
+    ],
+    [
+      "TerjeBookMedicine3",
+      "med",
+      20,
+      30,
+      1200,
+      2,
+      102
+    ],
+    [
+      "TerjeBookMedicine4",
+      "med",
+      30,
+      40,
+      3000,
+      2,
+      113
+    ],
+    [
+      "TerjeBookMedicine5",
+      "med",
+      40,
+      50,
+      6000,
+      2,
+      124
+    ],
+    [
+      "TerjeBookAthletic1",
+      "athlc",
+      0,
+      10,
+      300,
+      42,
+      25
+    ],
+    [
+      "TerjeBookAthletic2",
+      "athlc",
+      10,
+      20,
+      600,
+      42,
+      36
+    ],
+    [
+      "TerjeBookAthletic3",
+      "athlc",
+      20,
+      30,
+      1200,
+      42,
+      47
+    ],
+    [
+      "TerjeBookAthletic4",
+      "athlc",
+      30,
+      40,
+      3000,
+      42,
+      58
+    ],
+    [
+      "TerjeBookAthletic5",
+      "athlc",
+      40,
+      50,
+      6000,
+      42,
+      69
+    ],
+    [
+      "TerjeBookFishing1",
+      "fish",
+      0,
+      10,
+      300,
+      42,
+      80
+    ],
+    [
+      "TerjeBookFishing2",
+      "fish",
+      10,
+      20,
+      600,
+      42,
+      91
+    ],
+    [
+      "TerjeBookFishing3",
+      "fish",
+      20,
+      30,
+      1200,
+      42,
+      102
+    ],
+    [
+      "TerjeBookFishing4",
+      "fish",
+      30,
+      40,
+      3000,
+      42,
+      113
+    ],
+    [
+      "TerjeBookFishing5",
+      "fish",
+      40,
+      50,
+      6000,
+      42,
+      124
+    ],
+    [
+      "TerjeBookHunting1",
+      "hunt",
+      0,
+      10,
+      300,
+      42,
+      135
+    ],
+    [
+      "TerjeBookHunting2",
+      "hunt",
+      10,
+      20,
+      600,
+      42,
+      146
+    ],
+    [
+      "TerjeBookHunting3",
+      "hunt",
+      20,
+      30,
+      1200,
+      42,
+      157
+    ],
+    [
+      "TerjeBookHunting4",
+      "hunt",
+      30,
+      40,
+      3000,
+      42,
+      168
+    ],
+    [
+      "TerjeBookHunting5",
+      "hunt",
+      40,
+      50,
+      6000,
+      42,
+      179
+    ],
+    [
+      "TerjeBookMetabolism1",
+      "mtblsm",
+      0,
+      10,
+      300,
+      42,
+      190
+    ],
+    [
+      "TerjeBookMetabolism2",
+      "mtblsm",
+      10,
+      20,
+      600,
+      42,
+      201
+    ],
+    [
+      "TerjeBookMetabolism3",
+      "mtblsm",
+      20,
+      30,
+      1200,
+      42,
+      212
+    ],
+    [
+      "TerjeBookMetabolism4",
+      "mtblsm",
+      30,
+      40,
+      3000,
+      42,
+      223
+    ],
+    [
+      "TerjeBookMetabolism5",
+      "mtblsm",
+      40,
+      50,
+      6000,
+      42,
+      234
+    ],
+    [
+      "TerjeBookStealth1",
+      "stlth",
+      0,
+      10,
+      300,
+      42,
+      245
+    ],
+    [
+      "TerjeBookStealth2",
+      "stlth",
+      10,
+      20,
+      600,
+      42,
+      256
+    ],
+    [
+      "TerjeBookStealth3",
+      "stlth",
+      20,
+      30,
+      1200,
+      42,
+      267
+    ],
+    [
+      "TerjeBookStealth4",
+      "stlth",
+      30,
+      40,
+      3000,
+      42,
+      278
+    ],
+    [
+      "TerjeBookStealth5",
+      "stlth",
+      40,
+      50,
+      6000,
+      42,
+      289
+    ],
+    [
+      "TerjeBookStrength1",
+      "strng",
+      0,
+      10,
+      300,
+      42,
+      300
+    ],
+    [
+      "TerjeBookStrength2",
+      "strng",
+      10,
+      20,
+      600,
+      42,
+      311
+    ],
+    [
+      "TerjeBookStrength3",
+      "strng",
+      20,
+      30,
+      1200,
+      42,
+      322
+    ],
+    [
+      "TerjeBookStrength4",
+      "strng",
+      30,
+      40,
+      3000,
+      42,
+      333
+    ],
+    [
+      "TerjeBookStrength5",
+      "strng",
+      40,
+      50,
+      6000,
+      42,
+      344
+    ],
+    [
+      "TerjeBookSurvival1",
+      "surv",
+      0,
+      10,
+      300,
+      42,
+      355
+    ],
+    [
+      "TerjeBookSurvival2",
+      "surv",
+      10,
+      20,
+      600,
+      42,
+      366
+    ],
+    [
+      "TerjeBookSurvival3",
+      "surv",
+      20,
+      30,
+      1200,
+      42,
+      377
+    ],
+    [
+      "TerjeBookSurvival4",
+      "surv",
+      30,
+      40,
+      3000,
+      42,
+      388
+    ],
+    [
+      "TerjeBookSurvival5",
+      "surv",
+      40,
+      50,
+      6000,
+      42,
+      399
+    ]
   ],
   "estimates": {
     "basis": "Zero XP, no losses or bonuses. Counts of credited events at fixed payout, ignoring unlocks. Random rolls count only when paid.",
-    "levels": [1, 5, 10, 20, 30, 40, 50],
-    "thresholds": [100, 500, 1500, 5250, 14000, 34000, 100000],
+    "levels": [
+      1,
+      5,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "thresholds": [
+      100,
+      500,
+      1500,
+      5250,
+      14000,
+      34000,
+      100000
+    ],
     "countsByXP": {
-      "5": [20, 100, 300, 1050, 2800, 6800, 20000],
-      "10": [10, 50, 150, 525, 1400, 3400, 10000],
-      "12": [9, 42, 125, 438, 1167, 2834, 8334],
-      "15": [7, 34, 100, 350, 934, 2267, 6667],
-      "25": [4, 20, 60, 210, 560, 1360, 4000],
-      "30": [4, 17, 50, 175, 467, 1134, 3334],
-      "37": [3, 14, 41, 142, 379, 919, 2703],
-      "50": [2, 10, 30, 105, 280, 680, 2000],
-      "60": [2, 9, 25, 88, 234, 567, 1667],
-      "75": [2, 7, 20, 70, 187, 454, 1334],
-      "80": [2, 7, 19, 66, 175, 425, 1250],
-      "100": [1, 5, 15, 53, 140, 340, 1000],
-      "120": [1, 5, 13, 44, 117, 284, 834],
-      "125": [1, 4, 12, 42, 112, 272, 800],
-      "150": [1, 4, 10, 35, 94, 227, 667],
-      "250": [1, 2, 6, 21, 56, 136, 400],
-      "500": [1, 1, 3, 11, 28, 68, 200],
-      "750": [1, 1, 2, 7, 19, 46, 134],
-      "1000": [1, 1, 2, 6, 14, 34, 100]
+      "5": [
+        20,
+        100,
+        300,
+        1050,
+        2800,
+        6800,
+        20000
+      ],
+      "10": [
+        10,
+        50,
+        150,
+        525,
+        1400,
+        3400,
+        10000
+      ],
+      "12": [
+        9,
+        42,
+        125,
+        438,
+        1167,
+        2834,
+        8334
+      ],
+      "15": [
+        7,
+        34,
+        100,
+        350,
+        934,
+        2267,
+        6667
+      ],
+      "25": [
+        4,
+        20,
+        60,
+        210,
+        560,
+        1360,
+        4000
+      ],
+      "30": [
+        4,
+        17,
+        50,
+        175,
+        467,
+        1134,
+        3334
+      ],
+      "37": [
+        3,
+        14,
+        41,
+        142,
+        379,
+        919,
+        2703
+      ],
+      "50": [
+        2,
+        10,
+        30,
+        105,
+        280,
+        680,
+        2000
+      ],
+      "60": [
+        2,
+        9,
+        25,
+        88,
+        234,
+        567,
+        1667
+      ],
+      "75": [
+        2,
+        7,
+        20,
+        70,
+        187,
+        454,
+        1334
+      ],
+      "80": [
+        2,
+        7,
+        19,
+        66,
+        175,
+        425,
+        1250
+      ],
+      "100": [
+        1,
+        5,
+        15,
+        53,
+        140,
+        340,
+        1000
+      ],
+      "120": [
+        1,
+        5,
+        13,
+        44,
+        117,
+        284,
+        834
+      ],
+      "125": [
+        1,
+        4,
+        12,
+        42,
+        112,
+        272,
+        800
+      ],
+      "150": [
+        1,
+        4,
+        10,
+        35,
+        94,
+        227,
+        667
+      ],
+      "250": [
+        1,
+        2,
+        6,
+        21,
+        56,
+        136,
+        400
+      ],
+      "500": [
+        1,
+        1,
+        3,
+        11,
+        28,
+        68,
+        200
+      ],
+      "750": [
+        1,
+        1,
+        2,
+        7,
+        19,
+        46,
+        134
+      ],
+      "1000": [
+        1,
+        1,
+        2,
+        6,
+        14,
+        34,
+        100
+      ]
     }
   },
   "bookRules": {
     "seconds": 15,
-    "stance": ["erect", "crouch"],
-    "requires": "Non-ruined TerjeBookBase with registered skill, living reader with profile, valid inclusive range with positive maximum, positive scaled XP. Default once per profile, skill and class. Delete on accepted read.",
-    "award": "int(xp * Skills.SkillbookExpModifier), bypass ordinary modifiers"
+    "stance": [
+      "erect",
+      "crouch"
+    ],
+    "requires": "Choose a book that matches your current skill level. Both the minimum and maximum levels in the table are included. Hold a non-ruined book and read it for 15 seconds while standing or crouching. By default, each volume gives experience only once per player profile and is consumed when the reading is accepted.",
+    "award": "Skillbooks add experience (XP) to your existing skill. A book that is too easy, too difficult or already learned gives no XP and is not consumed by the standard reading action.",
+    "example": "Fishing Volume 1 gives +300 XP at levels 0–10. Starting from zero XP, it takes you to level 3. At level 10 it still adds 300 XP; at level 11 or higher it is too easy and gives nothing. Save unsuitable books for another player.",
+    "settingsNote": "These are upstream defaults. Servers can change XP rewards, whether a volume can be learned again, and whether books disappear after reading.",
+    "technical": {
+      "awardMode": "additive",
+      "rangeInclusive": true,
+      "minimumScaledXP": 1,
+      "scaledXP": "int(bookXP * Skills.SkillbookExpModifier)",
+      "ordinaryXPModifiers": false,
+      "oncePer": [
+        "profile",
+        "skill",
+        "book class"
+      ],
+      "deleteOn": "accepted reading, when enabled",
+      "outOfMap": "XP can be rejected outside the map after reading is accepted; history and deletion may still occur.",
+      "sources": [
+        {
+          "file": 75,
+          "line": 64
+        },
+        {
+          "file": 75,
+          "line": 91
+        },
+        {
+          "file": 75,
+          "line": 112
+        },
+        {
+          "file": 63,
+          "line": 89
+        },
+        {
+          "file": 63,
+          "line": 133
+        },
+        {
+          "file": 63,
+          "line": 164
+        },
+        {
+          "file": 92,
+          "line": 109
+        }
+      ]
+    }
   },
   "gates": {
     "movement": "Vehicles reset and force fresh baseline. Clear excess on award.",
@@ -967,5 +2038,63 @@
     "fire": "U < base + clamp(1-base,0,1) * clamp(startfire,0,1) and directional ignition test",
     "catch": "Base spawn required. U <= b + (1-b) * clamp(catchmod,0,1), b = clamped override. Extra fish does not repeat award.",
     "craft": "Registered perk rank >=1 unless AllowCraftingWithoutPerks. First tier level 1, cost 1."
+  },
+  "playerGuide": {
+    "intro": "Training activities are actions or recovery milestones that award experience (XP) to a skill. As you gain XP, your skill level increases and you can unlock more perks. Some activities pay every time; others depend on chance, equipment, or recovery cooldowns.",
+    "defaults": "The XP amounts are base rewards with upstream default settings, before ordinary XP multipliers. A recovery cooldown is the minimum interval tracked between qualifying XP awards, not the time needed to cure a condition.",
+    "summaries": {
+      "immunity": "Build Immunity by recovering from illnesses and injuries, or by using medicine that boosts immunity. You do not need to deliberately become ill to train it.",
+      "med": "Build Medicine by treating injuries, performing surgery, administering eligible medicine and helping with blood work.",
+      "athlc": "Build Athletics by running and sprinting while upright.",
+      "farm": "Build Farming by planting, tending and harvesting crops.",
+      "fish": "Build Fishing by catching and preparing fish and crafting eligible fishing gear. Failed catches do not award XP on the verified runtime path.",
+      "hunt": "Build Hunting by killing and processing animals. Rewards vary by species and equipment.",
+      "mtblsm": "Build Metabolism by consuming food and water.",
+      "stlth": "Build Stealth by moving while crouched and completing eligible stealth finishers.",
+      "strng": "Build Strength through eligible melee hits, gathering wood and sawing planks. XP is awarded by chance.",
+      "surv": "Build Survival by lighting fires, cooking on sticks, killing infected, crafting eligible survival gear and staying alive."
+    },
+    "modifiers": {
+      "immunity:resdiseasesmod": [
+        "Disease resistance and recovery",
+        "Each skill level adds 0.01 to the immunity skill modifier (0.50 at level 50). Disease calculations use a bounded modifier; radiation recovery uses it in a separate multiplier. It is not a flat percentage-point reduction in the chance of illness."
+      ],
+      "athlc:maxstaminamod": [
+        "Stamina capacity",
+        "Each level adds 0.02 to the stamina capacity factor. Without other perks, level 50 doubles that factor."
+      ],
+      "farm:cropyieldmod": [
+        "Harvest yield",
+        "Each level adds 0.02 to harvesting efficiency, before the rest of the crop calculation."
+      ],
+      "fish:catchmod": [
+        "Fishing success",
+        "Each level closes 2% of the original gap between the configured catch chance and 100%. This is an additional check after the base game produces a catch."
+      ],
+      "hunt:meatcountmod": [
+        "Meat yield",
+        "Higher Hunting levels improve the chance of keeping extra cuts of meat when skinning or preparing game. The first result of each type is retained."
+      ],
+      "mtblsm:energconsmod": [
+        "Food and water consumption",
+        "Each level reduces the hunger and thirst speed factor by 0.01, down to 0.50 at level 50 before other modifiers."
+      ],
+      "strng:maxweightmod": [
+        "Carried weight",
+        "Each level adds 0.02 to the divisor used to calculate effective carried weight. Equipment and perks can also affect the result."
+      ],
+      "surv:survtempmod": [
+        "Temperature resistance",
+        "Each level reduces the effect of environmental temperature; the final calculation also depends on temperature settings and perks."
+      ],
+      "surv:survzmbmod": [
+        "Damage from infected",
+        "Each level adds 0.01 to the health-damage compensation factor for qualifying infected hits."
+      ],
+      "surv:survfiremod": [
+        "Fire-starting speed",
+        "Each level reduces the configured fire-starting duration factor by 0.02. The action still takes at least one second when the override is enabled."
+      ]
+    }
   }
 }

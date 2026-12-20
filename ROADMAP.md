@@ -165,3 +165,16 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] W13 [crafting inventory](research/crafting.md), class-based lookup, extraction and XML inspection.
 - [ ] Validate W13 against full clean checkouts and live gameplay, expand missing item classes and integrate the Crafting menu.
 - [ ] W14 vanilla-vs-mod changes using shared runtime class IDs and separate revision evidence.
+
+### Character UI refinement
+
+- [x] Replace single-skill dropdowns in current character and planner with ten independent expandable skill sections, summary counts, original icons, clear tier controls and runtime descriptions.
+- [x] Retain distinct existing local-storage profiles and add behavior regression tests for multi-skill editing, unknown/inactive state, optional Radiation and inactive purchased tiers after level loss.
+- [ ] Visually check desktop/mobile layout and connect verified formula adapters to selected current-character and server-profile inputs; do not present raw configured values as calculated gameplay results.
+
+### Condition and injury calculator expansion
+
+- [x] Move symptoms and progression above treatment; clarify strength, duration, overdose, applications and harmful effects.
+- [x] Add source-backed baseline coverage models for influenza, poisoning, biohazard, rabies, zombie virus, bruises, concussion and zero-buffer radiation; extend mind coverage and reuse sepsis and surgery models.
+- [ ] Validate live UI and estimates against runtime observations; extend optional modifiers, accumulated radiation and remaining recovery states (sleep, bandage/suture healing, blood balance, overdose, coma), and distinguish continuous coverage from optimized treatment with natural recovery.
+- [ ] Integrate current character, server settings and timing/overdose models without presenting unverified safe dose schedules.
