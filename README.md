@@ -70,3 +70,7 @@ Asset Studio's local interactive preview now opens with closer, aspect-aware cam
 ### Medical coma and knockout
 
 The condition page now distinguishes critical thresholds from knockout revival targets, documents CPR/adrenaline/defibrillator routes, displays upstream setting defaults and links original sources. The existing heartbeat symbol is explicitly wiki-only; the actual game presentation is optional centered unconscious-screen text, not a dedicated verified HUD sprite. See [HUD research](research/hud-notifiers.md#medical-coma-and-knockout-presentation-and-revival).
+
+### Character editor and progression planner
+
+Both character views now use independent expandable sections for all ten skills instead of a single skill dropdown. The headers show level and recorded/active perk counts (current character) or remaining points (planner); expand or collapse any combination. Existing local-storage profile keys and revision checks are unchanged. Unknown observations remain distinct from inactive tiers and from hypothetical purchased tiers. Original perk icons use inactive appearance for zero/unknown, with explicit state labels; verified runtime descriptions and configured level modifiers are visible in each section. Full gameplay formula evaluation and server-profile integration remain separate work. Automated DOM-harness tests exercise section independence, profile preservation, Radiation toggling and level-loss behavior; browser layout still requires visual review.
