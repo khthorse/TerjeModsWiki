@@ -218,17 +218,17 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         dz = next((p for p in root.iterdir() if p.is_dir() and p.name.casefold()=="dz"), None) if root.is_dir() else None
         if dz is None:
             raise ValueError("Vanilla source must contain DZ")
-        configs = sorted(p for p in dz.rglob("*") if p.is_file() and p.name.casefold()=="config.cpp")
-        for path in configs:
-            source = path.read_text(encoding="utf-8-sig", errors="replace")
-            for node in parse_config(source):
-                if node["name"] == "CfgVehicles":
-                    for child in node["children"]:
-                        name = child["name"]
-                        record = vanilla_definitions.setdefault(name, {"name":name,"parent":None,"props":{}})
-                        if child["parent"]: record["parent"] = child["parent"]
-                        record["props"].update(child["props"])
-                        record["source"] = path.relative_to(root).as_posix()
+        cache = Path("/work/vanilla-config-index.json")
+        if cache.is_file():
+            index = json.loads(cache.read_text(encoding="utf-8"))
+            if index.get("schema") != 1:
+                raise ValueError("Unsupported vanilla config index; refresh it on the host")
+            vanilla_definitions = index["classes"]
+            configs = index["text_configs"]
+            print("Using host vanilla configuration index:", len(configs), "files", flush=True)
+        else:
+            print("No host vanilla configuration index. Run vanilla_config_index.py on the host first.", flush=True)
+            configs = []
         definitions.extend(vanilla_definitions.values())
         print("Vanilla text configs:", len(configs), "| CfgVehicles classes:", len(vanilla_definitions), flush=True)
         if not vanilla_definitions:
