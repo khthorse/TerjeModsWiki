@@ -212,9 +212,32 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         or p.lower() == "terjemedicine/config.cpp"
     ]
     definitions = []
+    vanilla_definitions = {}
+    if include_vanilla:
+        root = Path(os.environ.get("VANILLA_ROOT", "/vanilla"))
+        dz = next((p for p in root.iterdir() if p.is_dir() and p.name.casefold()=="dz"), None) if root.is_dir() else None
+        if dz is None:
+            raise ValueError("Vanilla source must contain DZ")
+        configs = sorted(p for p in dz.rglob("*") if p.is_file() and p.name.casefold()=="config.cpp")
+        for path in configs:
+            source = path.read_text(encoding="utf-8-sig", errors="replace")
+            for node in parse_config(source):
+                if node["name"] == "CfgVehicles":
+                    for child in node["children"]:
+                        name = child["name"]
+                        record = vanilla_definitions.setdefault(name, {"name":name,"parent":None,"props":{}})
+                        if child["parent"]: record["parent"] = child["parent"]
+                        record["props"].update(child["props"])
+                        record["source"] = path.relative_to(root).as_posix()
+        definitions.extend(vanilla_definitions.values())
+        print("Vanilla text configs:", len(configs), "| CfgVehicles classes:", len(vanilla_definitions), flush=True)
+        if not vanilla_definitions:
+            print("WARNING: No readable vanilla config.cpp CfgVehicles definitions. Export/decompile configs to text before inherited model discovery.", flush=True)
     for path in config_paths:
         raw = git_output(upstream, "show", f"{revision}:{path}").decode("utf-8", errors="replace")
-        definitions.extend(parse_config(raw))
+        for node in parse_config(raw):
+            if node["name"] == "CfgVehicles":
+                definitions.extend(node["children"])
 
     by_name = {}
     for definition in definitions:
@@ -243,9 +266,29 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
     vanilla_references = []
     unresolved_model_classes = []
 
-    for entry in catalog.get("entries", []):
+    entries = list(catalog.get("entries", []))
+    for family in ("Bandana_ColorBase", "SurgicalGloves_ColorBase"):
+        base = next((e for e in entries if e["id"] == family), None)
+        if not base: continue
+        def descends(name):
+            seen = set()
+            while name in vanilla_definitions and name not in seen:
+                seen.add(name)
+                name = vanilla_definitions[name]["parent"]
+                if name == family: return True
+            return False
+        children = [name for name in vanilla_definitions if descends(name) and str(resolve(name).get("scope", "0")) == "2"]
+        if children:
+            entries.remove(base)
+            for name in sorted(children):
+                entries.append({**base, "id":name, "appearance_alias":family,
+                                "appearance_label":name.rsplit("_",1)[-1],
+                                "vanilla_config_source":vanilla_definitions[name]["source"]})
+    for entry in entries:
         props = resolve(entry.get("id"))
         model_value = props.get("model")
+        if not model_value and include_vanilla and entry["id"] == "PainkillerTablets":
+            model_value = "DZ/gear/medical/painkillers2.p3d"
         model = normalize_game_path(model_value)
         if model_value and not model.lower().startswith("terjemedicine/"):
             skipped_vanilla += 1
@@ -280,11 +323,12 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
             [x.lower() for x in selections],
             [x.lower() for x in textures],
             [x.lower() for x in materials],
+            entry.get("appearance_alias") and entry["id"],
         ], separators=(",", ":"))
         used_models.add(actual_model.lower())
         item = {
             "id": entry.get("id"),
-            "display_name": entry.get("display_name") or entry.get("id"),
+            "display_name": entry.get("display_name") or entry.get("name") or entry.get("id"),
             "category": entry.get("category") or "Item",
             "presentation": entry.get("presentation") or {},
         }
@@ -293,15 +337,17 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
                 "kind": "items",
                 "id": item["id"],
                 "display_name": item["display_name"],
+                "appearance_label": entry.get("appearance_label"),
+                "vanilla_config_source": entry.get("vanilla_config_source") or vanilla_definitions.get(entry["id"],{}).get("source"),
                 "category": item["category"],
                 "model_path": actual_model,
                 "selections": selections,
                 "textures": textures,
                 "materials": materials,
-                "aliases": [item],
+                "aliases": [{**item,"id":entry.get("appearance_alias",item["id"])}],
             }
         else:
-            grouped[key]["aliases"].append(item)
+            grouped[key]["aliases"].append({**item,"id":entry.get("appearance_alias",item["id"])})
 
     jobs = list(grouped.values())
     model_paths = [
@@ -330,7 +376,7 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         "custom_item_appearances": sum(j["model_path"].lower().startswith("terjemedicine/") for j in grouped.values()),
         "vanilla_item_appearances": sum(j["model_path"].lower().startswith("dz/") for j in grouped.values()),
         "custom_model_files": len(model_paths),
-        "unmapped_model_files": len(model_paths) - len(used_models),
+        "unmapped_model_files": sum(p.lower() not in used_models for p in model_paths),
         "skipped_vanilla_references": skipped_vanilla,
         "missing_model_references": missing_models,
         "vanilla_references": vanilla_references,
@@ -427,6 +473,8 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
     print("Vanilla model references skipped:", stats["skipped_vanilla_references"])
     print("Jobs selected:", len(jobs))
     print("Resolution:", f"{resolution}x{resolution}", "| Cycles samples:", samples)
+    if stats["unresolved_model_classes"]:
+        print("Unresolved model classes:", json.dumps(stats["unresolved_model_classes"]))
     if stats["missing_model_references"]:
         print("WARNING: missing model references:", json.dumps(stats["missing_model_references"]))
     if dry_run:
