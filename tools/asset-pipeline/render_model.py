@@ -173,7 +173,16 @@ def make_material(name, image=None, color=(0.8, 0.8, 0.8, 1.0), maps=None):
         node.image = image
         node.label = "DayZ base colour"
         links.new(node.outputs["Color"], shader.inputs["Base Color"])
-        links.new(node.outputs["Alpha"], shader.inputs["Alpha"])
+        # Do not export every colour texture as a blended material. Only use
+        # alpha when decoded pixels actually contain non-opaque values.
+        # Cache the result per decoded Blender image.
+        if "terje_has_alpha" not in image:
+            from array import array
+            pixels = array("f", [0.0]) * len(image.pixels)
+            image.pixels.foreach_get(pixels)
+            image["terje_has_alpha"] = any(a < 0.999 for a in pixels[3::4])
+        if image["terje_has_alpha"]:
+            links.new(node.outputs["Alpha"], shader.inputs["Alpha"])
 
     normal_image = maps.get("normal")
     if normal_image:
