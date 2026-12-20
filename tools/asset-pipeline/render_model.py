@@ -83,7 +83,7 @@ def vanilla_dependency(raw, relative_to=None):
 
 
 def fetch_asset(raw, job, exact, by_name, warnings, missing, relative_to=None):
-    if not job.get("vanilla_root") and raw and (normalize_path(raw).lower().startswith("dz/") or normalize_path(relative_to or "").lower().startswith("dz/")):
+    if not job.get("vanilla_root") and raw and (normalize_path(raw).lower().startswith("dz/") or (normalize_path(relative_to or "").lower().startswith("dz/") and not normalize_path(raw).lower().startswith("terjemedicine/"))):
         source = vanilla_dependency(raw, relative_to)
         if source:
             job.setdefault("private_vanilla_dependencies", set()).add(str(raw))
@@ -436,7 +436,7 @@ def main():
 
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    result = bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True, absolute_paths=False) if job.get("vanilla_root") else bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True)
+    result = bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True, absolute_paths=False) if job.get("vanilla_root") or job["model_path"].lower().startswith("dz/") else bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True)
     if "FINISHED" not in result:
         fail(f"P3D import failed: {result}")
     meshes = [
@@ -625,9 +625,9 @@ def main():
         "warnings": sorted(set(warnings)),
         "missing_assets": sorted(set(missing)),
     }
-    if job.get("private_vanilla_dependencies"):
+    if job.get("private_vanilla_dependencies") or job["model_path"].lower().startswith("dz/"):
         report["publication"] = "private; contains vanilla dependencies; not cleared for redistribution"
-        report["private_vanilla_dependencies"] = sorted(job["private_vanilla_dependencies"])
+        report["private_vanilla_dependencies"] = sorted(job.get("private_vanilla_dependencies", []))
     if job.get("vanilla_root"):
         report["publication"] = "private; not cleared for redistribution"
         report["source"] = "local vanilla DayZ installation"
