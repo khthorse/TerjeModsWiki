@@ -1,4 +1,5 @@
 """Import one configured TerjeMedicine P3D appearance, render PNG and export GLB."""
+import argparse
 import json
 import math
 import re
