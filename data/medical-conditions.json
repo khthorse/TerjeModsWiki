@@ -274,34 +274,40 @@
           "level": 1,
           "min": 80,
           "max": 100,
-          "max_inclusive": true
+          "max_inclusive": true,
+          "description": "High mental health reserve."
         },
         {
           "level": 2,
           "min": 50,
-          "max": 80
+          "max": 80,
+          "description": "Reduced mental health reserve; monitor the tendency arrows."
         },
         {
           "level": 3,
           "min": 20,
-          "max": 50
+          "max": 50,
+          "description": "Low mental health reserve; identify and remove ongoing degradation."
         },
         {
           "level": 4,
           "min": 10,
-          "max": 20
+          "max": 20,
+          "description": "Severe depletion; involuntary laughter can occur."
         },
         {
           "level": 5,
           "min": 0,
-          "max": 10
+          "max": 10,
+          "description": "Critical depletion; health damage begins below 5 points when damage is allowed."
         }
       ],
       "recovery_defaults": {
         "common_per_second": 0.005,
         "medicated_per_second": 0.02,
         "critical_below": 5
-      }
+      },
+      "notifier_unit": "% mental health"
     },
     {
       "id": "sleep",
@@ -323,7 +329,45 @@
       "treatment": {
         "config_property": "medSleepingIncrementValue",
         "matching_item_ids": []
-      }
+      },
+      "notifier_unit": " sleep reserve points",
+      "notifier_levels": [
+        {
+          "level": 1,
+          "min": 10000,
+          "max": 14000,
+          "max_inclusive": true,
+          "description": "High sleep reserve."
+        },
+        {
+          "level": 2,
+          "min": 5000,
+          "max": 10000,
+          "max_inclusive": false,
+          "description": "Reduced sleep reserve; plan rest."
+        },
+        {
+          "level": 3,
+          "min": 1000,
+          "max": 5000,
+          "max_inclusive": false,
+          "description": "Low sleep reserve; seek suitable resting conditions."
+        },
+        {
+          "level": 4,
+          "min": 250,
+          "max": 1000,
+          "max_inclusive": false,
+          "description": "Severely depleted sleep reserve."
+        },
+        {
+          "level": 5,
+          "min": 0,
+          "max": 250,
+          "max_inclusive": false,
+          "description": "Critical fatigue; shock is set to zero below 50 points, and critical losses apply below 10."
+        }
+      ]
     },
     {
       "id": "coma",
