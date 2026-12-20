@@ -462,7 +462,7 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         if job["kind"] == "states" and report_path.is_file():
             try:
                 old_state = json.loads(report_path.read_text(encoding="utf-8"))
-                queued = queued or old_state.get("hidden_components") != sorted(job["hidden_components"])
+                queued = queued or old_state.get("hidden_components") != sorted(job["hidden_components"]) or old_state.get("thumbnail_orientation") != orientation
             except (OSError, ValueError):
                 queued = True
         if not force and not queued and report_path.is_file() and png_path.is_file() and glb_path.is_file():
