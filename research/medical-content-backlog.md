@@ -73,6 +73,8 @@ These are foundations, not completion. Category-level administration notes are n
 
 ## 2. Conditions, symptoms and treatment
 
+W03 [runtime inventory and overlap rules](conditions-symptoms.md) covers 11 condition entries and links the existing injury records. Live verification and external exposure hooks remain open.
+
 - [ ] Complete the condition inventory and trace each condition from cause/exposure through internal value, visible stages, symptoms, damage and recovery.
 - [ ] Document how to recognize a condition from HUD indicators and symptoms, including ambiguous or shared symptoms.
 - [ ] Explain natural recovery, ongoing exposure, progression thresholds, stage transitions and the effect of immunity, skills, warmth or other modifiers.
