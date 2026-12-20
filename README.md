@@ -31,7 +31,7 @@ These are different views of the same knowledge base, not separate copies of the
 
 The original source code is our primary reference. We distinguish verified behavior, raw configuration values, configurable defaults, recommendations and unknowns. We do not assume that upstream defaults match a particular server.
 
-This project is in early research and development. A searchable static preview is implemented, with preliminary medical items, conditions and a surgery calculator. The catalog is incomplete; GitHub Pages activation is pending verification. See [local preview and hosting instructions](website/README.md).
+This project is in early research and development. A searchable static preview is implemented, with preliminary medical items, conditions and a surgery calculator. The catalog includes reviewed interactive item appearances. The skills encyclopedia and local character progression planner expose pinned upstream defaults, tier requirements, XP thresholds and runtime evidence. Character profiles are preliminary and not connected to medical calculators yet. See [local preview and hosting instructions](website/README.md).
 
 See [roadmap](ROADMAP.md), [research methodology](research/README.md), [data conventions](data/README.md) and [source revision](research/source-lock.json).
 
