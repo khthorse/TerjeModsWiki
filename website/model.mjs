@@ -161,3 +161,13 @@ export function hudDisplayRows(icon){
   if(icon.type==="COUNTER")return [{value:1,label:"Any count"}];
   return [{value:1,label:"Active"}];
 }
+
+// Use the same strength/timer pair as the item page. A Value is never seconds.
+export function treatmentEffect(raw,property){
+  const mapping=effects.find(([, ,strength,time])=>property && (property===strength||property===time));
+  if(!mapping)return null;
+  const effect=itemEffects(raw).find(e=>e.id===mapping[0]);
+  if(!effect||!Number.isFinite(effect.seconds)||effect.seconds<=0)return null;
+  if(mapping[2]&&(!Number.isFinite(effect.level)||effect.level<=0))return null;
+  return effect;
+}

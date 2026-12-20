@@ -6,7 +6,7 @@ Use stable IDs (upstream class names or scoped skill/perk IDs), English display 
 
 Each factual claim should have evidence with repository revision, path, symbol and evidence status. Server overrides must specify server and evidence. No speculative treatment rule should be published as confirmed.
 
-Schemas and populated datasets will be introduced after the first source inventory.
+The website build validates seven populated datasets in scripts/build_site.py. The catalog stores quantity separately from raw_config. A source path and line identify a declaration without establishing runtime verification.
 
 
 ## Item physical properties

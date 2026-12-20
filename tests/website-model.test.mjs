@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
+import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
 test("surgery closes remaining probability gap",()=>{const t={procedures:{bullet:{base_success:.1,base_seconds:120}}};assert.equal(surgery(t,"bullet",6,6,2).p,1);assert.equal(surgery(t,"bullet",6,6,2).seconds,30);assert.ok(Math.abs(surgery(t,"bullet",0,0,2).atLeastOne-.19)<1e-10);assert.equal(surgery(t,"bullet",0,0,0).expected,0);assert.throws(()=>surgery(t,"bullet",7,0,1));});
 test("effect extraction ignores caps and retains distinct channels",()=>{assert.deepEqual(itemEffects({medAntibioticMaxTimeSec:1800,medAntibioticLevel:3,medAntibioticTimeSec:60,medAntisepsisTimeSec:30}).map(x=>x.name),["Antibiotic","Antisepsis"]);});
 test("search accepts multiple words and case",()=>assert.equal(searchRecords([{searchText:"Amoxiclav injector antibiotic"},{searchText:"Amoxiclav tablet"}],"AMOX injector").length,1));
@@ -71,4 +71,25 @@ test("website app retains all catalogue rendering entry points",()=>{
  for(const name of ["showItems","showConditions","showItem","showSearch","thumbnailImage","appearanceSwitcher","iconHeading","hudColorExamples"]){
   assert.match(app,new RegExp("\\bfunction\\s+"+name+"\\s*\\("),name+" must be defined");
  }
+});
+
+test("linked blood treatments use their own strength and seconds",()=>{
+ const read=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8")).entries;
+ const items=read("item-catalog.raw");
+ const injuries=read("medical-injuries");
+ for(const [id,level,seconds] of [["hemostasis",3,300],["blood_regeneration",2,150]]){
+  const {config_property,item_ids}=injuries.find(c=>c.id===id).medicine_links;
+  assert.ok(item_ids.includes("TerjeInjectorErytromixelin"));
+  for(const item of item_ids){
+   const raw=items.find(x=>x.id===item).raw_config;
+   const effect=treatmentEffect(raw,config_property);
+   assert.ok(effect,item);
+   assert.equal(effect.id,id);
+   if(item==="TerjeInjectorErytromixelin")assert.deepEqual([effect.level,effect.seconds],[level,seconds]);
+  }
+ }
+ assert.equal(treatmentEffect({medBloodRegenValue:2},"medBloodRegenValue"),null);
+ assert.equal(treatmentEffect({medBloodRegenTimeSec:150},"medBloodRegenValue"),null);
+ assert.equal(treatmentEffect({medAntisepsisTimeSec:60},"medAntisepsisTimeSec").seconds,60);
+ assert.equal(treatmentEffect({medAntibioticTimeSec:120,medAntibioticLevel:2},"medAntibioticLevel").level,2);
 });

@@ -1,4 +1,4 @@
-import {itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -99,7 +99,9 @@ function treatmentPanel(c,initial=1){
 
  function eligibility(item){
   if(!prop)return {available:false,reason:"Treatment rule not mapped"};
-  const value=item.raw_config?.[prop];
+  const effect=treatmentEffect(item.raw_config,prop);
+  if(!effect)return {available:false,reason:"Missing or invalid effect configuration"};
+  const value=effect.level;
   if(prop.endsWith("Level")){
    if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment strength"};
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
@@ -107,11 +109,8 @@ function treatmentPanel(c,initial=1){
    if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
    return {available:true,reason:"Strength "+value+(requiresMatching?" · meets level "+selectedSeverity:" · active treatment")};
   }
-  if(prop.endsWith("TimeSec")){
-   if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment duration"};
-   return {available:true,reason:"Effect duration · "+duration(value)};
-  }
-  return {available:false,reason:"Treatment rule not mapped"};
+  const prefix=value==null?"":"Strength "+value+" · ";
+  return {available:true,reason:prefix+"Effect duration · "+duration(effect.seconds)};
  }
 
  function updateResults(){
@@ -128,9 +127,7 @@ function treatmentPanel(c,initial=1){
    return;
   }
   const raw=item.raw_config;
-  const timeKey=prop?.endsWith("Level")?prop.replace(/Level$/,"TimeSec"):prop;
-  const seconds=raw[timeKey];
-  const strength=prop?.endsWith("Level")?raw[prop]:null;
+  const {seconds,level:strength}=treatmentEffect(raw,prop);
   results.append(add(el("div",undefined,"treatment-selected-item"),el("span","Selected treatment","tag"),itemLink(item)));
   const grid=el("div",undefined,"result-grid");
   const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
@@ -147,7 +144,7 @@ function treatmentPanel(c,initial=1){
    );
    results.append(
     grid,
-    el("p","Assumes the infection source has been removed, no existing antisepsis effect, no pharmacology bonus and uninterrupted coverage. The displayed stage is a range, not an exact disease value."),
+    el("p","Uses upstream defaults with sepsis enabled and damage allowed. Assumes the infection source has been removed, no existing antisepsis effect, no pharmacology bonus and uninterrupted coverage. The displayed stage is a range, not an exact disease value."),
     el("p","Applications are coverage estimates, not simultaneous doses or a safe dosing schedule. Monitor overdose and recheck the status.")
    );
   }else{
