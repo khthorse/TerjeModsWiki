@@ -318,7 +318,28 @@
           "TerjeAmpoulePentacin",
           "TerjeAmpouleCarboxyme"
         ]
-      }
+      },
+      "recovery_calculator": {
+        "kind": "radiation",
+        "max": 5,
+        "tick": 1,
+        "decay": 0.003,
+        "naturalDecay": 0.001,
+        "assumptions": "Only estimates disease clearance after accumulated radiation is zero, with no new exposure, no Immunity skill modifier and no Radiation Recovery perk. Active antirad reduces or increases the disease value according to medicine strength minus integer disease level plus one. A nonzero radiation buffer can alter the result.",
+        "target": 0,
+        "source": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+        "sourceLines": [
+          38,
+          59,
+          81,
+          99,
+          111
+        ]
+      },
+      "player_symptoms": [
+        "Above 1 internal disease point: vomiting can occur.",
+        "Above 2 points: health damage increases with disease severity; light pain and bleeding can occur."
+      ]
     },
     {
       "id": "mind",
