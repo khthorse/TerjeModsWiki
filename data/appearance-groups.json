@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "purpose": "Presentation grouping only; class IDs and gameplay properties remain distinct. Vanilla color members must be discovered from local game config.",
+  "groups": [
+    {
+      "id": "TerjeSleepingBag_Blue",
+      "name": "Sleeping bag",
+      "members": [
+        {
+          "id": "TerjeSleepingBag_Blue",
+          "variant": "Blue"
+        },
+        {
+          "id": "TerjeSleepingBag_Woodland",
+          "variant": "Woodland"
+        }
+      ],
+      "states": {
+        "packed": "Packed",
+        "unpacked": "Unpacked",
+        "deployed": "Unpacked"
+      }
+    },
+    {
+      "id": "TerjeSyringeNew",
+      "name": "Glass syringe",
+      "members": [
+        {
+          "id": "TerjeSyringeNew",
+          "state": "Packaged"
+        },
+        {
+          "id": "TerjeSyringeEmpty",
+          "state": "Empty"
+        },
+        {
+          "id": "TerjeSyringeFull",
+          "state": "Full"
+        }
+      ]
+    },
+    {
+      "id": "TerjeImprovisedSyringeEmpty",
+      "name": "Improvised syringe",
+      "members": [
+        {
+          "id": "TerjeImprovisedSyringeEmpty",
+          "state": "Empty"
+        },
+        {
+          "id": "TerjeImprovisedSyringeFull",
+          "state": "Full"
+        }
+      ]
+    },
+    {
+      "id": "TerjeExpressTestVirusZPack",
+      "name": "Zombie virus express blood test",
+      "members": [
+        {
+          "id": "TerjeExpressTestVirusZPack",
+          "state": "Packaged"
+        },
+        {
+          "id": "TerjeExpressTestVirusZ",
+          "state": "Opened"
+        }
+      ]
+    },
+    {
+      "id": "TerjeExpressTestSepsisPack",
+      "name": "Sepsis express blood test",
+      "members": [
+        {
+          "id": "TerjeExpressTestSepsisPack",
+          "state": "Packaged"
+        },
+        {
+          "id": "TerjeExpressTestSepsis",
+          "state": "Opened"
+        }
+      ]
+    },
+    {
+      "id": "TerjeExpressTestRabiesPack",
+      "name": "Rabies express blood test",
+      "members": [
+        {
+          "id": "TerjeExpressTestRabiesPack",
+          "state": "Packaged"
+        },
+        {
+          "id": "TerjeExpressTestRabies",
+          "state": "Opened"
+        }
+      ]
+    },
+    {
+      "id": "BloodBagEmpty",
+      "name": "Blood bag",
+      "members": [
+        {
+          "id": "BloodBagEmpty",
+          "state": "Empty"
+        },
+        {
+          "id": "BloodBagFull",
+          "state": "Full"
+        },
+        {
+          "id": "BloodBagIV",
+          "state": "IV blood bag kit"
+        }
+      ]
+    },
+    {
+      "id": "SalineBag",
+      "name": "Saline bag",
+      "members": [
+        {
+          "id": "SalineBag",
+          "state": "Bag"
+        },
+        {
+          "id": "SalineBagIV",
+          "state": "IV saline kit"
+        }
+      ]
+    },
+    {
+      "id": "Bandana_ColorBase",
+      "name": "Bandana",
+      "members": [
+        {
+          "id": "Bandana_ColorBase",
+          "technical": true
+        }
+      ],
+      "vanilla_family": "Bandana_ColorBase"
+    },
+    {
+      "id": "SurgicalGloves_ColorBase",
+      "name": "Surgical gloves",
+      "members": [
+        {
+          "id": "SurgicalGloves_ColorBase",
+          "technical": true
+        }
+      ],
+      "vanilla_family": "SurgicalGloves_ColorBase"
+    }
+  ]
+}
