@@ -59,3 +59,32 @@ The medical work is intentionally split into research, short-form quick lookup, 
 - [ ] Document radiation, character creation, respawns, souls and passports.
 - [ ] Cover PartyMod, DeathMatch and optional admin and spawn integrations.
 - [ ] Audit unfinished Electronics before listing usable devices or apps.
+
+## Current asset studio work (TerjeMods first)
+
+- [x] Batch custom item renders and local thumbnail review.
+- [x] Independent GLB approval and browser alpha correction (maintainer tested).
+- [ ] Correct roll in a stationary 3D viewport; preserve numeric angles, polar limits, shared model orientations and saved decisions.
+- [ ] Match initial wiki 3D view to approved thumbnail, including roll.
+- [ ] Inspect named selections and visual geometry; allow manual visibility and saved appearance states.
+- [ ] Generate independent PNG/GLB pairs for alternative states; optionally combine state thumbnails.
+- [ ] Support reusable appearance profiles and manual presentation choices; do not infer in-game states from geometry alone.
+- [ ] Resolve mixed vanilla/mod textures and inherited models, including the hemostatic bandage material issue.
+- [ ] Add reviewed asset staging, selective regeneration and dependency-based invalidation.
+- [ ] Investigate modular equipment presentation and proxy resolution later; distinguish chosen presentation from actual default item configuration.
+
+## Deferred expansion — broader DayZ encyclopedia
+
+Finish a functional TerjeMods wiki and asset studio first. Expand the same structured data and website architecture later rather than starting a competing database.
+
+- [ ] Import versioned vanilla DayZ item classes, inheritance, physical properties, crafting and verified gameplay mechanics.
+- [ ] Prioritize item persistence: configured lifetime, cleanup conditions, reset behavior, ruined/buried/container distinctions where supported by evidence. A configured lifetime is not a guaranteed safe storage duration.
+- [ ] Compare default economy settings for official maps (Chernarus, Livonia, Sakhal and others as available), Namalsk and community maps with accessible and permitted source files.
+- [ ] Extract loot categories, tiers, usage, spawn quantities, building and event locations from mission economy sources (types.xml, mapgroupproto.xml, mapgrouppos.xml, events.xml, cfgeventspawns.xml, cfgspawnabletypes.xml, cfglimitsdefinition.xml, globals.xml and related files).
+- [ ] Build searchable item and persistence comparisons, followed by map-based potential loot location tools where data permits.
+- [ ] Retain version history and automatically flag lifetime, economy, availability and mechanics changes; record source revision, map and configuration context.
+- [ ] Separate vanilla defaults, map defaults, mod defaults and optional server overrides. Do not present default values as verified live server settings.
+- [ ] Support voluntary server administrator configuration imports and community profiles later; do not depend on community participation or assume access to private server configurations.
+- [ ] Reuse asset review tools for multiple appearances and manually curated presentation profiles. Keep extracted vanilla assets private unless publication rights are established; verify community source and asset permissions separately.
+
+This is a future scope decision, not a claim that every map or server configuration is available. Namalsk backpack lifetime changes remain an example motivating the feature, not a verified historical finding.
