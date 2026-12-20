@@ -88,9 +88,22 @@ function characterSettings(root,profile,onName,onRadiation,status){
  bar.append(label,radLabel,status);root.append(bar);
 }
 function numberField(label,value,min,max,onChange,placeholder="",allowUnknown=true){
- const field=h("label",undefined,"character-field"),input=h("input");input.type="number";input.min=min;input.step="1";if(max!==null)input.max=max;input.value=value??"";input.placeholder=placeholder;input.setAttribute("aria-label",label);
+ const field=h(max===null?"label":"div",undefined,"character-field"),input=h("input");input.type="number";input.min=min;input.step="1";if(max!==null)input.max=max;input.value=value??"";input.placeholder=placeholder;input.setAttribute("aria-label",label);
  input.onchange=()=>{if(!input.checkValidity()||(!allowUnknown&&input.value==="")){input.value=value??"";return;}onChange(input.value===""?null:Number(input.value));};
- field.append(h("span",label),input);return field;
+ field.append(h("span",label));
+ if(max===null){field.append(input);return field;}
+ const stepper=h("div",undefined,"character-level-stepper");
+ function step(delta){
+  // From an unknown observation, + starts at the first positive level.
+  // Never turn unknown into zero without an explicit user action.
+  const current=input.value===""?min:Number(input.value);
+  if(!Number.isInteger(current))return;
+  onChange(Math.max(min,Math.min(max,current+delta)));
+ }
+ const minus=button("−",()=>step(-1)),plus=button("+",()=>step(1));
+ minus.setAttribute("aria-label","Decrease "+label.toLowerCase());plus.setAttribute("aria-label","Increase "+label.toLowerCase());
+ minus.disabled=value!==null&&value<=min;plus.disabled=value!==null&&value>=max;
+ stepper.append(minus,input,plus);field.append(stepper);return field;
 }
 function modifierSummary(skill,level,mechanics){
  const mods=skill.modifiers.filter(m=>m.enabled);
