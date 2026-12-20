@@ -418,7 +418,7 @@
         "Recovery: once neither health nor blood is critical and the timer has not expired, the modifier clears the knockout state, disables its indestructible flag if active, resets finishers and starts the cooldown."
       ],
       "summary": "Critically low health or blood can force unconsciousness. With knockout enabled, a recoverable knockout state can start instead of immediate death. Restore health and blood, then recover shock; other players can assist using the enabled revival methods.",
-      "notes": "This is not the same as ordinary shock-induced unconsciousness. The wiki uses its own heartbeat symbol; no dedicated coma or knockout HUD sprite was found in the pinned TerjeMedicine HUD registration or atlas. Knockout has an optional message on the unconscious screen.",
+      "notes": "This is not the same as ordinary shock-induced unconsciousness. The wiki uses its own heartbeat symbol; no dedicated coma or knockout HUD sprite was found in the pinned TerjeMedicine HUD registration or atlas. Knockout has an optional message on the unconscious screen. In the non-knockout configuration, active adrenaline bypasses the final critical-state shock reset.",
       "wiki_icon": {
         "kind": "editorial",
         "symbol": "condition",
@@ -462,7 +462,7 @@
         "steps": [
           "Treat the cause of critical health or blood first: control blood loss and address ongoing damage. Ordinary unconsciousness can have other causes.",
           "Adrenaline: when the modded effect and knockout revival are enabled, its activation branch raises low health and blood to the LOW thresholds (30 health, 3500 blood) and gives 100 shock. This branch requires that the epinephrine stamina depletion modifier is not already active.",
-          "CPR: each completed action adds 1 health if below 30 and 10 blood if below 3500. The vanilla CPR completion is skipped when either was below the target at the beginning of that completion. If the Medicine perk Bring to Life is registered, the operator needs an active tier.",
+          "CPR: each completed action adds 1 health if below 30 and 10 blood if below 3500. The vanilla CPR completion is skipped when either was below the target at the beginning of that completion. If the Medicine perk Cardiopulmonary Resuscitation is registered, the operator needs an active tier.",
           "Defibrillator: when knockout revival by defibrillator is enabled, discharge sets health and blood to at least 30 and 3500, gives 100 shock and returns without vanilla discharge. Vanilla equipment/action requirements still apply.",
           "Restore and monitor the underlying health and blood deficits. Revival does not remove ongoing injuries, bleeding or disease."
         ]
