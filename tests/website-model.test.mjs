@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,mindRecovery,recoveryTime,treatmentCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
+import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,mindRecovery,recoveryTime,treatmentCoverage,sleepDrinkEstimate,sleepEffectStack,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
 test("surgery closes remaining probability gap",()=>{const t={procedures:{bullet:{base_success:.1,base_seconds:120}}};assert.equal(surgery(t,"bullet",6,6,2).p,1);assert.equal(surgery(t,"bullet",6,6,2).seconds,30);assert.ok(Math.abs(surgery(t,"bullet",0,0,2).atLeastOne-.19)<1e-10);assert.equal(surgery(t,"bullet",0,0,0).expected,0);assert.throws(()=>surgery(t,"bullet",7,0,1));});
 test("effect extraction ignores caps and retains distinct channels",()=>{assert.deepEqual(itemEffects({medAntibioticMaxTimeSec:1800,medAntibioticLevel:3,medAntibioticTimeSec:60,medAntisepsisTimeSec:30}).map(x=>x.name),["Antibiotic","Antisepsis"]);});
 test("search accepts multiple words and case",()=>assert.equal(searchRecords([{searchText:"Amoxiclav injector antibiotic"},{searchText:"Amoxiclav tablet"}],"AMOX injector").length,1));
@@ -153,4 +153,28 @@ test("condition coverage follows changing disease tiers and actual caps",()=>{
  assert(severe.minApplications>0);assert.equal(severe.maxApplications,null);
  assert.throws(()=>recoveryTime(m("rabies"),6,3));
  assert.throws(()=>treatmentCoverage(m("biohazard"),{min:1,max:2},1,0));
+});
+
+test("energy drinks restore reserve by consumed volume and respect the reserve cap",()=>{
+ const condition=JSON.parse(readFileSync(new URL("../data/medical-conditions.json",import.meta.url),"utf8")).entries.find(c=>c.id==="sleep");
+ const items=JSON.parse(readFileSync(new URL("../data/item-catalog.raw.json",import.meta.url),"utf8")).entries;
+ const critical=condition.notifier_levels[4],defaults=condition.sleep_recovery;
+ const expected={TerjeDrinkMadBull:[100,700],TerjeDrinkGang:[100,500],TerjeDrinkYaguar:[100,900],TerjeDrinkPrayboy:[100,300],TerjeDrink6Energy:[80,560]};
+ assert.equal(condition.treatment.matching_item_ids.length,5);
+ for(const id of condition.treatment.matching_item_ids){
+  const item=items.find(i=>i.id===id),e=sleepDrinkEstimate(item.raw_config,100,critical,defaults);
+  assert.deepEqual([e.seconds,e.gain],expected[id]);
+  assert.equal(e.minAfter,e.gain);assert.equal(e.maxAfter,e.gain+250);
+  assert.equal(e.maxAfterInclusive,false);
+  const full=sleepDrinkEstimate(item.raw_config,100,{min:14000,max:14000,max_inclusive:true},defaults);
+  assert.equal(full.minAfter,14000);assert.equal(full.maxAfter,14000);
+  assert.throws(()=>sleepDrinkEstimate(item.raw_config,0,critical,defaults));
+  assert.match(itemEffectSummary(item.raw_config),/s\/ml/);
+ }
+});
+test("energy drink stacking replaces stronger effects and only extends equal strength",()=>{
+ const active={rate:8,seconds:120};
+ assert.deepEqual(sleepEffectStack(active,{rate:10,seconds:30}),{rate:10,seconds:30});
+ assert.deepEqual(sleepEffectStack(active,{rate:8,seconds:30}),{rate:8,seconds:150});
+ assert.deepEqual(sleepEffectStack(active,{rate:6,seconds:300}),active);
 });
