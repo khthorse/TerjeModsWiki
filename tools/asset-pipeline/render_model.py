@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -58,7 +59,37 @@ def resolve_repo_path(raw, exact, by_name, relative_to=None):
     return None
 
 
+def vanilla_dependency(raw, relative_to=None):
+    """Resolve explicit DZ paths only; never guess by basename across sources."""
+    root = Path(os.environ.get("VANILLA_ROOT", "/work/vanilla")).resolve()
+    candidate = normalize_path(raw)
+    if not candidate.lower().startswith("dz/"):
+        parent = normalize_path(relative_to or "")
+        if not parent.lower().startswith("dz/"):
+            return None
+        candidate = str(Path(parent).parent / candidate)
+    current = root
+    for part in candidate.split("/"):
+        if part in ("", ".", ".."):
+            return None
+        if not current.is_dir():
+            return None
+        matches = [p for p in current.iterdir() if p.name.casefold() == part.casefold()]
+        if len(matches) != 1:
+            return None
+        current = matches[0]
+    resolved = current.resolve()
+    return resolved if resolved.is_relative_to(root) and resolved.is_file() else None
+
+
 def fetch_asset(raw, job, exact, by_name, warnings, missing, relative_to=None):
+    if not job.get("vanilla_root") and raw and (normalize_path(raw).lower().startswith("dz/") or normalize_path(relative_to or "").lower().startswith("dz/")):
+        source = vanilla_dependency(raw, relative_to)
+        if source:
+            job.setdefault("private_vanilla_dependencies", set()).add(str(raw))
+            return source
+        missing.append(str(raw))
+        return None
     repo_path = resolve_repo_path(raw, exact, by_name, relative_to)
     if not repo_path:
         if raw:
@@ -134,7 +165,7 @@ def rvmat_texture(rvmat_path, stage):
 def material_maps(raw_material, relative_to, job, exact, by_name, cache, warnings, missing):
     if not raw_material:
         return {}
-    rvmat_repo_path = resolve_repo_path(raw_material, exact, by_name, relative_to)
+    rvmat_repo_path = normalize_path(raw_material) if normalize_path(raw_material).lower().startswith("dz/") else resolve_repo_path(raw_material, exact, by_name, relative_to)
     rvmat = fetch_asset(raw_material, job, exact, by_name, warnings, missing, relative_to)
     if rvmat is None:
         return {}
@@ -594,6 +625,9 @@ def main():
         "warnings": sorted(set(warnings)),
         "missing_assets": sorted(set(missing)),
     }
+    if job.get("private_vanilla_dependencies"):
+        report["publication"] = "private; contains vanilla dependencies; not cleared for redistribution"
+        report["private_vanilla_dependencies"] = sorted(job["private_vanilla_dependencies"])
     if job.get("vanilla_root"):
         report["publication"] = "private; not cleared for redistribution"
         report["source"] = "local vanilla DayZ installation"
