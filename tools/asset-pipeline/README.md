@@ -136,11 +136,21 @@ Camera controls:
 - Copy/paste angles within the review session, or queue the same orientation for all appearances sharing the model path. The latter replaces their thumbnail review decisions; check the confirmation count.
 - Save view & queue rerender records the angles and queues that thumbnail. Reset view restores the last rendered camera settings.
 
-Decisions and camera settings are stored in work/output/models/<revision>/thumbnail-review.json; keep this local file backed up. Close the review application before changing render files. On Windows with the GPU worker, apply queued corrections using:
+Decisions and camera settings are stored in work/output/models/<revision>/thumbnail-review.json; keep this local file backed up. Use **Render queued items** in the reviewer to apply queued corrections. Select GPU or CPU; the top bar shows queued-job progress, and **Render log** opens the detailed output in a popup. Review decisions are locked during rendering and the gallery refreshes on completion. The reviewer uses the existing Docker image, so rebuild after renderer code changes, not for every render. **Open output folder** in the item detail opens its actual PNG/GLB/report directory on the host. Close the reviewer before running external rendering commands. On Windows with the GPU worker, the equivalent manual commands are:
 
     docker compose -f compose.yaml -f compose.gpu.yaml build
     docker compose -f compose.yaml -f compose.gpu.yaml run --rm assets render-all
 
 On the CPU worker use the default compose file. Completed unqueued jobs are reused. A queued PNG or GLB currently regenerates both files; changed hashes invalidate their respective approvals. Reopen the app to inspect the results. Do not use --force unless intentionally rerendering all selected jobs.
 
-The browser preview uses approximate lighting and perspective; final PNG uses Blender orthographic framing. Matching roll visually against Blender remains a maintainer test requirement. Public catalog integration of approved batch assets and matching initial 3D roll, geometry/state editing, mixed-source batch rendering and automatic publication remain outstanding. The app does not stage or publish assets. Private vanilla assets must remain private pending clearance.
+The browser preview uses approximate lighting and perspective; final PNG uses Blender orthographic framing. Matching roll visually against Blender remains a maintainer test requirement. Public catalog integration of approved batch assets and matching initial 3D roll, geometry/state editing, full vanilla-model batch rendering and automatic publication remain outstanding. The app does not stage or publish assets. Private vanilla assets must remain private pending clearance.
+
+### Mixed-source textures and local test cleanup
+
+Custom models can resolve explicit DZ texture/material dependencies from the private extracted vanilla source. Set VANILLA_SOURCE before starting the reviewer (PowerShell: `$env:VANILLA_SOURCE = "C:/DayZProject"`, replacing the example with the real extracted root containing DZ). The reviewer automatically adds compose.vanilla.yaml for both CPU and GPU rendering when that directory exists. Its header reports the source status. The mount is read-only. Restart the reviewer after changing the environment variable. An invalid configured path blocks rendering rather than silently omitting the mount.
+
+The TerjeBandageHemostatic mixed-source test resolved fad.rvmat, fad_co.paa and fad_no.paa and was visually confirmed by the maintainer. Queue the normal gallery item and render with the configured vanilla mount to update the canonical batch. Renders containing vanilla dependencies display PRIVATE in the reviewer; approval is local visual approval only, not redistribution clearance. The private flag is based on the render report.
+
+Isolated render-all --item tests are stored under work/output/tests/<revision>/<item-slug>/, separate from the canonical work/output/models/<revision>/ gallery. These test directories can be removed after verifying or reproducing their results in the main gallery, provided no unique test outputs are needed. Do not remove the canonical gallery or its thumbnail-review.json when clearing tests.
+
+Named geometry face inventories and optional geometry exclusion are implemented in the renderer but the interactive state editor and alternate-state job management remain unfinished.
