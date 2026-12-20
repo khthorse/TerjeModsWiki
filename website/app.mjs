@@ -1,5 +1,5 @@
 import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
-import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -197,6 +197,7 @@ function treatmentPanel(c,initial=1){
  const candidateHelp=el("p",c.id==="mind"?"Every antidepressant strength works at every mind depletion level. Stronger medicine restores mental health faster, while duration determines how much is restored. The estimates assume no ongoing mental loss or other recovery bonuses.":"Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
  let selectedSeverity=severityLevels.includes(initial)?initial:1;
  let selectedItemId=null;
+ const bruiseCount=el("input");bruiseCount.type="number";bruiseCount.min="1";bruiseCount.max=String(c.recovery_calculator?.max||16);bruiseCount.step="1";bruiseCount.value="1";bruiseCount.setAttribute("aria-label","Number of bruises shown in HUD");
 
  const immunity=el("input");
  immunity.type="range";
@@ -255,15 +256,28 @@ function treatmentPanel(c,initial=1){
   const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
   if(strength!=null)grid.append(metric(c.id==="hemostasis"?"Effective strength":"Treatment strength",String(strength)));
   grid.append(
-   metric("Effect duration",duration(seconds)),
-   metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
+   metric("Effect duration per application",duration(seconds)),
+   metric("Overdose load added per application",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
   );
   if(c.id==="mind"&&seconds>0&&strength>0&&c.recovery_defaults){
    const est=mindEstimate({level:strength,seconds});
    grid.append(metric("Restoration per second",est.rate.toFixed(3)+" points"),metric("Restoration during effect",est.gain.toFixed(2)+" points"),metric("Estimated mind after effect",mindRange(est)));
    if(est.rate>0)grid.append(metric("Time to full with continuous effect",duration(Math.ceil(est.minSeconds))+"–"+duration(Math.ceil(est.maxSeconds))));
+   if(est.rate>0){const lo=Math.ceil(est.minSeconds/seconds),hi=Math.ceil(est.maxSeconds/seconds);grid.append(metric("Applications for continuous coverage",lo===hi?String(lo):lo+"–"+hi));}
    const coverage=est.fullRecovery==="all"?"One configured effect can reach full mind from this entire range.":est.fullRecovery==="some"?"One configured effect can reach full mind from part of this range.":"One configured effect cannot reach full mind from this range, but still restores mental health.";
    results.append(grid,el("p",coverage),el("p","Estimates use one configured application, no existing antidepressant, no Pharmacology or Iron Mind bonus, no sleep recovery and no ongoing degradation. Restoration caps at 100. Time to full assumes continuous effect at the same rate.","muted"));
+  }else if(c.recovery_calculator&&seconds>0){
+   const model=c.recovery_calculator;
+   const count=Math.max(1,Math.min(model.max,Number(bruiseCount.value)||1));
+   const range=c.id==="hematoma"?{min:count-1+1e-7,max:count,max_inclusive:true}:c.id==="concussion"?{min:1+1e-7,max:model.max,max_inclusive:true}:{min:selectedSeverity,max:selectedSeverity===3?model.max:selectedSeverity+1,max_inclusive:selectedSeverity===3};
+   const est=treatmentCoverage(model,range,strength,seconds);
+   const timeText=est.minSeconds===null?"Not achieved":est.maxSeconds===null?"From "+duration(est.minSeconds)+"; upper range not cleared":est.minSeconds===est.maxSeconds?duration(est.minSeconds):duration(est.minSeconds)+" – "+duration(est.maxSeconds);
+   const countText=est.minApplications===null?"Not achieved":est.maxApplications===null?"From "+est.minApplications+"; upper range not cleared":est.minApplications===est.maxApplications?String(est.minApplications):est.minApplications+"–"+est.maxApplications;
+   grid.append(metric("Estimated time to zero",timeText),metric("Applications for continuous coverage",countText));
+   results.append(grid,el("p","Starting internal value: "+(c.id==="hematoma"?"More than "+(count-1)+" to "+count: c.id==="concussion"?"Above 1 to 3":range.min+" to "+(range.max_inclusive?"":"below ")+range.max)+". The HUD does not reveal the exact value.","muted"),el("p",model.assumptions,"muted"));
+   if(est.maxSeconds===null)results.append(el("p","Some or all of the selected range does not clear with this medicine under these assumptions. Recheck the condition and its hidden severity; no finite application count is calculated for those values.","character-warning"));
+   if(model.naturalDecay)results.append(el("p","Recovery continues without medicine at "+model.naturalDecay+" internal points per second. The count estimates continuous accelerated recovery, not the minimum medicine required."));
+   results.append(el("p","These estimates use nominal game update intervals. Applications are full configured effect units needed to maintain uninterrupted coverage, not instructions to consume them together. Health loss and survival during treatment are not simulated.","muted"));
   }else if(c.id==="sepsis"&&seconds>0){
    const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
    grid.append(
@@ -278,6 +292,7 @@ function treatmentPanel(c,initial=1){
   }else{
    results.append(grid,el("p",c.id==="hemostasis"?`Configured strength is ${raw[prop]}. The game caps it at 1, which halves wound bleeding while active. Duration shown is the configured time.`:c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
   }
+  results.append(el("p","Treatment strength is the configured medicine tier (where applicable). Effect duration is active time for one full configured application, before perks or existing effects. Overdose load is a game stat, not a percentage; it accumulates and decays independently of treatment. A coverage count does not establish a safe repeat-treatment interval.","muted"));
  }
 
  function selectItem(id){
@@ -371,6 +386,7 @@ function treatmentPanel(c,initial=1){
     el("p","This condition uses one status icon in the HUD. The game does not display selectable severity levels for it.","muted")
    );
   }else if(icon.type==="COUNTER"){
+   if(c.id==="hematoma"){statusPanel.append(el("h4","Number of bruises"),add(el("label","HUD counter: "),bruiseCount),el("p","Enter the count shown in game; each displayed bruise can already be partially healed.","muted"));bruiseCount.addEventListener("input",updateResults);return;}
    const examples=el("div",undefined,"treatment-status-examples");
    for(const row of hudDisplayRows(icon)){
     examples.append(add(el("div",undefined,"treatment-status-example"),coloredBadge(icon,row.value),el("span",row.label)));
@@ -725,6 +741,8 @@ if(alternatives.length){
 root.append(el("h2","Item properties"),itemPropertiesTable(variants),el("p","Some properties are inherited from DayZ base-game classes outside the TerjeMods source. Unresolved values are not assumed to be zero.","muted"));for(const e of effects){const meta=[e.level==null?null:e.levelLabel+" "+e.level,e.seconds==null?null:duration(e.seconds)].filter(Boolean).join(" · ");effectGrid.append(add(el("article",undefined,"card effect-card"),el("h3",e.name),el("small",meta||"Timed effect"),el("p",e.description),el("p",e.mechanics,"muted")));}if(itemSection(i)==="items"||effects.length)root.append(el("h2","Medical effects"),el("p","Times are base values. Dose, perks, active timers and server settings can change the result.","muted"),effects.length?effectGrid:el("p","No mapped positive medical effect is declared in this class. Check the adverse effects and raw configuration below."));if(risks.length){for(const r of risks){riskGrid.append(add(el("article",undefined,"card risk-card"),el("h3",r.name),el("strong",r.display),el("p",r.description)));}root.append(el("h2","Overdose and harmful effects"),riskGrid,details("How overdose works",el("p",overdoseMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",1)));}if(direct.length){for(const d of direct)directGrid.append(add(el("article",undefined,"card"),el("h3",d.name),el("strong",d.display),el("p",d.description)));root.append(el("h2","Immediate status changes"),directGrid);}if(effects.length||risks.length||direct.length)root.append(details("How effect strength and duration stack",el("p",effectStackingMechanics()),linkSource("TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",3),linkSource("TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",22)));root.append(dl([...(t||itemSection(i)==="items"?[["Surgical attempts at full capacity",t?.resources.full_attempts??"Unknown / not applicable"]]:[]),["Name evidence",i.name_status]]));if(variants.length>1)root.append(details("Item variants and technical classes",...variants.map(v=>add(el("p"),itemLink(v),el("span"," — "+v.id+" · "+(v.presentation?.kind||"class"),"tag"), ))));const related=conditions.filter(c=>associated(i).includes(c)||i.gameplay?.related_conditions?.includes(c.id));if(related.length)root.append(el("h2","Related conditions and injuries"),add(el("ul"),...related.map(c=>add(el("li"),condLink(c)))));if(t){root.append(el("h2","Try the surgery calculator"),calculator(t.id),el("p",t.resources.notes,"muted"));}root.append(details("Explore configuration and sources",el("p",i.limitations),...(bookNotes?[]:[linkSource(i.source.path,i.source.line)]),el("pre",JSON.stringify(raw,null,2))));if(bookNotes)root.append(bookNotes.section());}
 function showCondition(c,level=1){
  root.append(add(el("div",undefined,"icon-heading"),conditionIcon(c),title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
+ const symptoms=c.player_symptoms||c.stages;
+ if(symptoms?.length)root.append(el("h2",c.wiki_icon?"State progression":"Symptoms & progression"),add(el("ul"),...symptoms.map(x=>el("li",x))));
  const treatment=treatmentPanel(c,level);
  if(treatment)root.append(treatment);
  else{
@@ -741,19 +759,19 @@ function showCondition(c,level=1){
  if(c.related_perk)root.append(action("CPR perk requirements","#skill/"+c.related_perk.skill+"/"+c.related_perk.perk,"research"));
  const supportive=records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>v.gameplay?.related_conditions?.includes(c.id)));
  if(supportive.length)root.append(el("h2","Supportive equipment"),el("p","These items can help create conditions for recovery; they are not direct medicines.","muted"),listCards(supportive));
- root.append(el("h2",c.wiki_icon?"State progression":"Possible symptoms / progression"));
- if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));
- else root.append(el("p","Detailed symptom mapping pending."));
+ const surgeryProcedure={bullet_wound:"bullet",stab_wound:"stab",internal_injury:"internal"}[c.id];
+ if(surgeryProcedure)root.append(el("h2","Estimate surgical treatment"),el("p","These injuries need a successful procedure rather than a fixed number of medicine applications. Choose your equipment and perks to estimate success and supply usage."),calculator(undefined,surgeryProcedure));
  if(c.settings_defaults?.length)root.append(el("h2","Server settings"),el("p","Upstream defaults; a server can override these.","muted"),dl(c.settings_defaults.map(s=>[s.id,typeof s.value==="boolean"?(s.value?"Enabled":"Disabled"):String(s.value)+(/Time/.test(s.id)?" s":"")])));
  if(c.limitations?.length)root.append(details("Research limitations",add(el("ul"),...c.limitations.map(x=>el("li",x)))));
  const refs=c.evidence_refs?.map(e=>add(el("p"),el("span",e.label+" · "),linkSource(e.path,e.line)))||c.source_paths.map(p=>add(el("p"),linkSource(p)));
+ if(c.recovery_calculator)for(const line of c.recovery_calculator.sourceLines)refs.push(add(el("p"),el("span","Recovery calculation · "),linkSource(c.recovery_calculator.source,line)));
  if(c.thresholds?.dependency){const d=c.thresholds.dependency;refs.push(add(el("p"),a("Vanilla PlayerConstants",d.repository+"/blob/"+d.commit+"/"+d.path+"#L"+d.lines[0])));}
  root.append(details("Explore mechanics and sources",...(c.default_rates||c.defaults?[el("pre",JSON.stringify(c.default_rates||c.defaults,null,2))]:[]),...refs));
 }
-function calculator(initial){
+function calculator(initial,initialProcedure="bullet"){
  const card=el("section",undefined,"calculator"),controls=el("div",undefined,"controls"),output=el("div",undefined,"calc-results");
  const select=(name,opts,value)=>{const s=el("select");for(const [v,l] of opts){const o=el("option",l);o.value=v;s.append(o)}s.value=value;controls.append(add(el("label",name),s));return s;};
- const t=select("Equipment",tools.map(x=>[x.id,x.name]),initial||tools[2].id),proc=select("Procedure",[["internal","Internal organs"],["bullet","Bullet removal"],["stab","Stab wound"]],"bullet");
+ const t=select("Equipment",tools.map(x=>[x.id,x.name]),initial||tools[2].id),proc=select("Procedure",[["internal","Internal organs"],["bullet","Bullet removal"],["stab","Stab wound"]],initialProcedure);
  function range(name,max,value,format){const input=el("input");input.type="range";input.min="0";input.max=String(max);input.step="1";input.value=String(value);const out=el("output",format(value)),head=add(el("span",undefined,"range-head"),el("span",name),out),ticks=add(el("span",undefined,"range-ticks"),el("span","0"),el("span",String(max)));controls.append(add(el("label"),head,input,ticks));return {input,out,ticks,format};}
  const rank=range("Perk for selected procedure",6,0,v=>v?"Tier "+v:"No perk"),speed=range("Surgeon speed perk",6,0,v=>v?"Tier "+v:"No perk"),count=range("Available attempts",1,1,v=>String(v));
  function metric(label,value,prob,primary=false){const r=add(el("div",undefined,"result"+(primary?" primary-result":"")),el("small",label),el("div",value,"metric"));if(prob!==undefined){const bar=el("progress");bar.className="meter";bar.max=1;bar.value=prob;bar.setAttribute("aria-label",label);r.append(bar);}return r;}
