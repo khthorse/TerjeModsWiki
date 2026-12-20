@@ -50,3 +50,7 @@ W09–W12 research is merged. The wiki now displays beginner progression guides,
 ### Additional medical HUD icons
 
 Radiation sickness, antirad, mind and sleeping notifier sprites are extracted from the pinned original EDDS atlases at native 70 × 70 resolution, with alpha preserved. Condition pages and list/grid views share the same icon references. Medical coma and knockout retain a generic wiki indicator rather than a fabricated game sprite.
+
+## Implementation direction
+
+See the [agreed priorities and W13–W19 queue](ROADMAP.md#agreed-implementation-priorities-2026-12-20). TerjeMods remains the active wiki; shared extractors, server profiles, crafting, economy/lifetime data and asset tooling are designed for later reuse by vanilla and community-map projects. Every mechanic requires written evidence and structured data, with repeatable extraction wherever practical. See [HUD notifier research](research/hud-notifiers.md).
