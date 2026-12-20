@@ -264,3 +264,6 @@
 .skill-icon-label{display:flex;align-items:center;gap:12px;min-width:0}.skill-icon-label h1{margin:0}.skill-sprite{width:56px;height:56px;object-fit:contain;flex:none}.skill-icon-label:has(h1) .skill-sprite{width:80px;height:80px}.skill-icon-label a{overflow-wrap:anywhere}
 
 .skillbook-cell{display:flex;align-items:center;gap:12px}.skillbook-cell .item-thumbnail{width:72px;height:72px;object-fit:contain;flex:none}
+
+/* Editorial medical state symbols are intentionally separate from native HUD tinting. */
+.editorial-condition-icon.ui-icon.hud-icon{width:47px;height:47px;flex:none;color:#e7b16f;background:transparent;border:0;padding:3px}.severity-icon .editorial-condition-icon.ui-icon.hud-icon{width:40px;height:40px}.icon-heading>.editorial-condition-icon.ui-icon.hud-icon{width:68px;height:68px}.unconscious-screen-example{display:grid;place-items:center;text-align:center;background:#111;color:#eee;min-height:100px;padding:20px;border:1px solid var(--line);border-radius:4px}.unconscious-screen-example p{margin:0}
