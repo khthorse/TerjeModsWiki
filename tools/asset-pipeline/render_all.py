@@ -382,6 +382,19 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
     review_path = output_root / "thumbnail-review.json"
     review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else {}
     jobs, all_paths, stats = discover_jobs(revision, upstream, wiki, include_vanilla=include_vanilla)
+    state_path = output_root / "appearance-states.json"
+    states = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {}
+    if not item:
+        base_jobs = {j["id"]: j for j in jobs}
+        for ident, state in sorted(states.items()):
+            base = base_jobs.get(state["base_id"])
+            if not base:
+                continue
+            jobs.append({**base, "id": ident, "kind": "states",
+                         "display_name": base["display_name"] + " — " + state["label"],
+                         "base_id": base["id"], "state_label": state["label"],
+                         "hidden_components": state["hidden_components"],
+                         "state_orientation": state.get("orientation")})
     if item:
         wanted = item.casefold()
         jobs = [j for j in jobs if j["id"].casefold() == wanted or any(
@@ -430,11 +443,17 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         glb_path = output_dir / "model.glb"
 
         decision = review.get(job["id"], {})
-        orientation = decision.get("orientation")
+        orientation = decision.get("orientation") or job.get("state_orientation")
         import hashlib
         queued = decision.get("decision") == "rerender" and png_path.is_file() and hashlib.sha256(png_path.read_bytes()).hexdigest() == decision.get("fingerprint")
         model_queued = decision.get("model_decision") == "rerender" and glb_path.is_file() and hashlib.sha256(glb_path.read_bytes()).hexdigest() == decision.get("model_fingerprint")
         queued = queued or model_queued
+        if job["kind"] == "states" and report_path.is_file():
+            try:
+                old_state = json.loads(report_path.read_text(encoding="utf-8"))
+                queued = queued or old_state.get("hidden_components") != sorted(job["hidden_components"])
+            except (OSError, ValueError):
+                queued = True
         if not force and not queued and report_path.is_file() and png_path.is_file() and glb_path.is_file():
             try:
                 previous = json.loads(report_path.read_text(encoding="utf-8"))
