@@ -376,7 +376,7 @@ h1{margin:0 0 8px}.intro{color:#aeb6b1;margin:0 0 22px}.grid{display:grid;grid-t
     (output_root / "index.html").write_text(document, encoding="utf-8")
 
 
-def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None, include_vanilla=False):
+def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None, include_vanilla=False, selected=None):
     upstream, wiki, work = Path(upstream), Path(wiki), Path(work)
     output_root = work / "output" / "models" / revision
     review_path = output_root / "thumbnail-review.json"
@@ -403,6 +403,14 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
             raise ValueError(f"No render job matches item {item}")
         # Isolate single-item tests: do not overwrite the full batch manifest or outputs.
         output_root = work / "output" / "tests" / revision / safe_slug(item)
+    if selected is not None:
+        if item or limit:
+            raise ValueError('Explicit batch selection cannot be combined with --item or --limit')
+        wanted = set(selected)
+        missing = wanted - {j['id'] for j in jobs}
+        if missing:
+            raise ValueError('Selected jobs not available: ' + ', '.join(sorted(missing)))
+        jobs = [j for j in jobs if j['id'] in wanted]
     if limit:
         jobs = jobs[:limit]
 
@@ -432,6 +440,9 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
     previous_rows = json.loads(previous_manifest.read_text(encoding="utf-8")).get("results", []) if previous_manifest.is_file() else []
     selected_ids = {j["id"] for j in jobs}
     retained = [j for j in previous_rows if j["id"] not in selected_ids]
+    def merged_results():
+        completed = {j['id'] for j in results}
+        return retained + [j for j in previous_rows if j['id'] in selected_ids and j['id'] not in completed] + results
     results = []
     for index, job in enumerate(jobs, 1):
         slug = safe_slug(job["id"])
@@ -537,9 +548,9 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
             "stats": stats,
             "selected_jobs": len(jobs),
             "completed_jobs": len(results),
-            "results": retained + results,
+            "results": merged_results(),
         })
-        make_index(output_root, retained + results)
+        make_index(output_root, merged_results())
 
     summary = {
         "revision": revision,
@@ -558,8 +569,8 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         "summary": summary,
         "selected_jobs": len(jobs),
         "completed_jobs": len(results),
-        "results": retained + results,
+        "results": merged_results(),
     })
-    make_index(output_root, retained + results)
+    make_index(output_root, merged_results())
     print("BATCH COMPLETE:", json.dumps(summary, ensure_ascii=False))
     print("Review page:", output_root / "index.html")
