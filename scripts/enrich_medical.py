@@ -26,7 +26,7 @@ ALIASES = {
 NAME_PATH = "TerjeMedicine/stringtable.csv"
 
 
-def enrich(items, conditions, translations):
+def enrich(items, conditions, translations, catalog_items=None):
     for entry in items:
         name = translations.get((entry.get("display_name_key") or "").upper())
         entry["display_name"] = name or ALIASES.get(entry["id"])
@@ -39,8 +39,13 @@ def enrich(items, conditions, translations):
         if "treatment" not in condition:
             continue
         field = condition["treatment"]["config_property"]
+        link_items = items
+        if condition["treatment"].get("link_source") == "item-catalog":
+            if catalog_items is None:
+                raise ValueError("Shared item catalogue required for " + condition["id"])
+            link_items = catalog_items
         condition["treatment"]["matching_item_ids"] = [
-            item["id"] for item in items if item["raw_config"].get(field, 0) > 0
+            item["id"] for item in link_items if item["raw_config"].get(field, 0) > 0
         ]
 
 
@@ -63,7 +68,8 @@ def main():
     condition_path = ROOT / "data/medical-conditions.json"
     items = json.loads(item_path.read_text(encoding="utf-8"))
     conditions = json.loads(condition_path.read_text(encoding="utf-8"))
-    for document in (items, conditions):
+    catalog = json.loads((ROOT / "data/item-catalog.raw.json").read_text(encoding="utf-8"))
+    for document in (items, conditions, catalog):
         if document["source"]["commit"] != actual:
             parser.error("Dataset source revision mismatch")
     with (args.upstream / NAME_PATH).open(encoding="utf-8-sig", newline="") as handle:
@@ -73,7 +79,7 @@ def main():
             for row in reader if row.get("Language") and row.get("english")
         }
     before = json.dumps([items, conditions], sort_keys=True)
-    enrich(items["entries"], conditions["entries"], translations)
+    enrich(items["entries"], conditions["entries"], translations, catalog["entries"])
     if args.check:
         if before != json.dumps([items, conditions], sort_keys=True):
             raise SystemExit("Enrichment differs; run without --check")
