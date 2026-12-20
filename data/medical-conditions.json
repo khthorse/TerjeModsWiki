@@ -474,18 +474,31 @@
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
         "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
         "TerjeMedicine/Scripts/3_Game/Constants.c",
-        "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c"
+        "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+        "TerjeCore/Scripts/4_World/Entities/EdibleBase.c",
+        "TerjeCore/Scripts/4_World/Entities/ItemBase.c",
+        "TerjeCore/Scripts/4_World/Classes/TerjePlayerModifierBase.c",
+        "TerjeMedicine/Drinks/config.cpp"
       ],
       "stages": [
         "Levels 2–5 below 10000, 5000, 1000, 250",
         "<50 shock set to zero",
         "<10 configurable health, blood and mind losses"
       ],
-      "summary": "Sleep deprivation develops as your sleep reserve decreases. Rest in a suitable temperature: if you are too cold or too hot, the normal sleeping recovery branch is blocked. A deployed sleeping bag can help warm your surroundings, but is not required to sleep.",
+      "summary": "Sleep deprivation develops as your sleep reserve falls from its maximum of 14,000 points. Sleeping restores this reserve, and energy drinks can also restore it gradually while you remain awake. A suitable temperature is required for normal sleep; a deployed sleeping bag can help warm your surroundings.",
       "hud_key": "TERJE_NOTIFIER_SLEEPING",
       "treatment": {
         "config_property": "medSleepingIncrementValue",
-        "matching_item_ids": []
+        "matching_item_ids": [
+          "TerjeDrinkMadBull",
+          "TerjeDrinkGang",
+          "TerjeDrinkYaguar",
+          "TerjeDrinkPrayboy",
+          "TerjeDrink6Energy"
+        ],
+        "severity_rule": "sleep_reserve_restore"
       },
       "notifier_unit": " sleep reserve points",
       "notifier_levels": [
@@ -531,7 +544,8 @@
           "Find a suitable place to rest. If you are too cold, warm up before attempting to sleep. Being too hot also blocks normal sleep recovery.",
           "Deploy a sleeping bag if available: it creates a small local heat source and provides a Use action to lie down. You can sleep without a bag.",
           "An active heat buffer increases the gross recovery rate from 10 to 25 sleep reserve points per second under upstream defaults. Ordinary depletion of 1 point/sec still applies when damage is allowed.",
-          "Critical injuries or sickness can block sleep when Medicine.SleepingBlockWithWounds is enabled (default). Energy effects and full-reserve settings can also prevent sleep."
+          "Critical injuries or sickness can block sleep when Medicine.SleepingBlockWithWounds is enabled (default). Energy effects and full-reserve settings can also prevent sleep.",
+          "Use energy drinks when you want to postpone sleeping. Their positive effect restores the same reserve even if temperature or injuries would block ordinary sleep. Wait for the energized effect to expire before attempting normal sleep."
         ],
         "source_refs": [
           {
@@ -552,6 +566,110 @@
       "player_symptoms": [
         "Below 50 sleep reserve points: shock is forced to zero.",
         "Below 10 points: critical fatigue can cause health loss and other configurable losses."
+      ],
+      "notes": "Energy drinks restore sleep reserve but prevent normal sleep recovery while their effect is active. They do not activate the health, blood or mental-health recovery associated with actual sleep.",
+      "sleep_recovery": {
+        "max_reserve": 14000,
+        "awake_loss_per_second": 1,
+        "normal_sleep_gross_per_second": 10,
+        "heat_buffer_sleep_gross_per_second": 25,
+        "unconscious_gross_per_second": 2.5,
+        "critical_shock_below": 50,
+        "critical_health_below": 10,
+        "energy_drink": {
+          "duration_unit": "seconds per ml",
+          "rate_unit": "sleep reserve points per second",
+          "stronger": "replace rate and timer",
+          "equal": "extend timer",
+          "weaker": "ignored",
+          "pharmacology_applies": false,
+          "fast_sleep_applies": false,
+          "blocks_normal_sleep": true,
+          "estimate_kind": "continuous rate approximation",
+          "assumption": "Estimates assume successful consumption through the item-class effect path, no existing energy or fatigue damage effect, conscious character, damage allowed, no other recovery and default settings. Exact timer expiry and actual consumption timing can affect results. The inherited can capacity and effective liquid-container mask have not been checked against the matching vanilla configuration."
+        }
+      },
+      "evidence_refs": [
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 39,
+          "label": "Sleep reserve and HUD levels"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 62,
+          "label": "Energy drink recovery and timer expiry"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 98,
+          "label": "Normal reserve depletion"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 113,
+          "label": "Fast Sleep perk and sleep conditions"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 138,
+          "label": "Energized state prevents normal sleep"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 162,
+          "label": "Heat buffer and ordinary sleeping recovery"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 182,
+          "label": "Additional recovery from actual sleep"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          "line": 232,
+          "label": "Critical fatigue consequences"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+          "line": 577,
+          "label": "Reserve clamped to 0–14,000"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+          "line": 595,
+          "label": "Stronger, equal and weaker effect stacking"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+          "line": 182,
+          "label": "Drink duration scales with amount, without Pharmacology"
+        },
+        {
+          "path": "TerjeCore/Scripts/4_World/Entities/EdibleBase.c",
+          "line": 18,
+          "label": "Consumption forwards actual amount"
+        },
+        {
+          "path": "TerjeCore/Scripts/4_World/Entities/ItemBase.c",
+          "line": 302,
+          "label": "Item versus liquid effect routing"
+        },
+        {
+          "path": "TerjeCore/Scripts/4_World/Classes/TerjePlayerModifierBase.c",
+          "line": 5,
+          "label": "Nominal fixed update interval"
+        },
+        {
+          "path": "TerjeMedicine/Drinks/config.cpp",
+          "line": 54,
+          "label": "All five energy drink configurations"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+          "line": 417,
+          "label": "Default loss and restoration rates"
+        }
       ]
     },
     {
