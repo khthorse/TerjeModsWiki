@@ -5318,5 +5318,1880 @@
       "cover": "TerjeMedicine/Books/data/book_medicine5_co.paa",
       "sha256": "0d0a3a20e8dc574ae366b7c0ee9ce584898ef9cabc8f1b322a86e093cccd602b"
     }
+  },
+  "publication": {
+    "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+    "review": "maintainer approved exact PNG candidates",
+    "sprites": {
+      "TerjePerkBlack_icon/tp_ampoulerecognition": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_ampoulerecognition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "501371eaa147b370967d938946278b71ee9f2d7c8053952a9c6ed33c3181efde",
+        "rgbaSha256": "e879897d4ab3ce99734b03dc068545e2769a84daaffe9ddf6c36f5a1e6168367"
+      },
+      "TerjePerkBlack_icon/tp_ancestechno": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_ancestechno.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e7e8cd351c6d907ab56ce68410c99a4ca2072ac81b46c388b69070644a5c0c28",
+        "rgbaSha256": "642ba09369ddb6c08f0143a973288ede2069a32402c8c8926ab833ec7205a898"
+      },
+      "TerjePerkBlack_icon/tp_anesthesiolog": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_anesthesiolog.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b0b6a281d355e7973e35a75b27fa8bafb4232be3e039c37b0d74c0b493d03fd9",
+        "rgbaSha256": "a1a2308856b52d7d3d2dcb00b046aa8f7541e4cf073544efc446ed2294c688f6"
+      },
+      "TerjePerkBlack_icon/tp_biohazard": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_biohazard.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "563e05937221cec00f4342d850274193efb89658a3e86bd17c6452c8c8541e8b",
+        "rgbaSha256": "6e1b76bdfc4b577a91886f7c86ae58ff8cb6307b4c21350f28923f1a626d1488"
+      },
+      "TerjePerkBlack_icon/tp_bloodregen": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_bloodregen.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c0c0387704e96027799f87432cecdd1f370975b15d93ba094d2a57220a0ac2ce",
+        "rgbaSha256": "34b6ec2e068c8941ea1292fe98d291b3117ef5c948a9ac4f24f74b1027ecf8c5"
+      },
+      "TerjePerkBlack_icon/tp_bonecrusher": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_bonecrusher.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d0d31defb410aae86287cf0730eca0faec01f0d50a7f80af7ef198ca1d68f606",
+        "rgbaSha256": "6dfbca61a38fceac8e599a06418117f01260ff4f6839415336f94a8271907af4"
+      },
+      "TerjePerkBlack_icon/tp_caches": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_caches.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2cf7eddad652d1cd4597b16113fdceff184427cb7b7112dd8b45c782f55cdca9",
+        "rgbaSha256": "658483a78aa48767dd23e4753f691d82b7890d8f847e2ef8f0b4c9c268448f04"
+      },
+      "TerjePerkBlack_icon/tp_catvision": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_catvision.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "25f8ff5815bf82e5ab5c39ec2c608104e05c588b12ad002b4365fe84f521dada",
+        "rgbaSha256": "a0641cd6ad5b61c56956b6502a07b9566765d7aad7500e7092e7f398e6f3211c"
+      },
+      "TerjePerkBlack_icon/tp_cleanliness": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_cleanliness.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9c632170442407c272055aef8bc7bfe9753350ccbd1679bb6849cb31f9ab16c1",
+        "rgbaSha256": "711b976dfee0b55213a04221851fc77115d763f6115b576800b40fc5a55934c6"
+      },
+      "TerjePerkBlack_icon/tp_cleanwizard": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_cleanwizard.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0efd166695cbba9663f2920ad524cb36958b83819e9427bfa787db09480b0943",
+        "rgbaSha256": "56fcab9229b830b7c5e1943cb91554001d052ad486397e3d7457018e70ea5939"
+      },
+      "TerjePerkBlack_icon/tp_coldblooded": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_coldblooded.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "954a969592a8fb4f366715c1fb0952cd89021ed9adad0b3a00ddc69124507a80",
+        "rgbaSha256": "c88e2153e2078c89cc44c9eb655b21762a9ebd0d43b115e83c821855ef0aea4d"
+      },
+      "TerjePerkBlack_icon/tp_coldgrnd": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_coldgrnd.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "4fcb368feb5ddf697a17327265d730a66dd54e78eedcacc93e26b610f15e52c9",
+        "rgbaSha256": "557e3763a361b335563a780f69933a109692243d5efa1a498ce88d905bc5ded0"
+      },
+      "TerjePerkBlack_icon/tp_coldresist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_coldresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "31c2f71af6722912f837d171b2e84541ac1a3fcf86f28b99d05e5eff7496822f",
+        "rgbaSha256": "6cfa282a648ed1cc66c5018a5ba1dd0d62d09c8e1c88981c3e4b0a694f489844"
+      },
+      "TerjePerkBlack_icon/tp_craftsman": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_craftsman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c8a6777961fc00c05e0ff7481143d7b5f2b15ddf2d40d222daa896063849571b",
+        "rgbaSha256": "9f1183e415f45994b67d2b5c650cf1153e7e98be262bb45843bd65e0ce62ea15"
+      },
+      "TerjePerkBlack_icon/tp_crushingsquall": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_crushingsquall.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f82e0f707950ef0a9913ce663870c58b98d6683eb508dd96f6d86402fd57fc37",
+        "rgbaSha256": "adc04ebb1175e6e0d7f3cb35dfb4eb475823c8516bbb5398aee24de7aeb5e394"
+      },
+      "TerjePerkBlack_icon/tp_destronslaught": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_destronslaught.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6fe80d95c1a100967acce7624861f3c70c3a432afa5091c47e691580c490bfef",
+        "rgbaSha256": "cd4d3a8d0e5e5cd22af2a7e181bfd8ab4b6e4f0d5d116eca6d982163091596f1"
+      },
+      "TerjePerkBlack_icon/tp_durableequip": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_durableequip.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fdfb4b724d538022a5348c2dcec9ee61504638335918c3380f96c78e9a30ef0b",
+        "rgbaSha256": "f670dfd1a29b011390075aa4d408f8128e134840cfa33838a5ebfe123daacd20"
+      },
+      "TerjePerkBlack_icon/tp_durableleather": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_durableleather.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3f3548b4787ef1942438c2d1b7909a9737f3bdfc23dafea9bc41362bfb8771d3",
+        "rgbaSha256": "c34445933a2574df100fc772cb1dc4f565fe88e7a6f8db56f117bb43c4c309a9"
+      },
+      "TerjePerkBlack_icon/tp_enduring": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_enduring.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "67a0aa95ee5187666c9f21290e9da843352ddc836fd8779b8eab76ed278cca13",
+        "rgbaSha256": "4cb0cfcab10d868592db99ea32c4b9431b0548667e77755fdf61070367266117"
+      },
+      "TerjePerkBlack_icon/tp_energycontrol": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_energycontrol.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "750f5756dc277250aeca557c7943e32325d2174b895b6e976c75b6240fa9ce97",
+        "rgbaSha256": "15c292b06e8208815e68ef1534fab382afe5aeae19af6f1c5a24285780e01838"
+      },
+      "TerjePerkBlack_icon/tp_energysaving": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_energysaving.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "17d5b72651c62517e98ead1f322ba6d03e081b856b7ae9b910361068e52cf86d",
+        "rgbaSha256": "71fb581355cdb82dc40a492bf2ce20268983c6569d8dfc7e94b258a121a13bd7"
+      },
+      "TerjePerkBlack_icon/tp_enregycontain": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_enregycontain.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e2f81be655e51996ae44a7085c4c7fa2c6d7a7acd83d6ce707f9c9ec36ede928",
+        "rgbaSha256": "898ba30d37289b1de349795daa7c17b71066fb777c3d7a7b6528f617ee9177c6"
+      },
+      "TerjePerkBlack_icon/tp_expert": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_expert.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d4f01c977a2ee308acdc68b25cdc1e3412edced098683054b7096858b232538b",
+        "rgbaSha256": "173254c44658c4e4a2e698a976bcd756ef83cca993a8c82b02934846820722d5"
+      },
+      "TerjePerkBlack_icon/tp_expertantibiotics": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_expertantibiotics.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "4093f2d22b9fd74223f7a9e81cbc1724ed9e56983f13550e7c31f7442779f6b0",
+        "rgbaSha256": "971c4413b62bc04311a8a8b194d36446511729593b3f6d4adc0e7bec117c28ac"
+      },
+      "TerjePerkBlack_icon/tp_exphunter": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_exphunter.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e4d0c3e02c81046beea7e6645779e3d6542639374ff03973f65d806ed0a3ce0f",
+        "rgbaSha256": "467d8102df1468f2b9e61f8ad3fe64d3f36134d9d39b2a30b9f43f049fb4d15a"
+      },
+      "TerjePerkBlack_icon/tp_fastgrow": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_fastgrow.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "27fdbea2ca64023b71631b0d4b992656f8a6dc01ac7b57fdc9342e34b08d3bac",
+        "rgbaSha256": "a5841c9c9a7b57039adc788f2f83f05322d97d08d5ac7e499ded4eca2b8a4e3b"
+      },
+      "TerjePerkBlack_icon/tp_fastsleep": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_fastsleep.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "7f61c2f6c727c218bb82b78f054147eb135f8c3afbaab59268cbb5ff14697f15",
+        "rgbaSha256": "0761547345a98839155bfd4db50467436f2aa8a212c5c62b129f319e26c0b856"
+      },
+      "TerjePerkBlack_icon/tp_feetwarm": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_feetwarm.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f1f21a362f55cbc28a76312e4e947d94beec2f62cb1347dfe458b2d2c3b9f547",
+        "rgbaSha256": "0c70f1353bf480b36d488584464f9184a2041ba8e9ad5dbcb560f8e6f3d24662"
+      },
+      "TerjePerkBlack_icon/tp_fishmanluck": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_fishmanluck.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "021da4429f0d1f9d9e2821e17450cc541cb41ecde310a4fb2c5dc46d2361eae8",
+        "rgbaSha256": "e5fb4c0a76efdfd8c8aed86df5fc69032ca189748bc03d2f3e5d83d3728a1b6d"
+      },
+      "TerjePerkBlack_icon/tp_fittingequipment": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_fittingequipment.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3895c27741cf0e994ea89546af96b18e062e9a1a43bc344c7e4401fa46599faa",
+        "rgbaSha256": "68ad5c2ecdcc02be0a0a97db2ba0f128c424f1ee1bc4663119fe12e48ba7f0ab"
+      },
+      "TerjePerkBlack_icon/tp_freezeresist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_freezeresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "79464a716f6693a9304a82998e6efd56448b8de0e934b36c84f3482c8aa04e73",
+        "rgbaSha256": "09219f559fbb91b5bbce36510eed04d90c86437bc8b148e1ff87efef84e67edd"
+      },
+      "TerjePerkBlack_icon/tp_freshhrv": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_freshhrv.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b0b147a7bda781f98263f0d617c59e87aa621741c39fedea5c714db073b7f068",
+        "rgbaSha256": "9d9063b608724b20334eec33ac1a93dfd1890c4fd61532ffca1d93d79d133d55"
+      },
+      "TerjePerkBlack_icon/tp_friendbear": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_friendbear.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "98f6f2012fa38d51a18e5378c5039319296a367a407418db9b70fcf57673efc7",
+        "rgbaSha256": "060133a9c6c15802840bd9072740cec03b9b20c4a0eb5647aafdd3fc084fd555"
+      },
+      "TerjePerkBlack_icon/tp_gustysquall": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_gustysquall.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "207d0049113bb055ce8594c1a1b3c69bd148331bf7fdbab63782daf6d4678077",
+        "rgbaSha256": "bdde37e872131401cbb9941c401e40348593a273e4f689857f52b7b56c9bac32"
+      },
+      "TerjePerkBlack_icon/tp_heavyonslaught": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_heavyonslaught.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "06f8627b7a2b2079cd06fa9a7dfe111f88298fea64eba4be63f1d53a7f0959c0",
+        "rgbaSha256": "f798bc03c4a1ce121e86583b9db390b626f550927965dd57584ca835d2b99203"
+      },
+      "TerjePerkBlack_icon/tp_heavyweight": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_heavyweight.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a52a39a3437ad4d84ff9e123a82a2d1bd1ff1cbdbbac00d3af28bee6a45e1047",
+        "rgbaSha256": "084587d878d2882880aa5896ce33b422abee6f73cc7f32a55b61e9e72d068cf9"
+      },
+      "TerjePerkBlack_icon/tp_hematomarecovery": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_hematomarecovery.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "221a7fba40452e6765e9d1200bbc1e753213eb92dfd6341263cd45d0af4927a4",
+        "rgbaSha256": "b30a06cb5aa45ed16249fec7ca85741ede036ae46cebb3c41f0f3305eb0edf35"
+      },
+      "TerjePerkBlack_icon/tp_hothouse": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_hothouse.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "cb41c5f4e382e5ddabe54ae80b27fb577c38ae0c7a1a83df4f93190b56ffbab7",
+        "rgbaSha256": "dc1260cf077380a8cb403aa2690725d55a92ede8bef78de88c9f03104e2eac84"
+      },
+      "TerjePerkBlack_icon/tp_hydrationcontrol": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_hydrationcontrol.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f0fd9dd2d7582b0905868b7a81c5205474a23e64e2d390ef90b72065a6afc79a",
+        "rgbaSha256": "727459bbd0f30bfc9b22961adb37431663fbf5a82e875ff0b5572e94a2ea16aa"
+      },
+      "TerjePerkBlack_icon/tp_impactresist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_impactresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "051e565618a215b887d3e125a4797242b85d1c3a3c9b20e1753ef45faee364cd",
+        "rgbaSha256": "a8ce559db3d8c9aebb0b1e637a4a3dee4894cb66cb079517fe18deac3864524d"
+      },
+      "TerjePerkBlack_icon/tp_incrcalorie": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_incrcalorie.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "53daccf13d85c0e9b7a942aca1b7dd2edd6a619c1bef565b8ad6a6ba67dd334b",
+        "rgbaSha256": "d13afab2f3aabe4d6d171fddbf696bb49d72e9517514d6f5e4d5581f8ef60f3f"
+      },
+      "TerjePerkBlack_icon/tp_incrhydration": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_incrhydration.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e25bd76b030ad0c0a3cdcff8685533bb51f4c2c6abb617bafb0bd9019185437b",
+        "rgbaSha256": "985698c2e0f513d621cf2b903af9038a961426ad267c1f867cfff9ac9cdda286"
+      },
+      "TerjePerkBlack_icon/tp_injectorrecognition": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_injectorrecognition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "5d5170aa1d604b483f616527a5d8a9b3689eb1a9595a093043f029f3c3b0f69f",
+        "rgbaSha256": "532537838531d5bb1f183c7d0f6da0321c5ca336009a9d1f7eb630e01bde8a6e"
+      },
+      "TerjePerkBlack_icon/tp_intoxicresist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_intoxicresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a18dcfe32a76b8412bec7ad5e25dcc4515581fe3b158ea5a43cea719dafa4886",
+        "rgbaSha256": "8ae0da57cfb969041db78124acfe866d347f04f0974694adedbbbb4d6d4ed706"
+      },
+      "TerjePerkBlack_icon/tp_invisibleman": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_invisibleman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "bb97487c6253349a4fcb3e292e3ae7661221c685ea1ab3a8622a4e974c0ff1b3",
+        "rgbaSha256": "5951ab9180526f264ad2e22217f386866eff8299e82b455aac96ac53131c7afb"
+      },
+      "TerjePerkBlack_icon/tp_ironmind": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_ironmind.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "32200a27cebf004c52381436f32c2cb7e07092c412fd40431c1a469a2e0a35a8",
+        "rgbaSha256": "d0daee3594697f62bfb716854a1ccc98313f15ca8fd7c6e4a6e7a5e115b016e1"
+      },
+      "TerjePerkBlack_icon/tp_jumper": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_jumper.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "36c5a6000413796d50e45a12d05d4d4a4d623171340fe38dc5b3e112c70a3b59",
+        "rgbaSha256": "a0031697a9a58ddaa282dddd7d32a7154182c1305e32b0699f0167f7d86c87e1"
+      },
+      "TerjePerkBlack_icon/tp_knwanatomy": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_knwanatomy.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "5e4feaeef48a16680ca02159a1aded297e4dae442033b29b7d38456d12634a99",
+        "rgbaSha256": "b431bee419e65ffafa9cc4a2054e50503ce9e056e813e970794c55ae4ba5b5e5"
+      },
+      "TerjePerkBlack_icon/tp_lightarmor": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_lightarmor.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "408eb69b0e46f7dd46269ab4919a281e1ae36e57ff773f9bb9356cf51d24eede",
+        "rgbaSha256": "ac6d1a040cbbbb219c3d45fafb12fab1e542f5a9c87d3120c7cb87d96d52a4b2"
+      },
+      "TerjePerkBlack_icon/tp_lowpaintr": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_lowpaintr.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d0195df38a0328297811f89d036e3818a1193ed3e82f482dedde044939bef299",
+        "rgbaSha256": "ae285fa9521702f0fd6ee837257813188c901fe03d173bad14e7151c677aa7e5"
+      },
+      "TerjePerkBlack_icon/tp_maintainingfire": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_maintainingfire.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1b71eb96a3cc56a5e3ee1be95725b711f7eacae77ce963737c059ffa713b76b1",
+        "rgbaSha256": "61655f174fb1aad21bd96a3a99cac35debdbc63fe44bf2ba353484f0cbea1099"
+      },
+      "TerjePerkBlack_icon/tp_marathoner": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_marathoner.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2039c1aa81cc6717b74a0ec5a76e89d704f6d9573f45bf6e0a4844d9929047f3",
+        "rgbaSha256": "c2b9ad1a6ecd92cb39fd3aff36500391d1954af9c5ccc128284880e033ceb881"
+      },
+      "TerjePerkBlack_icon/tp_masterdefense": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_masterdefense.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b6c1b41eb0ce5181fae10694e5e08105b52a4e15755c26eec96c31e6573e3546",
+        "rgbaSha256": "1e2c1566d64cc4dc11f9f7439ff57a8581781aac90a399825b6459442f49861b"
+      },
+      "TerjePerkBlack_icon/tp_masterdressing": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_masterdressing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6c8eacfcc2eb2e4d9793d71d860632083785c94cc2d3e4434fec46a87b849b3a",
+        "rgbaSha256": "b57cffa5f1e4848d81f69a78361f66cde4be0d93c309fef60f5236d28ceaf1cc"
+      },
+      "TerjePerkBlack_icon/tp_masterevasion": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_masterevasion.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "62864777e5652a758241eeba223eb1ce356d7e457793ce60ca4c1020862b0447",
+        "rgbaSha256": "220a22236b8f3c9d32c54895d74632938e271b6a98e7199b0da9b98b0a8d9ad0"
+      },
+      "TerjePerkBlack_icon/tp_masterknife": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_masterknife.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fe8344cc143daea9b31d085436a0819da2e0797c695d256d292184fdecf82c40",
+        "rgbaSha256": "92f826e8a023a1e28ec78b18eb450c358af14eb3bff975db32512c5f9ff55305"
+      },
+      "TerjePerkBlack_icon/tp_masterstroke": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_masterstroke.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "51ac0d4146c4dcd99427481eeeec83df435ff54effe68c7b957ce918a6af9f12",
+        "rgbaSha256": "80903e905ae4725d4b027732be7eab88982d8a87608871cedc7f2bf9d6d0c98c"
+      },
+      "TerjePerkBlack_icon/tp_mastfile": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_mastfile.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "abd93296243fb48a38b8d53f0de770065358ac67cfafce76bcbb56020b49925e",
+        "rgbaSha256": "ab09f1e48c66db8fdea3d49000781ac4b36d07f3d1384b825a64e7d4194ef3c6"
+      },
+      "TerjePerkBlack_icon/tp_mastrtrap": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_mastrtrap.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2c83cd508ffa79005683ea3e7da5c1f88b5ac8933a92ed88e8851212bb5d4837",
+        "rgbaSha256": "24302cb130bcda4d42fac81d93f78df78704ad0bf017587ed8318462d3272999"
+      },
+      "TerjePerkBlack_icon/tp_meathunt": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_meathunt.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "670654e550a75caabf22b21d18e8bc25d8484cd10d5a1fa8abe2f2c828177969",
+        "rgbaSha256": "1a589a6199891d36faaab19edd3b444fec6b828d5ba97512c33481d84f2095fb"
+      },
+      "TerjePerkBlack_icon/tp_mushpremonition": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_mushpremonition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b533e7d73b164fc12c4ff0ec7eb609028c938c1de3213c7aad570086490a3641",
+        "rgbaSha256": "4fd0556b3ec3d947a9e15e476ff89844c978ba8446486962326ada0ff7fe0422"
+      },
+      "TerjePerkBlack_icon/tp_ninja": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_ninja.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "02e94fa61fe46c88939fdd1b681ba3557714fcd91d48445ce85915abfaadd458",
+        "rgbaSha256": "555d38cb580072a7e010d7d8c97fc3832eae13f32b6d9fc48a2c85608b6c8c50"
+      },
+      "TerjePerkBlack_icon/tp_nopanting": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_nopanting.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d6a090c9d9c89ef0e67b8dba14605c425c029c86ddb6d9e6be300d5220a7bca6",
+        "rgbaSha256": "70d1631a8bf80be2a21379e1ca92c9e07aae2f67a206444a34fd17f29ef06838"
+      },
+      "TerjePerkBlack_icon/tp_pathfindr": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_pathfindr.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "8ea3c577b0d2c71806c45b26f2cf6b3d17b2b59d36822c31f29c006080776b7b",
+        "rgbaSha256": "4ca246ec18b33587f4ccc9f0a7cd96fbc7945d1b3102f03e00ce75f788dd95e2"
+      },
+      "TerjePerkBlack_icon/tp_pharmacologist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_pharmacologist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "cd35fa9ef630d4395d58162a7bfd43fe23b53591d718791e927816c8ece83b09",
+        "rgbaSha256": "3377f8ff534d9819bc1c3e78cfdefbfe8ca9269bbee8df13ccfbfbefc763f9f4"
+      },
+      "TerjePerkBlack_icon/tp_pilrecognition": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_pilrecognition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6c648ed0525dbb2f5f646661b47d02f4601622081c64319f5ceef1727ed1c478",
+        "rgbaSha256": "5d8532344d0eff3a47d2ff9079600244b608a7053710cee6bbb1fbccbb153586"
+      },
+      "TerjePerkBlack_icon/tp_poisonresist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_poisonresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3efbea2f80ffd07838397fa81bc7163fbcff9347514153064c3318234eed1fd0",
+        "rgbaSha256": "18433ca57d1f8c674b7eba75bb8a5bb9aead1c2c871c8f907984a00d7b336e15"
+      },
+      "TerjePerkBlack_icon/tp_prhides": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_prhides.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1b979eba90b3e800e6a83c995a1737d60b57f191b7fb8d54499bd975eeabc5ae",
+        "rgbaSha256": "6510efa519f697a5e7ef1bbd0718ee2206def5682bb14171f4e683d2bf39b022"
+      },
+      "TerjePerkBlack_icon/tp_properbreathing": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_properbreathing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e5cdd82256277ba95e82d7bbef734b7afdeb31000d7b864421e6bc67285037e7",
+        "rgbaSha256": "abd8b848dbdf22acb4cefaa3866a739a2cee37a9d9cc318ea2cc16c8b3500591"
+      },
+      "TerjePerkBlack_icon/tp_quickclean": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quickclean.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fbdcdc4fd737bdb6cc9a1d2ece9c0b1119654b75ce4dc3cb97068f773603f851",
+        "rgbaSha256": "1cc338a6064c51c1ec364e855692ee530c3d33b5d4fd6f5a0513b1373163033a"
+      },
+      "TerjePerkBlack_icon/tp_quickcutm": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quickcutm.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "ae7c6f9438a708a18ea84e78a6d6f393e06eaa5cb8d0f3bd352e1d7ef2e19ae5",
+        "rgbaSha256": "33ee12477c366a5b4291ca43ab911b86393fcb1636c8428ad87bf02d78a7d0fe"
+      },
+      "TerjePerkBlack_icon/tp_quickdig": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quickdig.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c847fe069e9ec5bd14f755cf4fb3ae16837efe16bcd2b1c1d43267fe0253a0cc",
+        "rgbaSha256": "b8ea4618778b5b392e9e237bad5fc1dfde20d4b443f7984487b8a9c28fd11093"
+      },
+      "TerjePerkBlack_icon/tp_quickfeet": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quickfeet.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "60e3c8a486e40867a7743cb0b3794a47a39f15b8a73463a195a7713bd03c7f14",
+        "rgbaSha256": "f344a93bb8a761ca3ed08d520767907278e44a9f95abf3ab9936285e93a3899a"
+      },
+      "TerjePerkBlack_icon/tp_quickhealing": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quickhealing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f6ab0ce0fb9f9f2380873038ba3cd139f288e134a016b19c3f6ead88b9952ce6",
+        "rgbaSha256": "2293503c42c9df1f29bc3debe76161aae3055ed5dc50c8c0a556f3494f4b8c00"
+      },
+      "TerjePerkBlack_icon/tp_quiestep": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quiestep.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "54ba3e780137db4c059f2547fcac076de89802236611965fbad78ed8f56cbc51",
+        "rgbaSha256": "405eb2bd30b2d9f641e62b5264465f1a1875b7525bd4c948818e1e81368b3108"
+      },
+      "TerjePerkBlack_icon/tp_quietshooter": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_quietshooter.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "4bd896af28da29868e06aed7051c111648e943c48bf9227c2cc950125920dca3",
+        "rgbaSha256": "104a2a6a18fbf5e0063a4ddecca025db9dd387dbf880a0d114d046696d81e05d"
+      },
+      "TerjePerkBlack_icon/tp_rabiesres": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_rabiesres.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3b1bd0711c9de845d613d1f0a2d90fdfb49ef29651fc016fc1d8e038d3752818",
+        "rgbaSha256": "6ae0576f07db26318608595d62654f13a6c212da5d26cfa5235f1a470f8c6f81"
+      },
+      "TerjePerkBlack_icon/tp_radiationregen": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_radiationregen.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d9faa9f7708d58c5518d44970c1e0c5c4338b4ca9d4db3450b90fc1177ae2ea1",
+        "rgbaSha256": "3966d3875d8bb6a1c4ad7ba4d4e8a79beb40148127a167b9844b2d9dcb2d7eb6"
+      },
+      "TerjePerkBlack_icon/tp_radiationresist": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_radiationresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "db8a1f25ef427ebc408d93ca4cd8436b7e5f76525f9f41aaa4b103e87cb72971",
+        "rgbaSha256": "f45a0b6e55cec4a1420b0d31ec3679ff4ae86a38a8d6b8aef072c0e380a90872"
+      },
+      "TerjePerkBlack_icon/tp_recoveryshock": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_recoveryshock.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0cd3ed52b5afe876b9e5f3a737b67a2fa67cb14804173469337f956bb2c7be69",
+        "rgbaSha256": "9db3b8c37621819e4ba26c418e325d2b1da08ef5ac0bc5866fbe97cd8d4aa242"
+      },
+      "TerjePerkBlack_icon/tp_reliablegear": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_reliablegear.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "979f36d3f4a0544f98631a3ae85955494211cd11323502a4151dc423e91e1d9c",
+        "rgbaSha256": "01f85a551d4b2f83f00fa156e73142db32539b44aa6c936b0cb021fbe3934ee5"
+      },
+      "TerjePerkBlack_icon/tp_removrot": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_removrot.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d9621020de2beddf4f39a4311890b8b6eb76405611f1bcc9f2ef46a719b9bec7",
+        "rgbaSha256": "f79e57b3ce833d0a5e102260674e9d69bb39bd728720d58175f2592b4853e3b1"
+      },
+      "TerjePerkBlack_icon/tp_remrotv": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_remrotv.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d9e01bd94388f85a85246b1bc23ea1517c8e6658745e9a2682cd8825cab0c0a3",
+        "rgbaSha256": "15659825bbbc7a0ccca772b43efe0d83fb8117837a805329dca2aae2c1359bd3"
+      },
+      "TerjePerkBlack_icon/tp_resisthunger": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_resisthunger.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c4de80cc0b268148894fb5186d6024712a3be34f38fc8a91ba1441cc2dfe87e0",
+        "rgbaSha256": "3c6838b5a642cfc15bcac283593efe8e60df7d8c5e906fa5f072397b29a423b9"
+      },
+      "TerjePerkBlack_icon/tp_resistsepsis": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_resistsepsis.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "223fa69b64f24e8a8ac37455f070a0f3f30ff6eed386bdc9ca19b78b7b60a5ad",
+        "rgbaSha256": "0972370f1b3c32eee48a20bdf6f76f2d74bc06bec7100e55c51f2b23997c3ab2"
+      },
+      "TerjePerkBlack_icon/tp_resistwater": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_resistwater.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "37fe955f314b99aed64d27f0e5d944e4ec0586c97aa0632c336920da6898860d",
+        "rgbaSha256": "0f0bd7dd87437e194c6d0e22e425b24e6f3db0cd463d113135271759b6e9d951"
+      },
+      "TerjePerkBlack_icon/tp_reszmbvirus": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_reszmbvirus.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3f56e48c01f1a1a65f61e8024338fbed196b0e5f61b220ed3b172beac75316d3",
+        "rgbaSha256": "c1d79f4b5e571c22a9f41e63001e8861b5f65c4db79d944636200c08bf35b294"
+      },
+      "TerjePerkBlack_icon/tp_richhrv": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_richhrv.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3a75ce3c1ee854f65d4f300654544fef4d7de59195b8f1f58e3067c751bb7b6e",
+        "rgbaSha256": "6bdcf581b84fa2407b43d83c5c8d3e2b035432b2a3f6eb7b01a91865ac76c5b9"
+      },
+      "TerjePerkBlack_icon/tp_richsoil": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_richsoil.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "96e634b6ec9188a5ad41c84b4ae45b2091ec8028f4cc63bfe08a061e22009aa3",
+        "rgbaSha256": "63169fa903ec31396b379aa803b0a5152d39c0b7d966adfbbb8c45b5701ff0fa"
+      },
+      "TerjePerkBlack_icon/tp_roughfeet": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_roughfeet.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "96a66e2b3b2076c8e72153d44408e33f3b573595743b114b13652b073be27fd1",
+        "rgbaSha256": "4497c917434383db34d04d12e4a093ffc6914d03cd91bcde6375378e3f0f001a"
+      },
+      "TerjePerkBlack_icon/tp_roughhands": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_roughhands.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b50e9443047d56e768e02503f5d1d628ad289006387e2d436f961dc9e2e91790",
+        "rgbaSha256": "f66e6d8147c0c3f2c1a7ea45cf21f4205cb33ef50576f8023f16fe5e120abfdd"
+      },
+      "TerjePerkBlack_icon/tp_safelaunch": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_safelaunch.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "068286e46d1312d333ec1c473b08cc96f9f2faf0855a4a911336d342efff3505",
+        "rgbaSha256": "1e0906c8b592b574d54ec547eca8999425d3c44f899f6fa2f61e163f28759089"
+      },
+      "TerjePerkBlack_icon/tp_seedgain": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_seedgain.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "00e43cdeace06e7c77fe20059e5cba1f8baef7b725881c2eb12a99b9d04500a1",
+        "rgbaSha256": "942b3aa960d4632ccb58ded7b55d08c8f8dce33c3640bfb6daf2a2ac0282e43b"
+      },
+      "TerjePerkBlack_icon/tp_shadowtrack": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_shadowtrack.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d033941bcc002c906c6472ecfcb7ca2cc67aadfd6fc1ab7619ec606eb53b23db",
+        "rgbaSha256": "ff08e1c40eb11866f72c42ecec3ab641382f2ee39f203daaf2eba9214eeb7b01"
+      },
+      "TerjePerkBlack_icon/tp_silentkiller": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_silentkiller.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9f83f34fdeb582c51083f5168a98a4539173b089844283ebbba9f3d72037bcb9",
+        "rgbaSha256": "b1b8d8ab9508f55fdebadd5cafbc1f5914c4a13e89fecaf965a29c9a19215318"
+      },
+      "TerjePerkBlack_icon/tp_skillfishman": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_skillfishman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9b0d896f770d2a23bbc34cdd35ed15ef3ebe2c5cad947cc8646c83f57f1b1e8d",
+        "rgbaSha256": "c2843663cc45f7c2c0af864e20c446a06b7b7bd762cc1d7c1c935c9d96128c02"
+      },
+      "TerjePerkBlack_icon/tp_stairmaster": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_stairmaster.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f18d90a37e10fe8c73ca220c63fa8062c83acdc1cbe38e1b01c07966ecea3b15",
+        "rgbaSha256": "013394c7d9bc30ac124a6d207304aaaa5b85df4bb7ecfb68e3f15352afc970c3"
+      },
+      "TerjePerkBlack_icon/tp_startingfire": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_startingfire.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "16f1ba472c7372e2cb2451daba230a6286868a6fcb220f48c9edd54eb7ac280e",
+        "rgbaSha256": "0c3be53223730f47309e35758ef87ece392c755138f7be7128a03d150137be94"
+      },
+      "TerjePerkBlack_icon/tp_stethoscope": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_stethoscope.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "252f7637dff4280eb02e4f3c4f574bffac4ebaa58a9beba6daf45078b14020bc",
+        "rgbaSha256": "b71ef25291288f80becd163ed8875f67683c03e72e065a3c048a85214d865930"
+      },
+      "TerjePerkBlack_icon/tp_straightarms": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_straightarms.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c6446e3d3f12d7eb5938d078401902edc4fc1e36097642f5c9761fa61b5c7e7a",
+        "rgbaSha256": "27778f94b3efb5142be187ae88a9e2e00b5eb1dd34eb52ee59cf2366e098171d"
+      },
+      "TerjePerkBlack_icon/tp_stronghands": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_stronghands.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0bd0a04de651e77d0923b57398b6cb7089a72815628813b26404187494a5eebc",
+        "rgbaSha256": "194ede8dee96ea4eca1fb9239a951749fa21fef81d61313c12de876d5044e63d"
+      },
+      "TerjePerkBlack_icon/tp_stuntman": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_stuntman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b4d026bb758b915095bd2bd3725ffadf97b97f527a2e88815e685fcd4c07b241",
+        "rgbaSha256": "dc3fb66882b298d2e3d93aae6dd0f8dfe027a668b591f96dce7e5d48ba964929"
+      },
+      "TerjePerkBlack_icon/tp_surgeon": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_surgeon.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "12e730a3eaaced5b8b402a3a05db21bd282d4be65e1a367224263944bceb9210",
+        "rgbaSha256": "1b9daf1f1c1f8f08157a8c63eb1b6114af418278a36ea07c126a741ad6606934"
+      },
+      "TerjePerkBlack_icon/tp_surgerybullet": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_surgerybullet.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "63c91314f342960758c72730da50b12903c1e2d15b9d0bfa8ac19dace151ed2b",
+        "rgbaSha256": "a2b87c67894a3290f42cb04ce551769507d487ed3454f50713e4ab3c4dcc5d36"
+      },
+      "TerjePerkBlack_icon/tp_surgeryinternal": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_surgeryinternal.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "20f92334e71a32de40157e312a57b5f4a86aca9b34a3a20e93607d5017b2b086",
+        "rgbaSha256": "9c3f6b2a83b8c29dcb97062315fe64b6ea8ea05ba6918587d0c8210ae03230e7"
+      },
+      "TerjePerkBlack_icon/tp_surgerystab": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_surgerystab.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f4f0098d78a8b5bba37f7262af0204a38251431bd5a3d458a8ac2ab3252bb135",
+        "rgbaSha256": "7725ee856d68e20efbdcda97c3be806061dfeea17f7d5191624c704388f3b068"
+      },
+      "TerjePerkBlack_icon/tp_survcrafts": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_survcrafts.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f85aa29675fe7f7b3e15679cf92d8c8692a96e93207511b800ceca1cc022ba52",
+        "rgbaSha256": "2bcae0b081512a457ed26017cb926f2b803a442d39ca2c6cfe5080d5593648a5"
+      },
+      "TerjePerkBlack_icon/tp_survinstinct": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_survinstinct.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e1b0a103e62606b02d90377432e5425e6c983b58524c201586ac2556c38a41cd",
+        "rgbaSha256": "30b952ae3b0b4639d9735809f8011bfeb5e16bf32593c65a50ade598cb41b218"
+      },
+      "TerjePerkBlack_icon/tp_swimmer": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_swimmer.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c5906f91428f2170eb8cff48a1fb7a780d4d6e5232884a1eabe173e3ac6fe1b5",
+        "rgbaSha256": "6dfd482abda11de3e2e156cc80bee94bf39df2a6ecad68891140be8e98c045bd"
+      },
+      "TerjePerkBlack_icon/tp_thickblood": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_thickblood.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c584b3e2dd8151bf4c15cabc1c1eccd3bae6f1f560c30f24725a6b1c29d60689",
+        "rgbaSha256": "3b10ef7f22e0875547fb7501667f86aa176ab6215c7e19e10ec0bda72e9e14e6"
+      },
+      "TerjePerkBlack_icon/tp_toughcrp": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_toughcrp.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9a31b17aa0dd9cdc81494178996ea7c1d9ff076fabe35eb4c305a48a4e2571a5",
+        "rgbaSha256": "3e6e2cc08aa3966bd502e17c41773ad952e00d11df7c083f3af22ccf9ab597f3"
+      },
+      "TerjePerkBlack_icon/tp_trapexpert": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_trapexpert.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "21dcf05a8b53238e4ef59dfa34ee5306dd02f529c5659bb19dc50f32316d9a53",
+        "rgbaSha256": "cfeb2f57653a2357437e7fa7ea6187929ae3fd53d226e1abea986c104d297e5d"
+      },
+      "TerjePerkBlack_icon/tp_watercontain": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_watercontain.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3a11cb9520f8a101cd9b1b507feadfd4ee456d9019a40b8ed3a787b9a2f6ac2a",
+        "rgbaSha256": "ab74b104a4063014424a4a1bc8a16d84ae652b182b99a4b9db047b1de1517f05"
+      },
+      "TerjePerkBlack_icon/tp_watersaving": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_watersaving.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9579e168ab8fcf6f848c069896979e23418fc064c0aad9d05128937802df709a",
+        "rgbaSha256": "b340db57698e30ebb5e9a7b7d8c51c2a5e1920add4dc8d1eb880f34400b73ae2"
+      },
+      "TerjePerkBlack_icon/tp_weathprf": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_weathprf.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a9c2b1d2b753caa2b3325acab8a107ebf943b7864d14ce602afcd5497743ab5a",
+        "rgbaSha256": "d4524affe6a2b9e87ef3e3cf1f98e8049dd21b98cf098b2c61e0a66c04584d91"
+      },
+      "TerjePerkBlack_icon/tp_wmlover": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_wmlover.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c4b7c52ce107f426209600d6c7a9072947d8d8854d33b8815f92892fba6a16d7",
+        "rgbaSha256": "1fb5e3996366adaf2fc95080f1381c794f4403e79a22a674cc61710665281f4c"
+      },
+      "TerjePerkBlack_icon/tp_wolfinstinct": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_wolfinstinct.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "17701cfc0713640e934ccbb1b6fa3762bb34e9d100ad8511b5e62c9a0f973f3e",
+        "rgbaSha256": "191e1a1a1533fd424fc0d309fc2298f66d37bf675aa8a4479c97fddd613a6e8f"
+      },
+      "TerjePerkBlack_icon/tp_wormhunter": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_wormhunter.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "248731e29b5749b29ba8219d1b438a1e6e086c5129503eaccc6efe49e51c5213",
+        "rgbaSha256": "c2c52c79823deddd5932f7ae09cd7cdcb59d88901c11c63f954e02bde2ba3fb5"
+      },
+      "TerjePerkBlack_icon/tp_woundhealing": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_woundhealing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "43890c29d0a721372fe3314ae780adc826a73441c880057403ff2fe60e7d5550",
+        "rgbaSha256": "e50abfc149500c159161a558459496e662649ab2a4cbc777ac414c501249ae7b"
+      },
+      "TerjePerkBlack_icon/tp_wtrbal": {
+        "path": "assets/icons/skills/TerjePerkBlack_icon/tp_wtrbal.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2b52ad62ef5124314d86a573ff498d5de71800775cd775d5206ae65777cc551b",
+        "rgbaSha256": "ee9c1d211cbcf81d5ef9f658875c88306524eee6744615c78a071fb6e7c4b5af"
+      },
+      "TerjePerkLevels_icon/L1": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L1.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "479724903521aedae08270d63468ecdbe146d5c7e3a5bcd450d457903e87723d",
+        "rgbaSha256": "0475f81c09f8e1ff66d7ed44eeeca7e4243b0ebfcf72539b1c07f502337dd86c"
+      },
+      "TerjePerkLevels_icon/L10": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L10.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "ba50dcd5d4d52a8ea7b5e18e090e22b03d59590c654a40c63d2492aac6c41a35",
+        "rgbaSha256": "1ae731d84e77700cfd2a782a4eb1bafc9413a569b95b311a2c39a3e2253d0fff"
+      },
+      "TerjePerkLevels_icon/L2": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L2.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d1d781ac3a1ebe6a62e25b4a9644e17d10500f5642a86ca65969ff5dbc46ec22",
+        "rgbaSha256": "8d4046d52b3d2c4e00dd10f1c84b697a4d6320d14681063a3e6b90bef0ea51e8"
+      },
+      "TerjePerkLevels_icon/L3": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L3.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "14645a4dd5bf174e03dddb32300f421c7daa1eb6115635aca2dbd13baf9efb20",
+        "rgbaSha256": "1e7c89f2752ddef900e9ad17dedf5060a5f66facb10e16fadc33d07cb10a161c"
+      },
+      "TerjePerkLevels_icon/L4": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L4.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "4952a7abcc96cca6ab6bae7d92de0d33f710fff8623ea0aa3f3d11930d6b017a",
+        "rgbaSha256": "d720e847c70941bc4e1e9b0792292ee0677273503ebc19bff9f600eab8b1227f"
+      },
+      "TerjePerkLevels_icon/L5": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L5.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "ea09086b68c05304a30d181ee6e365759c00f6ac2fea48c0259389ca75587f7b",
+        "rgbaSha256": "2200a97efc5f4251aeab2a5410a727078fdaf93eb8cb1dcd92df05ef36f474a8"
+      },
+      "TerjePerkLevels_icon/L6": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L6.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6f16901e1c8c7ac0a53fcd7a38e49926746c53828c5f575dd0f143b5853d7e3d",
+        "rgbaSha256": "45a58824f1aa526d38ddea4e43e5d688de4f89f9153bca2b24de0144ef389c53"
+      },
+      "TerjePerkLevels_icon/L7": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L7.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d9dd86fac9fa775bd1bd31c40c41153565b432786cf3a8816ff5d539ea7728a0",
+        "rgbaSha256": "a0a570133449214cd005aae3c8b49baf42055f412a8e494838b4a840647b4e78"
+      },
+      "TerjePerkLevels_icon/L8": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L8.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0d7e5e810bac0a2174464313358c1e31ea97a2e695a0044b1c64fd00de4e320b",
+        "rgbaSha256": "1502f0c65c0d8f610f3f3f66b62db1b99be45ac44f54c47cb5b0ec372679cf9a"
+      },
+      "TerjePerkLevels_icon/L9": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L9.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "95b87c1034aeebd4af60ce131ba26b51dc14f74ae5e12a9fccd14e2566add632",
+        "rgbaSha256": "0477aa4682f321a67e049be05856dcdaab39ca275ace1e77dc75a40a37c43519"
+      },
+      "TerjePerkLevels_icon/L_MAX": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L_MAX.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "35e293bcf634045137f89fbb513c1b56e8a19e6be9f48f9b8ffa3def21d1dd73",
+        "rgbaSha256": "ffdb184fdfa9acfe2dfb39c12b74998de9a1ceeea1e9e6bb532c17ad8071f0c6"
+      },
+      "TerjePerkLevels_icon/L_NONE": {
+        "path": "assets/icons/skills/TerjePerkLevels_icon/L_NONE.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9744e7994b207ae5420e57ea7247231222aa148b2b972f181cbea33e792db096",
+        "rgbaSha256": "c65206769723a13afe80c0d925531639ceef9c2eb97eee3b1b542739ec40597f"
+      },
+      "TerjePerk_icon/tp_ampoulerecognition": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_ampoulerecognition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "ee771227a94d991bc7dbff786aaa76b8ccf8ded2f30ea24640301d4124d9d2d5",
+        "rgbaSha256": "8dabced1dd6fa5d64ea16a8ff4fde1a2a201f4df2bb8b79d2f46ef233f899cf5"
+      },
+      "TerjePerk_icon/tp_ancestechno": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_ancestechno.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9a261bdba67767cc3c36326fcfc60476d0e471f047ee5cc2f0f06a5f005bcb16",
+        "rgbaSha256": "42fa5bef1ffa2423aad79a03cb5ae6ebeaa2d69b37353b260da33983b9955989"
+      },
+      "TerjePerk_icon/tp_anesthesiolog": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_anesthesiolog.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a3357eea1585ef1d61ca7d0c269a81d7133c4226435f0fd2d655937ca4d28038",
+        "rgbaSha256": "c535f6e56d7ba3e2281864e4cbd9a348b015329f0b366805f16c9974ea7bf968"
+      },
+      "TerjePerk_icon/tp_biohazard": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_biohazard.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "653e8702a44e6052521632bbb565c67e38e2586ac0be172a306ecdec022b7237",
+        "rgbaSha256": "3f8de4860ec5e7a716225ffe8161cfdf81120248122d07033fc58c2c449189ec"
+      },
+      "TerjePerk_icon/tp_bloodregen": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_bloodregen.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e9b6d5b91c1c44884205f25d2293a2f44492263d2f808907bf48a9e81cc31cd6",
+        "rgbaSha256": "7ac1ed1ef8bc87a917834f818998cc96f94adfafa811f313844a40e2a15b3194"
+      },
+      "TerjePerk_icon/tp_bonecrusher": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_bonecrusher.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fbc126f39c92973af7d73ddbbc46ae2a8248514b8493d72f498868cc6a989d6c",
+        "rgbaSha256": "496f12d9d0f06089dfb39fe1c80bfaf4885f538b4654981dcd9ff577a6a98646"
+      },
+      "TerjePerk_icon/tp_caches": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_caches.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "32cba7c9472d4b7da8f781f6502a3cc086d1539109514834a0715850478141cd",
+        "rgbaSha256": "6c97f4d56eec0c0728b639c44ad8d7e838085d02bf4b8203c2896b743a694665"
+      },
+      "TerjePerk_icon/tp_catvision": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_catvision.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fbf102d8c477ed6ba5da5f8294b36ef5e7f8956bc5135c8dca5d766a412438cd",
+        "rgbaSha256": "9f3e856d3dd9311503857bfd8613943cdf77ce99bfa8de303462d26a071921ef"
+      },
+      "TerjePerk_icon/tp_cleanliness": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_cleanliness.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "582177446a5d17c18d8dfcc3eb6775953c9add16ad82cb488746c82d3a59359e",
+        "rgbaSha256": "086011ab6bb3e0272390abd5d73409dfef9234621577e5e764b1e61e182b9376"
+      },
+      "TerjePerk_icon/tp_cleanwizard": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_cleanwizard.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "59fc9fb620a589fc72d71a978e564b506890701a97f3da9395e7cbf993291582",
+        "rgbaSha256": "73456963e260b5517be54ce00370e3483582e64bbaa8936932d7ddfd737f0cec"
+      },
+      "TerjePerk_icon/tp_coldblooded": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_coldblooded.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a42f1dacbcb0d76579d0743b2081bf9b6b05174fbe5eb737e968d431bcabd1ae",
+        "rgbaSha256": "ecdb4e60a6e8833eb2d0e2643c987381388f69df040b756a5d7e3951160297e9"
+      },
+      "TerjePerk_icon/tp_coldgrnd": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_coldgrnd.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "65862653c8bef623f6f610cf875eb3ccb8282f4724038bc900fa3957d9afa106",
+        "rgbaSha256": "dd788c925210ffc7cee60e5c68b9a8cb823822a1a3d65d3fab3cd3058c84099e"
+      },
+      "TerjePerk_icon/tp_coldresist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_coldresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "899bd1bd445501a8e1a13dc17801e202d7a5204f655a06ef765c8511c3b04593",
+        "rgbaSha256": "b7c642dfbc2adb814659766206d617ca34c8a1e9cc6efbcd5b7cc9eb472602a4"
+      },
+      "TerjePerk_icon/tp_craftsman": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_craftsman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a380a42ca6ca343b6e4f98100a42b97c0aedb1c3060fcbf31d5cef9c6a28fc2e",
+        "rgbaSha256": "57ee8d844c501f7108835f479c41bedd2e48fa6cd39c223ca912246f84393290"
+      },
+      "TerjePerk_icon/tp_crushingsquall": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_crushingsquall.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "92bac9a75cd4923d59cbfefe64e8d981f7c42b157739adc190d70b92ff3ea36d",
+        "rgbaSha256": "a65418a6f80abb5662027a580375de78e17c93ecb68c12f496c9507fcfa271ec"
+      },
+      "TerjePerk_icon/tp_destronslaught": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_destronslaught.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "10c3611a90ba95b9ecf05ee6195be58cc3195ca4cbb1497f9a7f3a9e1c3a01fb",
+        "rgbaSha256": "e166ddf32e3de626005bf0ae5b6d3125992d47c515528ad3011e1509b6f908b0"
+      },
+      "TerjePerk_icon/tp_durableequip": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_durableequip.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "aa958029761b8aa56f2d7c1c1f050a9dbaa0642c4742461dc49646f9f5060286",
+        "rgbaSha256": "890af4f172eb36720e95320011e92b6dd4bfe7f16d8440ebab93ed4f081bd8f8"
+      },
+      "TerjePerk_icon/tp_durableleather": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_durableleather.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c82704964ae71f5e907fb7674cb4046994613420b3f863fc2a2c12b3a219e371",
+        "rgbaSha256": "60f815476bec5893cbf220d96496816b0a02e6c919011e94735365edb80f3fc5"
+      },
+      "TerjePerk_icon/tp_enduring": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_enduring.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "a6ee64ca6ec32883601197a74423dd6c5422b04d9cbbcc43f409b53123f9d876",
+        "rgbaSha256": "6f4351c8185a2ef52eb2760f4b6f65b878fbc5c0d9a46b4ec676c7721c4547c3"
+      },
+      "TerjePerk_icon/tp_energycontrol": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_energycontrol.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "259ef7dcbc44cf5b13769e223e7c53c83c468128bb6a071e2e716eb4c9095723",
+        "rgbaSha256": "43702fd218d29c213e2be2764f2464b2fd7830b3f0be005730db90f51e532470"
+      },
+      "TerjePerk_icon/tp_energysaving": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_energysaving.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1c89e45032d80c23a1d615cab831e028de45e89b57e3680fe3941ed2d631666b",
+        "rgbaSha256": "6ec61d743a5758e4dfbd0bc92c590525efdd932e1256a4d522c781a55607749f"
+      },
+      "TerjePerk_icon/tp_enregycontain": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_enregycontain.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c4d4785717c61e6e4d804f5142ec9360709b5dd62a89be06b2d1535994f6775c",
+        "rgbaSha256": "cf92f7bf9847879ba65e91de8673f3a1cfd3d0325475ef541e89c0368049bdd8"
+      },
+      "TerjePerk_icon/tp_expert": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_expert.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "001731024eeae738607c11a09b1470b9d4643aa25fe0ec722f63c1c7dcf10f85",
+        "rgbaSha256": "01fa43414b0bdbd02609bd7066c6a1560833e4d2bde36c0557ae13144ebbd5c4"
+      },
+      "TerjePerk_icon/tp_expertantibiotics": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_expertantibiotics.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "66d1225d2c124d6d58eb651276509fba8ce5facdf1ac8138317fd727c960b22a",
+        "rgbaSha256": "7979cdfdff8def3b7bafd400c55fa8ea8099b3703ba5cefddd5f58e914d6b0c8"
+      },
+      "TerjePerk_icon/tp_exphunter": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_exphunter.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d3f4f1c4d9269c43de40cffcc0d7b71f6bc1c93ccbc72f0349d7c3447b5115c9",
+        "rgbaSha256": "2c079854fcaff140de4d6ee2a62889f48f68110e70c528cc24f91bec66b0190b"
+      },
+      "TerjePerk_icon/tp_fastgrow": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_fastgrow.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "4574fb8fc323eaa0616835ad638f468e8780b91a58473aab68540972e7aa122d",
+        "rgbaSha256": "99693ee10b05fafd942425b5590661b3c5d58e577036286f462452ddaf6d2c7e"
+      },
+      "TerjePerk_icon/tp_fastsleep": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_fastsleep.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "5d3eff0b6ce3d3602add7b2e7b0329e5671a61969c66ca5444099a51b6ed9a04",
+        "rgbaSha256": "ed576331ed147051b135bbca8ed66e65ac5dfc70d6eb8189996533d20d04066f"
+      },
+      "TerjePerk_icon/tp_feetwarm": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_feetwarm.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1d0cc513ad6f16e22a2e1685e9ea90729990df066c94e86a6247eb5a11017053",
+        "rgbaSha256": "9fd42eb523315e6e7d4d79d397ded43684524ba4e3ea369c924c56cc3e293f78"
+      },
+      "TerjePerk_icon/tp_fishmanluck": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_fishmanluck.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e0ab1ada9a26ee970716f26cb33a4825b77b0d198086f9c9e7f52e789bc6f35a",
+        "rgbaSha256": "d44a22a528e0d7402ae759d6697276cf64c331f9357d34277bcfb4b46ed291f0"
+      },
+      "TerjePerk_icon/tp_fittingequipment": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_fittingequipment.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3af537506103f0b91e7851f3f80e2ae6bb7245403af93dfc725c3ce19cda102f",
+        "rgbaSha256": "5a915ff6123ae7f151f9f99b541648fa7e33b677e15baed2a7c2da13f726daf0"
+      },
+      "TerjePerk_icon/tp_freezeresist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_freezeresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "547a3db81efef80a67b9413172c8b0b3250912ff635dbf77ecef2833ad16eb06",
+        "rgbaSha256": "5d719fe0be59c4a5499800bbea9aa7d397f7060b4fc9dc1309a8abc3e6fa76dc"
+      },
+      "TerjePerk_icon/tp_freshhrv": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_freshhrv.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "dba7c50b3d201df96e84841b14e98f85848b4491ce82df032e6518e2ba924e89",
+        "rgbaSha256": "d7e73acfaa72783e9c8a4769d21fcd3ace02e5f3b3db39e017a908ebfcf500e5"
+      },
+      "TerjePerk_icon/tp_friendbear": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_friendbear.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b5f88ff035821a093cc312545fe1a197a79087c535335f919fe9df4d9d2336f8",
+        "rgbaSha256": "440e29b795a011d549863855212a18417f4fc6fa7ea453ec7d9f98d564b7eb69"
+      },
+      "TerjePerk_icon/tp_gustysquall": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_gustysquall.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "5c599c3603f08337a6fdeb4785bdb54c6b1e2f17bf10a587d85ed9540ff78bff",
+        "rgbaSha256": "eb7404616e8ed1cb0ebf835a3278fd06b2f1265d8121a7933b4f0ffb74abd861"
+      },
+      "TerjePerk_icon/tp_heavyonslaught": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_heavyonslaught.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d374ea4e2ba9e23c4359f1a879727f0ea6536eaa7387cff1906ac3cc61afe61f",
+        "rgbaSha256": "d66b1192c5e4bbdb42cba355528f7d96d73cdb7d571f70612c3161f7229b8c35"
+      },
+      "TerjePerk_icon/tp_heavyweight": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_heavyweight.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6749518c27cc874a72aef17b5d3cb7ac98928a5398e46c5c19baaafaa23121f6",
+        "rgbaSha256": "ce52cdeefcb4390e40bc4e643ac9aaa612c4c061325edbfb2ea3467f99557238"
+      },
+      "TerjePerk_icon/tp_hematomarecovery": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_hematomarecovery.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "198f6a3ecb4d86c4e5b0e454c7c73abc14202bc87e8189511ad83f3e789d86d2",
+        "rgbaSha256": "1650f7bcee3a767e602ad52443e0ea65abccea7009f53da67d6ad6dd8aa72cea"
+      },
+      "TerjePerk_icon/tp_hothouse": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_hothouse.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "064d3169a9a1a44c49e11978f54ca01f123237c5f840e1567cce942acdbe04f4",
+        "rgbaSha256": "29d792dda9d7d570b3408a2748bdd65f13c8ac14abb38472054dc06439295eea"
+      },
+      "TerjePerk_icon/tp_hydrationcontrol": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_hydrationcontrol.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "8c756add6fe61d37a58c70dc832ced75710ace76f409ba7c0f607e8d8353d509",
+        "rgbaSha256": "deee92bc1ae1a172d8589e836941eb66ef7cfbde2bd5ddfa10a94ca60132533e"
+      },
+      "TerjePerk_icon/tp_impactresist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_impactresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0327c1dc18ee756eac8d8c37f5d6e3cf26a97c5865f0259ca40dd7f735ada219",
+        "rgbaSha256": "229c5fe89d17fbf6a9ac393bfeb4e35994ac08fbfcfe0b04b603381d185b8c7e"
+      },
+      "TerjePerk_icon/tp_incrcalorie": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_incrcalorie.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1c12b5227bff1d9a988cb42e93a432ad05cd1245fd5ad932eadf4c593a268e0e",
+        "rgbaSha256": "632010b2f4bd4ef621c08e076d7c3972422d89b06ac13364da43fe271a83eb3f"
+      },
+      "TerjePerk_icon/tp_incrhydration": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_incrhydration.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "3f9b27e6886850513d98c7869125807a9212f094da1a2769a2e0991ed0658956",
+        "rgbaSha256": "7e70720042a51635bd276729303f5087c8a2f92132ad13f195209334c60dcca4"
+      },
+      "TerjePerk_icon/tp_injectorrecognition": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_injectorrecognition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e42c68dba2bf9d84df92689b3486699beed76d53eb240171d2b6751168c1ca67",
+        "rgbaSha256": "957cab3929da5c5cc2d03abbdb32ee1bf05ab802d617bf0234c03ba4b9d076dd"
+      },
+      "TerjePerk_icon/tp_intoxicresist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_intoxicresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "bace80700bf5ecd459512175f00eac123f5562da048b55be017a88a37de4a9ed",
+        "rgbaSha256": "83355e715c5fff4e1d8854a6e945002ea22117e21b72298ff9ae0f9ff7fe886a"
+      },
+      "TerjePerk_icon/tp_invisibleman": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_invisibleman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "dd8b57d82bc56f89b0482f3d54673dee331a60f4279a8c6456be32c70e60e03f",
+        "rgbaSha256": "ff12c201b5540963a2c329b7ed23d243fb43ef2912060ad007f109bf9efed1a8"
+      },
+      "TerjePerk_icon/tp_ironmind": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_ironmind.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c41aecfa819d1006c3e55a5873adafff2fdc1b4fbf694245cb8e4eb0881e017e",
+        "rgbaSha256": "21bbfb8d32423d4622f3d6d3f038a620eea471ec021d0a43f9b9563cf88b1def"
+      },
+      "TerjePerk_icon/tp_jumper": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_jumper.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "7fdc7a22e65b9fb6fbcf47da297ffc7f257f39d042cdfc9ea4685f95230cd3c6",
+        "rgbaSha256": "963262f4cb002a8b68c538357bec655a144d46a9d257f0d55a02ce6b75297abd"
+      },
+      "TerjePerk_icon/tp_knwanatomy": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_knwanatomy.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b7241601e2433bfc091a2e5c6686cd0a9333118c3d77564ad8d5d3c1b8f2f0da",
+        "rgbaSha256": "85eb204208119f1561c80961b5bd978a2513873965e97bf2123003ee41fc33e8"
+      },
+      "TerjePerk_icon/tp_lightarmor": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_lightarmor.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "78888b9215379db631e3182a2f0dffecbf5f65cb7c526c97b892d986e5d259d8",
+        "rgbaSha256": "7f3ad87a10b4f9426d67a3e507eb1597ba6a54f91427912d059c3656a581cad1"
+      },
+      "TerjePerk_icon/tp_lowpaintr": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_lowpaintr.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fd3adac079d67a5110e92065da71340f4622f81e799296205a6e5fca040505f2",
+        "rgbaSha256": "49a6d83bbfa9bab64dca395a8b35013c181761d8e29d73c320287f8e8b91b1c0"
+      },
+      "TerjePerk_icon/tp_maintainingfire": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_maintainingfire.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "313eb8e65744ea2fc8ddf901d8bb29e72b4305c3010dd6773677d635c1c2416d",
+        "rgbaSha256": "a74cff9b1895751bceafa96af6981454144305f6704714679b9cc00776c68569"
+      },
+      "TerjePerk_icon/tp_marathoner": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_marathoner.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "34634c9f48ef082a890a64ebd86742beb350c4f9440cfc5b277241ac99dcd67f",
+        "rgbaSha256": "022cf651c9ab2abf55502ac66ff87640db25cf454118427e8a9380416252b103"
+      },
+      "TerjePerk_icon/tp_masterdefense": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_masterdefense.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "801c614a80f872742707de105f084ef43fd09c3d0761fbb1b82c85e6c8325a57",
+        "rgbaSha256": "2f0e2ea0cfc88bface3abd48ffa742590f1a3b18cbfac087fd3f2a72523123a3"
+      },
+      "TerjePerk_icon/tp_masterdressing": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_masterdressing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2dfadbdaf01c160e3d2003e9e4957661de66265461ef613bf6b946ac79c23478",
+        "rgbaSha256": "b7972c812d316d3c3925f88bb6d8fa5f54f9818a1f0cd4a233fdf319789caa99"
+      },
+      "TerjePerk_icon/tp_masterevasion": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_masterevasion.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "5cd924318aa6ce6b7573e6fdff041f840a5e8f56b81ad426262b003bd4cd774d",
+        "rgbaSha256": "50b705918039f0ad36d4c40d33c07fe907444f7591c8da9cba9188854a857f7e"
+      },
+      "TerjePerk_icon/tp_masterknife": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_masterknife.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "873599e096a01d38876f596cfb130ff12a244162b6029b35367b86e9d22e9499",
+        "rgbaSha256": "9d568a292dd1c67e50ac5bebe76097a0de8cb83631b7919635a58ea9e3af55a5"
+      },
+      "TerjePerk_icon/tp_masterstroke": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_masterstroke.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "50c4cdc92c73a52bacb40518ddbe47e2ad3af70bc0f5bc10d5bccf4ff08b8bd0",
+        "rgbaSha256": "84890163711107f134a4ddac06e38a6426d63ce125215e8e8099d28581ccfc7f"
+      },
+      "TerjePerk_icon/tp_mastfile": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_mastfile.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "7bced0d27069ffcc80371f2401febd5370aa5fca31fdf9169a1e712e4c58b08f",
+        "rgbaSha256": "cb43e5c8ec570112819a16a2b3afdab2bcc679a516cbaf616ee7d405ca0ead91"
+      },
+      "TerjePerk_icon/tp_mastrtrap": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_mastrtrap.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "07c81dc8ab3b204584296936a00e10d6a6dea09269196a9a19623113c8c41b2b",
+        "rgbaSha256": "2f95c287ecd48d05462576c46cfd3bb06aa0fa21a785525ec463119255d0125e"
+      },
+      "TerjePerk_icon/tp_meathunt": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_meathunt.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9bd247432a5c69ee6a265a019b7691c870647b68d111f90d422583a461bdb6da",
+        "rgbaSha256": "732299d0d03d1edfc85cc9d4963938af42495030d679d7addd4e6b8b37562391"
+      },
+      "TerjePerk_icon/tp_mushpremonition": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_mushpremonition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "89ed0ae835700f49730ed40bec2980ee2e14771ff4375303ef743ab98b4ae47a",
+        "rgbaSha256": "d4dd1aabfa1f6f726065fddd4880fb63fe4227f703a14baa3c7aeeae37fbe505"
+      },
+      "TerjePerk_icon/tp_ninja": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_ninja.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "26eba2c36e2be3d123539f2a6c38a16f9ec54653b269d65783a2d102966d6ad1",
+        "rgbaSha256": "6d7c85b066945e576defbaca67176e1b9765c14567b18b2116cfc86286de43e9"
+      },
+      "TerjePerk_icon/tp_nopanting": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_nopanting.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "dd7514e1563b9c07f61558841bf196cc77d554cc5ed1549d1944b8acfad7ccfe",
+        "rgbaSha256": "b064d90d0b2fa2c195cd4036f76941ab366109b84abc573db350bb78047ad121"
+      },
+      "TerjePerk_icon/tp_pathfindr": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_pathfindr.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "cd019e0a544d1c53edeadf54764517c78ff2b490f62409214e7e1d4bb1b81454",
+        "rgbaSha256": "87f316f69b78f3e6062fd42e56d1020cf1a1e20c64eeea19357fef4232e21aec"
+      },
+      "TerjePerk_icon/tp_pharmacologist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_pharmacologist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b3bc2cb5831d8a00181cf7f96404f44a38db489db2f69a700132d27e4ad43547",
+        "rgbaSha256": "d9b9d20c3f1a8c82baee40ae07e7e190b2ce13fc0459a25e9eb345a460e28767"
+      },
+      "TerjePerk_icon/tp_pilrecognition": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_pilrecognition.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "866f1f5e8bd624573f2e28d7d055c82a63b0e628974a8710515b514cb2eb637a",
+        "rgbaSha256": "49a9cb978e28ab463fb6a3c363b9af749d89897023db8e5c2de1505f126d994b"
+      },
+      "TerjePerk_icon/tp_poisonresist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_poisonresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "70b249b51fd7f3e8c9fd4c9fd59e2ca8da795fb190561edb7a7153588c000610",
+        "rgbaSha256": "e3a497df27a988d5d6a9abdf7db71f45e874412bd5bf0d7f3840f4f4f75d0a0f"
+      },
+      "TerjePerk_icon/tp_prhides": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_prhides.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "137e12c162a547833f343e73811dc1818716d523fe8dbfacebb7726808d1608e",
+        "rgbaSha256": "d1b96ea6918a482486d61107f23c0e97d3fe619c37179c73a9bea7e1a724ec19"
+      },
+      "TerjePerk_icon/tp_properbreathing": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_properbreathing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "958f0fcb68d51154978f960c55146199a7bc9383e7e53e8963e9d5e78191ddf0",
+        "rgbaSha256": "9dcd6f20bb5430a041eacc5fee8e64b53c70f3a106f1831cc0bf0f4418373901"
+      },
+      "TerjePerk_icon/tp_quickclean": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quickclean.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "e1c374d05c70dae33a3095b068c103fd013aac63f9ad8c2e5310eb945a0d1d4a",
+        "rgbaSha256": "91081bf9196a00432d4b126120e492a4bc27608801b82ea5180cf94b5befd788"
+      },
+      "TerjePerk_icon/tp_quickcutm": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quickcutm.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fe954bdeac5d916ac7d44b4e94bea770923c80e934acc96bd45082016c7d1d2a",
+        "rgbaSha256": "a99e330bdf0bfc0ff70e807eda6e8a776a0c309d57e952edb4d0604e6262cacf"
+      },
+      "TerjePerk_icon/tp_quickdig": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quickdig.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b3581cb3e4b022c0fb82382c2d9ffc4ad46d8a455e8f2059996a0604c816c527",
+        "rgbaSha256": "3fb8acb87a89784c57ba49521abe67159c6e61337e8183db6700c309deb07a38"
+      },
+      "TerjePerk_icon/tp_quickfeet": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quickfeet.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "296600a14bccd0a6385c4fda03b3f56c4b92a60ec7a7543599dc0ba0d2454be0",
+        "rgbaSha256": "6daa3f06744d7a50f917b03827e085da820e5086a820314f59b51ba5ebfa06cc"
+      },
+      "TerjePerk_icon/tp_quickhealing": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quickhealing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "594155baf6f853b71e5469e8faaf3c775841649b0d3153ed5a30747933ed5cd2",
+        "rgbaSha256": "a7cdcece0b859d07f9ec04ace495ef03a9755a8c11b40bde5abb3ebf60437517"
+      },
+      "TerjePerk_icon/tp_quiestep": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quiestep.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "13df08b2ae076c192ca9196d3171efd87a44096d0bc6b9fc084241d1d340adcd",
+        "rgbaSha256": "82c5a1d3f70d45c7d1992e826fb308eba94775e415fd74d515fc5de4613bec7f"
+      },
+      "TerjePerk_icon/tp_quietshooter": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_quietshooter.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "176d10abad1be843c1aa986bbb36c89ad844d9434c97e02e69baa272d359cb57",
+        "rgbaSha256": "e0446bc3661975ce875a3ce0b8414c7317f259ea6d32003ab51bfc0c13d51a3b"
+      },
+      "TerjePerk_icon/tp_rabiesres": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_rabiesres.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2219064f8a3042367c459dccb4a43047f77873adff6113a9b4420ea0815391e8",
+        "rgbaSha256": "1bc266093a8e3fe82969633f0d592cf548013ef7e2daca73d8cd4f29bce52236"
+      },
+      "TerjePerk_icon/tp_radiationregen": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_radiationregen.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "70028048cdf3a53d91e3c8dbcdc1ed9893af5b1b31947da316a5e40b2edf69f5",
+        "rgbaSha256": "8805cd5ffe355dd203c86c1d9bbac88b8c1cb93ab99b73866835845e868401b8"
+      },
+      "TerjePerk_icon/tp_radiationresist": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_radiationresist.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "68e9bd3cfcaf5f969995b36225b3a37b69e25eeada0b46290a0dd95c592c285b",
+        "rgbaSha256": "ab345ee34987416b2a31e95c859508ddff5dfdd3875c833e3f24ed9261a82379"
+      },
+      "TerjePerk_icon/tp_recoveryshock": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_recoveryshock.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0ba90dda597013ffad4d9c1770421274382da7e3d7f28648320e23cb83ef9b62",
+        "rgbaSha256": "c1b374acd896746da0c3abcf9c138cf0849716fc3dcc400f231486958be7fbbd"
+      },
+      "TerjePerk_icon/tp_reliablegear": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_reliablegear.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2fa024708471b0f33ea2a7552aa3a43970b7e7d6be1ba554aeb4b28631f3ceb4",
+        "rgbaSha256": "ed2ff661101dd1fadf3d7b8131b7cdf6fd64eb4dbbee083c3ceed884394f5c83"
+      },
+      "TerjePerk_icon/tp_removrot": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_removrot.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "71a92227808eb5b91e579a371011a0696338dc9cafb4f183027f6446ab9b2c3d",
+        "rgbaSha256": "fea0ed32158ff7b9ea47767e63d17564e99852628064122252cbb949bd11b94b"
+      },
+      "TerjePerk_icon/tp_remrotv": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_remrotv.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "704b105bae23ed2a4c2e52b0f2cfb7f0339f424a0c5378c8f7a46a4adc6db028",
+        "rgbaSha256": "f8d31cf096fe9891a987e4e7c24f31e8b811b7a2cb2c5adb83d44f192bb2e82d"
+      },
+      "TerjePerk_icon/tp_resisthunger": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_resisthunger.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c35b4e8d3014e6e650e2de005bf0b88c30b2c510b878d6cbfe2756c0e81cc6dc",
+        "rgbaSha256": "f4aa5ecd97c89d189b50b1e43d009f167c16df7b8d7e4b7446a3780bbbe2ccf1"
+      },
+      "TerjePerk_icon/tp_resistsepsis": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_resistsepsis.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "2a8a67b7cc5937ee93abd85d7be2409185f2699863134862d870945ac1f7a567",
+        "rgbaSha256": "00fe8127bba6fbfe27d886338005353e8c3273fcf584cf4d1b2e7bfc9a718546"
+      },
+      "TerjePerk_icon/tp_resistwater": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_resistwater.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "ae8987002bf4b4f5b5aeb143d8ee36901e7b6b670fb24c0398391fec075c072b",
+        "rgbaSha256": "5f35668f6702747179970e497945374bf7f8b850bd3674bfc0d17ce2bb91b422"
+      },
+      "TerjePerk_icon/tp_reszmbvirus": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_reszmbvirus.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6e572829c27e392618e11d4ee7196a817fa2a57cf216b0646d87c1046d9a7f1e",
+        "rgbaSha256": "55d3bc68b48d89ed0a75c02195ed1e9ed10f3577edfe210fd2d0277478d13af9"
+      },
+      "TerjePerk_icon/tp_richhrv": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_richhrv.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "55a5d3b86bcec02aa24e453d4e849c9ea1df1ec4377a67fc65f4b79f49dbdeca",
+        "rgbaSha256": "9dd15ef00e8d0958e027680258d80c02821256779c4f158108f095d4209f93c3"
+      },
+      "TerjePerk_icon/tp_richsoil": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_richsoil.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "4fbc45c498f99923adb0f1520a45a56cc33cd79a8621d02bac1b8ed6a363e84b",
+        "rgbaSha256": "9d5796d58dae8f06853b6e3a36edab80524c0478d1d86fdcd36fa51f42735707"
+      },
+      "TerjePerk_icon/tp_roughfeet": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_roughfeet.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "95d0f7e367f7811658228afde172da0cbb31074d954e404e7f89d515f38ba24f",
+        "rgbaSha256": "7253d9a3d15c48dfb10116e490f6ab80a6fef8f6d7563569fe265f54edcda024"
+      },
+      "TerjePerk_icon/tp_roughhands": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_roughhands.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "7dc9f5bd9b657bab71444337641a8bba0fee2add3b695a58cdaae62114e2d571",
+        "rgbaSha256": "806703a076b981fb112a3378570b3585d482e8fa44e3cb06171f269bde153355"
+      },
+      "TerjePerk_icon/tp_safelaunch": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_safelaunch.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "8bb75d4fce4bb53827063b0d78ac130fbf7fcd4bdf51dafdd0fe4f05a315452a",
+        "rgbaSha256": "4d111a60ee9fbc79bf287dfd3423aebe978d90a15875bf00104c1dc60113d67b"
+      },
+      "TerjePerk_icon/tp_seedgain": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_seedgain.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f2aa8ecaf2f6c3038313b4b26356d22c1c33de4ef2da2ea95e43ef7339d42efe",
+        "rgbaSha256": "d6dec9072967b73bf416bc009c2169fcb1b08f73c5cdc192bf909f31d704f43e"
+      },
+      "TerjePerk_icon/tp_shadowtrack": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_shadowtrack.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c723e7a8a885bb7efc58d0ff2dfc69dd5154ae5c4530a672b6774298433124a7",
+        "rgbaSha256": "8d6b2849f9062fec1360f51caa6ca8ece73fce59deb502826940b26cfa70bfaa"
+      },
+      "TerjePerk_icon/tp_silentkiller": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_silentkiller.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "93ab1c3e974bfb13914f6cb36c0bba0aefb63e4b140e6c8bd226cd1e9daec933",
+        "rgbaSha256": "9cdabb23023cf3e6f96cbe4832c13da78f8c28e4b9a835fba066ef7ccae412b6"
+      },
+      "TerjePerk_icon/tp_skillfishman": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_skillfishman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d29faedc5d3a4ae2156061f697f631776e20af206b5da24c2ed2c5bbe3a6ed2b",
+        "rgbaSha256": "4bc7fcb18492b5aac1956a91041678b0ee6b1687d1b1a7d902d3a230ec1909a0"
+      },
+      "TerjePerk_icon/tp_stairmaster": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_stairmaster.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "f40a132f7be5e6830bf4408db34d0758f322379cc429e3589be8f3d4f1725845",
+        "rgbaSha256": "940956570b629055a5fc250bd06c83f37ecfac1218ce5b4ebd886a906b64ba81"
+      },
+      "TerjePerk_icon/tp_startingfire": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_startingfire.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "973bd84a822d0aa56127dd55d62fb7523df08fe76f6b0da1ef5bc31f9cbf6c09",
+        "rgbaSha256": "5ed30db10c54d7bf92adb011fc4db106016963ed76b427e31e47c50d6d604174"
+      },
+      "TerjePerk_icon/tp_stethoscope": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_stethoscope.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "24cf35663aaaadb230412ff3c93a94e02691fc8d724de8ac5d55d212ba0fb480",
+        "rgbaSha256": "3cb69bfdb8dfc8321adcb61d422b77b1ada725e19b05bf3ef124ab507918cea0"
+      },
+      "TerjePerk_icon/tp_straightarms": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_straightarms.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1774db4bb304d222a282b82daaa2a1d0771f5f3f509faa151374950010397747",
+        "rgbaSha256": "e347ac3e2674b13c64d66e6e100af4de9d05b38fd06a602df4aaec19b4f286d7"
+      },
+      "TerjePerk_icon/tp_stronghands": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_stronghands.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "43fa90cb3169dd935348e7dd55d05e5e4ffd9b3c497ad9cf8af40efa370c0ba6",
+        "rgbaSha256": "a39a40426d7cd7cb42814ddb14b4b61a89c1033d1b05b59a70bbb1a955dd9cf9"
+      },
+      "TerjePerk_icon/tp_stuntman": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_stuntman.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fd934f76e582ae2a631ed28a542c9310bf45c4c22f22158b37286604d5904c70",
+        "rgbaSha256": "c10e7f9599a9366f80cb8d855477092cfc8a5f13aaa945aab86af76d7e711a21"
+      },
+      "TerjePerk_icon/tp_surgeon": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_surgeon.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "b1b021c20df44da00f3d0bb2a42b1185b6ebd1868596168a4a55f9c9faee4b9d",
+        "rgbaSha256": "1055ecf5936a7db1f221e82d061b59c89971f5431ba5ddcd69e252918a47dbb1"
+      },
+      "TerjePerk_icon/tp_surgerybullet": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_surgerybullet.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "048aaee8341d897cf7a03d4fa3e5caf75cf20f1b650fb766b072a079f52c0d6a",
+        "rgbaSha256": "31d3bb09a38d24e22ed46106750b5cd1846dc7988bd0ba0048db21bb5cb4a32b"
+      },
+      "TerjePerk_icon/tp_surgeryinternal": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_surgeryinternal.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "008133bd8a6577c231746e6ed4f1a7422fb32382d003c94769a11b70bc285d61",
+        "rgbaSha256": "db025fc3da1f6514ec2d01f4e61fb9e52e657d1339db364d3c4975b4c1fc53a9"
+      },
+      "TerjePerk_icon/tp_surgerystab": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_surgerystab.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "8346967129ff5b4d96cd15d2be17e6e0ff18cf6278db942b99f090b5d81346e2",
+        "rgbaSha256": "332a6733e7b4f1735107352530bd294ba25dc4997331605d72d0756b8d1eb12c"
+      },
+      "TerjePerk_icon/tp_survcrafts": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_survcrafts.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "7f9a6201508d61c0f6b361d266ee1386ddcf7f86da54b27f2297d4aeee9481de",
+        "rgbaSha256": "30b4892a088145eac5110de49ac44100ab0ee1631101f5e770d2cf8dad187a95"
+      },
+      "TerjePerk_icon/tp_survinstinct": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_survinstinct.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "31591d23a743ef5ef3f72b1024d53beb1fcee7b53ede7d7ce24a0d9ad3a68526",
+        "rgbaSha256": "cecb7acc5621fc71d5bc278a77bb5b40b3a4435f6b58b570fed8a9d1660aae7f"
+      },
+      "TerjePerk_icon/tp_swimmer": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_swimmer.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "8c9321c76f6b34a05dfeec84574ba21e230d7912bd9f1c1b7727b7e8e6bb2937",
+        "rgbaSha256": "fe25ce5c8bb2b2cce2033e6e45a17c6576ab8590912c19a177f01449c873b345"
+      },
+      "TerjePerk_icon/tp_thickblood": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_thickblood.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d8c57b6a1545ea8a5d5c04ddbc76cff8b64f12409b06e2288d846fb91e12a662",
+        "rgbaSha256": "4a590572ffede468bfab0209e3185ff1bf7fc862e2bc7ad4918ac51a55f983ea"
+      },
+      "TerjePerk_icon/tp_toughcrp": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_toughcrp.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1ed56f2cd32d0079a6e1ec5150efc1860de034373c313885404e0bc50a0f1b90",
+        "rgbaSha256": "835738453a061437d9581821fd04cf43ef3b7d6ab9f42b787e6ac63a49478b95"
+      },
+      "TerjePerk_icon/tp_trapexpert": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_trapexpert.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "d02a6a98a3e4376ca07a520c6c195cf25860d27eb0bc4809d9aa83a4d17df4de",
+        "rgbaSha256": "7d73cbba8c97004a0d7a8fd15bc1dcd3daba51178c09a06ef59841ffefcebeca"
+      },
+      "TerjePerk_icon/tp_watercontain": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_watercontain.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "c1493302de532e559bacdcc0dc302f8712c76ec6fc8482e1f1ea62b46bb0130b",
+        "rgbaSha256": "5fcf622640833bc48ada1222d46c7b11b600794c557ecb75931ac6afc96b8091"
+      },
+      "TerjePerk_icon/tp_watersaving": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_watersaving.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "07053753ab7bd762fe513c4a3e55a0ed379c76009fc57a65af04ff7ae0480c6b",
+        "rgbaSha256": "90ad6a511e579e2656aa7c5e700ef7b140ac051fc9827c7fac7f0f9780e564f5"
+      },
+      "TerjePerk_icon/tp_weathprf": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_weathprf.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "573f2d4c58228589681e7ee4ce5e519f38b6d0565d755c045365370ec01fe38f",
+        "rgbaSha256": "3854a2a22069e16c6dfa1ba113a8bbc76234e2675d279f452b12f91c851ca438"
+      },
+      "TerjePerk_icon/tp_wmlover": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_wmlover.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "19323a62c172043728c1f341cb20822c3d0f01838cdeb46c0e2c0f0e2de33dcb",
+        "rgbaSha256": "0c7307af72549d458100884c9e3f119ef399493eee66b4e4319bbbffa35a2832"
+      },
+      "TerjePerk_icon/tp_wolfinstinct": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_wolfinstinct.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "747fd013325bc1dc24517f849ac20b340bb0bd7ae3c478266661faf34ab6ab54",
+        "rgbaSha256": "536baad94970bfe2432e188d89d50779977cab206deaf6481144451a41b9aacf"
+      },
+      "TerjePerk_icon/tp_wormhunter": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_wormhunter.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "51ea9ff6c225ed86b68855530ba3898652a3e50c424a949e315d576190582aa2",
+        "rgbaSha256": "6a6e2098ae78a47deb07f55f6c74b7b87fd55ff2d6e259a1cba1598e18b75113"
+      },
+      "TerjePerk_icon/tp_woundhealing": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_woundhealing.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6d169df53a97bf68f37324b4d6098549dfa1a15efe19e9f46426ffdd1566a2d2",
+        "rgbaSha256": "74cc256851ef3b642aed05b24cf8cc608cfb8972ced86be113549d409fa09e29"
+      },
+      "TerjePerk_icon/tp_wtrbal": {
+        "path": "assets/icons/skills/TerjePerk_icon/tp_wtrbal.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "1618d2dff9e76bb6689e52ad6c13bc30413ae4e813f50744c9217bb8c02985a8",
+        "rgbaSha256": "fd69b599196472b36c704f37e8cf5a3ec21b3e81b9b9cb6db77e69387e0e4e12"
+      },
+      "TerjeSkillBorders_icon/ts_ui_perk_border0": {
+        "path": "assets/icons/skills/TerjeSkillBorders_icon/ts_ui_perk_border0.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "fe2c6f3af7a96b1f5d74cc7ef9aab1816030f06ef6d9ac04a0752becaabc3f8a",
+        "rgbaSha256": "f9208c6158e577d6a71c81fef6baad3cd5185ce17770e52bcf723a7160326d5b"
+      },
+      "TerjeSkillBorders_icon/ts_ui_perk_border1": {
+        "path": "assets/icons/skills/TerjeSkillBorders_icon/ts_ui_perk_border1.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "18df7e0152b43d1f8eb0dfce600d758d8d6cc4f2fedba860ba287cbda9633404",
+        "rgbaSha256": "fa99be93758cf0d86e0f836db527f9e4b741099f5b4269d81f4b6e1a8cab86dd"
+      },
+      "TerjeSkillBorders_icon/ts_ui_perk_border2": {
+        "path": "assets/icons/skills/TerjeSkillBorders_icon/ts_ui_perk_border2.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "9f1b2066b68a20d1cc5944915f93a17891756a5886ee765d67c51b16a16d55b9",
+        "rgbaSha256": "79f704731e3005f2737d7a92ce3a8b2fe1b8e7dd403acd1348702cd867e1ff83"
+      },
+      "TerjeSkillBorders_icon/ts_ui_perk_border3": {
+        "path": "assets/icons/skills/TerjeSkillBorders_icon/ts_ui_perk_border3.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "6b3609d687c19db817991a06ff6e55c0e51c9b20b4ad84410881b5c51009cd39",
+        "rgbaSha256": "f7a2946309a2705b0e304571ad534040005ab8dcb963ad4943700e00d7acfd65"
+      },
+      "TerjeSkillBorders_icon/ts_ui_skill_reset": {
+        "path": "assets/icons/skills/TerjeSkillBorders_icon/ts_ui_skill_reset.png",
+        "width": 80,
+        "height": 80,
+        "sha256": "0ad9a63bcbf2233fdbfc3d49f866d1ebe26bf3e7a30a0f32a89e2d5c2569cfb1",
+        "rgbaSha256": "c0cefe3bfd9be39af46e25095600cefde69c5d613857c8fbd4797918e8d819ce"
+      },
+      "TerjeSkills_icon/ts_athletic": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_athletic.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "b95828f468ee8abe72dac056d87169e1b4baf6142e690dac6831e4f581069d87",
+        "rgbaSha256": "d3de18c793c9ba59d70170fe658f15e43d3b7ac67432d2453f02d9c2f67131c4"
+      },
+      "TerjeSkills_icon/ts_farming": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_farming.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "88d5f0922a171658819a5d793d410cccadeabdc0e335af98ff4bc597399a0cda",
+        "rgbaSha256": "4ad4561257b01520249a7221e17799122f27cfa64ef5cb36a10efcd276df124b"
+      },
+      "TerjeSkills_icon/ts_fishing": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_fishing.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "f2b81f6e05c456224c5e349c5434c7deb5e9434061f4da1e0fd6b79e0d86a229",
+        "rgbaSha256": "6050f452bb811eb37b1497ba3858aab242cd56e717ec936e45333b69831d053e"
+      },
+      "TerjeSkills_icon/ts_hunting": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_hunting.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "488eb80b1c3a6b83388420f20b0df3f8a0ed38b40c6cb423755510eb09034f25",
+        "rgbaSha256": "84bac98fd22a52e0d8460ecad78054b7ef9e34ee9517076b576223b3e27ab0ae"
+      },
+      "TerjeSkills_icon/ts_immun": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_immun.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "d847d93708692d904bbfe00592271544fc309b47c9dd40958d15dea80b616b3f",
+        "rgbaSha256": "c42e9135960eb177bbd75249727dc5749505f996dfb9a593499af9e7333ceae6"
+      },
+      "TerjeSkills_icon/ts_med": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_med.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "ea0a74d018eb1df6ec69c39c6aa9d7b22e8509595c626db13a9fa34ffdab44b9",
+        "rgbaSha256": "ed25e9244f17a9429f11096e6f1fc9fc562530584ddc46352ecded41b6e6e0be"
+      },
+      "TerjeSkills_icon/ts_metablsm": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_metablsm.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "d0d57037becbff9f4f0ee43df2fbb658a182a6d7a1f91c75e48740022a1ed5cf",
+        "rgbaSha256": "019f581c207d408bccccae35c882e716348c700785196ce4ff13f8589aa0bf08"
+      },
+      "TerjeSkills_icon/ts_stealth": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_stealth.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "674dfdb091e28994781bab91e4f73a7cb397eb3c1ebe4117c80abb76f9215098",
+        "rgbaSha256": "ab09b9a66ca1356c6ae2aa1bcf05641ccaae62b981c0fa68c8d0352663da7f7f"
+      },
+      "TerjeSkills_icon/ts_strength": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_strength.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "427b4e4c0b3fc619cb0892e0298d8482de0dc8c9a826a0dd7a2e40c0837d59c2",
+        "rgbaSha256": "264f12e3c8375264130f2d67ef2857f982813a7c23b394f5ea86f8e8290c27c0"
+      },
+      "TerjeSkills_icon/ts_survival": {
+        "path": "assets/icons/skills/TerjeSkills_icon/ts_survival.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "573b9438a1b084c7373bdcb045c8ea165bcc0463c7262f0feeffe9f028ec7543",
+        "rgbaSha256": "348613224cfca903d732315cb61f29d2265aa893dbcbe94f9b8572d34730d97e"
+      }
+    }
   }
 }
