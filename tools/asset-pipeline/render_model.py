@@ -457,6 +457,29 @@ def main():
             count = sum(all(v in members for v in p.vertices) for p in obj.data.polygons)
             if count:
                 components[group.name] = components.get(group.name, 0) + count
+    # Split material slots by exact selection membership. The GLB preview can
+    # hide these non-overlapping face partitions without changing source geometry.
+    partitions = {}
+    if components and not job.get("hidden_components"):
+        for obj in meshes:
+            mesh = obj.data
+            names = {g.index:g.name for g in obj.vertex_groups if g.name in components}
+            membership = [{names[g.group] for g in v.groups if g.group in names and g.weight > 0} for v in mesh.vertices]
+            slots = {}
+            for poly in mesh.polygons:
+                groups = tuple(sorted(set.intersection(*(membership[v] for v in poly.vertices))))
+                key = (poly.material_index, groups)
+                if key not in slots:
+                    old = mesh.materials[poly.material_index] if len(mesh.materials) else None
+                    if old is None:
+                        old = make_material("State fallback")
+                    new = old.copy()
+                    label = "statepart_" + str(len(partitions))
+                    new.name = label
+                    partitions[label] = list(groups)
+                    mesh.materials.append(new)
+                    slots[key] = len(mesh.materials)-1
+                poly.material_index = slots[key]
     hidden = set(job.get("hidden_components", []))
     if hidden:
         import bmesh
@@ -608,6 +631,7 @@ def main():
         "model_path": job["model_path"],
         "hidden_selection_overrides": overrides,
         "geometry_selections": components,
+        "geometry_partitions": partitions,
         "hidden_components": sorted(hidden),
         "camera_view_blender_z_up": view,
         "thumbnail_orientation": orientation,
