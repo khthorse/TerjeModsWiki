@@ -15,6 +15,11 @@ DATASETS = (
     "medicine-settings.raw.json",
 )
 PUBLIC_DATA = (
+    "beginner-guides.json",
+    "skill-training.json",
+    "skill-formulas.json",
+    "medical-skill-interactions.json",
+    "skill-visuals.json",
     "skills.raw.json",
     "skill-mechanics.json",
     "skill-sources.json",
@@ -68,8 +73,11 @@ def validate(root):
     skill_data = load(root / "data/skills.raw.json")
     mechanics = load(root / "data/skill-mechanics.json")
     routes = load(root / "data/skill-sources.json")
-    for doc in (skill_data, mechanics, routes):
+    extra = [load(root / "data" / name) for name in ("skill-training.json", "skill-formulas.json", "medical-skill-interactions.json", "skill-visuals.json")]
+    for doc in (skill_data, mechanics, routes, *extra):
         require(doc["commit"] == lock["commit"], "Skill dataset revision mismatch")
+    guides = load(root / "data/beginner-guides.json")
+    require(guides["source"]["commit"] == lock["commit"], "Guide revision mismatch")
     levels = skill_data["levels"]
     require(len(levels) == 50 and levels == sorted(set(levels)) and levels[0] > 0, "Invalid XP thresholds")
     ids = [s["id"] for s in skill_data["skills"]]
