@@ -190,6 +190,20 @@ export function treatmentEffect(raw,property){
   return effect;
 }
 
+// Mind notifier levels describe the remaining reserve, not a required
+// medicine strength. Estimate restoration during one configured effect,
+// without other gains/losses or active perk bonuses.
+export function mindRecovery(range,strength,seconds,defaults){
+ const {min,max,max_inclusive}=range;
+ const base=defaults.medicated_per_second;
+ if(![min,max,base,seconds].every(Number.isFinite)||min<0||max>100||min>max||base<0||seconds<=0||!Number.isInteger(strength)||strength<1||strength>3)throw Error("Invalid mind recovery inputs");
+ const rate=base*(strength+1),gain=rate*seconds;
+ const minAfter=Math.min(100,min+gain),maxAfter=Math.min(100,max+gain);
+ return {rate,gain,minAfter,maxAfter,maxAfterInclusive:!!max_inclusive||max+gain>100,
+  minSeconds:rate>0?(100-max)/rate:null,maxSeconds:rate>0?(100-min)/rate:null,
+  fullRecovery:minAfter>=100?"all":maxAfter>=100&&(max+gain>100||max_inclusive)?"some":"none"};
+}
+
 export function sharedEffectItems(item,entries){
   const channels=item.pharmacology?.channels || [];
   return entries.filter(other=>other.id!==item.id && other.scope!==0 &&
