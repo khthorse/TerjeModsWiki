@@ -113,6 +113,13 @@ function skillNavigation(data,current,isPerk){
  }
  nav.append(grid);return nav;
 }
+// Both skillbook tables use the same approved item thumbnail renderer.
+export function skillbookCell(id,visuals,thumbnailForBook){
+ const entry=link("","#item/"+encodeURIComponent(id));entry.className="skillbook-cell";
+ const thumbnail=thumbnailForBook?.(id);if(thumbnail)entry.append(thumbnail);
+ entry.append(h("span",visuals?.books?.[id]?.displayName||id));
+ return entry;
+}
 export function skillbookGuide(training,notes){
  const rules=training.bookRules,section=h("section",undefined,"card skillbook-guide");
  section.append(h("h3","How skillbooks work"),h("p",rules.requires),h("p",rules.award));
@@ -128,7 +135,7 @@ export function skillbookGuide(training,notes){
  }
  return section;
 }
-export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals){
+export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals,thumbnailForBook){
  const s=data.skills.find(x=>x.id===skillId);if(!s)return false;
  const p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
  const notes=pageSources(data.commit);
@@ -153,7 +160,7 @@ export function showSkill(root,data,mechanics,sources,skillId,perkId,training,me
   if(training){
    root.append(h("h2","Training activities"),trainingIntro(training),trainingTable(training,s.id,notes));
    const books=training.books.filter(b=>b[1]===s.id);
-   if(books.length)root.append(h("h2","Skillbooks"),skillbookGuide(training,notes),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],withRefs(h("span",String(b[4])),[[training.files[b[5]],b[6]]],notes)])));
+   if(books.length)root.append(h("h2","Skillbooks"),skillbookGuide(training,notes),table(["Book","Min level","Max level","XP"],books.map(b=>[skillbookCell(b[0],visuals,thumbnailForBook),b[2],b[3],withRefs(h("span",String(b[4])),[[training.files[b[5]],b[6]]],notes)])));
   }
   root.append(h("h2","Perks"));const grid=h("div",undefined,"grid");for(const perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
  }
