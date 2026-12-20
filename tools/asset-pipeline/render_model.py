@@ -354,6 +354,7 @@ def apply_materials(meshes, job, exact, by_name, warnings, missing):
         original[obj.name] = old_slots
 
     overrides = []
+    omitted_wearable_selections = []
     selections = job.get("selections", [])
     textures = job.get("textures", [])
     materials = job.get("materials", [])
@@ -428,6 +429,23 @@ def apply_materials(meshes, job, exact, by_name, warnings, missing):
                 "material": material_raw,
                 "faces": applied_faces,
             })
+    # Clothing configs also list selections on separate worn-character models.
+    # Only classify known worn selections as inapplicable when the inventory
+    # appearance has a successfully applied camo override and no missing assets.
+    family = {a.get("id") for a in job.get("aliases", [])}
+    allowed = set()
+    if job["model_path"].lower().startswith("dz/") and job.get("vanilla_config_source"):
+        if "Bandana_ColorBase" in family:
+            allowed = {"camofemale_h", "camofemale_m", "camomale_h", "camomale_m"}
+        elif "SurgicalGloves_ColorBase" in family:
+            allowed = {"camofemale", "camomale"}
+    if allowed and not missing and any(o["selection"].casefold() == "camo" and o["faces"] > 0 and o.get("texture") for o in overrides):
+        prefix = "Hidden selection group not found in imported model: "
+        for warning in list(warnings):
+            if warning.startswith(prefix) and warning[len(prefix):].casefold() in allowed:
+                omitted_wearable_selections.append(warning[len(prefix):])
+                warnings.remove(warning)
+    job["omitted_wearable_selections"] = sorted(set(omitted_wearable_selections))
     return overrides
 
 
@@ -657,6 +675,7 @@ def main():
         "category": job.get("category"),
         "model_path": job["model_path"],
         "hidden_selection_overrides": overrides,
+        "omitted_wearable_selections": job.get("omitted_wearable_selections", []),
         "texture_diagnostics": job.get("texture_diagnostics", []),
         "geometry_selections": components,
         "geometry_partitions": partitions,
