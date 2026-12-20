@@ -32,5 +32,16 @@ export function profilePerk(data,profile,skillId,perkId){
  if(!profile.modules.includes(skill.category)||!perk.enabled||perk.requires&&!profile.modules.includes(perk.requires))return {status:"unavailable",value:null};
  const entry=profile.skills[skillId];
  const state=perkState(perk,entry.level,entry.purchases?.[perkId]??0);
- return {status:state.active?"active":"unpurchased",...state};
+ return {status:state.active?"active":state.purchased?"inactive":"unpurchased",active:state.active,value:state.value};
+}
+
+// Calculator-facing input: active tiers as observed in game, independent of
+// XP, historical purchases and unspent points. Missing input remains unknown.
+export function activePerkInput(data,skillId,perkId,tier,modules){
+ const skill=data.skills.find(s=>s.id===skillId),perk=skill?.perks.find(p=>p.id===perkId);
+ if(!perk)return {status:"unknown",active:null,value:null};
+ if(!perk.enabled||!skill.enabled||(modules&&(!modules.includes(skill.category)||perk.requires&&!modules.includes(perk.requires))))return {status:"unavailable",active:null,value:null};
+ if(tier===null||tier===undefined)return {status:"unknown",active:null,value:null};
+ if(!Number.isInteger(tier)||tier<0||tier>perk.stagesCount)throw Error("Invalid active tier");
+ return {status:tier?"active":"inactive",active:tier,value:tier?perk.values[tier-1]:null};
 }
