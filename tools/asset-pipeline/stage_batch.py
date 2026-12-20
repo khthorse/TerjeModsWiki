@@ -1,0 +1,94 @@
+"""Stage hash-approved public batch previews into the local wiki; never push."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from stage_codeine import validate_glb, camera_orbit_from_blender_view
+
+ROOT = Path(__file__).resolve().parents[2]
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def stage(batch, wiki=ROOT):
+    batch, wiki = Path(batch).resolve(), Path(wiki).resolve()
+    lock = read(wiki / "research/source-lock.json")
+    manifest = read(batch / "manifest.json")
+    decisions = read(batch / "thumbnail-review.json")
+    catalog_path = wiki / "data/item-catalog.raw.json"
+    catalog = read(catalog_path)
+    if manifest["revision"] != lock["commit"] or catalog["source"]["commit"] != lock["commit"]:
+        raise ValueError("Source revision mismatch")
+    entries = {e["id"]: e for e in catalog["entries"]}
+    pending = {}
+    staged, skipped = [], []
+    for job in manifest["results"]:
+        ident = job["id"]
+        d = decisions.get(ident, {})
+        if d.get("decision") != "approved" or d.get("model_decision") != "approved":
+            continue
+        folder = (batch / job["output_rel"]).resolve()
+        if not folder.is_relative_to(batch):
+            raise ValueError("Invalid batch path")
+        try:
+            report = read(folder / "render-report.json")
+            payload = read(folder / "job.json")
+            if report.get("status") != "rendered" or report.get("warnings") or report.get("missing_assets"):
+                raise ValueError("Render is not clean")
+            if payload.get("revision") != lock["commit"] or report.get("item_id") != ident:
+                raise ValueError("Render provenance mismatch")
+            if report.get("publication") or report.get("private_vanilla_dependencies") or payload.get("vanilla_root"):
+                raise ValueError("Private or restricted dependencies")
+            if not job["model_path"].lower().startswith("terjemedicine/"):
+                raise ValueError("Not a custom TerjeMedicine model")
+            # Older reports did not track mixed-source provenance. Require the
+            # current geometry inventory as a minimum renderer generation marker.
+            if "geometry_selections" not in report:
+                raise ValueError("Older report; rerender with current renderer before staging")
+            aliases = [a["id"] for a in job.get("aliases", [])]
+            if not aliases or not all(a in entries for a in aliases):
+                raise ValueError("No matching catalog entries")
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", ident):
+                raise ValueError("Invalid item ID")
+            png = (folder / "thumbnail.png").read_bytes()
+            glb = (folder / "model.glb").read_bytes()
+            if digest(png) != d.get("fingerprint") or digest(glb) != d.get("model_fingerprint"):
+                raise ValueError("Approval hashes are stale")
+            if not png.startswith(bytes.fromhex("89504e470d0a1a0a")):
+                raise ValueError("Invalid PNG")
+            validate_glb(glb)
+            orbit = report.get("viewer_camera_orbit") or camera_orbit_from_blender_view(report["camera_view_blender_z_up"])
+            dest = "assets/items/" + ident
+            thumb, model = dest + "/thumbnail.png", dest + "/model.glb"
+            pending[thumb], pending[model] = png, glb
+            pending[dest + "/provenance.json"] = (json.dumps({"revision":lock["commit"],"report":report,"sha256":{thumb:digest(png),model:digest(glb)},"review":"independent PNG and GLB approvals"},indent=2)+"\n").encode()
+            for alias in aliases:
+                pres = entries[alias].setdefault("presentation", {})
+                pres["thumbnail"] = {"status":"verified","path":thumb,"kind":"source_model_render","source_revision":lock["commit"]}
+                pres["model"] = {"status":"verified","path":model,"kind":"source_model_glb","source_revision":lock["commit"],"camera_orbit":orbit}
+            staged.append(ident)
+        except (ValueError, KeyError, OSError) as exc:
+            skipped.append({"id":ident,"reason":str(exc)})
+    for rel, data in pending.items():
+        target = (wiki / rel).resolve()
+        if not target.is_relative_to((wiki / "assets").resolve()):
+            raise ValueError("Invalid destination")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    if staged:
+        tmp = catalog_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        tmp.replace(catalog_path)
+    return {"staged":staged,"skipped":skipped}
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--approve",action="store_true",required=True)
+    p.add_argument("--root",type=Path)
+    args = p.parse_args()
+    rev = read(ROOT / "research/source-lock.json")["commit"]
+    print(json.dumps(stage(args.root or Path(__file__).parent / "work/output/models" / rev),indent=2))
