@@ -163,3 +163,9 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Resolve coma/knockout wiki symbol separately from genuine HUD sprites; document actual screen text, thresholds, revival methods and setting defaults.
 - [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
 - [ ] Next: W13 crafting and W14 vanilla-vs-mod changes, with reusable extraction and source evidence.
+
+### Character UI refinement
+
+- [x] Replace single-skill dropdowns in current character and planner with ten independent expandable skill sections, summary counts, original icons, clear tier controls and runtime descriptions.
+- [x] Retain distinct existing local-storage profiles and add behavior regression tests for multi-skill editing, unknown/inactive state, optional Radiation and inactive purchased tiers after level loss.
+- [ ] Visually check desktop/mobile layout and connect verified formula adapters to selected current-character and server-profile inputs; do not present raw configured values as calculated gameplay results.
