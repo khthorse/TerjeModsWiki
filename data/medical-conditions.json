@@ -317,14 +317,15 @@
       "source_paths": [
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
         "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
-        "TerjeMedicine/Scripts/3_Game/Constants.c"
+        "TerjeMedicine/Scripts/3_Game/Constants.c",
+        "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c"
       ],
       "stages": [
         "Levels 2–5 below 10000, 5000, 1000, 250",
         "<50 shock set to zero",
         "<10 configurable health, blood and mind losses"
       ],
-      "summary": "Baseline depletion competes with timed effects. Rest in comfortable conditions. Check fsleep, heat buffer, unconscious recovery, energy effects and the optional injury block.",
+      "summary": "Sleep deprivation develops as your sleep reserve decreases. Rest in a suitable temperature: if you are too cold or too hot, the normal sleeping recovery branch is blocked. A deployed sleeping bag can help warm your surroundings, but is not required to sleep.",
       "hud_key": "TERJE_NOTIFIER_SLEEPING",
       "treatment": {
         "config_property": "medSleepingIncrementValue",
@@ -367,7 +368,31 @@
           "max_inclusive": false,
           "description": "Critical fatigue; shock is set to zero below 50 points, and critical losses apply below 10."
         }
-      ]
+      ],
+      "recovery_guide": {
+        "title": "How to recover from fatigue",
+        "steps": [
+          "Find a suitable place to rest. If you are too cold, warm up before attempting to sleep. Being too hot also blocks normal sleep recovery.",
+          "Deploy a sleeping bag if available: it creates a small local heat source and provides a Use action to lie down. You can sleep without a bag.",
+          "An active heat buffer increases the gross recovery rate from 10 to 25 sleep reserve points per second under upstream defaults. Ordinary depletion of 1 point/sec still applies when damage is allowed.",
+          "Critical injuries or sickness can block sleep when Medicine.SleepingBlockWithWounds is enabled (default). Energy effects and full-reserve settings can also prevent sleep."
+        ],
+        "source_refs": [
+          {
+            "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+            "symbol": "OnServerFixedTick",
+            "condition": "heatValue < PlayerConstants.THRESHOLD_HEAT_COMFORT_MINUS_WARNING or heatValue > PlayerConstants.THRESHOLD_HEAT_COMFORT_PLUS_CRITICAL"
+          },
+          {
+            "path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+            "symbol": "Pitch"
+          },
+          {
+            "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+            "line": 412
+          }
+        ]
+      }
     },
     {
       "id": "coma",
