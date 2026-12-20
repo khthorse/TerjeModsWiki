@@ -221,7 +221,7 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         cache = Path(os.environ.get("VANILLA_CONFIG_INDEX", "/work/vanilla-config-index.json"))
         if cache.is_file():
             index = json.loads(cache.read_text(encoding="utf-8"))
-            if index.get("schema") != 1:
+            if index.get("schema") not in (1, 2):
                 raise ValueError("Unsupported vanilla config index; refresh it on the host")
             vanilla_definitions = index["classes"]
             configs = index["text_configs"]
@@ -243,10 +243,14 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
     for definition in definitions:
         name = definition["name"]
         if name not in by_name:
-            by_name[name] = {"parent": definition["parent"], "props": {}}
+            by_name[name] = {"parent": definition["parent"], "props": {}, "clothing_types": {}}
         if definition["parent"]:
             by_name[name]["parent"] = definition["parent"]
         by_name[name]["props"].update(definition["props"])
+        by_name[name]["clothing_types"].update(definition.get("clothing_types", {}))
+        for child in definition.get("children", []):
+            if child["name"].casefold() == "clothingtypes":
+                by_name[name]["clothing_types"].update(child["props"])
 
     def resolve(name, seen=None):
         seen = set() if seen is None else seen
@@ -256,6 +260,16 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         definition = by_name[name]
         result = resolve(definition["parent"], seen)
         result.update(definition["props"])
+        return result
+
+    def clothing_types(name, seen=None):
+        seen = set() if seen is None else seen
+        if not name or name in seen or name not in by_name:
+            return {}
+        seen.add(name)
+        definition = by_name[name]
+        result = clothing_types(definition["parent"], seen)
+        result.update(definition["clothing_types"])
         return result
 
     catalog = json.loads((wiki / "data/item-catalog.raw.json").read_text(encoding="utf-8"))
@@ -350,6 +364,34 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
             grouped[key]["aliases"].append({**item,"id":entry.get("appearance_alias",item["id"])})
 
     jobs = list(grouped.values())
+    # Inventory job IDs stay stable. Worn representations are separate local
+    # jobs with their original configuration and independent approval hashes.
+    # Only catalog-linked clothing is expanded, not the entire game index.
+    for base in list(jobs):
+        if not base["model_path"].lower().startswith("dz/"):
+            continue
+        if not {a["id"] for a in base["aliases"]}.intersection({"Bandana_ColorBase", "SurgicalGloves_ColorBase"}):
+            continue
+        props = resolve(base["id"])
+        representations = clothing_types(base["id"])
+        for field in ("male", "female", "maleModel", "femaleModel"):
+            if props.get(field):
+                representations.setdefault(field, props[field])
+        by_path = {}
+        for field, value in sorted(representations.items()):
+            path = normalize_game_path(value)
+            if not path.lower().startswith("dz/") or not path.lower().endswith(".p3d") or path.casefold() == base["model_path"].casefold():
+                continue
+            by_path.setdefault(path.casefold(), {"path":path,"roles":[]})["roles"].append(field)
+        for rep in by_path.values():
+            role = "/".join(rep["roles"])
+            suffix = safe_slug("-".join(rep["roles"]))
+            jobs.append({**base, "id":base["id"]+"--wear-"+suffix,
+                         "base_id":base["id"], "representation":"wearable",
+                         "representation_roles":rep["roles"],
+                         "display_name":base["display_name"]+" — "+role,
+                         "appearance_label":(base.get("appearance_label") or base["display_name"])+" / "+role,
+                         "model_path":rep["path"]})
     model_paths = [
         p for p in all_paths
         if p.lower().startswith("terjemedicine/") and p.lower().endswith(".p3d")
