@@ -115,3 +115,30 @@ This is a future scope decision, not a claim that every map or server configurat
 - [ ] Validate active character storage and add multiple profiles/import/export.
 - [ ] Extract and approve skill/perk sprites before publishing.
 - [ ] Implement tested formula adapters and integrate medical role-specific inputs before expanding calculators.
+
+
+## Agreed implementation priorities (2026-12-20)
+
+Keep TerjeMods as the active project; build reusable components incrementally, not a second wiki yet.
+
+1. Stabilize CI and deployment.
+2. Extract, review and publish original skill/perk icons (W12); render skillbook thumbnails and GLBs through the existing asset studio.
+3. Resolve coma/knockout presentation; use a clearly labeled editorial shock/heartbeat fallback if no genuine dedicated sprite exists.
+4. Reorganize navigation with a reusable section registry, preserving existing routes: Overview, Guides, Medicine (items, conditions, status icons, procedures), Skills & perks (encyclopedia, training, books, planner), Survival (crafting, equipment, environment), Radiation, Electronics (devices, applications, mechanics; in development until verified), My Character, Server Profiles, Calculators, What's New.
+5. Research vanilla differences and build searchable bidirectional crafting catalog; prioritize beginner traps including wooden vs bone fishing hooks (hypothesis pending verification).
+6. Expand shared extraction and revision-comparison tools; use GitHub Actions daily and manual checks for upstream changes, produce reviewable reports/PRs, never silently publish unverified runtime changes.
+7. Extract registered server settings and support local browser imports of TerjeSettings category .cfg files, plus separately researched XML formats; preserve defaults, explicit overrides, unknowns and source versions. Calculators consume verified mechanics + selected server settings + character inputs.
+8. Build reusable economy and persistence extraction, prioritizing searchable item stats, configured lifetime and practical ground/container/buried/ruined cleanup behavior, refresh triggers, restart and proximity effects. Never promise an exact despawn countdown from lifetime alone. Support map/mod/server precedence and provenance.
+9. Extend module coverage. Later reuse the same tools for an independent vanilla DayZ and community-map wiki.
+
+## Research queue after W12
+
+- W13: crafting inventory, registration, ingredients, results, consumption, tool wear, duration, XP, skill gates and custom recipes.
+- W14: systematic vanilla-vs-TerjeMods differences, including removed/modified/added recipes and survival mechanics; player guide Coming from Vanilla DayZ.
+- W15: registered settings extraction and exact .cfg loader/import semantics.
+- W16: reusable config parser, inheritance and dependency resolution; extend existing tools.
+- W17: item lifetime and persistence runtime evidence, including wheels and backpacks left on ground.
+- W18: Central Economy XML extraction, map overlays and effective server configuration.
+- W19: upstream change detection, dependency invalidation and review workflow.
+
+Each assignment delivers written evidence, structured data, reusable extraction where possible, tests and explicit unknowns. Reuse existing asset pipeline, skill extractor, catalog and site components. Source lock changes require review. See research/hud-notifiers.md for a worked example of written evidence. Future vanilla and map projects remain deferred until TerjeMods is functional.
