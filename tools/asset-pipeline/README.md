@@ -179,3 +179,7 @@ Windows PowerShell from tools/asset-pipeline (VANILLA_SOURCE must point to the r
 
 Expected discovery: 45 book jobs; stop and inspect if missing. Category selection preserves unrelated batch manifest results. Review and approve PNG and GLB independently in the existing Asset Studio (python review_thumbnails.py), then Release approved. Skillbook catalogue and linked item pages consume the same approved asset references. Actual rendering and visual approval remain pending.
 
+
+### Asset Studio 3D framing
+
+The local review viewer uses model-viewer 4.1.0's default 30° aspect-aware framing, with an initial orbit distance of 90% of its computed fit. The previous 1° FOV conflicted with its default 12° minimum FOV. Use +/− Zoom, scroll/pinch or Fit model. Editing azimuth/polar angle preserves the current preview distance; Reset view restores render angles and default framing. These controls are preview-only and do not change render framing, exported assets, publication camera settings or saved review decisions. Restart the local Python reviewer after pulling changes.
