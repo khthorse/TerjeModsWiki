@@ -57,7 +57,100 @@ function statusTile(icon){const c=conditions.find(x=>x.icon_id===icon.id);const 
 function statusGrid(entries){return add(el("div",undefined,"status-grid"),...entries.map(statusTile));}
 function categoryTiles(){const panel=el("div",undefined,"category-grid");for(const [k,label] of Object.entries(cats)){const n=groups.filter(g=>g.item.category===k).length;if(!n)continue;const link=a("","#items/"+encodeURIComponent(k));link.className="category-tile";panel.append(add(link,uiIcon(catIcons[k]),el("span",label),el("small",String(n)),uiIcon("chevron")));}return panel;}
 function itemFilters(category){const bar=el("nav",undefined,"filters");bar.setAttribute("aria-label","Item categories");for(const [key,label] of [["","All"],...Object.entries(cats)]){const link=a("","#items"+(key?"/"+encodeURIComponent(key):""));link.className="filter-chip";if(key===category)link.setAttribute("aria-current","page");if(key)link.append(uiIcon(catIcons[key]));link.append(el("span",label));bar.append(link);}return bar;}
-function activeNav(view){const active={item:"items",skill:"skills",planner:"character",condition:"conditions",icon:"icons",search:"home"}[view]||view||"home";document.querySelectorAll("[data-nav]").forEach(link=>{if(link.dataset.nav===active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});}
+// Project section registry. Route IDs are stable; planned entries never imply released gameplay.
+const sections=[
+ {id:"home",label:"Overview",icon:"home"},
+ {id:"guides",label:"Guides",icon:"research"},
+ {id:"medicine",label:"Medicine",icon:"kit",children:[
+  {id:"items",label:"Medical items"},{id:"conditions",label:"Conditions & injuries"},{id:"icons",label:"Status icons"},{id:"procedures",label:"Medical procedures"}]},
+ {id:"progression",label:"Skills & perks",icon:"research",children:[
+  {id:"skills",label:"Skill encyclopedia"},{id:"training",label:"Training"},{id:"skillbooks",label:"Skillbooks"},{id:"planner",label:"Progression planner"}]},
+ {id:"survival",label:"Survival",icon:"items",children:[
+  {id:"crafting",label:"Crafting",status:"Planned",note:"Recipe inventory and vanilla comparisons are being researched. Verified recipes will be searchable by ingredients and results."},
+  {id:"equipment",label:"Equipment",status:"Planned",note:"A broader equipment catalogue, item stats and persistence information are planned. Medical equipment is already available under Medical items.",related:[["Medical items","items"]]},
+  {id:"environment",label:"Environmental mechanics",status:"Planned",note:"Research will cover temperature, weather, fire, survival conditions and map-specific mechanics."}]},
+ {id:"radiation",label:"Radiation",icon:"icons"},
+ {id:"electronics",label:"Electronics",icon:"tools",status:"In development",children:[
+  {id:"devices",label:"Devices",status:"Planned",note:"The upstream Electronics folder is marked IN PROGRESS. Device availability and behavior are not yet verified."},
+  {id:"applications",label:"Applications",status:"Planned",note:"Upstream application implementations require research before publication."},
+  {id:"electronic-mechanics",label:"Mechanics",status:"Planned",note:"Power, device interactions and program behavior will be documented from verified sources."}]},
+ {id:"character",label:"My character",icon:"kit"},
+ {id:"server-profiles",label:"Server profiles",icon:"research",status:"Planned",note:"Configuration imports and selectable server profiles are planned. Current calculators use upstream defaults."},
+ {id:"tools",label:"Calculators",icon:"tools"},
+ {id:"whats-new",label:"What's new",icon:"research",status:"Planned",note:"Automated upstream change detection and revision comparisons are planned. Current project changes are available in the repository history."},
+ {id:"research",label:"Sources",icon:"research"}
+];
+const sectionPages=sections.flatMap(section=>section.children||[section]);
+let mobileMenuToggle;
+function setupNavigation(){
+ const menu=document.querySelector(".sidebar nav");
+ if(!menu)return;
+ menu.id="section-navigation";menu.classList.add("section-navigation");
+ mobileMenuToggle=el("button","Menu","nav-mobile-toggle");mobileMenuToggle.type="button";
+ mobileMenuToggle.setAttribute("aria-controls",menu.id);mobileMenuToggle.setAttribute("aria-expanded","false");
+ function close(){menu.classList.remove("is-mobile-open");mobileMenuToggle.setAttribute("aria-expanded","false");}
+ mobileMenuToggle.addEventListener("click",()=>{const open=menu.classList.toggle("is-mobile-open");mobileMenuToggle.setAttribute("aria-expanded",String(open));});
+ menu.before(mobileMenuToggle);
+ function navLink(entry){
+  const link=a("","#"+entry.id);link.dataset.nav=entry.id;
+  if(entry.icon)link.append(uiIcon(entry.icon));
+  link.append(el("span",entry.label,"nav-label"));
+  if(entry.status)link.append(el("small",entry.status,"nav-pending"));
+  link.addEventListener("click",close);return link;
+ }
+ menu.replaceChildren(...sections.map(section=>{
+  if(!section.children)return navLink(section);
+  const group=el("details",undefined,"nav-group"),summary=el("summary");
+  group.dataset.section=section.id;
+  summary.append(uiIcon(section.icon),el("span",section.label,"nav-label"));
+  if(section.status)summary.append(el("small",section.status,"nav-pending"));
+  group.append(summary,add(el("div",undefined,"nav-children"),...section.children.map(navLink)));
+  return group;
+ }));
+}
+function activeNav(view){
+ const active={item:"items",skill:"skills",condition:"conditions",icon:"icons",search:"home"}[view]||view||"home";
+ document.querySelectorAll("[data-nav]").forEach(link=>{
+  if(link.dataset.nav===active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+ });
+ document.querySelectorAll(".nav-group").forEach(group=>{
+  const selected=Boolean(group.querySelector('[aria-current="page"]'));
+  group.classList.toggle("is-active",selected);if(selected)group.open=true;
+ });
+}
+function showPlannedSection(page){
+ root.append(title(page.label,page.status||"Under research"),el("p",page.note||"Source research is pending."));
+ for(const [label,id] of page.related||[])root.append(action(label,"#"+id,"items"));
+ root.append(add(el("p"),a("Project roadmap","https://github.com/khthorse/TerjeModsWiki/blob/main/ROADMAP.md")));
+}
+function showTrainingCatalogue(books=false){
+ root.append(title(books?"Skillbooks":"Training","Verified upstream defaults; server settings and active perks may affect results."));
+ if(books)root.append(el("p",skillTraining.bookRules.requires),el("p",skillTraining.bookRules.award));
+ const filter=el("select");filter.setAttribute("aria-label","Filter by skill");
+ const all=el("option","All skills");all.value="";filter.append(all);
+ for(const skill of skillData.skills){const option=el("option",skill.displayNameEn);option.value=skill.id;filter.append(option);}
+ const panel=el("div");
+ root.append(add(el("label","Skill: "),filter),panel);
+ function draw(){
+  panel.replaceChildren();
+  for(const skill of skillData.skills.filter(x=>!filter.value||x.id===filter.value)){
+   const rows=books?skillTraining.books.filter(b=>b[1]===skill.id).map(b=>[skillVisuals?.books?.[b[0]]?.displayName||b[0],b[2]+"–"+b[3],b[4]]):skillTraining.events.filter(e=>e.skill===skill.id).map(e=>[e.id.replace(/([a-z])([A-Z])/g,"$1 $2"),e.baseXP??"Variable",e.condition]);
+   if(!rows.length)continue;
+   const table=el("table",undefined,"severity-table"),head=el("thead"),body=el("tbody");
+   head.append(add(el("tr"),...(books?["Book","Eligible levels","Base XP"]:["Activity","Base XP","Conditions"]).map(x=>el("th",x))));
+   for(const row of rows)body.append(add(el("tr"),...row.map(x=>el("td",String(x)))));
+   panel.append(add(el("h2"),a(skill.displayNameEn,"#skill/"+encodeURIComponent(skill.id))),add(el("div",undefined,"table-scroll"),add(table,head,body)));
+  }
+  if(!panel.children.length)panel.append(el("p","No verified entries for this skill."));
+ }
+ filter.addEventListener("change",draw);draw();
+}
+function showRadiationOverview(){
+ root.append(title("Radiation","Optional TerjeRadiation module · upstream defaults"));
+ const c=conditions.find(x=>x.id==="radiation");
+ if(c)root.append(iconHeading(c.icon_id,el("h2",c.name)),el("p",c.summary),action("Radiation sickness & treatment","#condition/radiation","condition"));
+ root.append(el("h2","Radiation status icons"),severityTable(icons.filter(i=>i.id==="TERJE_BADGE_RADIATION"||i.id==="TERJE_BADGE_ANTIRAD")),action("Immunity skill & radiation perks","#skill/immunity","research"));
+}
 function iconImage(id){const icon=icons.find(x=>x.id===id);if(!icon?.visual)return uiIcon("icons");const img=el("img",undefined,"hud-icon"+(icon.visual.kind==="upstream_documentation_icon"?" doc-icon":icon.visual.kind==="upstream_hud_atlas_sprite"?" atlas-icon":""));img.src=new URL("../"+icon.visual.path,import.meta.url).href;img.alt=icon.id.replace("TERJE_BADGE_","").toLowerCase()+(icon.visual.kind==="upstream_hud_atlas_sprite"?" (game HUD sprite)":" (upstream documentation icon)");img.loading="lazy";img.addEventListener("error",()=>img.replaceWith(uiIcon("icons")));return img;}
 const romans=["","I","II","III","IV","V"];
 function badgeColor(icon,level){const rule=icon.hud_color;return rule?.rule==="threshold"?(level<=rule.warning_max?"warning":"critical"):rule?.rule==="warning"?"warning":rule?.rule==="critical"?"critical":"default";}
@@ -622,9 +715,14 @@ function route(){search.value="";root.replaceChildren();let [view,id,level]=loca
  if(view==="items"){const category=Object.hasOwn(cats,key)?key:"";showItems(category);return}
  if(view==="conditions"){showConditions();return}
  if(view==="icons"){root.append(title("Medical status icons","Select a status symbol to inspect its condition or effect. Counter badges show representative numbers."),add(el("p",undefined,"hud-legend"),el("span","● Default","legend-default"),el("span","● Warning","legend-warning"),el("span","● Critical","legend-critical"),el("small","Colorized HUD enabled by default; rules vary by icon.")),el("h2","Dynamic HUD notifiers"),severityTable(icons.filter(i=>i.type==="NOTIFIER")),el("h2","Documented icons"),severityTable(icons.filter(i=>i.type!=="NOTIFIER"&&i.hud_color?.rule!=="no_override")),el("h2","Other status indicators"),severityTable(icons.filter(i=>i.hud_color?.rule==="no_override"&&i.type!=="NOTIFIER")));return}
+ if(view==="training"||view==="skillbooks"){showTrainingCatalogue(view==="skillbooks");return}
+ if(view==="radiation"){showRadiationOverview();return}
+ if(view==="procedures"){root.append(title("Medical procedures","Surgery and treatment tools using upstream defaults."),calculator(),action("All calculators","#tools","tools"));return}
+ const planned=sectionPages.find(page=>page.id===view&&page.status==="Planned");if(planned){showPlannedSection(planned);return}
  if(view==="tools"){root.append(title("Calculators","Medical procedures and treatment coverage."),calculator(),el("h2","Treatment coverage"),treatmentPanel(conditions.find(c=>c.id==="sepsis")));return}
  if(view==="research"){root.append(title("Sources","Pinned upstream source revision: "+source.commit),a("Original source at pinned revision",source.repository+"/tree/"+source.commit),add(el("p"),a("Project research notes","https://github.com/khthorse/TerjeModsWiki/tree/main/research")));return}
  showHome();
 }
 async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>(d.source?.commit??d.commit)!==source.commit))throw Error("Dataset revisions do not match");[skillData,skillMechanics,skillSources,skillTraining,medicalSkills,skillVisuals,beginnerGuides]=docs.slice(6);items=docs[0].entries;const families=docs[5].groups;for(const family of families){for(const item of items){const member=family.members.find(m=>m.id===item.id)||(family.vanilla_family&&item.presentation?.vanilla_family===family.vanilla_family?{variant:item.presentation.label}:null);if(!member)continue;item.presentation={...item.presentation,group_id:family.id,family_name:family.name,variant:member.variant,state:member.state,state_labels:family.states, label:member.variant||member.state||item.presentation?.label};}}medicalConditions=docs[1].entries;medicalInjuries=docs[2].entries;conditions=[...medicalConditions,...medicalInjuries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,cats[v.category],v.description,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")})),...skillRecords(skillData,skillMechanics)];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
+setupNavigation();
 start();
