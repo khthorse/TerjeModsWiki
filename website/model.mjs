@@ -210,7 +210,7 @@ export function mindRecovery(range,strength,seconds,defaults){
 export function recoveryTime(model,start,strength){
  const {kind,max,tick,decay,growth=0,growthThreshold=0,warmThreshold,warmFactor,medicineMultiplier=1}=model;
  if(![start,max,tick,decay].every(Number.isFinite)||start<0||start>max||tick<=0||decay<=0)throw Error("Invalid recovery inputs");
- if(["influenza","rabies","poison","biohazard"].includes(kind)&&(!Number.isInteger(strength)||strength<1||strength>3))throw Error("Invalid medicine strength");
+ if(["influenza","rabies","poison","biohazard","radiation"].includes(kind)&&(!Number.isInteger(strength)||strength<1||strength>3))throw Error("Invalid medicine strength");
  let value=start,elapsed=0;
  for(let n=0;value>1e-9&&n<100000;n++){
   const before=value;
@@ -232,6 +232,7 @@ export function recoveryTime(model,start,strength){
    }
    case "biohazard":value-=decay*(1+strength*medicineMultiplier)*tick;break;
    case "zvirus":value+=(growth-decay)*tick;break;
+   case "radiation":value-=(strength-Math.trunc(value)+1)*decay*tick;break;
    case "hematoma":case "concussion":value-=decay*tick;break;
    default:throw Error("Unknown recovery model");
   }
