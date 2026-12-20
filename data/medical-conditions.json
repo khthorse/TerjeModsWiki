@@ -248,14 +248,17 @@
       "source_paths": [
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
         "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
-        "TerjeMedicine/Scripts/3_Game/Constants.c"
+        "TerjeMedicine/Scripts/3_Game/Constants.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+        "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c"
       ],
       "stages": [
         "Levels 2–5 below 80, 50, 20, 10",
         "<20 possible laughter",
         "<5 health loss"
       ],
-      "summary": "Brain agents become degradation lasting count × 5, then are removed. Avoid psionic exposure and critical sleep depletion. Antidepressant replaces common restoration with medical rate × (level + 1). irnmind modifies gain and degradation.",
+      "summary": "Mental health is a reserve from 0 to 100. Antidepressants restore it over time at every depletion level; stronger antidepressants increase the recovery rate. Remove sources of ongoing mental degradation to allow recovery.",
       "hud_key": "TERJE_NOTIFIER_MIND",
       "treatment": {
         "config_property": "medAntidepresantLevel",
@@ -267,7 +270,12 @@
           "TerjeAmpouleActaparoxetine",
           "TerjeAmpouleAmitriptyline",
           "TerjeInjectorAmfitalicyne"
-        ]
+        ],
+        "severity_rule": "all_strengths_restore",
+        "strength_rule_source": {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 65
+        }
       },
       "notifier_levels": [
         {
@@ -307,7 +315,50 @@
         "medicated_per_second": 0.02,
         "critical_below": 5
       },
-      "notifier_unit": "% mental health"
+      "notifier_unit": "% mental health",
+      "notes": "Antidepressant strength does not need to match the mind HUD level. A new antidepressant must be at least as strong as an already active antidepressant to replace its strength and extend its timer. Sleep recovery and the Iron Mind perk can also affect mental health.",
+      "evidence_refs": [
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 37,
+          "label": "Mind HUD levels"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 51,
+          "label": "Antidepressant timer and restoration rate"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 75,
+          "label": "Iron Mind and ongoing degradation"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          "line": 130,
+          "label": "Critical health damage"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+          "line": 108,
+          "label": "Incoming strength compared with active medicine, not HUD severity"
+        },
+        {
+          "path": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+          "line": 30,
+          "label": "Duration stacking"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+          "line": 508,
+          "label": "Mental health clamping"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+          "line": 431,
+          "label": "Default restoration settings"
+        }
+      ]
     },
     {
       "id": "sleep",
