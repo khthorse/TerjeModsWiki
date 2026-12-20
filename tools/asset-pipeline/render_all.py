@@ -377,6 +377,8 @@ h1{margin:0 0 8px}.intro{color:#aeb6b1;margin:0 0 22px}.grid{display:grid;grid-t
 def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None):
     upstream, wiki, work = Path(upstream), Path(wiki), Path(work)
     output_root = work / "output" / "models" / revision
+    review_path = output_root / "thumbnail-review.json"
+    review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else {}
     jobs, all_paths, stats = discover_jobs(revision, upstream, wiki)
     if item:
         wanted = item.casefold()
@@ -421,7 +423,11 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         png_path = output_dir / "thumbnail.png"
         glb_path = output_dir / "model.glb"
 
-        if not force and report_path.is_file() and png_path.is_file() and glb_path.is_file():
+        decision = review.get(job["id"], {})
+        orientation = decision.get("orientation")
+        import hashlib
+        queued = decision.get("decision") == "rerender" and png_path.is_file() and hashlib.sha256(png_path.read_bytes()).hexdigest() == decision.get("fingerprint")
+        if not force and not queued and report_path.is_file() and png_path.is_file() and glb_path.is_file():
             try:
                 previous = json.loads(report_path.read_text(encoding="utf-8"))
                 if previous.get("status") in ("rendered", "needs-review", "reused-approved"):
@@ -434,7 +440,7 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                 pass
 
         reused = False
-        if not force and job["kind"] == "items":
+        if not force and not queued and job["kind"] == "items":
             representative = job["aliases"][0]
             presentation = representative.get("presentation", {})
             thumb = presentation.get("thumbnail", {})
@@ -468,6 +474,7 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                 "output": str(output_dir),
                 "samples": samples,
                 "resolution": resolution,
+                "thumbnail_orientation": orientation,
             }
             job_file = output_dir / "job.json"
             write_json(job_file, job_payload)
