@@ -439,7 +439,7 @@ def apply_materials(meshes, job, exact, by_name, warnings, missing):
             allowed = {"camofemale_h", "camofemale_m", "camomale_h", "camomale_m"}
         elif "SurgicalGloves_ColorBase" in family:
             allowed = {"camofemale", "camomale"}
-    if allowed and not missing and any(o["selection"].casefold() == "camo" and o["faces"] > 0 and o.get("texture") for o in overrides):
+    if allowed and not missing and any(o["selection"].casefold() in {"camo", "camoground"} and o["faces"] > 0 and o.get("texture") for o in overrides):
         prefix = "Hidden selection group not found in imported model: "
         for warning in list(warnings):
             if warning.startswith(prefix) and warning[len(prefix):].casefold() in allowed:
