@@ -214,7 +214,7 @@
     {
       "id": "radiation",
       "name": "Radiation sickness",
-      "icon_id": null,
+      "icon_id": "TERJE_BADGE_RADIATION",
       "status": "verified_runtime_partial",
       "source_paths": [
         "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
@@ -243,7 +243,7 @@
     {
       "id": "mind",
       "name": "Mind depletion",
-      "icon_id": null,
+      "icon_id": "TERJE_NOTIFIER_MIND",
       "status": "verified_runtime_partial",
       "source_paths": [
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
@@ -273,7 +273,7 @@
     {
       "id": "sleep",
       "name": "Sleep deprivation",
-      "icon_id": null,
+      "icon_id": "TERJE_NOTIFIER_SLEEPING",
       "status": "verified_runtime_partial",
       "source_paths": [
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",

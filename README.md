@@ -46,3 +46,7 @@ See [credits](CREDITS.md) and [license](LICENSE.md). Wiki content is intended ex
 ## Skills and player guides
 
 W09–W12 research is merged. The wiki now displays beginner progression guides, training activities and skillbook requirements on skill pages, and medical role notes on perk pages. My Character records current active tiers separately from the progression planner; unknown inputs are preserved. The original icon atlas inventory is pending extraction/review and is not published yet. Calculator formula integration is not complete.
+
+### Additional medical HUD icons
+
+Radiation sickness, antirad, mind and sleeping notifier sprites are extracted from the pinned original EDDS atlases at native 70 × 70 resolution, with alpha preserved. Condition pages and list/grid views share the same icon references. Medical coma and knockout retain a generic wiki indicator rather than a fabricated game sprite.

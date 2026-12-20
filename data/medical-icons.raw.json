@@ -1017,6 +1017,219 @@
         "height": 70,
         "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
       }
+    },
+    {
+      "id": "TERJE_BADGE_RADIATION",
+      "asset": "set:TerjeRadiation_icon image:tr_rad_sickness",
+      "widget": "TerjeRadiation",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeRadiation/Scripts/5_Mission/IngameHud.c",
+        "line": 9
+      },
+      "hud_color": {
+        "rule": "threshold",
+        "warning_max": 2,
+        "line": 20
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tr_rad_sickness.png",
+        "source_path": "TerjeRadiation/Textures/icon_radiation.edds",
+        "imageset": "TerjeRadiation/Textures/icon_radiation.imageset",
+        "sprite": "tr_rad_sickness",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      }
+    },
+    {
+      "id": "TERJE_BADGE_ANTIRAD",
+      "asset": "set:TerjeRadiation_icon image:tr_antirad",
+      "widget": "TerjeAntirad",
+      "type": "LEVELED",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeRadiation/Scripts/5_Mission/IngameHud.c",
+        "line": 10
+      },
+      "hud_color": {
+        "rule": "no_override",
+        "line": 32
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tr_antirad.png",
+        "source_path": "TerjeRadiation/Textures/icon_radiation.edds",
+        "imageset": "TerjeRadiation/Textures/icon_radiation.imageset",
+        "sprite": "tr_antirad",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      }
+    },
+    {
+      "id": "TERJE_NOTIFIER_MIND",
+      "asset": "set:TerjeMedicine_icon image:tm_mind_{ID}",
+      "widget": "TerjeMind",
+      "type": "NOTIFIER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 79
+      },
+      "hud_color": {
+        "rule": "no_override"
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_mind_0.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_mind_0",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "visual_variants": [
+        {
+          "index": 0,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_mind_0.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_mind_0",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 1,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_mind_1.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_mind_1",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 2,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_mind_2.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_mind_2",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 3,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_mind_3.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_mind_3",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 4,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_mind_4.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_mind_4",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        }
+      ]
+    },
+    {
+      "id": "TERJE_NOTIFIER_SLEEPING",
+      "asset": "set:TerjeMedicine_icon image:tm_sleeping_{ID}",
+      "widget": "TerjeSleeping",
+      "type": "NOTIFIER",
+      "evidence": {
+        "status": "raw_config",
+        "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "line": 69
+      },
+      "hud_color": {
+        "rule": "no_override"
+      },
+      "visual": {
+        "kind": "upstream_hud_atlas_sprite",
+        "path": "assets/icons/hud/tm_sleeping_0.png",
+        "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+        "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+        "sprite": "tm_sleeping_0",
+        "width": 70,
+        "height": 70,
+        "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+      },
+      "visual_variants": [
+        {
+          "index": 0,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_sleeping_0.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_sleeping_0",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 1,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_sleeping_1.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_sleeping_1",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 2,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_sleeping_2.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_sleeping_2",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 3,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_sleeping_3.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_sleeping_3",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        {
+          "index": 4,
+          "kind": "upstream_hud_atlas_sprite",
+          "path": "assets/icons/hud/tm_sleeping_4.png",
+          "source_path": "TerjeMedicine/Textures/icon_medicine.edds",
+          "imageset": "TerjeMedicine/Textures/icon_medicine.imageset",
+          "sprite": "tm_sleeping_4",
+          "width": 70,
+          "height": 70,
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        }
+      ]
     }
   ],
   "hud_color_settings": {
