@@ -427,6 +427,8 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         orientation = decision.get("orientation")
         import hashlib
         queued = decision.get("decision") == "rerender" and png_path.is_file() and hashlib.sha256(png_path.read_bytes()).hexdigest() == decision.get("fingerprint")
+        model_queued = decision.get("model_decision") == "rerender" and glb_path.is_file() and hashlib.sha256(glb_path.read_bytes()).hexdigest() == decision.get("model_fingerprint")
+        queued = queued or model_queued
         if not force and not queued and report_path.is_file() and png_path.is_file() and glb_path.is_file():
             try:
                 previous = json.loads(report_path.read_text(encoding="utf-8"))
