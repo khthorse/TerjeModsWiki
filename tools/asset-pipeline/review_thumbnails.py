@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -11,19 +12,25 @@ PAGE = """<!doctype html><meta charset=utf-8><title>TerjeMods thumbnail review</
 <style>
 *{box-sizing:border-box}body{margin:0;background:#151819;color:#eee;font:15px system-ui}header{position:sticky;top:0;background:#202526;padding:14px 24px;z-index:1}button,input,select{font:inherit;padding:8px;background:#303738;color:#eee;border:1px solid #596364;border-radius:5px}button{cursor:pointer}main{padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.card{background:#222829;border:2px solid #394444;border-radius:8px;padding:10px;min-width:0}.card[data-state=approved]{border-color:#58a878}.card[data-state=reject]{border-color:#cf6969}.card[data-state=rerender]{border-color:#d7ae57}.card img{width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#323839 0% 25%,#252a2b 0% 50%) 50%/24px 24px;cursor:zoom-in}.card h3{font-size:15px;margin:6px 0;overflow-wrap:anywhere}.muted{color:#abb8b8;font-size:12px;overflow-wrap:anywhere}.buttons{display:flex;gap:4px;flex-wrap:wrap}.buttons button{padding:5px;font-size:12px}dialog{background:#202526;color:white;border:1px solid #596364;max-width:95vw;max-height:95vh}dialog img{display:block;max-width:85vw;max-height:75vh;object-fit:contain}#error{color:#ff9e9e}button:disabled{opacity:.4} .selected{outline:2px solid white}
 </style>
-<header><h2 style="margin:0 0 10px">Thumbnail review</h2><span id="counts"></span> <input id="query" placeholder="Search items..."> <select id="filter"><option value="all">All</option><option value="pending">Unreviewed</option><option value="warning">Render warnings</option><option value="approved">Approved</option><option value="reject">Rejected</option><option value="rerender">Rerender</option></select> <button id="bulk">Approve visible clean renders</button><p class="muted">Click a thumbnail to enlarge. In preview: A approve, R reject, F rerender, arrow keys navigate. Approval is for thumbnails only; nothing is published.</p><div id="error"></div></header><main></main><dialog><button id="close">Close</button> <button id="prev">Previous</button> <button id="next">Next</button><h3 id="name"></h3><img id="large"><p id="info"></p><div id="actions"></div></dialog>
-<script>
+<header><h2 style="margin:0 0 10px">Thumbnail review</h2><span id="counts"></span> <input id="query" placeholder="Search items..."> <select id="filter"><option value="all">All</option><option value="pending">Unreviewed</option><option value="warning">Render warnings</option><option value="approved">Approved</option><option value="reject">Rejected</option><option value="rerender">Rerender</option></select> <button id="bulk">Approve visible clean renders</button><p class="muted">Click a thumbnail to enlarge. In preview: A approve, R reject, F rerender, arrow keys navigate. Approval is for thumbnails only; nothing is published.</p><div id="error"></div></header><main></main><dialog><button id="close">Close</button> <button id="prev">Previous</button> <button id="next">Next</button><h3 id="name"></h3><img id="large"><p id="info"></p><button id="orient">Adjust orientation in 3D</button><section id="editor" hidden><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><model-viewer id="viewer" camera-controls disable-pan interaction-prompt="none" field-of-view="1deg" min-field-of-view="1deg" max-field-of-view="1deg" style="width:420px;height:420px;background:#353a3b"></model-viewer><div><label>Roll <input id="roll" type="range" min="-180" max="180" value="0"></label><p>Drag to orbit, adjust roll to make the item upright.</p><button id="saveview">Save view &amp; queue rerender</button><button id="resetview">Reset view</button><p id="viewstatus"></p></div></div></section><div id="actions"></div></dialog>
+<script type="module" src="/viewer.js"></script><script>
 let rows=[], visible=[], current=null; const $=id=>document.getElementById(id), main=document.querySelector('main'), dialog=document.querySelector('dialog');
 const node=(tag,t)=>{let n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n};
 function matches(r){let f=$('filter').value,q=$('query').value.toLowerCase();return (f==='all'||(f==='warning'?r.status==='needs-review'||r.status==='failed':r.decision===f))&&[r.id,r.name,r.category,...r.aliases].join(' ').toLowerCase().includes(q)}
 function buttons(r){let d=node('div');d.className='buttons';for(let [v,l] of [['approved','Approve'],['reject','Reject'],['rerender','Rerender'],['pending','Reset']]){let b=node('button',l);b.disabled=v==='approved'&&!r.image;b.onclick=()=>save([{id:r.id,decision:v,fingerprint:r.fingerprint}]);d.append(b)}return d}
 function draw(){visible=rows.filter(matches);main.replaceChildren();$('counts').textContent=rows.length+' total · '+rows.filter(r=>r.decision==='approved').length+' approved · '+rows.filter(r=>r.decision==='pending').length+' unreviewed';for(let r of visible){let c=node('article');c.className='card';c.dataset.state=r.decision;if(r.image){let im=node('img');im.src=r.image;im.alt=r.name;im.loading='lazy';im.onclick=()=>open(r);c.append(im)}c.append(node('h3',r.name),node('div',r.id),node('p',r.status+' · '+r.decision),buttons(r));main.append(c)}}
-function open(r){current=r;$('name').textContent=r.name;$('large').src=r.image||'';$('info').textContent=r.status+' · '+r.decision+' · '+JSON.stringify(r.details);$('actions').replaceChildren(buttons(r));if(!dialog.open)dialog.showModal()}
+function open(r){$('editor').hidden=true;$('orient').disabled=!r.model;current=r;$('name').textContent=r.name;$('large').src=r.image||'';$('info').textContent=r.status+' · '+r.decision+' · '+JSON.stringify(r.details);$('actions').replaceChildren(buttons(r));if(!dialog.open)dialog.showModal()}
 function step(n){let list=visible.filter(r=>r.image),i=list.findIndex(r=>r.id===current?.id);if(list.length)open(list[(i+n+list.length)%list.length])}
 async function save(changes){try{let res=await fetch('/decisions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(changes)});if(!res.ok)throw Error(await res.text());rows=await res.json();$('error').textContent='';draw();if(dialog.open){let r=rows.find(r=>r.id===current.id);if(r)open(r)}}catch(e){$('error').textContent=e.message;alert(e.message)}}
 $('query').oninput=draw;$('filter').onchange=draw;$('close').onclick=()=>dialog.close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('bulk').onclick=()=>{let batch=visible.filter(r=>r.image&&r.decision==='pending'&&r.status==='rendered');if(batch.length&&confirm('Approve '+batch.length+' visible clean thumbnails?'))save(batch.map(r=>({id:r.id,decision:'approved',fingerprint:r.fingerprint})))};
-document.addEventListener('keydown',e=>{if(!dialog.open||!current||e.ctrlKey||e.altKey||e.metaKey)return;let v={a:'approved',r:'reject',f:'rerender'}[e.key.toLowerCase()];if(v){e.preventDefault();if(v!=='approved'||current.image)save([{id:current.id,decision:v,fingerprint:current.fingerprint}])}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+const viewer=$('viewer');
+function setView(){let o=current.orientation;viewer.cameraOrbit=o?o.theta+'deg '+o.phi+'deg 100%':(current.details.viewer_camera_orbit||'45deg 65deg 100%');$('roll').value=o?.roll||0;viewer.style.transform='rotate('+(-Number($('roll').value))+'deg)';}
+$('orient').onclick=async()=>{if(!current.model)return;$('editor').hidden=false;$('viewstatus').textContent='Loading model…';if(!customElements.get('model-viewer')){await Promise.race([customElements.whenDefined('model-viewer'),new Promise(resolve=>setTimeout(resolve,3000))]);}if(!customElements.get('model-viewer')){$('viewstatus').textContent='Local model-viewer bundle unavailable.';return;}viewer.src=current.model;setView();$('viewstatus').textContent='Approximate preview: final PNG uses Blender lighting and automatic orthographic framing.';};
+$('roll').oninput=()=>viewer.style.transform='rotate('+(-Number($('roll').value))+'deg)';
+$('resetview').onclick=()=>{viewer.cameraOrbit=current.details.viewer_camera_orbit||'45deg 65deg 100%';$('roll').value=0;$('roll').oninput();};
+$('saveview').onclick=()=>{if(!viewer.loaded)return;let o=viewer.getCameraOrbit();save([{id:current.id,decision:'rerender',fingerprint:current.fingerprint,orientation:{theta:o.theta*180/Math.PI,phi:o.phi*180/Math.PI,roll:Number($('roll').value)}}]);};
+document.addEventListener('keydown',e=>{if(!dialog.open||!current||e.ctrlKey||e.altKey||e.metaKey||!$('editor').hidden)return;let v={a:'approved',r:'reject',f:'rerender'}[e.key.toLowerCase()];if(v){e.preventDefault();if(v!=='approved'||current.image)save([{id:current.id,decision:v,fingerprint:current.fingerprint}])}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 fetch('/rows').then(r=>{if(!r.ok)throw Error('Unable to load manifest');return r.json()}).then(r=>{rows=r;draw()}).catch(e=>$('error').textContent=e.message);
 </script>"""
 
@@ -34,6 +41,8 @@ def serve(root, port):
     decisions = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
     rows = []
     images = {}
+    models = {}
+    bundle = Path(__file__).resolve().parents[2] / "assets/vendor/model-viewer.min.js"
     for job in manifest["results"]:
         path = (root / job["output_rel"] / "thumbnail.png").resolve()
         if not path.is_relative_to(root):
@@ -44,14 +53,18 @@ def serve(root, port):
         fingerprint = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
         if fingerprint:
             images[ident] = path
+        model = (path.parent / "model.glb").resolve()
+        if model.is_relative_to(root) and model.is_file():
+            models[ident] = model
         report = job.get("result", {})
         from urllib.parse import quote
         rows.append(dict(id=ident, name=job["display_name"], category=job.get("category",""),
                          aliases=[x["id"] for x in job.get("aliases",[])], status=job.get("status",report.get("status","unknown")),
                          fingerprint=fingerprint, image="/image/"+quote(ident,safe="") if fingerprint else None,
+                         model="/model/"+quote(ident,safe="") if ident in models else None,
                          details=report))
     def snapshot():
-        return [dict(r, decision=decisions.get(r["id"],{}).get("decision","pending") if decisions.get(r["id"],{}).get("fingerprint")==r["fingerprint"] else "pending") for r in rows]
+        return [dict(r, orientation=decisions.get(r["id"],{}).get("orientation"), decision=decisions.get(r["id"],{}).get("decision","pending") if decisions.get(r["id"],{}).get("fingerprint")==r["fingerprint"] else "pending") for r in rows]
     from threading import Lock
     lock = Lock()
     class Handler(BaseHTTPRequestHandler):
@@ -67,6 +80,9 @@ def serve(root, port):
         def do_GET(self):
             p=urlsplit(self.path).path
             if p=="/": self.respond(PAGE.encode(),"text/html; charset=utf-8")
+            elif p=="/viewer.js" and bundle.is_file(): self.respond(bundle.read_bytes(),"text/javascript")
+            elif p.startswith("/model/") and unquote(p[7:]) in models:
+                self.respond(models[unquote(p[7:])].read_bytes(),"model/gltf-binary")
             elif p=="/rows":
                 with lock: self.send_json(snapshot())
             elif p.startswith("/image/") and unquote(p[7:]) in images:
@@ -89,7 +105,13 @@ def serve(root, port):
                         if c["decision"]=="approved" and not r["image"]: raise ValueError("Missing thumbnail")
                         if r["image"] and hashlib.sha256(images[r["id"]].read_bytes()).hexdigest()!=r["fingerprint"]:
                             raise ValueError("Thumbnail changed; restart review")
-                        updated[r["id"]]={k:c[k] for k in ("decision","fingerprint")}
+                        entry={k:c[k] for k in ("decision","fingerprint")}
+                        orientation=c.get("orientation",updated.get(r["id"],{}).get("orientation"))
+                        if orientation is not None:
+                            if not all(isinstance(orientation.get(k),(int,float)) and math.isfinite(orientation[k]) for k in ("theta","phi","roll")) or not 0 < orientation["phi"] < 180 or abs(orientation["roll"]) > 180:
+                                raise ValueError("Invalid camera orientation")
+                            entry["orientation"]=orientation
+                        updated[r["id"]]=entry
                     tmp=store.with_suffix(".tmp")
                     tmp.write_text(json.dumps(updated,indent=2)+"\n",encoding="utf-8")
                     tmp.replace(store)
