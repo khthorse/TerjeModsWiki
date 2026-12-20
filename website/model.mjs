@@ -19,7 +19,7 @@ export const effects = [
 ["anti_radiation","Anti-radiation","medAntiradLevel","medAntiradTimeSec","Strength","Treats radiation sickness and accelerates clearance of radiation accumulated in the body.","The active level improves radiation-buffer clearance and changes the sickness recovery rate. Exact rates depend on radiation level and server settings; it does not remove radioactive sources in the environment."],
 ["internal_immunity","Internal immunity gain","medImmunityGainValue","medImmunityGainTimeSec","Value","Temporarily increases the character's internal immunity.","The gain rate is proportional to the configured value and a server setting. This is separate from the named disease-resistance perks."],
 ["sleep_reduction","Fatigue increase","medSleepDamageValue","medSleepDamageTimeSec","Value","Drains the sleep meter while active. Low values increase fatigue.","This changes the sleep meter over time. It is not the same as restoring stamina or sleeping to recover."],
-["sleep_accumulation","Fatigue relief","medSleepingIncrementValue","medSleepingIncrementTimeSec","Value","Raises the sleep meter while active.","The configured rate adds meter units per second. Duration scales with the amount consumed when this configuration is used."]
+["sleep_accumulation","Fatigue relief","medSleepingIncrementValue","medSleepingIncrementTimeSec","Value","Raises the sleep meter while active.","Adds sleep reserve points per second while active; duration is configured seconds per ml for energy drinks. Baseline awake depletion continues. Equal strength extends the timer; stronger replaces it; weaker has no effect on the active boost."]
 ];
 
 export function itemEffects(raw={}){
@@ -38,12 +38,13 @@ function compactDuration(seconds){
 export function itemEffectSummary(raw={}){
   return itemEffects(raw).map(e=>[
     e.name,
-    e.level==null?null:e.levelLabel+" "+e.level,
-    e.seconds==null?null:compactDuration(e.seconds)
+    e.level==null?null:e.id==="sleep_accumulation"?e.level+" points/s":e.levelLabel+" "+e.level,
+    e.seconds==null?null:e.id==="sleep_accumulation"?e.seconds+" s/ml":compactDuration(e.seconds)
   ].filter(Boolean).join(" · ")).join(" · ");
 }
 export function itemUseGuide(item){
-  if(item.category==="Drinks")return {title:"Drink",text:"The listed time is per ml in the can configuration. Liquid containers use the contents instead. The effective dose needs confirmation."};
+  if(item.category==="Drinks"&&item.raw_config?.medSleepingIncrementValue>0)return {title:"Energy drink",text:"Drink from the can. The configured effect time is seconds per ml consumed, not the duration of a whole can. While active, the drink restores sleep reserve and blocks normal sleep. Equal strength extends the timer; a stronger drink replaces it; weaker drinks do not add fatigue relief."};
+  if(item.category==="Drinks")return {title:"Drink",text:"Liquid containers use the contents instead of the item class for Terje effects."};
   if(item.pharmacology?.route==="dressing")return {title:"Bandaging",text:"Apply as a dressing. The bandage action passes amount 1 to the effect handler. Wound closure and timed hemostasis are separate."};
   if(item.category==="Pills"||item.id==="VitaminBottle")return {title:"Oral tablets",text:"Successful consumption passes the actual amount to the effect handler. The stack quantity is shown in Item properties when it can be resolved; some vanilla tablet classes inherit their quantity from DayZ base-game definitions."};
   if(item.category==="Ampouls")return {title:"Ampoule and syringe",text:"Fill an empty syringe from the ampoule. Each fill consumes one ampoule unit; injecting the loaded syringe applies the selected medicine at amount 1. An unclean syringe can add sepsis, so keep the syringe sterile before injection."};
@@ -248,6 +249,26 @@ export function treatmentCoverage(model,range,strength,seconds){
  const low=range.min,high=range.max_inclusive===false?Math.max(low,range.max-1e-7):range.max;
  const minSeconds=recoveryTime(model,low,strength),maxSeconds=recoveryTime(model,high,strength);
  return {minSeconds,maxSeconds,minApplications:minSeconds===null?null:Math.ceil(minSeconds/seconds),maxApplications:maxSeconds===null?null:Math.ceil(maxSeconds/seconds)};
+}
+
+// Energy-drink rates are not medicine tiers. The config specifies time per
+// consumed ml. This is a continuous-rate estimate, not a tick-exact simulation.
+export function sleepDrinkEstimate(raw,ml,range,defaults){
+ const rate=raw.medSleepingIncrementValue,secondsPerMl=raw.medSleepingIncrementTimeSec;
+ const loss=defaults.awake_loss_per_second,max=defaults.max_reserve;
+ if(![rate,secondsPerMl,ml,range.min,range.max,loss,max].every(Number.isFinite)||rate<=0||secondsPerMl<=0||ml<=0||loss<0||range.min<0||range.max>max||range.min>range.max)throw Error("Invalid energy drink inputs");
+ const seconds=secondsPerMl*ml,netRate=rate-loss,gain=netRate*seconds;
+ const clamp=v=>Math.max(0,Math.min(max,v));
+ const minAfter=clamp(range.min+gain),maxAfter=clamp(range.max+gain);
+ const perMl=netRate*secondsPerMl;
+ return {rate,secondsPerMl,seconds,netRate,gain,minAfter,maxAfter,maxAfterInclusive:!!range.max_inclusive||range.max+gain>max,
+  minMl:perMl>0?(max-range.max)/perMl:null,maxMl:perMl>0?(max-range.min)/perMl:null};
+}
+export function sleepEffectStack(active,incoming){
+ if(![active.rate,active.seconds,incoming.rate,incoming.seconds].every(Number.isFinite)||active.rate<0||incoming.rate<=0||incoming.seconds<=0)throw Error("Invalid sleep effect");
+ if(incoming.rate>active.rate)return {...incoming};
+ if(incoming.rate===active.rate)return {rate:active.rate,seconds:active.seconds+incoming.seconds};
+ return {...active};
 }
 
 export function sharedEffectItems(item,entries){
