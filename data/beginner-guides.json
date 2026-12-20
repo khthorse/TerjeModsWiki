@@ -1,0 +1,113 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "entries": [
+    {
+      "id": "skills-basics",
+      "title": "Getting started with skills and perks",
+      "sections": [
+        {
+          "title": "Experience, levels and perk points",
+          "text": "Every skill has its own experience (XP), level and spendable perk points. Earn XP through related activities. Under upstream defaults, level 1 requires 100 cumulative XP and level 50 requires 100,000. Each newly credited level grants one point, or two for Immunity. Spend points on successive perk tiers when you meet their level requirements. A tier's cost and its required skill level are separate requirements.",
+          "sources": [
+            [
+              "TerjeCore/Scripts/4_World/Classes/Skills/TerjeSkillsRegistry.c",
+              130
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+              142
+            ]
+          ]
+        },
+        {
+          "title": "What happens when you die?",
+          "text": "Ordinary death penalties reduce XP, not the saved perk purchases or unspent perk points. Servers can enable a percentage XP loss instead of the fixed penalty. The upstream default is a fixed 100 XP loss per skill, subject to the loss multiplier (default 1); percentage loss is disabled by default. A separate full-reset setting can erase progression. Check your server's rules.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+              181
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              99
+            ]
+          ]
+        },
+        {
+          "title": "Inactive perks come back",
+          "text": "If XP loss drops your skill level below a purchased tier's requirement, that tier stops applying. A lower purchased tier may still work. The game remembers purchased tiers and automatically restores their effects when your skill level qualifies again, without repurchasing. The highest qualifying tier applies, not the sum of tiers. Example: Immunity's Influenza Resistance tier 3 requires level 10; at level 9, purchased tier 2 remains active, and tier 3 returns at level 10. Ordinary recovery to a previously credited level does not award new perk points; a gain crossing the previous highest level can credit the entire level increase.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+              372
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+              142
+            ],
+            [
+              "TerjeMedicine/immunity.hpp",
+              1
+            ]
+          ]
+        },
+        {
+          "title": "Resetting perks is different",
+          "text": "A deliberate skill reset clears the purchased tiers and perk points, then rebuilds progression from retained XP. The upstream retention setting defaults to 50%. This is not the same as the ordinary death penalty.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+              236
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              104
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early-xp",
+      "title": "Earn early experience through everyday survival",
+      "sections": [
+        {
+          "title": "Make fires to train Survival",
+          "text": "A completed fire-lighting action awards 50 Survival XP when successful and 10 XP when unsuccessful under upstream defaults, before global XP modifiers. Simply constructing a fireplace does not establish this award. Success requires both the mod's ignition chance check and the underlying ignition eligibility check. Two successful ignitions from zero XP reach Survival level 1 under default settings. Build fires for warmth and cooking during normal play; server settings can change rewards and success chances.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",
+              44
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              144
+            ]
+          ]
+        },
+        {
+          "title": "Other useful activities",
+          "text": "Cooking food on a stick awards 5 Survival XP when a qualifying cooking transition completes without burning the food. An attributed infected kill awards 5 Survival XP. Digging garden plots, planting, watering, fertilizing and harvesting train Farming; walking or running upright does not all count equally toward Athletics, which awards XP for qualifying sampled upright sprint/run distance. These are separate skill XP pools, not a universal perk-point currency.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Cooking.c",
+              4
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Entities/ZombieBase.c",
+              44
+            ]
+          ]
+        },
+        {
+          "title": "Choose perks that fit your next goal",
+          "text": "For a new character, develop skills through activities you already need for survival. Check the skill encyclopedia for the exact next tier, point cost and effect. Save scarce points for perks that support your intended playstyle. No single optimal build is assumed for every map or server.",
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
