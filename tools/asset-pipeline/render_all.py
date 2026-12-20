@@ -218,7 +218,7 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         dz = next((p for p in root.iterdir() if p.is_dir() and p.name.casefold()=="dz"), None) if root.is_dir() else None
         if dz is None:
             raise ValueError("Vanilla source must contain DZ")
-        cache = Path("/work/vanilla-config-index.json")
+        cache = Path(os.environ.get("VANILLA_CONFIG_INDEX", "/work/vanilla-config-index.json"))
         if cache.is_file():
             index = json.loads(cache.read_text(encoding="utf-8"))
             if index.get("schema") != 1:
@@ -526,7 +526,7 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                 pass
 
         reused = False
-        if not force and not queued and job["kind"] == "items":
+        if not force and not queued and job["kind"] == "items" and not job.get("appearance_label"):
             representative = job["aliases"][0]
             presentation = representative.get("presentation", {})
             thumb = presentation.get("thumbnail", {})
