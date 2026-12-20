@@ -38,10 +38,11 @@ def blender(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--item", help="Render only the named item or appearance alias")
     parser.add_argument("--samples", type=int, default=128)
     parser.add_argument("--resolution", type=int, default=1024)
     args = parser.parse_args()
@@ -50,6 +51,10 @@ def main():
         run("blender", "--version")
         run("git", "--version")
         blender("doctor")
+        return
+    if args.command == "gpu-doctor":
+        run("blender", "-b", "--factory-startup", "--python-exit-code", "1",
+            "--python", "/opt/pipeline/gpu_support.py")
         return
     if args.command == "vanilla-scan":
         from vanilla_inventory import inspect
@@ -62,7 +67,7 @@ def main():
         return
     if args.command == "render-all":
         from render_all import run as render_all
-        render_all(rev, UPSTREAM, WIKI, WORK, args.dry_run, args.force, args.limit, args.samples, args.resolution)
+        render_all(rev, UPSTREAM, WIKI, WORK, args.dry_run, args.force, args.limit, args.samples, args.resolution, item=args.item)
         return
     if args.command == "scan":
         run("python3", str(WIKI / "scripts/asset_inventory.py"), "--upstream", str(UPSTREAM))

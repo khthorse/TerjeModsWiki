@@ -78,3 +78,21 @@ Monitor it with:
 The batch resumes completed jobs if restarted. Use --force to rerender all outputs, --limit 1 for a one-item test, or --samples 64 for a quicker preview. Default quality is 1024×1024 and 128 Cycles samples, matching the approved Codeine render.
 
 Review the gallery at work/output/models/<pinned-revision>/index.html. Each result has thumbnail.png, model.glb, and render-report.json. Warnings and missing textures are marked for review; failures do not stop the remaining jobs. Nothing is copied into the website or published automatically. Only stage assets after visually reviewing them.
+
+
+## Optional Windows GPU worker and private game data mount
+
+The default compose file still uses the iMac CPU settings. On the Windows gaming PC, use Docker Desktop with its WSL2 backend and an NVIDIA driver. From this directory in PowerShell:
+
+    docker compose -f compose.yaml -f compose.gpu.yaml build
+    docker compose -f compose.yaml -f compose.gpu.yaml run --rm assets gpu-doctor
+    docker compose -f compose.yaml -f compose.gpu.yaml run --rm assets render-all --item TerjePillsPainkillerTablets --force
+
+The GPU doctor performs a real small Cycles render. AUTO tries OptiX then CUDA at device selection; GPU initialization/render errors are not silently converted into CPU work. If an OptiX render fails, set `$env:RENDER_DEVICE = "CUDA"` and repeat. Batch reports record the backend, GPU names and actual thumbnail render time. Use `--item` with `--force` to benchmark a named custom appearance in a separate local test folder, under work/output/tests/<revision>/<item-slug>/. The specialized legacy `render` command remains CPU-only.
+
+When DayZ Tools finishes extraction, run `subst` in PowerShell to check whether P: is a substituted drive. Use the real backing directory, not necessarily P:, to avoid Docker Desktop virtual drive mapping issues. Set VANILLA_SOURCE to the directory that contains DZ (e.g. C:/DayZProject):
+
+    $env:VANILLA_SOURCE = "C:/DayZProject"
+    docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-scan
+
+The mount is read-only; the scan writes only a local inventory under work/. It reports the P3D header (MLOD or ODOL when recognized). The GPU and vanilla overrides can be combined, but this is not yet a vanilla renderer. Do not copy the entire extracted tree to GitHub; do not publish derived vanilla assets without appropriate permission. Future work: dependency manifest, selective private sync to iMac, vanilla importer compatibility, cross-revision content hashing, review and publication gates.

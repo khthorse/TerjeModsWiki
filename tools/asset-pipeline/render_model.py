@@ -4,6 +4,7 @@ import math
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import addon_utils
@@ -416,8 +417,9 @@ def main():
     bpy.context.view_layer.update()
 
     scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from gpu_support import configure_cycles
+    render_device = configure_cycles(scene)
     scene.cycles.samples = int(job.get("samples", 128))
     scene.cycles.use_denoising = True
     resolution = int(job.get("resolution", 1024))
@@ -500,7 +502,9 @@ def main():
         fail(f"GLB export failed: {export_result}")
 
     scene.render.filepath = str(output / "thumbnail.png")
+    render_start = time.perf_counter()
     bpy.ops.render.render(write_still=True)
+    render_seconds = round(time.perf_counter() - render_start, 3)
 
     view = list(direction)
     report = {
@@ -516,6 +520,8 @@ def main():
         "quality": {
             "resolution": f"{resolution}x{resolution}",
             "cycles_samples": int(job.get("samples", 128)),
+            "render_device": render_device,
+            "render_seconds": render_seconds,
             "denoising": True,
             "camera": "Codeine-tested thinnest-axis 3/4 view",
             "frame_padding": padding,

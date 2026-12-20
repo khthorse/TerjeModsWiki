@@ -1,0 +1,12 @@
+# Optional private source. Set VANILLA_SOURCE to the actual extracted project root.
+services:
+  assets:
+    environment:
+      VANILLA_ROOT: /vanilla
+    volumes:
+      - type: bind
+        source: "${VANILLA_SOURCE:?Set VANILLA_SOURCE to the extracted project root}"
+        target: /vanilla
+        read_only: true
+        bind:
+          create_host_path: false

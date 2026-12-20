@@ -361,10 +361,18 @@ h1{margin:0 0 8px}.intro{color:#aeb6b1;margin:0 0 22px}.grid{display:grid;grid-t
     (output_root / "index.html").write_text(document, encoding="utf-8")
 
 
-def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024):
+def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None):
     upstream, wiki, work = Path(upstream), Path(wiki), Path(work)
     output_root = work / "output" / "models" / revision
     jobs, all_paths, stats = discover_jobs(revision, upstream, wiki)
+    if item:
+        wanted = item.casefold()
+        jobs = [j for j in jobs if j["id"].casefold() == wanted or any(
+            a["id"].casefold() == wanted for a in j.get("aliases", []))]
+        if not jobs:
+            raise ValueError(f"No render job matches item {item}")
+        # Isolate single-item tests: do not overwrite the full batch manifest or outputs.
+        output_root = work / "output" / "tests" / revision / safe_slug(item)
     if limit:
         jobs = jobs[:limit]
 

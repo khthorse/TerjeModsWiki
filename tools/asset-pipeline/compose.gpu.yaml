@@ -1,0 +1,10 @@
+# Optional gaming-PC worker. Base CPU service remains unchanged.
+services:
+  assets:
+    gpus: all
+    cpus: 12.0
+    mem_limit: 12g
+    environment:
+      RENDER_THREADS: "12"
+      RENDER_DEVICE: "${RENDER_DEVICE:-AUTO}"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
