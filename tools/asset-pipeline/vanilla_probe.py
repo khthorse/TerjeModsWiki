@@ -29,10 +29,7 @@ def resolve(raw, parent=None):
         for part in parts:
             if not current.is_dir():
                 break
-            exact = current / part
-            if exact.exists():
-                current = exact
-                continue
+            # Always enumerate the actual spelling, even on a case-insensitive host.
             matches = [x for x in current.iterdir() if x.name.casefold() == part.casefold()]
             if len(matches) != 1:
                 break
@@ -51,10 +48,11 @@ def visit(raw, parent=None):
         missing.append(raw)
         return None
     rel = path.relative_to(ROOT).as_posix()
-    if rel in records:
+    key = rel.casefold()
+    if key in records:
         return path
     data = path.read_bytes()
-    records[rel] = {"path": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    records[key] = {"path": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     print("DEPENDENCY", rel, len(data), flush=True)
     if path.suffix.casefold() == ".rvmat":
         if b"\x00" in data:

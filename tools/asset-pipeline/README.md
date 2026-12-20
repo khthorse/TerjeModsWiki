@@ -102,3 +102,11 @@ The mount is read-only; the scan writes only a local inventory under work/. It r
     docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-probe
 
 Tests the actual extracted Codeine ODOL model and PAA decoding with the pinned DayZ Object Builder. Its importer source at v5.1.2 supports lossy ODOL import (DZObjectBuilder/io/import_p3d.py, read_file). The probe collects first-LOD material references and recursively follows quoted asset paths in text RVMATs with case-insensitive path resolution. Output is a local work/vanilla-probe.json with file hashes, missing references and geometry statistics. This is not a complete dependency collector (proxy recursion and configuration overrides remain outstanding), does not export or publish assets, and never writes to the vanilla source.
+
+## Private vanilla Codeine render
+
+After the vanilla probe succeeds, on the GPU worker:
+
+    docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml run --rm assets vanilla-render
+
+Runs a fresh ODOL probe, deduplicates paths case-insensitively (including Windows bind mounts), verifies dependency hashes, and renders the vanilla PainkillerTablets appearance using the same material and camera pipeline as custom items. No upstream fetch is required for this standalone test. Private outputs are isolated under work/output/private-vanilla/painkillertablets/. The output includes thumbnail.png, model.glb, render-report.json and dependency-paths.json. Never stage these outputs for publication without permission. This is a first-LOD preview, not a full vanilla configuration resolver; proxies and visual overrides remain outstanding. The render is a candidate requiring visual review.

@@ -36,9 +36,44 @@ def blender(*args):
     run("blender", "-b", "--factory-startup", "-t", os.environ.get("RENDER_THREADS", "4"),
         "--python-exit-code", "1", "--python", "/opt/pipeline/probe.py", "--", *map(str,args))
 
+def render_vanilla_codeine(args):
+    """Use the fresh private dependency probe to feed the existing renderer."""
+    probe = json.loads((WORK / "vanilla-probe.json").read_text(encoding="utf-8"))
+    if probe["class"] != "PainkillerTablets" or probe["missing"] or probe["notes"]:
+        raise ValueError("Private dependency probe needs review before rendering")
+    root = Path(os.environ.get("VANILLA_ROOT", "/work/vanilla")).resolve()
+    dependencies = probe["dependencies"]
+    paths = []
+    for record in dependencies:
+        path = (root / record["path"]).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError("Invalid private dependency: " + record["path"])
+        if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError("Private dependency changed: " + record["path"])
+        paths.append(record["path"])
+    model = next(p for p in paths if p.casefold() == "dz/gear/medical/painkillers2.p3d")
+    output = WORK / "output" / "private-vanilla" / "painkillertablets"
+    output.mkdir(parents=True, exist_ok=True)
+    for filename in ("render-report.json", "thumbnail.png", "model.glb"):
+        (output / filename).unlink(missing_ok=True)
+    index = output / "dependency-paths.json"
+    index.write_text(json.dumps(paths), encoding="utf-8")
+    job = {"id": "PainkillerTablets", "display_name": "Vanilla Codeine",
+           "category": "Medicine", "model_path": model, "vanilla_root": str(root),
+           "repo_paths_file": str(index), "output": str(output),
+           "dependencies": dependencies, "samples": args.samples,
+           "resolution": args.resolution, "selections": [], "textures": [], "materials": []}
+    job_path = output / "job.json"
+    job_path.write_text(json.dumps(job, indent=2), encoding="utf-8")
+    run("blender", "-b", "--factory-startup", "-t", os.environ.get("RENDER_THREADS", "4"),
+        "--python-exit-code", "1", "--python", "/opt/pipeline/render_model.py",
+        "--", "--job", str(job_path))
+    print("PRIVATE VANILLA REVIEW:", output, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor", "vanilla-probe"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor", "vanilla-probe", "vanilla-render"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--limit", type=int)
@@ -56,9 +91,13 @@ def main():
         run("blender", "-b", "--factory-startup", "--python-exit-code", "1",
             "--python", "/opt/pipeline/gpu_support.py")
         return
-    if args.command == "vanilla-probe":
+    if args.command in ("vanilla-probe", "vanilla-render"):
+        if args.command == "vanilla-render" and args.item and args.item.casefold() != "painkillertablets":
+            parser.error("vanilla-render currently supports PainkillerTablets only")
         run("blender", "-b", "--factory-startup", "--python-exit-code", "1",
             "--python", "/opt/pipeline/vanilla_probe.py")
+        if args.command == "vanilla-render":
+            render_vanilla_codeine(args)
         return
     if args.command == "vanilla-scan":
         from vanilla_inventory import inspect

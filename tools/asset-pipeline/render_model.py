@@ -64,6 +64,13 @@ def fetch_asset(raw, job, exact, by_name, warnings, missing, relative_to=None):
         if raw:
             missing.append(str(raw))
         return None
+    if job.get("vanilla_root"):
+        root = Path(job["vanilla_root"]).resolve()
+        source = (root / repo_path).resolve()
+        if not source.is_relative_to(root) or not source.is_file():
+            missing.append(repo_path)
+            return None
+        return source
     target = Path(job["work_inputs"]) / repo_path
     if target.is_file():
         return target
@@ -374,7 +381,8 @@ def main():
     job = json.loads(Path(options.job).read_text(encoding="utf-8"))
     output = Path(job["output"])
     output.mkdir(parents=True, exist_ok=True)
-    job["work_inputs"] = str(Path(job["upstream"]).parent / "inputs" / job["revision"])
+    if not job.get("vanilla_root"):
+        job["work_inputs"] = str(Path(job["upstream"]).parent / "inputs" / job["revision"])
     exact, by_name = load_index(job["repo_paths_file"])
     warnings, missing = [], []
 
@@ -388,7 +396,7 @@ def main():
 
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    result = bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True)
+    result = bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True, absolute_paths=False) if job.get("vanilla_root") else bpy.ops.dzob.import_p3d(filepath=str(model_file), first_lod_only=True)
     if "FINISHED" not in result:
         fail(f"P3D import failed: {result}")
     meshes = [
@@ -504,7 +512,9 @@ def main():
 
     scene.render.filepath = str(output / "thumbnail.png")
     render_start = time.perf_counter()
-    bpy.ops.render.render(write_still=True)
+    render_result = bpy.ops.render.render(write_still=True)
+    if "FINISHED" not in render_result or not (output / "thumbnail.png").is_file():
+        fail(f"Thumbnail render failed: {render_result}")
     render_seconds = round(time.perf_counter() - render_start, 3)
 
     view = list(direction)
@@ -531,6 +541,11 @@ def main():
         "warnings": sorted(set(warnings)),
         "missing_assets": sorted(set(missing)),
     }
+    if job.get("vanilla_root"):
+        report["publication"] = "private; not cleared for redistribution"
+        report["source"] = "local vanilla DayZ installation"
+        report["dependencies"] = job["dependencies"]
+        report["limitations"] = "First imported LOD; approximate materials; no proxy recursion or config overrides."
     (output / "render-report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
