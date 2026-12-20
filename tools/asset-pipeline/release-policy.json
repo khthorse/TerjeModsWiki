@@ -9,6 +9,11 @@
       "allow_preview": true
     },
     {
+      "prefix": "terjeskills/",
+      "holder": "TerjeMods / Terje Bruoygard",
+      "allow_preview": true
+    },
+    {
       "prefix": "dz/",
       "holder": "Bohemia Interactive / DayZ",
       "allow_preview": true
