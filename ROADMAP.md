@@ -176,3 +176,6 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Add source-backed baseline coverage models for influenza, poisoning, biohazard, rabies, zombie virus, bruises, concussion and zero-buffer radiation; extend mind coverage and reuse sepsis and surgery models.
 - [ ] Validate live UI and estimates against runtime observations; extend optional modifiers, accumulated radiation and remaining recovery states (sleep, bandage/suture healing, blood balance, overdose, coma), and distinguish continuous coverage from optimized treatment with natural recovery.
 - [ ] Integrate current character, server settings and timing/overdose models without presenting unverified safe dose schedules.
+
+- [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
+- [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
