@@ -127,7 +127,8 @@ test("skillbook guide explains additive XP, inclusive bounds and source evidence
  setup();
  const training=read("skill-training"),guide=skillbookGuide(training);
  assert.match(guide.textContent,/add experience/i);
- assert.match(guide.textContent,/do not set your skill to a fixed level or lower it/i);
+ assert.match(guide.textContent,/too easy, too difficult or already learned gives no XP/i);
+ assert.doesNotMatch(guide.textContent,/fixed level or lower it/i);
  assert.match(guide.textContent,/level 11 or higher/);
  assert.equal(training.bookRules.technical.awardMode,"additive");
  assert.equal(training.bookRules.technical.rangeInclusive,true);
@@ -164,4 +165,33 @@ test("page references deduplicate matching paths and lines",()=>{
  assert.equal(a.textContent,"[1][2]");assert.equal(b.textContent,"[1]");
  const section=notes.section();assert.equal(all(section,x=>x.tagName==="LI").length,2);
  b.children[0].onclick();assert(all(section,x=>x.focused&&x.scrolled).length===1);
+});
+
+test("all skill encyclopedia book lists use approved item thumbnails and item links",()=>{
+ const root=setup(),training=read("skill-training"),sources=read("skill-sources"),medical=read("medical-skill-interactions"),items=read("item-catalog.raw").entries;
+ const thumbnailForBook=id=>{
+  const t=items.find(i=>i.id===id)?.presentation?.thumbnail;
+  if(t?.status!=="verified"||!t.path)return null;
+  const image=document.createElement("img");image.className="item-thumbnail";image.src=t.path;return image;
+ };
+ let rendered=0;
+ for(const skill of data.skills){
+  root.replaceChildren();
+  assert(showSkill(root,data,mechanics,sources,skill.id,null,training,medical,visuals,thumbnailForBook));
+  const books=training.books.filter(b=>b[1]===skill.id),cells=cls(root,"skillbook-cell");
+  assert.equal(cells.length,books.length);
+  for(const [index,book] of books.entries()){
+   const cell=cells[index],id=book[0],image=cls(cell,"item-thumbnail")[0];
+   assert.equal(cell.href,"#item/"+encodeURIComponent(id));
+   assert(image,"Missing published thumbnail: "+id);
+   assert.equal(image.src,items.find(i=>i.id===id).presentation.thumbnail.path);
+   assert.equal(cell.textContent,visuals.books[id].displayName);
+   rendered++;
+  }
+ }
+ assert.equal(rendered,training.books.length);
+ assert.equal(rendered,45);
+ const app=readFileSync(new URL("../website/app.mjs",import.meta.url),"utf8");
+ assert.match(app,/showSkill\(root,skillData,skillMechanics,skillSources,key,level,skillTraining,medicalSkills,skillVisuals,bookThumbnail\)/);
+ assert.match(app,/skillbookCell\(row\[0\],skillVisuals,bookThumbnail\)/);
 });
