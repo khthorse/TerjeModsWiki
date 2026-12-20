@@ -456,11 +456,17 @@ def main():
     thin_axis = min(range(3), key=lambda axis: dimensions[axis])
     direction = Vector((0.3, 0.3, 0.3))
     direction[thin_axis] = -1.0
+    orientation = job.get("thumbnail_orientation")
+    if orientation:
+        theta, phi = map(math.radians, (orientation["theta"], orientation["phi"]))
+        direction = Vector((math.sin(phi)*math.sin(theta), -math.sin(phi)*math.cos(theta), math.cos(phi)))
     direction.normalize()
     bpy.ops.object.camera_add(location=direction * size * 4)
     camera = bpy.context.object
     camera.name = "Thumbnail Camera"
     camera.rotation_euler = (-camera.location).to_track_quat("-Z", "Y").to_euler()
+    if orientation:
+        camera.rotation_euler.rotate_axis("Z", math.radians(orientation.get("roll", 0)))
     camera.data.type = "ORTHO"
     camera.data.clip_start = max(size / 1000, 0.00001)
     camera.data.clip_end = size * 20
@@ -527,6 +533,7 @@ def main():
         "model_path": job["model_path"],
         "hidden_selection_overrides": overrides,
         "camera_view_blender_z_up": view,
+        "thumbnail_orientation": orientation,
         "viewer_camera_orbit": camera_orbit(view),
         "quality": {
             "resolution": f"{resolution}x{resolution}",
@@ -534,7 +541,7 @@ def main():
             "render_device": render_device,
             "render_seconds": render_seconds,
             "denoising": True,
-            "camera": "Codeine-tested thinnest-axis 3/4 view",
+            "camera": "Manual review orientation" if orientation else "Codeine-tested thinnest-axis 3/4 view",
             "frame_padding": padding,
             "transparent_background": True,
         },
