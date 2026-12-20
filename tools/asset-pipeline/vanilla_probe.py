@@ -1,4 +1,6 @@
 """Private ODOL import and first-LOD material dependency probe. No export or publication."""
+import argparse
+import sys
 import hashlib
 import json
 import os
@@ -66,9 +68,13 @@ def visit(raw, parent=None):
 
 
 def main():
-    model = visit(MODEL)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    model = visit(args.model)
     if model is None:
-        raise RuntimeError("Vanilla Codeine model not found under " + str(ROOT))
+        raise RuntimeError("Vanilla model not found under " + str(ROOT) + ": " + args.model)
     with model.open("rb") as stream:
         header = stream.read(4).decode("ascii", errors="replace")
     module = addon_utils.enable("DZObjectBuilder", default_set=True, persistent=False)
@@ -102,20 +108,26 @@ def main():
             visit(mat, model.parent)
         mesh_report.append(row)
         print("MESH", json.dumps(row), flush=True)
-    color = visit("DZ/gear/medical/data/painkiller2_co.paa")
-    if color is None:
-        raise RuntimeError("Expected vanilla Codeine color texture missing")
-    before = set(bpy.data.images)
-    result = bpy.ops.dzob.import_paa(filepath=str(color))
-    images = [i for i in bpy.data.images if i not in before and i.size[0] > 0 and i.size[1] > 0]
-    if "FINISHED" not in result or len(images) != 1:
-        raise RuntimeError("Vanilla PAA decode failed: " + str(result))
-    report = {"class": "PainkillerTablets", "model_header": header,
-              "meshes": mesh_report, "texture_dimensions": list(images[0].size),
+    codeine = args.model.replace("\\", "/").casefold().lstrip("/") == MODEL.casefold()
+    texture_dimensions = None
+    if codeine:
+        color = visit("DZ/gear/medical/data/painkiller2_co.paa")
+        if color is None:
+            raise RuntimeError("Expected vanilla Codeine color texture missing")
+        before = set(bpy.data.images)
+        result = bpy.ops.dzob.import_paa(filepath=str(color))
+        images = [i for i in bpy.data.images if i not in before and i.size[0] > 0 and i.size[1] > 0]
+        if "FINISHED" not in result or len(images) != 1:
+            raise RuntimeError("Vanilla PAA decode failed: " + str(result))
+        texture_dimensions = list(images[0].size)
+    report = {"class": "PainkillerTablets" if codeine else None,
+              "model": model.relative_to(ROOT).as_posix(), "model_header": header,
+              "meshes": mesh_report, "texture_dimensions": texture_dimensions,
               "dependencies": list(records.values()), "missing": sorted(set(missing)),
               "notes": sorted(set(notes)), "scope": "First imported LOD and text material references only; excludes proxy recursion and config overrides.",
               "publication": "private; not cleared for redistribution"}
-    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("VANILLA PROBE OK:", json.dumps({"header": header, "meshes": len(meshes),
           "faces": sum(x["faces"] for x in mesh_report), "texture_dimensions": report["texture_dimensions"],
           "dependencies": len(records), "missing": report["missing"], "notes": report["notes"]}), flush=True)

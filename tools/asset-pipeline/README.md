@@ -110,3 +110,10 @@ After the vanilla probe succeeds, on the GPU worker:
     docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml run --rm assets vanilla-render
 
 Runs a fresh ODOL probe, deduplicates paths case-insensitively (including Windows bind mounts), verifies dependency hashes, and renders the vanilla PainkillerTablets appearance using the same material and camera pipeline as custom items. No upstream fetch is required for this standalone test. Private outputs are isolated under work/output/private-vanilla/painkillertablets/. The output includes thumbnail.png, model.glb, render-report.json and dependency-paths.json. Never stage these outputs for publication without permission. This is a first-LOD preview, not a full vanilla configuration resolver; proxies and visual overrides remain outstanding. The render is a candidate requiring visual review.
+
+## Inventory the private vanilla dependencies across the medical catalog
+
+    docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-plan
+    docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-dependencies
+
+The first command lists explicit vanilla model references and unresolved inheritance separately. The second imports one first LOD per unique referenced vanilla model and combines discovered file hashes into work/vanilla-dependencies/<revision>/manifest.json. A single verified Codeine mapping is included. No vanilla model is rendered by this command; no assets are copied or published. Config overrides are recorded in plan.json but their files are not yet resolved, and proxies and inherited vanilla config still require work. A failed probe does not stop the rest of the inventory. Use --limit to test a subset; a limited run produces a partial manifest. Do not use it as a complete cache or sync list until the unresolved categories are handled.

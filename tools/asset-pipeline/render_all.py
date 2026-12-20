@@ -240,6 +240,8 @@ def discover_jobs(revision, upstream, wiki):
     used_models = set()
     skipped_vanilla = 0
     missing_models = []
+    vanilla_references = []
+    unresolved_model_classes = []
 
     for entry in catalog.get("entries", []):
         props = resolve(entry.get("id"))
@@ -247,8 +249,17 @@ def discover_jobs(revision, upstream, wiki):
         model = normalize_game_path(model_value)
         if model_value and not model.lower().startswith("terjemedicine/"):
             skipped_vanilla += 1
+            vanilla_references.append({
+                "id": entry.get("id"), "name": entry.get("name"),
+                "model": model, "parent": entry.get("parent"),
+                "selections": as_list(props.get("hiddenSelections")),
+                "textures": as_list(props.get("hiddenSelectionsTextures")),
+                "materials": as_list(props.get("hiddenSelectionsMaterials")),
+            })
             continue
         if not model.lower().startswith("terjemedicine/") or not model.lower().endswith(".p3d"):
+            unresolved_model_classes.append({"id": entry.get("id"), "parent": entry.get("parent"),
+                                             "source": entry.get("source")})
             continue
         scope = props.get("scope", "2")
         try:
@@ -320,6 +331,8 @@ def discover_jobs(revision, upstream, wiki):
         "unmapped_model_files": len(model_paths) - len(used_models),
         "skipped_vanilla_references": skipped_vanilla,
         "missing_model_references": missing_models,
+        "vanilla_references": vanilla_references,
+        "unresolved_model_classes": unresolved_model_classes,
     }
 
 

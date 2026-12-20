@@ -73,7 +73,7 @@ def render_vanilla_codeine(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor", "vanilla-probe", "vanilla-render"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor", "vanilla-probe", "vanilla-render", "vanilla-plan", "vanilla-dependencies"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--limit", type=int)
@@ -104,6 +104,10 @@ def main():
         inspect()
         return
     rev = prepare()
+    if args.command in ("vanilla-plan", "vanilla-dependencies"):
+        from vanilla_batch import inventory
+        inventory(rev, UPSTREAM, WIKI, WORK, scan=args.command == "vanilla-dependencies", limit=args.limit)
+        return
     if args.command == "icons":
         from hud_atlas import extract
         extract(rev, UPSTREAM)
