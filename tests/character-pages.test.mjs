@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {showActiveCharacter,showCharacter,setSkillVisuals} from "../website/skill-pages.mjs";
+import {showActiveCharacter,showCharacter,setSkillVisuals,skillbookGuide} from "../website/skill-pages.mjs";
 
 const read=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
 const data=read("skills.raw"), mechanics=read("skill-mechanics"), visuals=read("skill-visuals");
@@ -118,4 +118,17 @@ test("both character pages explain the separate observed and planning profiles",
   assert.equal(cls(guide,"character-mode-option").filter(n=>n.dataset.current==="true").length,1);
   assert(all(guide,n=>n.tagName==="A"&&n.href===target).length);
  }
+});
+
+test("skillbook guide explains additive XP, inclusive bounds and source evidence",()=>{
+ setup();
+ const training=read("skill-training"),guide=skillbookGuide(training);
+ assert.match(guide.textContent,/add experience/i);
+ assert.match(guide.textContent,/do not set your skill to a fixed level or lower it/i);
+ assert.match(guide.textContent,/level 11 or higher/);
+ assert.equal(training.bookRules.technical.awardMode,"additive");
+ assert.equal(training.bookRules.technical.rangeInclusive,true);
+ assert.deepEqual(training.books.find(b=>b[0]==="TerjeBookFishing1").slice(1,5),["fish",0,10,300]);
+ assert(all(guide,n=>n.tagName==="A"&&n.href.includes("ActionTerjeReadSkillbook.c#L112")).length);
+ assert(all(guide,n=>n.tagName==="A"&&n.href.includes("TerjePlayerSkillsAccessor.c#L133")).length);
 });
