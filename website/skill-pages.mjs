@@ -14,7 +14,7 @@ function sprite(ref,cls="skill-sprite"){
 }
 function skillIcon(skill,perk,state){
  const entry=visualData?.skills?.[skill.id];
- const ref=perk?entry?.perks?.[perk.id]?.[state===0?"disabled":"enabled"]:entry?.icon;
+ const ref=perk?entry?.perks?.[perk.id]?.[state===0||state===null?"disabled":"enabled"]:entry?.icon;
  return sprite(ref);
 }
 function iconLabel(skill,perk,node,state){
@@ -61,37 +61,88 @@ export function showSkill(root,data,mechanics,sources,skillId,perkId,training,me
  }
  root.append(h("p"),link("Plan your character","#planner"));return true;
 }
-export function showCharacter(root,data,mechanics){
- const profile=loadProfile(data);
- let selected=data.skills[0].id;
- const panel=h("div"),status=h("p");
- root.append(h("h1","Character progression planner"),h("p","Local browser profile using upstream defaults. This is a planning model, not a live server character. Points are skill-local; default budget assumes uninterrupted leveling."),status);
- const name=h("input");name.value=profile.name;name.setAttribute("aria-label","Character name");name.onchange=()=>{profile.name=name.value;save()};
- const radiation=h("input");radiation.type="checkbox";radiation.checked=profile.modules.includes("TerjeRadiation");radiation.onchange=()=>{if(!radiation.checked&&Object.entries(profile.skills.immunity?.purchases||{}).some(([id,n])=>n&&data.skills[0].perks.find(p=>p.id===id)?.requires)){radiation.checked=true;status.textContent="Remove purchased Radiation tiers before disabling module.";return}profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||radiation.checked);save();draw()};
- let label=h("label"," Include optional Radiation module ");label.prepend(radiation);
- let chooser=h("select");chooser.setAttribute("aria-label","Skill");for(let s of data.skills){let option=h("option",s.displayNameEn);option.value=s.id;chooser.append(option)}chooser.onchange=()=>{selected=chooser.value;draw()};
- root.append(name,h("br"),label,h("br"),chooser,panel);
- function save(){try{persist(profile);status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
- function draw(){
-  let s=data.skills.find(x=>x.id===selected),entry=profile.skills[s.id]??={level:0,purchases:{},budget:null};
-  let plan=skillPlan(data,s,entry.level,entry.purchases,profile.modules,entry.budget);
-  panel.replaceChildren(h("h2",s.displayNameEn));
-  let level=h("input");level.type="number";level.min=0;level.max=data.levels.length;level.value=entry.level;level.setAttribute("aria-label","Skill level");level.onchange=()=>{if(!level.checkValidity()||level.value==="")return;entry.level=Number(level.value);save();draw()};
-  let xp=h("input");xp.type="number";xp.min=0;xp.placeholder="Enter cumulative XP";xp.setAttribute("aria-label","Cumulative XP");let apply=button("Set level from XP",()=>{try{entry.level=skillLevel(data,Number(xp.value));save();draw()}catch(e){status.textContent=e.message}});
-  let budget=h("input");budget.type="number";budget.min=0;budget.placeholder="Default";budget.value=entry.budget??"";budget.setAttribute("aria-label","Total point budget");budget.onchange=()=>{if(!budget.checkValidity())return;entry.budget=budget.value===""?null:Number(budget.value);save();draw()};
-  panel.append(h("label","Skill level "),level,h("p","Minimum cumulative XP: "+(data.levels[entry.level-1]||0)),xp,apply,h("p","Optional total point budget override (spent + available)"),budget,h("p","Budget "+plan.total+" · Spent "+plan.spent+" · Remaining "+plan.remaining));
-  if(plan.remaining<0)panel.append(h("p","Over budget. Reduce purchases or correct the recorded total budget."));
-  for(let m of s.modifiers)panel.append(h("p",m.id+": "+plan.modifiers[m.id]+" raw modifier"));
-  let grid=h("div",undefined,"grid");
-  for(let p of s.perks.filter(p=>plan.states[p.id])){
-   let state=plan.states[p.id],card=h("article",undefined,"card");card.append(iconLabel(s,p,link(p.displayNameEn,"#skill/"+s.id+"/"+p.id),state.active),h("p","Purchased "+state.purchased+"/"+p.stagesCount+" · Active "+state.active),h("p",state.active?"Active configured value: "+state.value:"No active tier"),h("p",state.purchased<p.stagesCount?"Next: level "+p.requiredSkillLevels[state.purchased]+", "+p.requiredPerkPoints[state.purchased]+" point(s)":"All tiers purchased"));
-   let minus=button("−",()=>{entry.purchases[p.id]=state.purchased-1;if(!entry.purchases[p.id])delete entry.purchases[p.id];save();draw()});minus.disabled=!state.purchased;
-   let plus=button("+",()=>{entry.purchases[p.id]=state.purchased+1;save();draw()});plus.disabled=!canPurchase(p,state,entry.level,plan.remaining);card.append(minus,plus);grid.append(card);
-  }
-  panel.append(grid);
+// Shared accordion layout; each skill owns its controls and refreshes only its
+// own body. No skill selector and no shared selected-skill state.
+function characterSections(root,data,mode,render){
+ const toolbar=h("div",undefined,"character-toolbar"),list=h("div",undefined,"character-sections"),sections=new Map();
+ toolbar.append(button("Expand all",()=>{for(const {section} of sections.values())section.open=true;}),button("Collapse all",()=>{for(const {section} of sections.values())section.open=false;}));
+ root.append(toolbar,list);
+ for(const skill of data.skills){
+  const section=h("details",undefined,"character-skill"),summary=h("summary",undefined,"character-skill-summary"),heading=h("span",skill.displayNameEn,"character-skill-name"),meta=h("span",undefined,"character-skill-meta"),body=h("div",undefined,"character-skill-body");
+  summary.append(iconLabel(skill,null,heading),meta);
+  section.append(summary,body);list.append(section);
+  sections.set(skill.id,{section,body,meta});
  }
- draw();
- root.append(h("p","Purchased tiers can become inactive after a skill-level loss. This planner retains purchases when level changes. Removing a tier here edits the plan; it is not an in-game refund."));
+ const refresh=skill=>{const {body,meta}=sections.get(skill.id);render(skill,body,meta);};
+ const refreshAll=()=>{for(const skill of data.skills)refresh(skill);};
+ refreshAll();return {refresh,refreshAll};
+}
+function characterSettings(root,profile,onName,onRadiation,status){
+ const bar=h("div",undefined,"character-settings");
+ const name=h("input");name.value=profile.name;name.setAttribute("aria-label","Character name");name.onchange=()=>{profile.name=name.value;onName();};
+ const label=h("label",undefined,"character-field");label.append(h("span","Character name"),name);
+ const radiation=h("input");radiation.type="checkbox";radiation.checked=profile.modules.includes("TerjeRadiation");
+ radiation.onchange=()=>onRadiation(radiation);
+ const radLabel=h("label",undefined,"character-module");radLabel.append(radiation,h("span","Radiation module installed"));
+ status.className="character-save-status muted";status.setAttribute("role","status");
+ bar.append(label,radLabel,status);root.append(bar);
+}
+function numberField(label,value,min,max,onChange,placeholder=""){
+ const field=h("label",undefined,"character-field"),input=h("input");input.type="number";input.min=min;input.step="1";if(max!==null)input.max=max;input.value=value??"";input.placeholder=placeholder;input.setAttribute("aria-label",label);
+ input.onchange=()=>{if(!input.checkValidity()){input.value=value??"";return;}onChange(input.value===""?null:Number(input.value));};
+ field.append(h("span",label),input);return field;
+}
+function modifierSummary(skill,level,mechanics){
+ const mods=skill.modifiers.filter(m=>m.enabled);
+ if(!mods.length)return null;
+ const section=h("section",undefined,"character-modifiers");section.append(h("h3","Skill-level effects"));
+ for(const m of mods){
+  const row=h("div",undefined,"character-modifier"),value=level===null?"Unknown":String(Number((m.value*level).toFixed(8)));
+  row.append(h("strong",m.textEn||m.id),h("span",value+" · configured modifier","character-value"),h("small",mechanics?.operations?.[skill.id+":"+m.id]||"Runtime operation not yet documented.","muted"));section.append(row);
+ }
+ return section;
+}
+function perkDescription(skill,perk,mechanics){
+ const box=h("div",undefined,"character-perk-description");
+ box.append(h("p",perk.descriptionEn||""));
+ const operation=mechanics?.operations?.[skill.id+":"+perk.id];if(operation){const detail=h("details",undefined,"character-operation");detail.append(h("summary","Runtime effect"),h("p",operation));box.append(detail);}
+ return box;
+}
+export function showCharacter(root,data,mechanics){
+ const profile=loadProfile(data),status=h("p","Saved in this browser.");
+ root.append(h("h1","Character progression planner"),h("p","Plan purchases across all ten skills. Points are skill-local; default budgets assume uninterrupted leveling. Purchased and active tiers can differ."),link("Enter your current character instead","#character"));
+ function save(){try{persist(profile);status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
+ characterSettings(root,profile,save,rad=>{
+  if(!rad.checked&&data.skills.some(s=>s.perks.some(p=>p.requires==="TerjeRadiation"&&profile.skills[s.id]?.purchases?.[p.id]>0))){rad.checked=true;status.textContent="Remove purchased Radiation tiers before disabling module.";return;}
+  profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();layout.refreshAll();
+ },status);
+ const layout=characterSections(root,data,"planner",render);
+ function render(skill,body,meta){
+  const entry=profile.skills[skill.id]??={level:0,purchases:{},budget:null};
+  let plan;try{plan=skillPlan(data,skill,entry.level,entry.purchases,profile.modules,entry.budget);}catch(error){meta.textContent="Profile needs review";body.replaceChildren(h("p",error.message,"muted"));return;}
+  const refresh=()=>{save();layout.refresh(skill);};
+  meta.textContent="Level "+entry.level+" / "+data.levels.length+" · "+plan.remaining+" points left";
+  const controls=h("div",undefined,"character-controls");
+  controls.append(numberField("Skill level",entry.level,0,data.levels.length,v=>{if(v!==null){entry.level=v;refresh();}}));
+  const xp=h("input");xp.type="number";xp.min=0;xp.step=1;xp.placeholder="Cumulative XP";xp.setAttribute("aria-label",skill.displayNameEn+" cumulative XP");
+  const xpField=h("label",undefined,"character-field");xpField.append(h("span","Set level from XP"),xp);controls.append(xpField,button("Apply XP",()=>{try{if(xp.value==="")throw Error("Enter cumulative XP.");entry.level=skillLevel(data,Number(xp.value));refresh();}catch(e){status.textContent=e.message;}}));
+  controls.append(numberField("Total point budget override",entry.budget,0,null,v=>{entry.budget=v;refresh();},"Default"));
+  const stats=h("div",undefined,"character-stats");for(const [name,value] of [["Minimum cumulative XP",data.levels[entry.level-1]||0],["Total points",plan.total],["Spent",plan.spent],["Remaining",plan.remaining]]){const stat=h("div",undefined,"character-stat");stat.append(h("small",name),h("strong",String(value)));stats.append(stat);}
+  body.replaceChildren(controls,stats);
+  if(plan.remaining<0)body.append(h("p","Over budget. Reduce purchases or correct the total budget.","character-warning"));
+  const mods=modifierSummary(skill,entry.level,mechanics);if(mods)body.append(mods);
+  const perks=h("div",undefined,"character-perks");
+  for(const p of skill.perks.filter(p=>plan.states[p.id])){
+   const state=plan.states[p.id],card=h("article",undefined,"character-perk"),main=h("div",undefined,"character-perk-main"),title=iconLabel(skill,p,link(p.displayNameEn,"#skill/"+skill.id+"/"+p.id),state.active);
+   main.append(title,h("p","Purchased "+state.purchased+"/"+p.stagesCount+" · Active "+state.active,"character-value"),perkDescription(skill,p,mechanics));
+   const side=h("div",undefined,"character-perk-control");
+   side.append(h("span",state.active?"Active configured value: "+state.value:"No active tier","character-value"),h("small",state.purchased<p.stagesCount?"Next: level "+p.requiredSkillLevels[state.purchased]+", "+p.requiredPerkPoints[state.purchased]+" point(s)":"All tiers purchased","muted"));
+   const buttons=h("div",undefined,"character-tier-buttons"),minus=button("−",()=>{entry.purchases[p.id]=state.purchased-1;if(!entry.purchases[p.id])delete entry.purchases[p.id];refresh();}),plus=button("+",()=>{entry.purchases[p.id]=state.purchased+1;refresh();});
+   minus.setAttribute("aria-label","Remove purchased tier: "+p.displayNameEn);plus.setAttribute("aria-label","Purchase next tier: "+p.displayNameEn);minus.disabled=!state.purchased;plus.disabled=!canPurchase(p,state,entry.level,plan.remaining);buttons.append(minus,plus);side.append(buttons);card.append(main,side);perks.append(card);
+  }
+  body.append(perks);
+ }
+ root.append(h("p","Purchased tiers may become inactive after a skill-level loss. Removing a tier here edits the plan; it is not an in-game refund.","muted"));
 }
 
 export function showGuides(root,guides,id){
@@ -111,30 +162,42 @@ export function loadActiveCharacter(data){
  try{let p=JSON.parse(localStorage.getItem(activeKey));if(p?.schema===1&&p.revision===data.commit&&p.skills&&Array.isArray(p.modules))return p}catch{}
  return {schema:1,revision:data.commit,name:"My character",modules:[...defaultModules],settings:"upstream defaults",skills:{}};
 }
-export function showActiveCharacter(root,data){
- let profile=loadActiveCharacter(data),selected=data.skills[0].id;
- const panel=h("div"),status=h("p");
- root.append(h("h1","My character"),h("p","Enter current levels and active perk tiers as observed in game. No XP history or point budget required. Unknown is different from inactive. Upstream default values only."),link("Plan future perk purchases instead","#planner"),status);
- const name=h("input");name.value=profile.name;name.setAttribute("aria-label","Character name");name.onchange=()=>{profile.name=name.value;save()};
- const chooser=h("select");chooser.setAttribute("aria-label","Skill");for(const skill of data.skills){let option=h("option",skill.displayNameEn);option.value=skill.id;chooser.append(option)}chooser.onchange=()=>{selected=chooser.value;draw()};
- const rad=h("input");rad.type="checkbox";rad.checked=profile.modules.includes("TerjeRadiation");rad.onchange=()=>{profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();draw()};let label=h("label"," Radiation installed");label.prepend(rad);
- root.append(name,h("br"),label,h("br"),chooser,panel);
- function save(){try{localStorage.setItem(activeKey,JSON.stringify(profile));status.textContent="Saved locally."}catch{status.textContent="Storage unavailable."}}
- function draw(){
-  const skill=data.skills.find(s=>s.id===selected),entry=profile.skills[selected]??={level:null,activeTiers:{}};
-  const level=h("input");level.type="number";level.min=0;level.max=data.levels.length;level.placeholder="Unknown";level.value=entry.level??"";level.setAttribute("aria-label","Current skill level");level.onchange=()=>{if(!level.checkValidity())return;entry.level=level.value===""?null:Number(level.value);save();draw()};
-  panel.replaceChildren(h("h2",skill.displayNameEn),h("p","Current skill level"),level);
-  const grid=h("div",undefined,"grid");
-  for(const perk of skill.perks.filter(p=>p.enabled&&(!p.requires||profile.modules.includes(p.requires)))){
-   const card=h("article",undefined,"card"),select=h("select");select.setAttribute("aria-label",perk.displayNameEn+" active tier");
-   for(const [value,text] of [["","Unknown"],["0","Inactive"],...perk.values.map((_,i)=>[String(i+1),"Tier "+(i+1)])]){let option=h("option",text);option.value=value;select.append(option)}
-   select.value=entry.activeTiers[perk.id]??"";select.onchange=()=>{entry.activeTiers[perk.id]=select.value===""?null:Number(select.value);save();draw()};
-   const state=activePerkInput(data,skill.id,perk.id,entry.activeTiers[perk.id],profile.modules);
-   card.append(iconLabel(skill,perk,link(perk.displayNameEn,"#skill/"+skill.id+"/"+perk.id),state.active),h("p",state.status==="active"?"Active configured value: "+state.value:state.status),select);
-   if(state.active>0&&entry.level!==null&&entry.level<perk.requiredSkillLevels[state.active-1])card.append(h("p","Tier exceeds default level requirement; verify server settings."));
-   grid.append(card);
+export function showActiveCharacter(root,data,mechanics){
+ const profile=loadActiveCharacter(data),status=h("p","Saved in this browser.");
+ root.append(h("h1","My character"),h("p","Record your current skill levels and active perk tiers. Open any skill below to edit it; every category stays on this page. Unknown is not the same as inactive. Values use upstream defaults."),link("Plan future perk purchases instead","#planner"));
+ function save(){try{localStorage.setItem(activeKey,JSON.stringify(profile));status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
+ characterSettings(root,profile,save,rad=>{profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();layout.refreshAll();},status);
+ const layout=characterSections(root,data,"active",render);
+ function render(skill,body,meta){
+  const entry=profile.skills[skill.id]??={level:null,activeTiers:{}};
+  entry.activeTiers??={};
+  const perks=skill.perks.filter(p=>p.enabled&&(!p.requires||profile.modules.includes(p.requires)));
+  const stateFor=p=>{try{return activePerkInput(data,skill.id,p.id,entry.activeTiers[p.id],profile.modules);}catch{return {status:"unknown",active:null,value:null};}};
+  function summary(){
+   const states=perks.map(stateFor),known=states.filter(s=>s.status==="active"||s.status==="inactive").length,active=states.filter(s=>s.status==="active").length;
+   meta.textContent="Level "+(entry.level??"Unknown")+" · "+active+" active · "+known+"/"+perks.length+" recorded";
   }
-  panel.append(grid);
+  summary();
+  const controls=h("div",undefined,"character-controls");
+  controls.append(numberField("Current skill level",entry.level,0,data.levels.length,v=>{entry.level=v;save();layout.refresh(skill);},"Unknown"));
+  body.replaceChildren(controls);
+  const mods=modifierSummary(skill,entry.level,mechanics);if(mods)body.append(mods);
+  const grid=h("div",undefined,"character-perks");
+  for(const perk of perks){
+   const card=h("article",undefined,"character-perk"),main=h("div",undefined,"character-perk-main"),side=h("div",undefined,"character-perk-control"),heading=h("div"),value=h("p",undefined,"character-value"),warning=h("small",undefined,"character-warning"),select=h("select");
+   select.setAttribute("aria-label",perk.displayNameEn+" active tier");
+   for(const [v,t] of [["","Unknown"],["0","Inactive"],...perk.values.map((_,i)=>[String(i+1),"Tier "+(i+1)])]){const opt=h("option",t);opt.value=v;select.append(opt);}
+   function update(){
+    const state=stateFor(perk);select.value=state.active??"";
+    card.dataset.perkState=state.status;heading.replaceChildren(iconLabel(skill,perk,link(perk.displayNameEn,"#skill/"+skill.id+"/"+perk.id),state.active));
+    value.textContent=state.status==="active"?"Active tier "+state.active+" / "+perk.stagesCount+" · configured value "+state.value:state.status==="inactive"?"Inactive · no active tier":"Unknown · not recorded";
+    warning.textContent=state.active>0&&entry.level!==null&&entry.level<perk.requiredSkillLevels[state.active-1]?"Tier requires level "+perk.requiredSkillLevels[state.active-1]+" by default. Verify your server settings.":"";
+    warning.hidden=!warning.textContent;
+   }
+   select.onchange=()=>{entry.activeTiers[perk.id]=select.value===""?null:Number(select.value);save();update();summary();};
+   const field=h("label",undefined,"character-field");field.append(h("span","Active tier"),select);main.append(heading,perkDescription(skill,perk,mechanics));side.append(field,value,warning);card.append(main,side);update();grid.append(card);
+  }
+  body.append(grid);
  }
- draw();
+ root.append(h("p","These are recorded inputs and configured modifiers, not a complete simulation of gameplay. Runtime effects can also depend on equipment, other perks, settings and circumstances.","muted"));
 }
