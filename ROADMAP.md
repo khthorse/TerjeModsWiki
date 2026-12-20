@@ -16,8 +16,11 @@
 - [ ] Establish multi-condition rules before implementing symptom checker.
 
 ## Phase 3 — Skills
-- [ ] Extract all skills, perks, tiers, costs and unlock levels.
-- [ ] Trace actual modifier formulas and experience gains.
+- [x] Extract all skills, perks, tiers, costs and unlock levels (W06: 10 skills, 121 perks including optional Radiation).
+- [x] Record static modifier operations and XP sources (W06); runtime and server-specific gaps remain.
+- [x] Implement initial searchable skill encyclopedia and local default progression planner.
+- [ ] Validate profile persistence, point budget and active-tier rules against runtime; add versioned import/export and server configuration provenance.
+- [ ] Require verified operator/patient profile inputs and modifier adapters before expanding medical calculators.
 - [ ] Document progression and practical priorities for general, winter, combat and medic playstyles.
 
 ## Phase 4 — Website
