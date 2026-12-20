@@ -3,7 +3,7 @@
     "repository": "https://github.com/TerjeBruoygard/TerjeMods",
     "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
   },
-  "scope": "Medical catalog first pass, eight configuration files; selected item classes and explicit base equipment records; not complete TerjeMods item coverage.",
+  "scope": "Selected medical classes from eight TerjeMedicine configurations and TerjeRadiation/Injectors. Inheritance stops at external declarations. See research/medical-encyclopedia.md.",
   "entries": [
     {
       "id": "CharcoalTablets",
@@ -42,6 +42,17 @@
         "kind": "vanilla_override",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
         "availability": "Server loot configuration determines which variant appears."
+      },
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -72,7 +83,18 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 228
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "PainkillerTablets",
@@ -118,6 +140,17 @@
           "path": null,
           "kind": "in_game_item_render"
         }
+      },
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -157,6 +190,17 @@
         "kind": "vanilla_override",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
         "availability": "Server loot configuration determines which variant appears."
+      },
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -213,6 +257,19 @@
         "kind": "optional_visual_replacement",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
         "availability": "Server loot configuration determines which variant appears."
+      },
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -285,6 +342,19 @@
           "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
           "camera_orbit": "16.7deg 74.0deg 100%"
         }
+      },
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -341,6 +411,19 @@
         "kind": "optional_visual_replacement",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
         "availability": "Server loot configuration determines which variant appears."
+      },
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -388,7 +471,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 287
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "blood_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsAdepress",
@@ -435,7 +531,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 296
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsB190",
@@ -482,7 +591,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 305
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsAnalgin",
@@ -529,7 +651,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 316
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsNimesulid",
@@ -576,7 +711,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 325
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsParacetamol",
@@ -625,7 +773,21 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 334
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic",
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsIbuprofen",
@@ -674,7 +836,21 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 345
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic",
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsNurofen",
@@ -723,7 +899,21 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 356
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic",
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsAmoxiclav",
@@ -770,7 +960,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 367
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsPiperacylin",
@@ -817,7 +1020,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 376
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsAmibaktam",
@@ -864,7 +1080,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 385
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antibiotic"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsPolisorb",
@@ -911,7 +1140,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 394
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsMesalazin",
@@ -958,7 +1200,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 403
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsFtalazol",
@@ -1005,7 +1260,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 412
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsNoopept",
@@ -1053,7 +1321,21 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 421
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "painkiller",
+          "concussion_recovery"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsVikasol",
@@ -1100,7 +1382,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 431
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsIrovit",
@@ -1147,7 +1442,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 440
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "blood_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsPotassiumIodide",
@@ -1194,7 +1502,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 449
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsHexacyanoferrate",
@@ -1241,7 +1562,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 458
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsMexamine",
@@ -1288,7 +1622,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 467
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsAgteminol",
@@ -1335,7 +1682,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 476
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsVenlafaxine",
@@ -1382,7 +1742,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 485
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsRombiopental",
@@ -1429,7 +1802,20 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 494
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Capsule",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "anti_biohazard"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsPotassiumCyanide",
@@ -1475,7 +1861,18 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 503
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsArsenic",
@@ -1521,7 +1918,18 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 511
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Circle",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePillsIversan",
@@ -1567,7 +1975,18 @@
         "path": "TerjeMedicine/Pills/config.cpp",
         "line": 519
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjePills_Oval",
+        "TerjePillsBase",
+        "Edible_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleAlcohol",
@@ -1611,7 +2030,17 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 71
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleAmoxivan",
@@ -1657,7 +2086,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 84
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antibiotic"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleNovacaine",
@@ -1703,7 +2144,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 94
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleMetoclopramid",
@@ -1749,7 +2202,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 104
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleNeirox",
@@ -1794,7 +2259,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 114
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "concussion_recovery"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleErythropoetin",
@@ -1840,7 +2317,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 123
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "blood_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleAdrenalin",
@@ -1885,7 +2374,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 133
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "adrenaline"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpoulePentacin",
@@ -1931,7 +2432,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 143
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleMetralindole",
@@ -1977,7 +2490,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 153
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleVaxicam",
@@ -2022,7 +2547,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 163
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "influenza_vaccine"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleZerivax",
@@ -2067,7 +2604,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 172
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "zombie_vaccine"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleRabivax",
@@ -2112,7 +2661,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 182
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "rabies_vaccine"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleRabinoline",
@@ -2158,7 +2719,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 192
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "rabies_treatment"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleNeirocetal",
@@ -2204,7 +2777,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 202
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "anti_biohazard"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleKetarol",
@@ -2252,7 +2837,20 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 213
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antibiotic",
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleFlemoclav",
@@ -2299,7 +2897,20 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 225
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antibiotic",
+          "antisepsis"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleImipenem",
@@ -2346,7 +2957,20 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 236
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antibiotic",
+          "antisepsis"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleMorphine",
@@ -2392,7 +3016,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 247
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleGexobarbital",
@@ -2438,7 +3074,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 257
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleKetamin",
@@ -2484,7 +3132,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 267
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleHeptral",
@@ -2530,7 +3190,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 277
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleCarboxyme",
@@ -2576,7 +3248,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 287
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleActaparoxetine",
@@ -2622,7 +3306,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 297
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleAmitriptyline",
@@ -2668,7 +3364,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 307
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleRifampicyne",
@@ -2714,7 +3422,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 317
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "rabies_treatment"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleZivirol",
@@ -2762,7 +3482,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 327
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "zombie_antidote"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpoulePotassiumCyanide",
@@ -2808,7 +3540,17 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 340
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleArsenic",
@@ -2853,7 +3595,17 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 350
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleBeladonna",
@@ -2899,7 +3651,17 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 359
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleStrychnine",
@@ -2946,7 +3708,17 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 369
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeAmpouleKonyin",
@@ -2992,7 +3764,19 @@
         "path": "TerjeMedicine/Ampouls/config.cpp",
         "line": 380
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeAmpouleBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "solution",
+        "channels": [
+          "sleep_reduction"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "Epinephrine",
@@ -3021,7 +3805,18 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 69
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "vanilla_injection",
+        "channels": [
+          "adrenaline"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "Morphine",
@@ -3050,7 +3845,18 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 79
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "vanilla_injection",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "AntiChemInjector",
@@ -3079,7 +3885,18 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 89
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "vanilla_injection",
+        "channels": [
+          "anti_biohazard"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorZivirol",
@@ -3128,7 +3945,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 99
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "zombie_antidote"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorAmoxiclav",
@@ -3176,7 +4005,20 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 112
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "antibiotic",
+          "antisepsis"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorNeirox",
@@ -3222,7 +4064,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 123
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "concussion_recovery"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorErythropoietin",
@@ -3269,7 +4123,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 132
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "blood_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorNovichek",
@@ -3316,7 +4182,17 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 142
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorPromidol",
@@ -3363,7 +4239,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 154
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "painkiller"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorTopoizomeraza",
@@ -3411,7 +4299,20 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 164
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "antibiotic",
+          "antisepsis"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorErytromixelin",
@@ -3460,7 +4361,20 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 175
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "hemostasis",
+          "blood_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorStomaproxidal",
@@ -3507,7 +4421,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 187
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "antipoison"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorRabinucoline",
@@ -3554,7 +4480,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 197
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "rabies_treatment"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorAmfitalicyne",
@@ -3601,7 +4539,19 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 207
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "antidepressant"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorReanimatal",
@@ -3650,7 +4600,20 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 217
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "painkiller",
+          "health_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeInjectorPropital",
@@ -3698,7 +4661,20 @@
         "path": "TerjeMedicine/Injectors/config.cpp",
         "line": 229
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeInjectorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "injection",
+        "channels": [
+          "painkiller",
+          "health_regeneration"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSalveFinalgon",
@@ -3730,7 +4706,19 @@
         "path": "TerjeMedicine/Salves/config.cpp",
         "line": 54
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSalveBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "topical",
+        "channels": [
+          "hematoma_recovery"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSalveCapsicum",
@@ -3762,7 +4750,19 @@
         "path": "TerjeMedicine/Salves/config.cpp",
         "line": 63
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSalveBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "topical",
+        "channels": [
+          "hematoma_recovery"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSalveViprosal",
@@ -3794,7 +4794,19 @@
         "path": "TerjeMedicine/Salves/config.cpp",
         "line": 72
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSalveBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "topical",
+        "channels": [
+          "hematoma_recovery"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjePlaster",
@@ -3824,7 +4836,17 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 24
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "BandageDressing",
+        "Inventory_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestAgents",
@@ -3852,7 +4874,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 67
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestVirusZ",
@@ -3880,7 +4911,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 109
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestSepsis",
@@ -3908,7 +4948,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 142
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestRabies",
@@ -3936,7 +4985,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 175
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestVirusZPack",
@@ -3964,7 +5022,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 208
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Box_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestSepsisPack",
@@ -3992,7 +5059,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 250
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Box_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeExpressTestRabiesPack",
@@ -4020,7 +5096,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 292
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Box_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSyringeNew",
@@ -4048,7 +5133,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 334
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Box_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSyringeEmpty",
@@ -4076,7 +5170,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 376
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeImprovisedSyringeEmpty",
@@ -4104,7 +5207,17 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 427
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSyringeEmpty",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSyringeFull",
@@ -4132,7 +5245,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 479
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeImprovisedSyringeFull",
@@ -4160,7 +5282,17 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 531
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSyringeFull",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeBandageHemostatic",
@@ -4192,7 +5324,19 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 583
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "BandageDressing",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSurgicalKit",
@@ -4228,7 +5372,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 641
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSurgicalTool_ColorBase",
@@ -4267,6 +5420,15 @@
         "kind": "technical_base",
         "evidence": "TerjeMedicine/Tools/config.cpp",
         "availability": "Base class, not a separate player-facing item."
+      },
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4309,6 +5471,16 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/Tools/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeSurgicalTool_ColorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4351,6 +5523,16 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/Tools/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeSurgicalTool_ColorBase",
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4379,7 +5561,16 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 756
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Clothing"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSleepingBag_Blue",
@@ -4410,7 +5601,17 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 955
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSleepingBag",
+        "TentBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeSleepingBag_Woodland",
@@ -4441,7 +5642,17 @@
         "path": "TerjeMedicine/Tools/config.cpp",
         "line": 965
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeSleepingBag",
+        "TentBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeFirstAidKitAdvancedBase",
@@ -4489,6 +5700,17 @@
         "kind": "technical_base",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Base class, not a separate player-facing item."
+      },
+      "inheritance": [
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -4537,6 +5759,18 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitAdvancedBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -4585,6 +5819,18 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitAdvancedBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -4633,6 +5879,18 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitAdvancedBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -4681,6 +5939,18 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitAdvancedBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [
+          "hemostasis"
+        ],
+        "contraindications": null
       }
     },
     {
@@ -4727,6 +5997,15 @@
         "kind": "technical_base",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Base class, not a separate player-facing item."
+      },
+      "inheritance": [
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4773,6 +6052,16 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitIndividualBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4819,6 +6108,16 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitIndividualBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4865,6 +6164,16 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitIndividualBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4911,6 +6220,16 @@
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
         "availability": "Public class; actual server loot unverified."
+      },
+      "inheritance": [
+        "TerjeFirstAidKitIndividualBase",
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
       }
     },
     {
@@ -4942,7 +6261,16 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 216
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeFirstAidKitLarge",
@@ -4973,16 +6301,25 @@
         "path": "TerjeMedicine/FirstAidKit/config.cpp",
         "line": 268
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeDrinkMadBull",
       "parent": "TerjeEnergyDrink",
       "category": "Drinks",
-      "name": null,
-      "name_status": "class_id_only",
-      "description": null,
-      "description_status": "unknown",
+      "name": "MadBull® Energy Drink",
+      "name_status": "upstream_localized",
+      "description": "When wings are needed for survival, MadBull will provide a powerful burst of vigor and strength. This drink will cheer up and keep the character active, helping not to think about sleep for a long time. Just be careful: the powerful formula leaves no room for fatigue.",
+      "description_status": "upstream_localized",
       "scope": 2,
       "quantity": {
         "initial": null,
@@ -5001,16 +6338,28 @@
         "path": "TerjeMedicine/Drinks/config.cpp",
         "line": 54
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeEnergyDrink",
+        "SodaCan_ColorBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "drink",
+        "channels": [
+          "sleep_accumulation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeDrinkGang",
       "parent": "TerjeEnergyDrink",
       "category": "Drinks",
-      "name": null,
-      "name_status": "class_id_only",
-      "description": null,
-      "description_status": "unknown",
+      "name": "Gang® Energy Drink",
+      "name_status": "upstream_localized",
+      "description": "Gang is your ally against fatigue, giving cheerfulness on the verge of possibilities. One sip and sleep fades into the background, giving way to strength and concentration. Suitable for those who do not intend to retreat, even when their strength is running out.",
+      "description_status": "upstream_localized",
       "scope": 2,
       "quantity": {
         "initial": null,
@@ -5029,16 +6378,28 @@
         "path": "TerjeMedicine/Drinks/config.cpp",
         "line": 63
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeEnergyDrink",
+        "SodaCan_ColorBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "drink",
+        "channels": [
+          "sleep_accumulation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeDrinkYaguar",
       "parent": "TerjeEnergyDrink",
       "category": "Drinks",
-      "name": null,
-      "name_status": "class_id_only",
-      "description": null,
-      "description_status": "unknown",
+      "name": "Yaguar® Energy Drink",
+      "name_status": "upstream_localized",
+      "description": "Yaguar's predatory energy is designed for those who want to make the most of their time. The shock composition of the drink stimulates activity, allowing you to forget about sleep and focus on actions. A quick effect that will awaken your instincts and will not let you weaken.",
+      "description_status": "upstream_localized",
       "scope": 2,
       "quantity": {
         "initial": null,
@@ -5057,16 +6418,28 @@
         "path": "TerjeMedicine/Drinks/config.cpp",
         "line": 72
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeEnergyDrink",
+        "SodaCan_ColorBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "drink",
+        "channels": [
+          "sleep_accumulation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeDrinkPrayboy",
       "parent": "TerjeEnergyDrink",
       "category": "Drinks",
-      "name": null,
-      "name_status": "class_id_only",
-      "description": null,
-      "description_status": "unknown",
+      "name": "PrayBoy® Energy Drink",
+      "name_status": "upstream_localized",
+      "description": "A powerful energizer for those who want to stay on their feet and be alert even in the most extreme conditions. PrayBoy instantly energizes, removing fatigue and reducing the need for sleep. Legendary taste and time-tested effect!",
+      "description_status": "upstream_localized",
       "scope": 2,
       "quantity": {
         "initial": null,
@@ -5085,16 +6458,28 @@
         "path": "TerjeMedicine/Drinks/config.cpp",
         "line": 81
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeEnergyDrink",
+        "SodaCan_ColorBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "drink",
+        "channels": [
+          "sleep_accumulation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "TerjeDrink6Energy",
       "parent": "TerjeEnergyDrink",
       "category": "Drinks",
-      "name": null,
-      "name_status": "class_id_only",
-      "description": null,
-      "description_status": "unknown",
+      "name": "Energy 6-Hour Energy®",
+      "name_status": "upstream_localized",
+      "description": "A classic energy drink for long tasks when stable cheerfulness support is required. 6-hour energy acts quickly and efficiently, raising energy levels and allowing you to forget about sleep for several hours. An ideal choice for those who want to stay productive for longer.",
+      "description_status": "upstream_localized",
       "scope": 2,
       "quantity": {
         "initial": null,
@@ -5113,7 +6498,19 @@
         "path": "TerjeMedicine/Drinks/config.cpp",
         "line": 90
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "TerjeEnergyDrink",
+        "SodaCan_ColorBase"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "drink",
+        "channels": [
+          "sleep_accumulation"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "BandageDressing",
@@ -5140,7 +6537,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 218
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "Thermometer",
@@ -5165,7 +6571,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 224
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "Bandana_ColorBase",
@@ -5192,7 +6607,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 229
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Clothing"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "Rag",
@@ -5219,7 +6643,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 234
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": true,
+      "pharmacology": {
+        "route": "dressing",
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "SurgicalGloves_ColorBase",
@@ -5246,7 +6679,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 244
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Clothing"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "VitaminBottle",
@@ -5276,7 +6718,18 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 252
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "oral",
+        "channels": [
+          "internal_immunity"
+        ],
+        "contraindications": null
+      }
     },
     {
       "id": "PurificationTablets",
@@ -5301,7 +6754,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 261
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "IodineTincture",
@@ -5326,7 +6788,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 266
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "DisinfectantAlcohol",
@@ -5351,7 +6822,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 271
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "DisinfectantSpray",
@@ -5376,7 +6856,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 276
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "SalineBag",
@@ -5401,7 +6890,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 281
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "StartKitIV",
@@ -5426,7 +6924,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 286
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "SalineBagIV",
@@ -5451,7 +6958,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 291
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "BloodBagEmpty",
@@ -5476,7 +6992,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 296
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "BloodBagFull",
@@ -5501,7 +7026,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 301
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "BloodBagIV",
@@ -5526,7 +7060,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 306
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "BloodTestKit",
@@ -5551,7 +7094,16 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 311
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     },
     {
       "id": "SewingKit",
@@ -5584,7 +7136,366 @@
         "path": "TerjeMedicine/FixVanilla/config.cpp",
         "line": 316
       },
-      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown."
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "FirstAidKit",
+      "parent": "Container_Base",
+      "category": "FirstAidKit",
+      "name": "Small First Aid Kit",
+      "name_status": "upstream_localized",
+      "description": "A small first aid kit is great for compact storage and transportation of medicines.",
+      "description_status": "upstream_localized",
+      "scope": null,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        3,
+        3
+      ],
+      "cargo": [
+        6,
+        6
+      ],
+      "weight_g": 140,
+      "raw_config": {},
+      "source": {
+        "path": "TerjeMedicine/FirstAidKit/config.cpp",
+        "line": 19
+      },
+      "limitations": "Local config inheritance only; availability, external inheritance, exact use counts and overrides may be unknown.",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeAntiradInjector",
+      "parent": "Inventory_Base",
+      "category": "Injectors",
+      "name": "Radioprotector",
+      "name_status": "upstream_localized",
+      "description": null,
+      "description_status": "unknown",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": [
+        1,
+        2
+      ],
+      "cargo": null,
+      "weight_g": 60,
+      "raw_config": {
+        "medAntiradLevel": 3,
+        "medAntiradTimeSec": 600,
+        "medAntiradMaxTimeSec": 1800,
+        "overdosedIncrement": 0.75,
+        "medSkillExpAddToSelf": 50
+      },
+      "source": {
+        "path": "TerjeRadiation/Injectors/config.cpp",
+        "line": 18
+      },
+      "limitations": "Requires TerjeRadiation. Description depends on module overrides. Overdose requires TerjeMedicine.",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": "radioprotector",
+        "channels": [
+          "anti_radiation"
+        ],
+        "contraindications": null
+      }
     }
-  ]
+  ],
+  "pharmacology": {
+    "routes": {
+      "oral": {
+        "path": "TerjeCore/Scripts/4_World/Entities/EdibleBase.c",
+        "symbol": "Edible_Base.Consume",
+        "amount": null,
+        "action_seconds": null
+      },
+      "drink": {
+        "path": "TerjeCore/Scripts/4_World/Entities/ItemBase.c",
+        "symbol": "ItemBase.ApplyTerjeConsumableEffects",
+        "amount": null,
+        "action_seconds": null
+      },
+      "solution": {
+        "path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c",
+        "symbol": "TerjeSyringeFull.OnApply",
+        "amount": 1,
+        "action_seconds": null
+      },
+      "injection": {
+        "path": "TerjeMedicine/Scripts/4_World/Entities/TerjeInjectorBase.c",
+        "symbol": "TerjeInjectorBase.OnApply",
+        "amount": 1,
+        "action_seconds": null
+      },
+      "vanilla_injection": {
+        "path": "TerjeMedicine/Scripts/4_World/Entities/RedefineInjectors.c",
+        "symbol": "OnApply",
+        "amount": 1,
+        "action_seconds": null
+      },
+      "radioprotector": {
+        "path": "TerjeRadiation/Scripts/4_World/Entities/TerjeAntiradInjector.c",
+        "symbol": "TerjeAntiradInjector.OnApply",
+        "amount": 1,
+        "action_seconds": null
+      },
+      "topical": {
+        "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionUseSalve.c",
+        "symbol": "ActionUseSalveBase.ApplyUseSalve",
+        "amount": 1,
+        "action_seconds": 5
+      },
+      "dressing": {
+        "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+        "symbol": "ActionBandageBase.ApplyBandage",
+        "amount": 1,
+        "action_seconds": null
+      }
+    },
+    "channels": {
+      "antibiotic": {
+        "strength": "medAntibioticLevel",
+        "time": "medAntibioticTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medAntibioticMaxTimeSec",
+        "level_perk": "expantib",
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "painkiller": {
+        "strength": "medPainkillerLevel",
+        "time": "medPainkillerTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medPainkillerMaxTimeSec",
+        "level_perk": "anestlog",
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "antipoison": {
+        "strength": "medAntipoisonLevel",
+        "time": "medAntipoisonTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medAntipoisonMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "anti_biohazard": {
+        "strength": "medAntibiohazardLevel",
+        "time": "medAntibiohazardTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medAntibiohazardMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "antisepsis": {
+        "strength": null,
+        "time": "medAntisepsisTimeSec",
+        "mode": "add",
+        "cap_key": "medAntisepsisMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "rabies_treatment": {
+        "strength": "medRabiesAntibioticLevel",
+        "time": "medRabiesAntibioticTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medRabiesAntibioticMaxTimeSec",
+        "level_perk": "expantib",
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "concussion_recovery": {
+        "strength": null,
+        "time": "medConcussionHealTimeSec",
+        "mode": "add",
+        "cap_key": "medConcussionHealMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "hematoma_recovery": {
+        "strength": null,
+        "time": "medHematomaHealTimeSec",
+        "mode": "add",
+        "cap_key": "medHematomaHealMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "hemostasis": {
+        "strength": "medBloodHemostaticValue",
+        "time": "medBloodHemostaticTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medBloodHemostaticMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "blood_regeneration": {
+        "strength": "medBloodRegenValue",
+        "time": "medBloodRegenTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medBloodRegenMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": false
+      },
+      "adrenaline": {
+        "strength": null,
+        "time": "medAdrenalinTimeSec",
+        "mode": "add",
+        "cap_key": "medAdrenalinMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "antidepressant": {
+        "strength": "medAntidepresantLevel",
+        "time": "medAntidepresantTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medAntidepresantMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "health_regeneration": {
+        "strength": null,
+        "time": "medHealthgainTimeSec",
+        "mode": "add",
+        "cap_key": "medHealthgainMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "zombie_antidote": {
+        "strength": null,
+        "time": "medZAntidotTimeSec",
+        "mode": "add",
+        "cap_key": "medZAntidotMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "influenza_vaccine": {
+        "strength": null,
+        "time": "medInfluenzaVacineTimeSec",
+        "mode": "replace",
+        "cap_key": null,
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "rabies_vaccine": {
+        "strength": null,
+        "time": "medRabiesVacineTimeSec",
+        "mode": "replace",
+        "cap_key": null,
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "zombie_vaccine": {
+        "strength": null,
+        "time": "medZVirusVacineTimeSec",
+        "mode": "replace",
+        "cap_key": null,
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "anti_radiation": {
+        "strength": "medAntiradLevel",
+        "time": "medAntiradTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medAntiradMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeRadiation",
+        "timer_preview": true
+      },
+      "internal_immunity": {
+        "strength": "medImmunityGainValue",
+        "time": "medImmunityGainTimeSec",
+        "mode": "compare_then_add",
+        "cap_key": "medImmunityGainMaxTimeSec",
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": true
+      },
+      "sleep_reduction": {
+        "strength": "medSleepDamageValue",
+        "time": "medSleepDamageTimeSec",
+        "mode": "compare_rate",
+        "cap_key": null,
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": false
+      },
+      "sleep_accumulation": {
+        "strength": "medSleepingIncrementValue",
+        "time": "medSleepingIncrementTimeSec",
+        "mode": "compare_rate",
+        "cap_key": null,
+        "level_perk": null,
+        "module": "TerjeMedicine",
+        "timer_preview": false
+      }
+    },
+    "default_cap_seconds": 1800,
+    "overdose": {
+      "enabled": true,
+      "max": 5,
+      "decay_per_second": 0.0015,
+      "shock_above": 50,
+      "unconscious_above": 2,
+      "chance_per_second": 0.025,
+      "damage_above": 3,
+      "damage_multiplier": 2.5,
+      "tick_seconds": 0.5
+    },
+    "evidence": [
+      "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+      "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+      "TerjeRadiation/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+      "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+      "TerjeMedicine/Scripts/3_Game/Constants.c",
+      "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+      "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+      "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+    ]
+  }
 }
