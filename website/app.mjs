@@ -338,71 +338,55 @@ function modelPreview(v,compact=false){
  return pane;
 }
 function thumbnailImage(v){const t=v.presentation?.thumbnail;if(!approved(t))return null;const img=el("img",undefined,"item-thumbnail");img.src=localAsset(t.path);img.alt=itemName(v);img.loading="lazy";img.addEventListener("error",()=>img.remove());return img;}
-function appearanceSwitcher(i,context="grid"){
+function appearanceOptions(i){
  const variants=visualVariants(variantsFor(i));
- const available=variants.filter(v=>approved(v.presentation?.thumbnail));
- const wrapper=el("div",undefined,"appearance-switcher appearance-switcher-"+context);
- if(!available.length){
-  wrapper.append(uiIcon(catIcons[i.category]||"items"));
-  return wrapper;
+ const options=[],seen=new Set();
+ for(const v of variants){
+  const p=v.presentation||{};
+  for(const appearance of (p.appearances?.length?p.appearances:[p])){
+   if(!approved(appearance.thumbnail)&&!approved(appearance.model))continue;
+   const key=appearance.thumbnail?.path||appearance.model?.path;
+   if(seen.has(key))continue;seen.add(key);
+   options.push({...v,presentation:{...p,...appearance,label:appearance.label||p.label||itemName(v)}});
+  }
  }
+ return options.sort((a,b)=>Number(!!b.presentation.primary)-Number(!!a.presentation.primary));
+}
+function appearanceSwitcher(i,context="grid"){
+ const available=appearanceOptions(i).filter(v=>approved(v.presentation?.thumbnail));
+ const wrapper=el("div",undefined,"appearance-switcher appearance-switcher-"+context);
+ if(!available.length){wrapper.append(uiIcon(catIcons[i.category]||"items"));return wrapper;}
  const img=el("img",undefined,"item-thumbnail appearance-switcher-image");
- let selected=0;
- const show=index=>{
-  const variant=available[index];
-  img.src=localAsset(variant.presentation.thumbnail.path);
-  img.alt=itemName(i);
- };
- const cycle=()=>{
-  selected=(selected+1)%available.length;
-  show(selected);
- };
- show(selected);
- wrapper.append(img);
+ let selected=0,timer=null;
+ const show=index=>{img.src=localAsset(available[index].presentation.thumbnail.path);img.alt=itemName(i)+" — "+available[index].presentation.label;};
+ const cycle=()=>{selected=(selected+1)%available.length;show(selected);};
+ show(0);wrapper.append(img);
  if(available.length>1){
-  wrapper.classList.add("has-alternates");
-  wrapper.setAttribute("role","button");
-  wrapper.setAttribute("tabindex","0");
-  wrapper.setAttribute("aria-label","Preview alternate appearance of "+itemName(i));
-  wrapper.addEventListener("pointerenter",event=>{
-   if(event.pointerType==="mouse")show((selected+1)%available.length);
-  });
-  wrapper.addEventListener("pointerleave",event=>{
-   if(event.pointerType==="mouse")show(selected);
-  });
-  wrapper.addEventListener("pointerup",event=>{
-   if(event.pointerType!=="mouse")cycle();
-  });
-  wrapper.addEventListener("keydown",event=>{
-   if(event.key==="Enter"||event.key===" "){
-    event.preventDefault();
-    cycle();
-   }
-  });
+  wrapper.classList.add("has-alternates");wrapper.tabIndex=0;wrapper.setAttribute("role","button");wrapper.setAttribute("aria-label","Preview alternate appearance of "+itemName(i));
+  wrapper.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){clearInterval(timer);let index=selected;show(index=(index+1)%available.length);timer=setInterval(()=>{if(!wrapper.isConnected){clearInterval(timer);return;}show(index=(index+1)%available.length);},1000);}});
+  wrapper.addEventListener("pointerleave",()=>{clearInterval(timer);show(selected);});
+  wrapper.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")cycle();});
+  wrapper.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cycle();}});
  }
  return wrapper;
 }
 function appearanceGallery(i){
- const variants=visualVariants(variantsFor(i));
- if(variants.length<2&&!variants.some(v=>approved(v.presentation?.thumbnail)||approved(v.presentation?.model)))return null;
- const g=grid();
- for(const v of variants){
-  const label=v.presentation?.label||v.id.replace(/^TerjeFirstAidKit(?:Advance|Individual)_/,"").replace(/^TerjeSurgicalTool_/,"");
-  const figure=el("figure",undefined,"variant-figure");
-  const preview=modelPreview(v);
-  if(preview){
-   figure.append(preview);
-  }else{
-   const img=thumbnailImage(v);
-   if(img){img.alt=itemName(v)+" — "+label;figure.append(img);}
-   else figure.append(el("div","Verified item image pending","item-image-pending"));
-  }
-  const caption=add(el("figcaption"),el("strong",label));
-  if(preview)caption.append(el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
-  caption.append(dl([["Class ID",v.id]]));
-  figure.append(caption);g.append(figure);
+ const options=appearanceOptions(i);
+ if(!options.length)return null;
+ const panel=el("div"),controls=el("div",undefined,"appearance-options"),caption=el("p");
+ const buttons=[];
+ function choose(index){
+  const v=options[index];panel.replaceChildren(modelPreview(v)||thumbnailImage(v)||el("p","Preview unavailable"));
+  caption.textContent=v.presentation.label+" · "+v.id;
+  buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===index)));
  }
- return add(el("section"),el("h2","In-game appearances"),g);
+ for(const [index,v] of options.entries()){
+  const b=el("button");b.type="button";b.title=v.presentation.label;
+  const img=thumbnailImage(v);if(img)b.append(img);
+  b.append(el("span",v.presentation.label));b.addEventListener("click",()=>choose(index));buttons.push(b);controls.append(b);
+ }
+ choose(0);
+ return add(el("section"),el("h2","In-game appearances"),panel,caption,controls,el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
 }
 function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=appearanceSwitcher(i,"grid");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",cats[i.category]||i.category,"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
 function conditionCard(c){return add(el("article",undefined,"card condition-card"),iconImage(c.icon_id),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
