@@ -58,3 +58,5 @@ See the [agreed priorities and W13–W19 queue](ROADMAP.md#agreed-implementation
 ### Navigation
 
 The site now uses a section registry with expandable Medicine, Skills & perks, Survival and Electronics menus, plus standalone Radiation, My character, Server profiles, Calculators, What's new and Sources. Training and skillbook catalogues reuse W09/W12 data; medical procedures and radiation reuse the existing condition and calculator components. Planned sections are explicitly labeled and do not claim gameplay coverage. Original hash routes remain valid. Mobile navigation uses a collapsible menu.
+
+Survival / Equipment now has its first reviewed camping item, the sleeping bag. Wiki classification is independent of upstream source categories; original item links and appearances are preserved. See [sleeping bag mechanics](research/hud-notifiers.md#sleeping-bags-and-rest-equipment).
