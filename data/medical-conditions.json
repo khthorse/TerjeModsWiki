@@ -498,7 +498,8 @@
           "TerjeDrinkPrayboy",
           "TerjeDrink6Energy"
         ],
-        "severity_rule": "sleep_reserve_restore"
+        "severity_rule": "sleep_reserve_restore",
+        "link_source": "item-catalog"
       },
       "notifier_unit": " sleep reserve points",
       "notifier_levels": [
