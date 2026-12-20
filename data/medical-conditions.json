@@ -268,6 +268,39 @@
           "TerjeAmpouleAmitriptyline",
           "TerjeInjectorAmfitalicyne"
         ]
+      },
+      "notifier_levels": [
+        {
+          "level": 1,
+          "min": 80,
+          "max": 100,
+          "max_inclusive": true
+        },
+        {
+          "level": 2,
+          "min": 50,
+          "max": 80
+        },
+        {
+          "level": 3,
+          "min": 20,
+          "max": 50
+        },
+        {
+          "level": 4,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "level": 5,
+          "min": 0,
+          "max": 10
+        }
+      ],
+      "recovery_defaults": {
+        "common_per_second": 0.005,
+        "medicated_per_second": 0.02,
+        "critical_below": 5
       }
     },
     {
