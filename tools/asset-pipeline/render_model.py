@@ -149,7 +149,34 @@ def load_image(raw, colorspace, relative_to, job, exact, by_name, cache, warning
     key = (str(source.resolve()), colorspace)
     if key not in cache:
         cache[key] = decode_paa(source, colorspace)
-    return cache[key]
+    image = cache[key]
+    import hashlib
+    record = {"requested": str(raw), "resolved": str(source), "colorspace": colorspace,
+              "decoded_size": list(image.size), "source_bytes": source.stat().st_size,
+              "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+    # PAA header: type, optional GGAT tags, palette, first mip dimensions.
+    # Record only plausible dimensions; unsupported layouts stay unknown.
+    import struct
+    data = source.read_bytes()
+    try:
+        offset = 2
+        while data[offset:offset+4] == b"GGAT":
+            length = struct.unpack_from("<I", data, offset+8)[0]
+            offset += 12 + length
+        palette = struct.unpack_from("<H", data, offset)[0]
+        offset += 2 + palette
+        width, height = struct.unpack_from("<HH", data, offset)
+        width &= 0x7fff
+        if width and height and width <= 16384 and height <= 16384:
+            record["first_mip_size"] = [width, height]
+            if width > image.size[0] or height > image.size[1]:
+                warnings.append(f"Decoded texture smaller than first PAA mip: {raw}")
+    except (struct.error, IndexError):
+        pass
+    records = job.setdefault("texture_diagnostics", [])
+    if record not in records:
+        records.append(record)
+    return image
 
 
 def rvmat_texture(rvmat_path, stage):
@@ -630,6 +657,7 @@ def main():
         "category": job.get("category"),
         "model_path": job["model_path"],
         "hidden_selection_overrides": overrides,
+        "texture_diagnostics": job.get("texture_diagnostics", []),
         "geometry_selections": components,
         "geometry_partitions": partitions,
         "hidden_components": sorted(hidden),
