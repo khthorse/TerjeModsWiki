@@ -281,12 +281,13 @@ details.character-skill{margin:0;padding:0;background:var(--panel);border:1px so
 @media(max-width:550px){.character-skill>summary{gap:8px;padding:10px}.character-skill-summary>.skill-icon-label{gap:7px}.character-skill-summary .skill-sprite{width:32px;height:32px}.character-skill-name{font-size:14px}.character-skill-meta{font-size:11px;max-width:45%}.character-skill-body{padding:10px}.character-perk{grid-template-columns:minmax(0,1fr)}.character-perk-control{display:grid;grid-template-columns:minmax(100px,140px) minmax(0,1fr);align-items:center}.character-perk-control .character-warning{grid-column:1/-1}.character-controls .character-field{flex:1 1 130px}}
 
 /* Large explicit level controls; the number remains directly editable. */
-.character-level-stepper{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;align-items:stretch}
+.character-level-stepper{display:grid;grid-template-columns:46px 58px 46px;gap:6px;align-items:stretch;width:max-content;max-width:100%}
 .character-level-stepper .action{display:flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:0;font-size:25px;line-height:1;font-weight:600}
 .character-level-stepper .action:disabled{opacity:.4;cursor:default}
-.character-level-stepper input{min-width:0;min-height:46px;text-align:center;padding:6px 3px;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.character-level-stepper input{width:58px;min-width:0;min-height:46px;text-align:center;padding:4px 2px;appearance:textfield;-moz-appearance:textfield;font-size:23px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.character-level-stepper input::placeholder{font-size:11px;font-weight:500}
 .character-level-stepper input::-webkit-inner-spin-button,.character-level-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.character-controls .character-field:has(.character-level-stepper){flex:0 1 220px;min-width:190px}
+.character-controls .character-field:has(.character-level-stepper){flex:0 0 162px;min-width:0}
 
 /* Shared explanation of recorded versus planned characters. */
 .character-mode-guide{margin:16px 0 20px;padding:14px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
