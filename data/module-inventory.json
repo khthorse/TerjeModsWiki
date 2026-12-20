@@ -1,0 +1,1780 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "wikiBaseline": "ca61d5c8df2db2935f3ee1f907dc53aa05224acc5746c964a3a355e77674a6cc",
+  "modules": [
+    {
+      "path": "TerjeCompatibilityCOT",
+      "patches": [
+        {
+          "source": "TerjeCompatibilityCOT/config.cpp",
+          "patch": "TerjeCompatibilityCOT",
+          "requires": [
+            "TerjeCore",
+            "JM_COT_Scripts"
+          ]
+        }
+      ],
+      "configuration": [],
+      "scriptCount": 7
+    },
+    {
+      "path": "TerjeCompatibilityVPP",
+      "patches": [
+        {
+          "source": "TerjeCompatibilityVPP/config.cpp",
+          "patch": "TerjeCompatibilityVPP",
+          "requires": [
+            "TerjeCore",
+            "DZM_VPPAdminTools"
+          ]
+        }
+      ],
+      "configuration": [],
+      "scriptCount": 2
+    },
+    {
+      "path": "TerjeCore",
+      "patches": [
+        {
+          "source": "TerjeCore/config.cpp",
+          "patch": "TerjeCore",
+          "requires": [
+            "DZ_Data",
+            "DZ_Gear_Books",
+            "DZ_Scripts"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeCore/Scripts/4_World/Plugins/PluginTerjeSettings.c",
+        "TerjeCore/Templates/GameOverrides.xml",
+        "TerjeCore/Templates/Recipes.xml",
+        "TerjeCore/Templates/ScriptableAreasSpawner.xml",
+        "TerjeCore/stringtable.csv"
+      ],
+      "scriptCount": 142
+    },
+    {
+      "path": "TerjeDeathMatch",
+      "patches": [
+        {
+          "source": "TerjeDeathMatch/DeathMatch/config.cpp",
+          "patch": "DeathMatch",
+          "requires": [
+            "JM_CF_Scripts"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeDeathMatch/DeathMatch/Inputs/inputs.xml",
+        "TerjeDeathMatch/DeathMatch/Scripts/3_Game/DmServerSettings.c",
+        "TerjeDeathMatch/MISSION_FILES/db/economy.xml",
+        "TerjeDeathMatch/MISSION_FILES/db/events.xml",
+        "TerjeDeathMatch/MISSION_FILES/db/globals.xml",
+        "TerjeDeathMatch/MISSION_FILES/db/types.xml"
+      ],
+      "scriptCount": 15
+    },
+    {
+      "path": "TerjeElectronics (IN PROGRESS)",
+      "patches": [
+        {
+          "source": "TerjeElectronics (IN PROGRESS)/Laptop/config.cpp",
+          "patch": "TerjeElectronics_Laptop",
+          "requires": [
+            "TerjeElectronics",
+            "DZ_Data"
+          ]
+        },
+        {
+          "source": "TerjeElectronics (IN PROGRESS)/Pda/config.cpp",
+          "patch": "TerjeElectronics_PDA",
+          "requires": [
+            "TerjeElectronics"
+          ]
+        },
+        {
+          "source": "TerjeElectronics (IN PROGRESS)/Sounds/config.cpp",
+          "patch": "TerjeElectronics_Sounds",
+          "requires": [
+            "TerjeElectronics"
+          ]
+        },
+        {
+          "source": "TerjeElectronics (IN PROGRESS)/config.cpp",
+          "patch": "TerjeElectronics",
+          "requires": [
+            "TerjeCore",
+            "DZ_Data"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/TerjePrograms/TerjeProgramSettings.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/5_Mission/TerjeProgramsWidgets/TerjeProgramWidgetSettings.c",
+        "TerjeElectronics (IN PROGRESS)/Types.xml",
+        "TerjeElectronics (IN PROGRESS)/stringtable.csv"
+      ],
+      "scriptCount": 58
+    },
+    {
+      "path": "TerjeMedicine",
+      "patches": [
+        {
+          "source": "TerjeMedicine/Ampouls/config.cpp",
+          "patch": "TerjeMedicine_Ampouls",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Areas/config.cpp",
+          "patch": "TerjeMedicine_Areas",
+          "requires": [
+            "TerjeMedicine",
+            "TerjeCore"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Books/config.cpp",
+          "patch": "TerjeMedicine_Books",
+          "requires": [
+            "TerjeCore",
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Drinks/config.cpp",
+          "patch": "TerjeMedicine_Drinks",
+          "requires": [
+            "TerjeMedicine",
+            "DZ_Gear_Drinks"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/FirstAidKit/config.cpp",
+          "patch": "TerjeMedicine_FirstAidKit",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/FixVanilla/config.cpp",
+          "patch": "TerjeMedicine_FixVanilla",
+          "requires": [
+            "TerjeMedicine",
+            "DZ_Characters_Vests",
+            "DZ_Characters_Headgear"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Headgear/config.cpp",
+          "patch": "TerjeMedicine_Headgear",
+          "requires": [
+            "TerjeMedicine",
+            "DZ_Data",
+            "DZ_Characters"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Injectors/config.cpp",
+          "patch": "TerjeMedicine_Injectors",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Pills/config.cpp",
+          "patch": "TerjeMedicine_Pills",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Protection/config.cpp",
+          "patch": "TerjeMedicine_Protection",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Salves/config.cpp",
+          "patch": "TerjeMedicine_Salves",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Sounds/config.cpp",
+          "patch": "TerjeMedicine_Sounds",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/Tools/config.cpp",
+          "patch": "TerjeMedicine_Tools",
+          "requires": [
+            "TerjeMedicine"
+          ]
+        },
+        {
+          "source": "TerjeMedicine/config.cpp",
+          "patch": "TerjeMedicine",
+          "requires": [
+            "TerjeCore",
+            "DZ_Gear_Medical"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeMedicine/Books/stringtable.csv",
+        "TerjeMedicine/Drinks/stringtable.csv",
+        "TerjeMedicine/External/Trader_Expansion/Terje_Ampouls.json",
+        "TerjeMedicine/External/Trader_Expansion/Terje_Injectors.json",
+        "TerjeMedicine/External/Trader_Expansion/Terje_Kits.json",
+        "TerjeMedicine/External/Trader_Expansion/Terje_Pills.json",
+        "TerjeMedicine/External/Trader_Expansion/Terje_Salves.json",
+        "TerjeMedicine/External/Trader_Expansion/Terje_Tools.json",
+        "TerjeMedicine/External/Types/Types (Optional items).xml",
+        "TerjeMedicine/External/Types/Types (Required items).xml",
+        "TerjeMedicine/External/Types/Types (TerjeRadiation compatible items).xml",
+        "TerjeMedicine/External/Types/Types (TerjeSkills compatible items).xml",
+        "TerjeMedicine/Headgear/stringtable.csv",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/immunity.hpp",
+        "TerjeMedicine/medicine.hpp",
+        "TerjeMedicine/stringtable.csv"
+      ],
+      "scriptCount": 142
+    },
+    {
+      "path": "TerjePartyMod",
+      "patches": [
+        {
+          "source": "TerjePartyMod/config.cpp",
+          "patch": "TerjePartyMod",
+          "requires": [
+            "JM_CF_Scripts"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjePartyMod/stringtable.csv"
+      ],
+      "scriptCount": 10
+    },
+    {
+      "path": "TerjeRadiation",
+      "patches": [
+        {
+          "source": "TerjeRadiation/Areas/config.cpp",
+          "patch": "TerjeRadiation_Areas",
+          "requires": [
+            "TerjeRadiation"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Container/config.cpp",
+          "patch": "TerjeRadiation_Container",
+          "requires": [
+            "TerjeRadiation",
+            "DZ_Gear_Camping"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Dosimeter/config.cpp",
+          "patch": "TerjeRadiation_Dosimetr",
+          "requires": [
+            "TerjeRadiation"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Injectors/config.cpp",
+          "patch": "TerjeRadiation_Injectors",
+          "requires": [
+            "TerjeRadiation"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Liquids/config.cpp",
+          "patch": "TerjeRadiation_Liquids",
+          "requires": [
+            "TerjeRadiation",
+            "TerjeCore"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Protection/config.cpp",
+          "patch": "TerjeRadiation_Protection",
+          "requires": [
+            "TerjeRadiation",
+            "DZ_Data",
+            "DZ_Gear_Crafting",
+            "DZ_Gear_Consumables",
+            "DZ_Characters_Tops",
+            "DZ_Characters_Shoes",
+            "DZ_Characters_Pants",
+            "DZ_Characters_Masks",
+            "DZ_Characters_Headgear",
+            "DZ_Characters_Gloves"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Tent/config.cpp",
+          "patch": "TerjeRadiation_Tent",
+          "requires": [
+            "TerjeRadiation",
+            "DZ_Gear_Camping",
+            "DZ_Data"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/Tools/config.cpp",
+          "patch": "TerjeRadiation_Tools",
+          "requires": [
+            "TerjeRadiation",
+            "DZ_Vehicles_Parts"
+          ]
+        },
+        {
+          "source": "TerjeRadiation/config.cpp",
+          "patch": "TerjeRadiation",
+          "requires": [
+            "TerjeCore"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeRadiation/External/Types/Types.xml",
+        "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeRadiation/stringtable.csv"
+      ],
+      "scriptCount": 48
+    },
+    {
+      "path": "TerjeSkills",
+      "patches": [
+        {
+          "source": "TerjeSkills/Ammo/config.cpp",
+          "patch": "TerjeSkills_Ammo",
+          "requires": [
+            "TerjeSkills",
+            "DZ_Weapons_Melee"
+          ]
+        },
+        {
+          "source": "TerjeSkills/Animals/config.cpp",
+          "patch": "TerjeSkills_Animals",
+          "requires": [
+            "TerjeSkills",
+            "DZ_Animals_ursus_arctos",
+            "DZ_Animals_vulpes_vulpes",
+            "DZ_Animals_sus_scrofa",
+            "DZ_Animals_sus_domesticus",
+            "DZ_Animals_rangifer_tarandus_feminam",
+            "DZ_Animals_rangifer_tarandus",
+            "DZ_Animals_ovis_aries_fem",
+            "DZ_Animals_ovis_aries",
+            "DZ_Animals_lepus_europaeus",
+            "DZ_Animals_gallus_gallus_domesticus_feminam",
+            "DZ_Animals_gallus_gallus_domesticus",
+            "DZ_Animals_cervus_elaphus_feminam",
+            "DZ_Animals_cervus_elaphus",
+            "DZ_Animals_capreolus_capreolus_fem",
+            "DZ_Animals_capreolus_capreolus",
+            "DZ_Animals_capra_hircus_fem",
+            "DZ_Animals_capra_hircus",
+            "DZ_Animals_canis_lupus",
+            "DZ_Animals_bos_taurus_fem",
+            "DZ_Animals_bos_taurus",
+            "DZ_Gear_Food"
+          ]
+        },
+        {
+          "source": "TerjeSkills/Books/config.cpp",
+          "patch": "TerjeSkills_Books",
+          "requires": [
+            "TerjeCore",
+            "TerjeSkills"
+          ]
+        },
+        {
+          "source": "TerjeSkills/Fishing/config.cpp",
+          "patch": "TerjeSkills_Fishing",
+          "requires": [
+            "TerjeSkills",
+            "DZ_Gear_Tools"
+          ]
+        },
+        {
+          "source": "TerjeSkills/GearCrafting/config.cpp",
+          "patch": "TerjeSkills_GearCrafting",
+          "requires": [
+            "TerjeSkills",
+            "DZ_Gear_Crafting"
+          ]
+        },
+        {
+          "source": "TerjeSkills/Knifes/config.cpp",
+          "patch": "TerjeSkills_Knifes",
+          "requires": [
+            "TerjeSkills",
+            "DZ_Gear_Tools",
+            "DZ_Weapons_Melee_Blade"
+          ]
+        },
+        {
+          "source": "TerjeSkills/UndergroundStash/config.cpp",
+          "patch": "TerjeUnderground_Stash",
+          "requires": [
+            "TerjeSkills",
+            "DZ_Gear_Camping"
+          ]
+        },
+        {
+          "source": "TerjeSkills/config.cpp",
+          "patch": "TerjeSkills",
+          "requires": [
+            "TerjeCore"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeSkills/Books/stringtable.csv",
+        "TerjeSkills/External/Types/Types.xml",
+        "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeSkills/athletic.hpp",
+        "TerjeSkills/farming.hpp",
+        "TerjeSkills/fishing.hpp",
+        "TerjeSkills/hunting.hpp",
+        "TerjeSkills/metabolism.hpp",
+        "TerjeSkills/stealth.hpp",
+        "TerjeSkills/strength.hpp",
+        "TerjeSkills/stringtable.csv",
+        "TerjeSkills/survival.hpp"
+      ],
+      "scriptCount": 69
+    },
+    {
+      "path": "TerjeStartScreen",
+      "patches": [
+        {
+          "source": "TerjeStartScreen/Passport/config.cpp",
+          "patch": "TerjeStartScreen_Passport",
+          "requires": [
+            "TerjeStartScreen"
+          ]
+        },
+        {
+          "source": "TerjeStartScreen/config.cpp",
+          "patch": "TerjeStartScreen",
+          "requires": [
+            "TerjeCore"
+          ]
+        }
+      ],
+      "configuration": [
+        "TerjeStartScreen/External/Types/Types.xml",
+        "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeStartScreen/Templates/Faces.xml",
+        "TerjeStartScreen/Templates/General.xml",
+        "TerjeStartScreen/Templates/Loadouts.xml",
+        "TerjeStartScreen/Templates/Respawns_banov.xml",
+        "TerjeStartScreen/Templates/Respawns_chernarusplus.xml",
+        "TerjeStartScreen/Templates/Respawns_chiemsee.xml",
+        "TerjeStartScreen/Templates/Respawns_deerisle.xml",
+        "TerjeStartScreen/Templates/Respawns_enoch.xml",
+        "TerjeStartScreen/Templates/Respawns_namalsk.xml",
+        "TerjeStartScreen/Templates/Respawns_pripyat.xml",
+        "TerjeStartScreen/Templates/Respawns_sakhal.xml",
+        "TerjeStartScreen/stringtable.csv"
+      ],
+      "scriptCount": 56
+    }
+  ],
+  "systems": [
+    {
+      "id": "C01",
+      "module": "TerjeCore",
+      "system": "Settings and synchronization",
+      "sources": [
+        "TerjeCore/Scripts/4_World/Plugins/PluginTerjeSettings.c",
+        "TerjeCore/Templates/GameOverrides.xml",
+        "TerjeCore/Scripts/3_Game/TerjeGameConfig.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": "research/server-profiles.md",
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Map profile files, override precedence, reconnect and missing keys."
+    },
+    {
+      "id": "C02",
+      "module": "TerjeCore",
+      "system": "Player lifecycle and storage",
+      "sources": [
+        "TerjeCore/Scripts/4_World/Entities/PlayerBase.c",
+        "TerjeCore/Scripts/5_Mission/MissionServer.c",
+        "TerjeCore/Scripts/4_World/Plugins/PluginTerjeDatabase.c",
+        "TerjeCore/Scripts/4_World/Classes/TerjePlayerProfile.c",
+        "TerjeCore/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierLifetime.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Compare save, death, disconnect, restart and profile migration across modules."
+    },
+    {
+      "id": "C03",
+      "module": "TerjeCore",
+      "system": "Conditions and spawning",
+      "sources": [
+        "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditions.c",
+        "TerjeCore/Scripts/4_World/Classes/TerjeEntitySpawner.c",
+        "TerjeCore/Scripts/4_World/Classes/StartScreen/TerjeLoadoutSelectorHandler.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Test nested conditions, skill and perk predicates, timeouts, points and invalid selectors."
+    },
+    {
+      "id": "C04",
+      "module": "TerjeCore",
+      "system": "Areas and protection",
+      "sources": [
+        "TerjeCore/Templates/ScriptableAreasSpawner.xml",
+        "TerjeCore/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+        "TerjeCore/Scripts/4_World/Classes/TerjeScriptableProtection.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Trace entry, overlap, immunity and exit for psi, XP and radiation areas."
+    },
+    {
+      "id": "C05",
+      "module": "TerjeCore",
+      "system": "Recipes and crafting",
+      "sources": [
+        "TerjeCore/Templates/Recipes.xml",
+        "TerjeCore/Scripts/4_World/Classes/Crafting/TerjeCustomRecipe.c",
+        "TerjeCore/Scripts/4_World/Classes/UserActionComponent/CAContinuousCraft.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Resolve custom ingredients, output, cancellation and skill gates."
+    },
+    {
+      "id": "C06",
+      "module": "TerjeCore",
+      "system": "Food, liquids and survival",
+      "sources": [
+        "TerjeCore/Scripts/4_World/Classes/TerjeCustomLiquids.c",
+        "TerjeCore/Scripts/5_Mission/TerjeCustomLiquids.c",
+        "TerjeCore/Scripts/4_World/Classes/UserActionComponent/ActionPourLiquid.c",
+        "TerjeCore/Scripts/4_World/Classes/UserActionComponent/ActionDrainLiquid.c",
+        "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+        "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+        "TerjeCore/Scripts/4_World/Classes/Environment.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Compare transfer, nutrition and temperature hooks with each optional module."
+    },
+    {
+      "id": "C07",
+      "module": "TerjeCore",
+      "system": "Inspection, books and inventory",
+      "sources": [
+        "TerjeCore/Scripts/5_Mission/InspectMenuNew.c",
+        "TerjeCore/Scripts/5_Mission/IngameHud.c",
+        "TerjeCore/Scripts/4_World/Entities/TerjeBookBase.c",
+        "TerjeCore/Scripts/5_Mission/Widgets/TerjeWidgetEntityInventory.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Map item text, reading, badges and cargo display to localized data."
+    },
+    {
+      "id": "C08",
+      "module": "TerjeCore",
+      "system": "Entity and world infrastructure",
+      "sources": [
+        "TerjeCore/Scripts/4_World/Entities/ItemBase.c",
+        "TerjeCore/Scripts/4_World/Entities/AnimalBase.c",
+        "TerjeCore/Scripts/4_World/Entities/CarScript.c",
+        "TerjeCore/Scripts/4_World/Entities/BoatScript.c",
+        "TerjeCore/Scripts/4_World/Entities/HelicopterScript.c",
+        "TerjeCore/Scripts/4_World/Plugins/PluginTerjeServertime.c",
+        "TerjeCore/Scripts/4_World/Classes/UndergroundHandlerClient.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Separate shared callbacks from active vehicle, animal, time and underground effects."
+    },
+    {
+      "id": "C09",
+      "module": "TerjeCore",
+      "system": "UI and network services",
+      "sources": [
+        "TerjeCore/Scripts/3_Game/TerjeRpcManager.c",
+        "TerjeCore/Scripts/3_Game/Widgets/TerjeUiManager.c",
+        "TerjeCore/Scripts/3_Game/Xml/TerjeXmlDocument.c",
+        "TerjeCore/Scripts/3_Game/DayZGame.c"
+      ],
+      "dependencies": [
+        "DZ_Data",
+        "DZ_Gear_Books",
+        "DZ_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 3,
+      "task": "Document menu registration, XML errors and server versus client ownership."
+    },
+    {
+      "id": "M01",
+      "module": "TerjeMedicine",
+      "system": "Infection and sterility",
+      "sources": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDisinfectHands.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": "research/infection-sterility.md",
+      "status": "assigned",
+      "complexity": "H",
+      "priority": 1,
+      "task": "W01 owns exposure and prevention."
+    },
+    {
+      "id": "M02",
+      "module": "TerjeMedicine",
+      "system": "Drugs and consumables",
+      "sources": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": "data/medical-items.raw.json",
+      "status": "assigned",
+      "complexity": "H",
+      "priority": 1,
+      "task": "W02 owns dosing, side effects and variants."
+    },
+    {
+      "id": "M03",
+      "module": "TerjeMedicine",
+      "system": "Conditions, injuries and HUD",
+      "sources": [
+        "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+        "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+        "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/HungerMdfr.c",
+        "TerjeMedicine/Scripts/4_World/Classes/StartScreen/TerjeStartScreenParams.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": "data/medical-conditions.json",
+      "status": "assigned",
+      "complexity": "H",
+      "priority": 1,
+      "task": "W03 owns symptoms, sleep, mind, disease and injury state transitions."
+    },
+    {
+      "id": "M04",
+      "module": "TerjeMedicine",
+      "system": "Procedures and tools",
+      "sources": [
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryBullet.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionUseTerjeSleepingBag.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionStethoscopeInspect.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": "research/surgery-equipment-resources.md",
+      "status": "assigned",
+      "complexity": "H",
+      "priority": 1,
+      "task": "W04 owns reusable equipment, tests and procedure costs."
+    },
+    {
+      "id": "M05",
+      "module": "TerjeMedicine",
+      "system": "Blood and fluids",
+      "sources": [
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCollectBlood.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveBlood.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveSaline.c",
+        "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/BloodRegenMdfr.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": "ROADMAP.md",
+      "status": "assigned",
+      "complexity": "H",
+      "priority": 1,
+      "task": "W05 owns vanilla comparison and compatibility."
+    },
+    {
+      "id": "M06",
+      "module": "TerjeMedicine",
+      "system": "Environmental hazards and equipment",
+      "sources": [
+        "TerjeMedicine/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+        "TerjeMedicine/Scripts/4_World/Entities/ScriptableAreas/TerjePsionicScriptableArea.c",
+        "TerjeMedicine/Scripts/4_World/Entities/TerjeHeadgearPsiHelm.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Map zone sources, masks, filters, clothing and protection to W03 states."
+    },
+    {
+      "id": "M07",
+      "module": "TerjeMedicine",
+      "system": "Vanilla replacements and distribution",
+      "sources": [
+        "TerjeMedicine/FixVanilla/config.cpp",
+        "TerjeMedicine/Scripts/4_World/Entities/VanillaTablets.c",
+        "TerjeMedicine/Scripts/4_World/Classes/Cooking.c",
+        "TerjeMedicine/Scripts/5_Mission/OptionsMenuVideo.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Gear_Medical"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Compare vanilla edits, sound and visual settings, trader lists and optional economy packs against W02 IDs."
+    },
+    {
+      "id": "S01",
+      "module": "TerjeSkills",
+      "system": "Progression, perks and books",
+      "sources": [
+        "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+        "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeReadSkillbook.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": "ROADMAP.md",
+      "status": "assigned",
+      "complexity": "H",
+      "priority": 1,
+      "task": "W06 owns eight local definitions plus Medicine immunity and medicine, XP, costs and resets."
+    },
+    {
+      "id": "S02",
+      "module": "TerjeSkills",
+      "system": "Survival and gathering actions",
+      "sources": [
+        "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+        "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+        "TerjeSkills/Scripts/4_World/Entities/PlantBase.c",
+        "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeMaskStash.c",
+        "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Index fishing, trapping, farming, hunting, fire, crafting and stash actions against W06 IDs."
+    },
+    {
+      "id": "S03",
+      "module": "TerjeSkills",
+      "system": "Movement, combat and perception",
+      "sources": [
+        "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+        "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+        "TerjeSkills/Scripts/4_World/Classes/DayZPlayerImplementFallDamage.c",
+        "TerjeSkills/Scripts/4_World/Entities/AITargetCallbacksPlayer.c",
+        "TerjeSkills/Scripts/4_World/Entities/ItemBase.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Map melee, stealth, stamina, damage and gear hooks to W06 outputs."
+    },
+    {
+      "id": "S04",
+      "module": "TerjeSkills",
+      "system": "Experience areas and interface",
+      "sources": [
+        "TerjeSkills/Scripts/4_World/Entities/TerjeExperienceModScriptableArea.c",
+        "TerjeSkills/Scripts/5_Mission/RightArea.c",
+        "TerjeSkills/Scripts/5_Mission/TerjeSkillsContainer.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Check area registration, tooltip rounding and displayed versus awarded XP."
+    },
+    {
+      "id": "R01",
+      "module": "TerjeRadiation",
+      "system": "Exposure and protection",
+      "sources": [
+        "TerjeRadiation/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+        "TerjeRadiation/Scripts/4_World/Entities/ScriptableAreas/TerjeRadioactiveScriptableArea.c",
+        "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Compare rain, zone power, shielding and filter consumption."
+    },
+    {
+      "id": "R02",
+      "module": "TerjeRadiation",
+      "system": "Contamination transfer",
+      "sources": [
+        "TerjeRadiation/Scripts/4_World/Entities/ItemBase.c",
+        "TerjeRadiation/Scripts/4_World/Entities/CarScript.c",
+        "TerjeRadiation/Scripts/4_World/Entities/AnimalBase.c",
+        "TerjeRadiation/Scripts/4_World/Entities/ZombieBase.c",
+        "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+        "TerjeRadiation/Scripts/4_World/Entities/EdibleBase.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Test parent cargo, nearby objects, food, vehicles, animals and harvested organs."
+    },
+    {
+      "id": "R03",
+      "module": "TerjeRadiation",
+      "system": "Dose and recovery",
+      "sources": [
+        "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+        "TerjeRadiation/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+        "TerjeRadiation/Scripts/4_World/Entities/TerjeAntiradInjector.c",
+        "TerjeRadiation/Scripts/5_Mission/IngameHud.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Trace buffer, disease, immunity XP, symptoms and medicine integration with W02 and W03."
+    },
+    {
+      "id": "R04",
+      "module": "TerjeRadiation",
+      "system": "Detection and artifacts",
+      "sources": [
+        "TerjeRadiation/Scripts/4_World/Entities/TerjeDosimetrBase.c",
+        "TerjeRadiation/Scripts/4_World/Entities/TerjeArtifactFireBall.c",
+        "TerjeRadiation/Scripts/4_World/Entities/TerjeArtifactBase.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Compare four meters, readings, power and artifact effects. Verify spawn availability."
+    },
+    {
+      "id": "R05",
+      "module": "TerjeRadiation",
+      "system": "Cleaning and containment",
+      "sources": [
+        "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionWashRadioactiveItems.c",
+        "TerjeRadiation/Scripts/4_World/Classes/Recipes/TerjeCraftSoapWater.c",
+        "TerjeRadiation/Scripts/4_World/Classes/Recipes/TerjeCraftRadTent.c",
+        "TerjeRadiation/Scripts/4_World/Entities/TerjeRadTent.c",
+        "TerjeRadiation/Scripts/4_World/Entities/TerjeContainers.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Test tent liquid use, washing, containers and player decontamination separately."
+    },
+    {
+      "id": "R06",
+      "module": "TerjeRadiation",
+      "system": "External item exceptions",
+      "sources": [
+        "TerjeRadiation/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+        "TerjeRadiation/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 3,
+      "task": "Compare guarded item overrides with each external mod present and absent."
+    },
+    {
+      "id": "T01",
+      "module": "TerjeStartScreen",
+      "system": "Character creation and safety",
+      "sources": [
+        "TerjeStartScreen/Scripts/4_World/Plugins/PluginTerjeStartScreen.c",
+        "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeStartScreen/Templates/General.xml",
+        "TerjeStartScreen/Templates/Faces.xml"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Trace rules, name uniqueness, faces, active protections, overview and deletion."
+    },
+    {
+      "id": "T02",
+      "module": "TerjeStartScreen",
+      "system": "Starting gear and skills",
+      "sources": [
+        "TerjeStartScreen/Templates/Loadouts.xml",
+        "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextLoadout.c",
+        "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextSkills.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Test budgets, conditions, equipment placement and stat initialization with Medicine and Skills."
+    },
+    {
+      "id": "T03",
+      "module": "TerjeStartScreen",
+      "system": "Map selection and respawn objects",
+      "sources": [
+        "TerjeStartScreen/Scripts/4_World/Plugins/PluginTerjeRespawnObjects.c",
+        "TerjeStartScreen/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeSetRespawnPoint.c",
+        "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextMap.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 1,
+      "task": "Validate eight map templates, ownership, cooldowns and fallback spawn."
+    },
+    {
+      "id": "T04",
+      "module": "TerjeStartScreen",
+      "system": "Souls and lifespan",
+      "sources": [
+        "TerjeStartScreen/Scripts/4_World/Classes/TerjePlayerSoulsAccessor.c",
+        "TerjeStartScreen/Scripts/4_World/Plugins/PluginLifespan.c",
+        "TerjeStartScreen/Scripts/4_World/Entities/PlayerBase.c",
+        "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Trace kill and survival rewards, death costs and deletion settings."
+    },
+    {
+      "id": "T05",
+      "module": "TerjeStartScreen",
+      "system": "Passports",
+      "sources": [
+        "TerjeStartScreen/Scripts/4_World/Entities/TerjePassport.c",
+        "TerjeStartScreen/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjePassportOpen.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Check issuance, uniqueness, displayed identity and replacement."
+    },
+    {
+      "id": "T06",
+      "module": "TerjeStartScreen",
+      "system": "External spawn integrations",
+      "sources": [
+        "TerjeStartScreen/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+        "TerjeStartScreen/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c",
+        "TerjeStartScreen/Scripts/5_Compatibility/TerjeToDogTagsCompatibility.c",
+        "TerjeStartScreen/Scripts/5_Compatibility/TerjeToExpansionCompatibility.c",
+        "TerjeStartScreen/Scripts/4_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+        "TerjeStartScreen/Scripts/5_Compatibility/TerjeToSaveLootOnDeathCompatibility.c"
+      ],
+      "dependencies": [
+        "TerjeCore"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Test guarded spawn, naming and retained gear paths separately."
+    },
+    {
+      "id": "P01",
+      "module": "TerjePartyMod",
+      "system": "Friend lifecycle",
+      "sources": [
+        "TerjePartyMod/Scripts/4_World/Plugins/PluginTerjeParty.c",
+        "TerjePartyMod/Scripts/4_World/Classes/UserActionComponents/ActionSendInvite.c",
+        "TerjePartyMod/Scripts/4_World/Classes/UserActionComponents/ActionAcceptInvite.c",
+        "TerjePartyMod/Scripts/4_World/Classes/UserActionComponents/ActionRemoveFromFriends.c",
+        "TerjePartyMod/Scripts/4_World/Entities/PlayerBase.c"
+      ],
+      "dependencies": [
+        "JM_CF_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Test proximity, acceptance, removal, death and persistence in TerjeParty.dat."
+    },
+    {
+      "id": "P02",
+      "module": "TerjePartyMod",
+      "system": "HUD and map markers",
+      "sources": [
+        "TerjePartyMod/Scripts/5_Mission/MapMenu.c",
+        "TerjePartyMod/Scripts/5_Mission/InGameHud.c",
+        "TerjePartyMod/Scripts/5_Mission/MissionGameplay.c",
+        "TerjePartyMod/Scripts/4_World/Plugins/PluginTerjeParty.c"
+      ],
+      "dependencies": [
+        "JM_CF_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Check Config.json, distance cutoff, visibility and VanillaPlusPlusMap support."
+    },
+    {
+      "id": "D01",
+      "module": "TerjeDeathMatch",
+      "system": "Arena and mission",
+      "sources": [
+        "TerjeDeathMatch/DeathMatch/Scripts/3_Game/DmServerSettings.c",
+        "TerjeDeathMatch/DeathMatch/Scripts/5_Mission/mission/MissionServer.c",
+        "TerjeDeathMatch/DeathMatch/Scripts/4_World/PlayerBase.c",
+        "TerjeDeathMatch/MISSION_FILES/init.c"
+      ],
+      "dependencies": [
+        "JM_CF_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Map trails, zone scaling, gas, regeneration, respawn and mission economy restrictions."
+    },
+    {
+      "id": "D02",
+      "module": "TerjeDeathMatch",
+      "system": "Shop and ranking",
+      "sources": [
+        "TerjeDeathMatch/DeathMatch/Scripts/3_Game/DmPlayerData.c",
+        "TerjeDeathMatch/DeathMatch/Scripts/3_Game/DmLeaderBoardData.c",
+        "TerjeDeathMatch/DeathMatch/Scripts/5_Mission/gui/DmPlayerMenu.c",
+        "TerjeDeathMatch/DeathMatch/Scripts/5_Mission/mission/MissionServer.c"
+      ],
+      "dependencies": [
+        "JM_CF_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "H",
+      "priority": 2,
+      "task": "Verify presets, purchases, kill feed, XP, cash, rank and database expiry."
+    },
+    {
+      "id": "A01",
+      "module": "TerjeCompatibilityCOT",
+      "system": "Community Online Tools",
+      "sources": [
+        "TerjeCompatibilityCOT/Scripts/5_Mission/JMPlayerModule.c",
+        "TerjeCompatibilityCOT/Scripts/5_Mission/JMObjectSpawnerModule.c",
+        "TerjeCompatibilityCOT/Scripts/5_Mission/JMESPMeta.c",
+        "TerjeCompatibilityCOT/Scripts/5_Mission/MissionServer.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "JM_COT_Scripts"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Test healing, ESP, spawning and admin actions per installed module."
+    },
+    {
+      "id": "A02",
+      "module": "TerjeCompatibilityVPP",
+      "system": "VPP Admin Tools",
+      "sources": [
+        "TerjeCompatibilityVPP/Scripts/4_World/VppCompatibility.c",
+        "TerjeCompatibilityVPP/Scripts/5_Mission/VppCompatibility.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZM_VPPAdminTools"
+      ],
+      "coverage": null,
+      "status": "scoped",
+      "complexity": "M",
+      "priority": 2,
+      "task": "Compare permissions, heal and menu callbacks with each optional module."
+    },
+    {
+      "id": "E01",
+      "module": "TerjeElectronics (IN PROGRESS)",
+      "system": "Gadget framework",
+      "sources": [
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Entities/TerjeGadgetBase.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeGadgetUse.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeGadgetWork.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/TerjeHardwares/TerjeHardwarePDA.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Data"
+      ],
+      "coverage": null,
+      "status": "in-progress upstream",
+      "complexity": "H",
+      "priority": 3,
+      "task": "Check PDA and laptop activation, battery, persistence, sound and storage asset registration."
+    },
+    {
+      "id": "E02",
+      "module": "TerjeElectronics (IN PROGRESS)",
+      "system": "Software and widgets",
+      "sources": [
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/TerjePrograms/TerjeProgramBase.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/TerjePrograms/TerjeProgramMessenger.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/TerjePrograms/TerjeProgramBrowser.c",
+        "TerjeElectronics (IN PROGRESS)/Scripts/4_World/Classes/TerjeSoftwares/TerjeSoftwareTablet.c"
+      ],
+      "dependencies": [
+        "TerjeCore",
+        "DZ_Data"
+      ],
+      "coverage": null,
+      "status": "in-progress upstream",
+      "complexity": "H",
+      "priority": 3,
+      "task": "Classify every app and widget by registration, launch and functional behavior. Keep placeholders unpublished."
+    }
+  ],
+  "selectedHooks": [
+    {
+      "source": "TerjeCompatibilityCOT/Scripts/5_Mission/JMPlayerModule.c",
+      "symbol": "JMPlayerModule",
+      "overrides": [
+        "Exec_Heal"
+      ]
+    },
+    {
+      "source": "TerjeCompatibilityCOT/Scripts/5_Mission/MissionServer.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeCompatibilityVPP/Scripts/4_World/VppCompatibility.c",
+      "symbol": "PermissionManager",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeCompatibilityVPP/Scripts/4_World/VppCompatibility.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "VPPHealPlayer"
+      ]
+    },
+    {
+      "source": "TerjeCompatibilityVPP/Scripts/5_Mission/VppCompatibility.c",
+      "symbol": "VPPAdminHud",
+      "overrides": [
+        "InsertButton"
+      ]
+    },
+    {
+      "source": "TerjeCompatibilityVPP/Scripts/5_Mission/VppCompatibility.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+      "symbol": "HungerMdfr",
+      "overrides": [
+        "OnTick"
+      ]
+    },
+    {
+      "source": "TerjeCore/Scripts/4_World/Entities/ItemBase.c",
+      "symbol": "ItemBase",
+      "overrides": [
+        "InitItemVariables",
+        "EEInit",
+        "EEDelete",
+        "GetLiquidTypeInit",
+        "SetLiquidType",
+        "GetTemperatureFreezeThreshold",
+        "GetTemperatureThawThreshold",
+        "GetItemOverheatThreshold",
+        "DescriptionOverride",
+        "OnStoreSave",
+        "OnStoreLoad",
+        "AfterStoreLoad",
+        "OnRPC"
+      ]
+    },
+    {
+      "source": "TerjeCore/Scripts/4_World/Entities/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "Init",
+        "OnStoreLoad",
+        "OnStoreSave",
+        "EEItemAttached",
+        "EEItemDetached",
+        "OnDisconnect",
+        "EEKilled",
+        "HasHealings",
+        "HasDisease",
+        "OnScheduledTick",
+        "EOnPostFrame",
+        "OnRPC",
+        "OnCommandVehicleStart",
+        "OnCommandVehicleFinish",
+        "Consume",
+        "CanBeTargetedByAI",
+        "EEOnDamageCalculated",
+        "OnVariablesSynchronized"
+      ]
+    },
+    {
+      "source": "TerjeCore/Scripts/5_Mission/MissionServer.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "OnEvent",
+        "InvokeOnConnect",
+        "PlayerDisconnected",
+        "OnClientNewEvent",
+        "OnClientReadyEvent"
+      ]
+    },
+    {
+      "source": "TerjeDeathMatch/DeathMatch/Scripts/4_World/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "OnRPC",
+        "OnScheduledTick",
+        "PhysicalPredictiveDropItem",
+        "EEKilled",
+        "EEHitBy",
+        "IsInventoryVisible"
+      ]
+    },
+    {
+      "source": "TerjeDeathMatch/DeathMatch/Scripts/5_Mission/mission/MissionServer.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "OnInit",
+        "OnMissionFinish",
+        "OnUpdate",
+        "CreateCharacter",
+        "InvokeOnConnect"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/HungerMdfr.c",
+      "symbol": "HungerMdfr",
+      "overrides": [
+        "GetTerjeMetabolicSpeedModifier",
+        "GetTerjeHealthDammageModifier"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+      "symbol": "ActionSkinning",
+      "overrides": [
+        "HandlePlayerBody"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c",
+      "symbol": "ItemBase",
+      "overrides": [
+        "CanBeDisinfected",
+        "AddAction",
+        "TerjeOverrideDescriptionByConsumableEffects"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "Init",
+        "OnTerjeRegisterModifiers",
+        "HasTerjeHealings",
+        "HasTerjeDisease",
+        "IsBleeding",
+        "GetHealthRegenSpeed",
+        "HasTerjeSicknesOrInjures",
+        "OnCallTerjeVomitSymptom",
+        "EEKilled",
+        "SetActionsRemoteTarget",
+        "Consume",
+        "OnTerjeRPC"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "symbol": "TerjeSettingsCollection",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjePartyMod/Scripts/4_World/Entities/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "EEInit",
+        "EEDelete",
+        "EEKilled",
+        "SetActionsRemoteTarget"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+      "symbol": "ActionSkinning",
+      "overrides": [
+        "OnFinishProgressServer",
+        "CreateOrgan"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_World/Entities/ItemBase.c",
+      "symbol": "ItemBase",
+      "overrides": [
+        "AddTerjeRadiation",
+        "GetTerjeRadiation",
+        "IsTerjeRadiationAccumulated",
+        "ProcessVariables",
+        "ProcessVariables",
+        "OnTerjeStoreSave",
+        "OnTerjeStoreLoad",
+        "AfterStoreLoad",
+        "AddAction"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "Init",
+        "OnTerjeRegisterModifiers",
+        "HasTerjeHealings",
+        "HasTerjeDisease",
+        "AddTerjeRadiation",
+        "AddTerjeRadiationAdvanced",
+        "GetTerjeRadiation",
+        "GetTerjeRadiationAdvanced",
+        "GetTerjeRadiationProtection",
+        "HasTerjeSicknesOrInjures",
+        "SetActions"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "symbol": "TerjeSettingsCollection",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+      "symbol": "HungerMdfr",
+      "overrides": [
+        "GetTerjeMetabolicSpeedModifier",
+        "GetTerjeHealthDammageModifier"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "symbol": "TerjeSkillsRegistry",
+      "overrides": [
+        "OnInit",
+        "HasSkillsMod"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "symbol": "TerjeSkillCfg",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "symbol": "TerjePerkCfg",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "symbol": "TerjeSkillModifierCfg",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+      "symbol": "ActionSkinningCB",
+      "overrides": [
+        "CreateActionComponent"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+      "symbol": "ActionSkinning",
+      "overrides": [
+        "OnFinishProgressServer",
+        "CreateOrgan"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Entities/ItemBase.c",
+      "symbol": "ItemBase",
+      "overrides": [
+        "EEHitBy",
+        "DamageItemInCargo",
+        "DamageItemAttachments"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "Init",
+        "GetInColdArea",
+        "OnTerjePlayerRespawned",
+        "OnTerjeProfileFirstCreation",
+        "SetActions",
+        "OnTerjeRegisterModifiers",
+        "SpawnEntityOnGroundPos",
+        "OnTerjeRPC",
+        "OnTerjePlayerKilledEvent",
+        "EEHitBy",
+        "CanBeTargetedByAI",
+        "GetWeightSpecialized",
+        "OnTerjeCharacterLifetimeUpdated",
+        "TerjeSendSoundEvent"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "symbol": "TerjeSettingsCollection",
+      "overrides": [
+        "OnInit",
+        "AfterServerSettingsLoaded"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_World/Entities/ItemBase.c",
+      "symbol": "ItemBase",
+      "overrides": [
+        "OnTerjeStoreSave",
+        "OnTerjeStoreLoad"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_World/Entities/PlayerBase.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "EEInit",
+        "OnTerjePlayerRespawned",
+        "OnTerjePlayerLoaded",
+        "OnTerjeUpdateServerTick",
+        "OnTerjeCharacterLifetimeUpdated",
+        "HasActiveTerjeStartScreen",
+        "GetTerjeCharacterName",
+        "OnTerjePlayerKilledEvent",
+        "OnTerjeRPC",
+        "EEKilled",
+        "SetActions"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "symbol": "TerjeSettingsCollection",
+      "overrides": [
+        "OnInit"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/5_Mission/MissionServer.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "InvokeOnConnect",
+        "InvokeOnDisconnect",
+        "OnGameplayDataHandlerLoad",
+        "OnClientNewEvent"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Classes/StartScreen/TerjeStartScreenParams.c",
+      "symbol": "TerjeStartScreenParams",
+      "overrides": [
+        "Build",
+        "OnServerTick",
+        "SetPlayerStats",
+        "OnServerDone"
+      ]
+    },
+    {
+      "source": "TerjeMedicine/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+      "symbol": "PluginTerjeScriptableAreas",
+      "overrides": [
+        "WriteScriptableAreasWiki",
+        "RegisterCustomProtection"
+      ]
+    },
+    {
+      "source": "TerjePartyMod/Scripts/5_Mission/MapMenu.c",
+      "symbol": "MapMenu",
+      "overrides": [
+        "Update"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+      "symbol": "A6_SecureContainer_Base",
+      "overrides": [
+        "IsTerjeRadiationAccumulated",
+        "GetTerjeRadiationInventoryIsolation"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c",
+      "symbol": "Dogtag_Base",
+      "overrides": [
+        "IsTerjeRadiationAccumulated",
+        "GetTerjeRadiationInventoryIsolation"
+      ]
+    },
+    {
+      "source": "TerjeRadiation/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+      "symbol": "PluginTerjeScriptableAreas",
+      "overrides": [
+        "GetTerjeRadiationZonePowerToRadLimit",
+        "WriteScriptableAreasWiki",
+        "RegisterCustomProtection"
+      ]
+    },
+    {
+      "source": "TerjeSkills/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+      "symbol": "PluginTerjeScriptableAreas",
+      "overrides": [
+        "WriteScriptableAreasWiki"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+      "symbol": "PlayerBase",
+      "overrides": [
+        "RetrieveSecureContainer"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+      "symbol": "TerjeStartScreenParams",
+      "overrides": [
+        "OnServerDone"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+      "symbol": "PluginTerjeDatabase",
+      "overrides": [
+        "DeletePlayerProfile"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c",
+      "symbol": "PluginTerjeStartScreen",
+      "overrides": [
+        "DeleteLoadoutItemEquip"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c",
+      "symbol": "TerjeStartScreenParams",
+      "overrides": [
+        "OnServerDone"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+      "symbol": "TerjeStartScreenParams",
+      "overrides": [
+        "OnServerDone"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenParams.c",
+      "symbol": "TerjeStartScreenParams",
+      "overrides": [
+        "Serialize",
+        "Deserialize",
+        "Build",
+        "OnServerTick",
+        "SetPlayerStats",
+        "OnServerDone"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/5_Compatibility/TerjeToDogTagsCompatibility.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "InvokeOnConnect"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/5_Compatibility/TerjeToExpansionCompatibility.c",
+      "symbol": "ExpansionRespawnHandlerModule",
+      "overrides": [
+        "StartSpawnSelection"
+      ]
+    },
+    {
+      "source": "TerjeStartScreen/Scripts/5_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+      "symbol": "MissionServer",
+      "overrides": [
+        "SL_EquipCharacter"
+      ]
+    }
+  ]
+}
