@@ -18,7 +18,8 @@ def source_authorization(job, report, policy):
     def normalize(path):
         return str(path).replace("\\", "/").lstrip("/").casefold()
     paths = [job["model_path"], *report.get("private_vanilla_dependencies", [])]
-    paths.extend(t["requested"] for t in report.get("texture_diagnostics", []) if t.get("requested") and normalize(t["requested"]).startswith(("dz/", "terjemedicine/")))
+    paths.extend(p for p in job.get("textures", []) if p and normalize(p).startswith(("dz/", "terjemedicine/", "terjeskills/")))
+    paths.extend(t["requested"] for t in report.get("texture_diagnostics", []) if t.get("requested") and normalize(t["requested"]).startswith(("dz/", "terjemedicine/", "terjeskills/")))
     sources = {}
     for path in paths:
         normalized = normalize(path)
