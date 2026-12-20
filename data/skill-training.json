@@ -1,0 +1,971 @@
+{
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "scope": "Static dedicated-server paths. Defaults only. Files use W06 indexes. See skill-sources.json xp, settings and items for line anchors.",
+  "files": {
+    "0": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+    "1": "TerjeMedicine/Ampouls/config.cpp",
+    "2": "TerjeMedicine/Books/config.cpp",
+    "3": "TerjeMedicine/Injectors/config.cpp",
+    "4": "TerjeMedicine/Pills/config.cpp",
+    "11": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+    "12": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+    "13": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+    "14": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierImmunity.c",
+    "15": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+    "18": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+    "19": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+    "20": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+    "21": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+    "23": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+    "24": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+    "25": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+    "27": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCollectBlood.c",
+    "28": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveBlood.c",
+    "29": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveSaline.c",
+    "30": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c",
+    "32": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTestBlood.c",
+    "35": "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c",
+    "36": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+    "37": "TerjeRadiation/Injectors/config.cpp",
+    "38": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+    "40": "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+    "41": "TerjeSkills/Animals/config.cpp",
+    "42": "TerjeSkills/Books/config.cpp",
+    "43": "TerjeSkills/Fishing/config.cpp",
+    "44": "TerjeSkills/Knifes/config.cpp",
+    "46": "TerjeSkills/Scripts/4_World/Classes/Cooking.c",
+    "51": "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c",
+    "52": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+    "53": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+    "55": "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareAnimal.c",
+    "56": "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+    "59": "TerjeSkills/Scripts/4_World/Classes/TerjeDamageHandler.c",
+    "61": "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSkillAthletic.c",
+    "62": "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSkillStealth.c",
+    "63": "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+    "64": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c",
+    "65": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c",
+    "66": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDigGardenPlot.c",
+    "68": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFertilizeSlot.c",
+    "69": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+    "70": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionHarvestCrops.c",
+    "71": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",
+    "72": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionPlantSeed.c",
+    "73": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+    "75": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeReadSkillbook.c",
+    "76": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionWaterGardenSlot.c",
+    "77": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/CAContinuousMineWood.c",
+    "80": "TerjeSkills/Scripts/4_World/Entities/AnimalBase.c",
+    "83": "TerjeSkills/Scripts/4_World/Entities/DayZPlayerMeleeFightLogic.c",
+    "89": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+    "90": "TerjeSkills/Scripts/4_World/Entities/TrapSpawnBase.c",
+    "91": "TerjeSkills/Scripts/4_World/Entities/ZombieBase.c",
+    "92": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+  },
+  "settings": {
+    "Medicine.ImmunityVitaminsExpGain": 5,
+    "Medicine.ImmunityBiohazardExpGain": 100,
+    "Medicine.ImmunityContusionExpGain": 50,
+    "Medicine.ImmunityHematomaExpGain": 10,
+    "Medicine.ImmunityInfluenzaExpGain": 120,
+    "Medicine.ImmunityPainExpGain": 25,
+    "Medicine.ImmunityPoisonExpGain": 80,
+    "Medicine.ImmunitySepsisExpGain": 100,
+    "Medicine.ImmunityZombieExpGain": 250,
+    "Medicine.ImmunityRabiesExpGain": 150,
+    "Medicine.ImmunityFixLegsExpGain": 100,
+    "Medicine.MedicineBandageExpGain": 50,
+    "Medicine.MedicineStubSurgeryExpGain": 500,
+    "Medicine.MedicineBulletSurgeryExpGain": 750,
+    "Medicine.MedicineVisceraSurgeryExpGain": 1000,
+    "Medicine.MedicineCollectBloodExpGain": 50,
+    "Medicine.MedicineGiveBloodExpGain": 50,
+    "Medicine.MedicineGiveSalineExpGain": 25,
+    "Medicine.MedicineTestBloodExpGain": 50,
+    "Medicine.MedicineSplintExpGain": 100,
+    "Radiation.ImmunityExpGain": 100,
+    "Skills.ResetAllOnDeath": false,
+    "Skills.ExperienceGainModifier": 1,
+    "Skills.ExperienceLoseModifier": 1,
+    "Skills.ExperienceLosePercentage": -1,
+    "Skills.ExperienceLoseOnResetPerks": 0.5,
+    "Skills.AllowCraftingWithoutPerks": false,
+    "Skills.CraftingExpGain": 10,
+    "Skills.SingleSkillbookReading": true,
+    "Skills.DeleteSkillbookAfterReading": true,
+    "Skills.SkillbookExpModifier": 1,
+    "Skills.AthleticCheckDistance": 100,
+    "Skills.AthleticExpGain": 10,
+    "Skills.StrengthMeleeLightGainChance": 0.1,
+    "Skills.StrengthMeleeLightGainExp": 15,
+    "Skills.StrengthMeleeHeavyGainChance": 0.5,
+    "Skills.StrengthMeleeHeavyGainExp": 30,
+    "Skills.StrengthItemsUseGainChance": 0.2,
+    "Skills.StrengthItemsUseGainExp": 10,
+    "Skills.MetabolismConsumeFoodExpMod": 1,
+    "Skills.MetabolismConsumeWaterExpMod": 1,
+    "Skills.StealthCheckDistance": 30,
+    "Skills.StealthExpGain": 10,
+    "Skills.StealthFinisherGainChance": 1,
+    "Skills.StealthFinisherGainExp": 10,
+    "Skills.SurvIgniteFireBaseChance": 0.2,
+    "Skills.SurvMakeFireSuccessGainExp": 50,
+    "Skills.SurvMakeFireFailGainExp": 10,
+    "Skills.SurvKillZombieGainExp": 5,
+    "Skills.SurvLifetimeGainExp": 100,
+    "Skills.SurvLifetimeOffset": 3600,
+    "Skills.SurvOverrideStartFireTime": 15,
+    "Skills.SurvCookingOnStickExpGain": 5,
+    "Skills.HuntingKillAnimalExpGainModifier": 1,
+    "Skills.HuntingHeadshotAnimalExpGainModifier": 1,
+    "Skills.HuntingButchAnimalExpGainModifier": 1,
+    "Skills.HuntingTrapAnimalExpGainModifier": 1,
+    "Skills.HuntingOverrideSkinningTime": 60,
+    "Skills.FishingSuccessCatchGainExp": 50,
+    "Skills.FishingFailedCatchGainExp": 10,
+    "Skills.FishingButchExpGainModifier": 1,
+    "Skills.FishingOverrideSkinningTime": 30,
+    "Skills.FishingOverrideBaseCatchChance": 0.25,
+    "Skills.FarmingGardenPlotExpGain": 25,
+    "Skills.FarmingSeedPlantedExpGain": 10,
+    "Skills.FarmingWaterExpGain": 10,
+    "Skills.FarmingFertilizeExpGain": 10,
+    "Skills.FarmingHarvestExpGain": 60,
+    "Skills.FarmingOverrideDigTimeMult": 2.5,
+    "Skills.InitialExpSkill_<id>": 0
+  },
+  "ordinary": "Positive int(localXP * (area exp override if present else ExperienceGainModifier)). Out-of-map positive gains rejected. Books bypass factor.",
+  "events": [
+    {
+      "skill": "athlc",
+      "id": "run",
+      "baseXP": 10,
+      "condition": "Three-second displacement samples, erect sprint/run capped at 30/15 m. Strictly over 100 m. Other stances or movement reset.",
+      "files": [61],
+      "awardLines": [
+        [61, 57]
+      ]
+    },
+    {
+      "skill": "stlth",
+      "id": "sneak",
+      "baseXP": 10,
+      "condition": "Three-second crouch or raised crouch sprint/run/walk capped at 15/10/5 m. Strictly over 30 m. Idle crouch holds. Leaving stance resets.",
+      "files": [62],
+      "awardLines": [
+        [62, 58]
+      ]
+    },
+    {
+      "skill": "stlth",
+      "id": "finisher",
+      "baseXP": 10,
+      "condition": "Successful base finisher evaluation on dedicated server, U < 1.",
+      "files": [83],
+      "awardLines": [
+        [83, 62]
+      ]
+    },
+    {
+      "skill": "strng",
+      "id": "light",
+      "baseXP": 15,
+      "condition": "Eligible light melee hit.",
+      "files": [59],
+      "chance": 0.1,
+      "awardLines": [
+        [59, 89]
+      ]
+    },
+    {
+      "skill": "strng",
+      "id": "heavy",
+      "baseXP": 30,
+      "condition": "Eligible Heavy melee hit.",
+      "files": [59],
+      "chance": 0.5,
+      "awardLines": [
+        [59, 68]
+      ]
+    },
+    {
+      "skill": "strng",
+      "id": "wood",
+      "baseXP": 10,
+      "condition": "CreatePrimaryItems with main item.",
+      "files": [77],
+      "chance": 0.2,
+      "awardLines": [
+        [77, 13]
+      ]
+    },
+    {
+      "skill": "strng",
+      "id": "planks",
+      "baseXP": 10,
+      "condition": "ActionSawPlanks server finish.",
+      "files": [77],
+      "chance": 0.2,
+      "awardLines": [
+        [77, 36]
+      ]
+    },
+    {
+      "skill": "mtblsm",
+      "id": "stomach",
+      "baseXP": null,
+      "condition": "Positive profile energy and water times amount and respective settings, weighted 0.001 and 0.0002. Check when timer >3 s then reset timer. Carry below 1, otherwise award int(buffer) and clear.",
+      "files": [51],
+      "awardLines": [
+        [51, 16]
+      ]
+    },
+    {
+      "skill": "surv",
+      "id": "ignite",
+      "baseXP": 50,
+      "condition": "Finish with target item, roll passes and Streatman_CanIgnite succeeds. Otherwise see ignitionFailure.",
+      "files": [71],
+      "awardLines": [
+        [71, 71]
+      ]
+    },
+    {
+      "skill": "surv",
+      "id": "ignitionFailure",
+      "baseXP": 10,
+      "condition": "Completed roll or ignition check failed with target present. No award for simply cancelling.",
+      "files": [71],
+      "awardLines": [
+        [71, 71]
+      ]
+    },
+    {
+      "skill": "surv",
+      "id": "infected",
+      "baseXP": 5,
+      "condition": "Player or root player credited by EEKilled.",
+      "files": [91],
+      "awardLines": [
+        [91, 59]
+      ]
+    },
+    {
+      "skill": "surv",
+      "id": "cook",
+      "baseXP": 5,
+      "condition": "Dedicated stick update result 1, food not burned, hierarchy player available.",
+      "files": [46],
+      "awardLines": [
+        [46, 16]
+      ]
+    },
+    {
+      "skill": "surv",
+      "id": "lifetime",
+      "baseXP": 100,
+      "condition": "Lifetime callback seconds since respawn divisible by 3600.",
+      "files": [89],
+      "awardLines": [
+        [89, 280]
+      ]
+    },
+    {
+      "skill": "surv",
+      "id": "craft",
+      "baseXP": 10,
+      "condition": "Registered recipe or environmental knife helper, perk gate and gainExperience true.",
+      "files": [53, 65, 64],
+      "awardLines": [
+        [64, 48]
+      ]
+    },
+    {
+      "skill": "farm",
+      "id": "plot",
+      "baseXP": 25,
+      "condition": "Finish garden or greenhouse plot action.",
+      "files": [66],
+      "awardLines": [
+        [66, 72],
+        [66, 138]
+      ]
+    },
+    {
+      "skill": "farm",
+      "id": "plant",
+      "baseXP": 10,
+      "condition": "Plant seed server execution after base call.",
+      "files": [72],
+      "awardLines": [
+        [72, 25]
+      ]
+    },
+    {
+      "skill": "farm",
+      "id": "water",
+      "baseXP": 10,
+      "condition": "Slot or plant OnEndServer with m_WasActionStarted.",
+      "files": [76],
+      "awardLines": [
+        [76, 15],
+        [76, 34]
+      ]
+    },
+    {
+      "skill": "farm",
+      "id": "fertilize",
+      "baseXP": 10,
+      "condition": "Slot OnEndServer with m_WasActionStarted.",
+      "files": [68],
+      "awardLines": [
+        [68, 15]
+      ]
+    },
+    {
+      "skill": "farm",
+      "id": "harvest",
+      "baseXP": 60,
+      "condition": "Finish with m_Plant present after base call.",
+      "files": [70],
+      "awardLines": [
+        [70, 15]
+      ]
+    },
+    {
+      "skill": "fish",
+      "id": "catch",
+      "baseXP": 50,
+      "condition": "Dedicated non-null retained catch, int(base x rod). Failed roll or null result gives zero on traced path.",
+      "files": [69],
+      "awardLines": [
+        [69, 77]
+      ]
+    },
+    {
+      "skill": "fish",
+      "id": "prepare",
+      "baseXP": null,
+      "condition": "PrepareFish with configured body and live player, processing formula.",
+      "files": [56],
+      "awardLines": [
+        [56, 85]
+      ]
+    },
+    {
+      "skill": "fish",
+      "id": "craft",
+      "baseXP": 10,
+      "condition": "Craftsman recipe passing helper gates.",
+      "files": [52, 64],
+      "awardLines": [
+        [64, 48]
+      ]
+    },
+    {
+      "skill": "hunt",
+      "id": "kill",
+      "baseXP": null,
+      "condition": "Dead animal, unprocessed award, live killer via player, root or last source root. Sum int(kill x killMod) and int(head x headMod) if last qualifying hit Zone_Head.",
+      "files": [80],
+      "awardLines": [
+        [80, 153]
+      ]
+    },
+    {
+      "skill": "hunt",
+      "id": "infected",
+      "baseXP": null,
+      "condition": "Requires positive configured kill XP and kill factor. No stock infected value found.",
+      "files": [91],
+      "awardLines": [
+        [91, 69]
+      ]
+    },
+    {
+      "skill": "hunt",
+      "id": "skin",
+      "baseXP": null,
+      "condition": "Finish on AnimalBase, living player. Processing formula.",
+      "files": [73],
+      "awardLines": [
+        [73, 86]
+      ]
+    },
+    {
+      "skill": "hunt",
+      "id": "prepare",
+      "baseXP": null,
+      "condition": "Chicken, rabbit or fox recipe, living player and spawn cache present. Processing formula.",
+      "files": [55],
+      "awardLines": [
+        [55, 216]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "bandage",
+      "baseXP": 50,
+      "condition": "Item root operator in ApplyBandage or ChangeBandage.",
+      "files": [25],
+      "awardLines": [
+        [25, 84],
+        [25, 238]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "stub",
+      "baseXP": 500,
+      "condition": "Successful stub surgery, operator.",
+      "files": [25],
+      "awardLines": [
+        [25, 449]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "bullet",
+      "baseXP": 750,
+      "condition": "Successful bullet surgery, operator.",
+      "files": [25],
+      "awardLines": [
+        [25, 368]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "viscera",
+      "baseXP": 1000,
+      "condition": "Successful viscera surgery, operator.",
+      "files": [25],
+      "awardLines": [
+        [25, 294]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "collect",
+      "baseXP": 50,
+      "condition": "Collect blood finish.",
+      "files": [27],
+      "awardLines": [
+        [27, 13],
+        [27, 31]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "give",
+      "baseXP": 50,
+      "condition": "Give blood finish.",
+      "files": [28],
+      "awardLines": [
+        [28, 13],
+        [28, 31]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "saline",
+      "baseXP": 25,
+      "condition": "Give saline finish.",
+      "files": [29],
+      "awardLines": [
+        [29, 13],
+        [29, 31]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "splint",
+      "baseXP": 100,
+      "condition": "Apply splint finish.",
+      "files": [30],
+      "awardLines": [
+        [30, 13],
+        [30, 31]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "test",
+      "baseXP": 50,
+      "condition": "Blood test callback.",
+      "files": [32],
+      "awardLines": [
+        [32, 19],
+        [32, 41]
+      ]
+    },
+    {
+      "skill": "med",
+      "id": "consumable",
+      "baseXP": null,
+      "condition": "Operator via hierarchy root, int(medSkillExpAddToSelf) if >=1 on effects application. Syringe reads solution class.",
+      "files": [0, 35],
+      "awardLines": [
+        [0, 53]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "vitamins",
+      "baseXP": 5,
+      "condition": "Positive gainForce accumulates deltaTime until >=60 s then clears. Inactive branch pauses.",
+      "files": [14],
+      "awardLines": [
+        [14, 33]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "hematoma",
+      "baseXP": 10,
+      "condition": "Integer count decreases, once per qualifying update.",
+      "files": [13],
+      "awardLines": [
+        [13, 76]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "biohazard",
+      "baseXP": 100,
+      "cooldownSeconds": 600,
+      "files": [11],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [11, 183]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "contusion",
+      "baseXP": 50,
+      "cooldownSeconds": null,
+      "files": [12],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [12, 69]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "influenza",
+      "baseXP": 120,
+      "cooldownSeconds": 900,
+      "files": [15],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [15, 202]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "pain",
+      "baseXP": 25,
+      "cooldownSeconds": 300,
+      "files": [18],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [18, 168]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "poison",
+      "baseXP": 80,
+      "cooldownSeconds": 900,
+      "files": [19],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [19, 160]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "rabies",
+      "baseXP": 150,
+      "cooldownSeconds": 1200,
+      "files": [20],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [20, 140]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "sepsis",
+      "baseXP": 100,
+      "cooldownSeconds": 900,
+      "files": [21],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [21, 99]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "zVirus",
+      "baseXP": 250,
+      "cooldownSeconds": 1800,
+      "files": [24],
+      "condition": "Cross from >=1 to <1",
+      "awardLines": [
+        [24, 129]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "brokenLegs",
+      "baseXP": 100,
+      "cooldownSeconds": 1800,
+      "files": [23],
+      "condition": "Conscious, splinted to no fracture",
+      "awardLines": [
+        [23, 494]
+      ]
+    },
+    {
+      "skill": "immunity",
+      "id": "radiation",
+      "baseXP": 100,
+      "cooldownSeconds": 900,
+      "files": [38],
+      "condition": "Positive radiationLevel and value below 1",
+      "awardLines": [
+        [38, 153]
+      ]
+    }
+  ],
+  "repeat": "Per qualifying callback unless cooldown or book history applies. No generic failure payment. See ignitionFailure and started gardening actions.",
+  "processing": "int(int(bodyXP * processingSetting) * toolFactor). Missing tool factor = 1.",
+  "recipes": {
+    "fish.craftsman": ["CraftFishingRod", "CraftFishNetTrap", "CraftBoneHook", "CraftWoodenHook"],
+    "surv.anctech": ["CraftHandDrillKit"],
+    "surv.bushcraft": ["CraftArrow", "CraftArrowBone", "CraftBaseBallBatBarbed", "CraftBaseBallBatNailed", "CraftBoneKnife", "CraftStoneKnife", "CraftSpearStone", "CraftGhillieAttachment", "CraftGhillieBushrag", "CraftGhillieHood", "CraftGhillieSuit", "CraftGhillieTop", "CraftImprovisedLeatherBag", "CraftLeatherCourierBag", "CraftLeatherSack", "CraftSpearBone", "ActionCraftStoneKnifeEnv", "ActionCraftBoneKnifeEnv"]
+  },
+  "animals": {
+    "Animal_UrsusArctos": {
+      "Kill": 500,
+      "Headshot": 250,
+      "Butch": 250
+    },
+    "Animal_VulpesVulpes": {
+      "Kill": 50,
+      "Headshot": 50,
+      "Butch": 50
+    },
+    "Animal_SusScrofa": {
+      "Kill": 200,
+      "Headshot": 100,
+      "Butch": 100
+    },
+    "Animal_SusDomesticus": {
+      "Kill": 25,
+      "Headshot": 10,
+      "Butch": 100
+    },
+    "Animal_RangiferTarandusF": {
+      "Kill": 150,
+      "Headshot": 150,
+      "Butch": 100
+    },
+    "Animal_RangiferTarandus": {
+      "Kill": 200,
+      "Headshot": 200,
+      "Butch": 100
+    },
+    "Animal_OvisAriesF": {
+      "Kill": 25,
+      "Headshot": 25,
+      "Butch": 100
+    },
+    "Animal_OvisAries": {
+      "Kill": 25,
+      "Headshot": 25,
+      "Butch": 100
+    },
+    "Animal_LepusEuropaeus": {
+      "Kill": 50,
+      "Headshot": 150,
+      "Butch": 50
+    },
+    "Animal_GallusGallusDomesticusF": {
+      "Kill": 10,
+      "Headshot": 10,
+      "Butch": 10
+    },
+    "Animal_GallusGallusDomesticus": {
+      "Kill": 10,
+      "Headshot": 10,
+      "Butch": 10
+    },
+    "Animal_CervusElaphusF": {
+      "Kill": 150,
+      "Headshot": 150,
+      "Butch": 100
+    },
+    "Animal_CervusElaphus": {
+      "Kill": 200,
+      "Headshot": 200,
+      "Butch": 100
+    },
+    "Animal_CapreolusCapreolusF": {
+      "Kill": 150,
+      "Headshot": 150,
+      "Butch": 100
+    },
+    "Animal_CapreolusCapreolus": {
+      "Kill": 150,
+      "Headshot": 150,
+      "Butch": 100
+    },
+    "Animal_CapraHircusF": {
+      "Kill": 50,
+      "Headshot": 50,
+      "Butch": 50
+    },
+    "Animal_CapraHircus": {
+      "Kill": 50,
+      "Headshot": 50,
+      "Butch": 50
+    },
+    "Animal_CanisLupus": {
+      "Kill": 25,
+      "Headshot": 25,
+      "Butch": 50
+    },
+    "Animal_BosTaurusF": {
+      "Kill": 10,
+      "Headshot": 10,
+      "Butch": 50
+    },
+    "Animal_BosTaurus": {
+      "Kill": 10,
+      "Headshot": 10,
+      "Butch": 50
+    },
+    "DeadChicken_ColorBase": {
+      "Butch": 10
+    },
+    "DeadRabbit": {
+      "Butch": 50
+    },
+    "DeadFox": {
+      "Butch": 50
+    }
+  },
+  "fish": {
+    "Carp": 25,
+    "Mackerel": 25,
+    "WalleyePollock": 25,
+    "SteelheadTrout": 25,
+    "Sardines": 25,
+    "Bitterlings": 25
+  },
+  "tools": {
+    "ImprovisedFishingRod": 0.5,
+    "FishingRod": 1,
+    "BoneKnife": 0.5,
+    "Cleaver": 1,
+    "CrudeMachete": 1,
+    "FangeKnife": 1.5,
+    "FirefighterAxe": 0.5,
+    "Crowbar": 0.5,
+    "HandSaw": 0.5,
+    "HayHook": 0.5,
+    "Iceaxe": 0.5,
+    "Hacksaw": 0.5,
+    "Hatchet": 0.5,
+    "HuntingKnife": 2,
+    "KitchenKnife": 1,
+    "KukriKnife": 1,
+    "Machete": 1,
+    "OrientalMachete": 1,
+    "Pickaxe": 0.5,
+    "Screwdriver": 0.5,
+    "Sickle": 0.5,
+    "SteakKnife": 0.5,
+    "StoneKnife": 0.5,
+    "Sword": 0.5,
+    "WoodAxe": 0.5
+  },
+  "medSelfDirect": {
+    "TerjeAmpouleBase": 50,
+    "TerjeAmpouleAlcohol": 0,
+    "TerjeAmpouleAdrenalin": 10,
+    "TerjeAmpouleZerivax": 100,
+    "TerjeAmpouleRabivax": 100,
+    "TerjeAmpouleZivirol": 200,
+    "TerjeInjectorBase": 100,
+    "Epinephrine": 50,
+    "TerjeInjectorZivirol": 250,
+    "TerjeInjectorNovichek": 10,
+    "TerjePillsBase": 10,
+    "CharcoalTablets": 5,
+    "ChelatingTablets": 15,
+    "PainkillerTablets": 10,
+    "TetracyclineAntibiotics": 10,
+    "TerjeAntiradInjector": 50
+  },
+  "medSelfInheritedFrom": {
+    "TerjeAmpouleAmoxivan": "TerjeAmpouleBase",
+    "TerjeAmpouleNovacaine": "TerjeAmpouleBase",
+    "TerjeAmpouleMetoclopramid": "TerjeAmpouleBase",
+    "TerjeAmpouleNeirox": "TerjeAmpouleBase",
+    "TerjeAmpouleErythropoetin": "TerjeAmpouleBase",
+    "TerjeAmpoulePentacin": "TerjeAmpouleBase",
+    "TerjeAmpouleMetralindole": "TerjeAmpouleBase",
+    "TerjeAmpouleVaxicam": "TerjeAmpouleBase",
+    "TerjeAmpouleRabinoline": "TerjeAmpouleBase",
+    "TerjeAmpouleNeirocetal": "TerjeAmpouleBase",
+    "TerjeAmpouleKetarol": "TerjeAmpouleBase",
+    "TerjeAmpouleFlemoclav": "TerjeAmpouleBase",
+    "TerjeAmpouleImipenem": "TerjeAmpouleBase",
+    "TerjeAmpouleMorphine": "TerjeAmpouleBase",
+    "TerjeAmpouleGexobarbital": "TerjeAmpouleBase",
+    "TerjeAmpouleKetamin": "TerjeAmpouleBase",
+    "TerjeAmpouleHeptral": "TerjeAmpouleBase",
+    "TerjeAmpouleCarboxyme": "TerjeAmpouleBase",
+    "TerjeAmpouleActaparoxetine": "TerjeAmpouleBase",
+    "TerjeAmpouleAmitriptyline": "TerjeAmpouleBase",
+    "TerjeAmpouleRifampicyne": "TerjeAmpouleBase",
+    "TerjeAmpoulePotassiumCyanide": "TerjeAmpouleBase",
+    "TerjeAmpouleArsenic": "TerjeAmpouleBase",
+    "TerjeAmpouleBeladonna": "TerjeAmpouleBase",
+    "TerjeAmpouleStrychnine": "TerjeAmpouleBase",
+    "TerjeAmpouleKonyin": "TerjeAmpouleBase",
+    "TerjeInjectorAmoxiclav": "TerjeInjectorBase",
+    "TerjeInjectorNeirox": "TerjeInjectorBase",
+    "TerjeInjectorErythropoietin": "TerjeInjectorBase",
+    "TerjeInjectorPromidol": "TerjeInjectorBase",
+    "TerjeInjectorTopoizomeraza": "TerjeInjectorBase",
+    "TerjeInjectorErytromixelin": "TerjeInjectorBase",
+    "TerjeInjectorStomaproxidal": "TerjeInjectorBase",
+    "TerjeInjectorRabinucoline": "TerjeInjectorBase",
+    "TerjeInjectorAmfitalicyne": "TerjeInjectorBase",
+    "TerjeInjectorReanimatal": "TerjeInjectorBase",
+    "TerjeInjectorPropital": "TerjeInjectorBase",
+    "TerjePills_Capsule": "TerjePillsBase",
+    "TerjePills_Oval": "TerjePillsBase",
+    "TerjePills_Circle": "TerjePillsBase",
+    "TerjePillsCharcoalTablets": "TerjePillsBase",
+    "TerjePillsPainkillerTablets": "TerjePillsBase",
+    "TerjePillsTetracyclineAntibiotics": "TerjePillsBase",
+    "TerjePillsMagnesiumSulfate": "TerjePillsBase",
+    "TerjePillsAdepress": "TerjePillsBase",
+    "TerjePillsB190": "TerjePillsBase",
+    "TerjePillsAnalgin": "TerjePillsBase",
+    "TerjePillsNimesulid": "TerjePillsBase",
+    "TerjePillsParacetamol": "TerjePillsBase",
+    "TerjePillsIbuprofen": "TerjePillsBase",
+    "TerjePillsNurofen": "TerjePillsBase",
+    "TerjePillsAmoxiclav": "TerjePillsBase",
+    "TerjePillsPiperacylin": "TerjePillsBase",
+    "TerjePillsAmibaktam": "TerjePillsBase",
+    "TerjePillsPolisorb": "TerjePillsBase",
+    "TerjePillsMesalazin": "TerjePillsBase",
+    "TerjePillsFtalazol": "TerjePillsBase",
+    "TerjePillsNoopept": "TerjePillsBase",
+    "TerjePillsVikasol": "TerjePillsBase",
+    "TerjePillsIrovit": "TerjePillsBase",
+    "TerjePillsPotassiumIodide": "TerjePillsBase",
+    "TerjePillsHexacyanoferrate": "TerjePillsBase",
+    "TerjePillsMexamine": "TerjePillsBase",
+    "TerjePillsAgteminol": "TerjePillsBase",
+    "TerjePillsVenlafaxine": "TerjePillsBase",
+    "TerjePillsRombiopental": "TerjePillsBase",
+    "TerjePillsPotassiumCyanide": "TerjePillsBase",
+    "TerjePillsArsenic": "TerjePillsBase",
+    "TerjePillsIversan": "TerjePillsBase"
+  },
+  "bookColumns": ["class", "skill", "minInclusive", "maxInclusive", "xp", "file", "line"],
+  "books": [
+    ["TerjeBookImmunity1", "immunity", 0, 10, 300, 2, 25],
+    ["TerjeBookImmunity2", "immunity", 10, 20, 600, 2, 36],
+    ["TerjeBookImmunity3", "immunity", 20, 30, 1200, 2, 47],
+    ["TerjeBookImmunity4", "immunity", 30, 40, 3000, 2, 58],
+    ["TerjeBookImmunity5", "immunity", 40, 50, 6000, 2, 69],
+    ["TerjeBookMedicine1", "med", 0, 10, 300, 2, 80],
+    ["TerjeBookMedicine2", "med", 10, 20, 600, 2, 91],
+    ["TerjeBookMedicine3", "med", 20, 30, 1200, 2, 102],
+    ["TerjeBookMedicine4", "med", 30, 40, 3000, 2, 113],
+    ["TerjeBookMedicine5", "med", 40, 50, 6000, 2, 124],
+    ["TerjeBookAthletic1", "athlc", 0, 10, 300, 42, 25],
+    ["TerjeBookAthletic2", "athlc", 10, 20, 600, 42, 36],
+    ["TerjeBookAthletic3", "athlc", 20, 30, 1200, 42, 47],
+    ["TerjeBookAthletic4", "athlc", 30, 40, 3000, 42, 58],
+    ["TerjeBookAthletic5", "athlc", 40, 50, 6000, 42, 69],
+    ["TerjeBookFishing1", "fish", 0, 10, 300, 42, 80],
+    ["TerjeBookFishing2", "fish", 10, 20, 600, 42, 91],
+    ["TerjeBookFishing3", "fish", 20, 30, 1200, 42, 102],
+    ["TerjeBookFishing4", "fish", 30, 40, 3000, 42, 113],
+    ["TerjeBookFishing5", "fish", 40, 50, 6000, 42, 124],
+    ["TerjeBookHunting1", "hunt", 0, 10, 300, 42, 135],
+    ["TerjeBookHunting2", "hunt", 10, 20, 600, 42, 146],
+    ["TerjeBookHunting3", "hunt", 20, 30, 1200, 42, 157],
+    ["TerjeBookHunting4", "hunt", 30, 40, 3000, 42, 168],
+    ["TerjeBookHunting5", "hunt", 40, 50, 6000, 42, 179],
+    ["TerjeBookMetabolism1", "mtblsm", 0, 10, 300, 42, 190],
+    ["TerjeBookMetabolism2", "mtblsm", 10, 20, 600, 42, 201],
+    ["TerjeBookMetabolism3", "mtblsm", 20, 30, 1200, 42, 212],
+    ["TerjeBookMetabolism4", "mtblsm", 30, 40, 3000, 42, 223],
+    ["TerjeBookMetabolism5", "mtblsm", 40, 50, 6000, 42, 234],
+    ["TerjeBookStealth1", "stlth", 0, 10, 300, 42, 245],
+    ["TerjeBookStealth2", "stlth", 10, 20, 600, 42, 256],
+    ["TerjeBookStealth3", "stlth", 20, 30, 1200, 42, 267],
+    ["TerjeBookStealth4", "stlth", 30, 40, 3000, 42, 278],
+    ["TerjeBookStealth5", "stlth", 40, 50, 6000, 42, 289],
+    ["TerjeBookStrength1", "strng", 0, 10, 300, 42, 300],
+    ["TerjeBookStrength2", "strng", 10, 20, 600, 42, 311],
+    ["TerjeBookStrength3", "strng", 20, 30, 1200, 42, 322],
+    ["TerjeBookStrength4", "strng", 30, 40, 3000, 42, 333],
+    ["TerjeBookStrength5", "strng", 40, 50, 6000, 42, 344],
+    ["TerjeBookSurvival1", "surv", 0, 10, 300, 42, 355],
+    ["TerjeBookSurvival2", "surv", 10, 20, 600, 42, 366],
+    ["TerjeBookSurvival3", "surv", 20, 30, 1200, 42, 377],
+    ["TerjeBookSurvival4", "surv", 30, 40, 3000, 42, 388],
+    ["TerjeBookSurvival5", "surv", 40, 50, 6000, 42, 399]
+  ],
+  "estimates": {
+    "basis": "Zero XP, no losses or bonuses. Counts of credited events at fixed payout, ignoring unlocks. Random rolls count only when paid.",
+    "levels": [1, 5, 10, 20, 30, 40, 50],
+    "thresholds": [100, 500, 1500, 5250, 14000, 34000, 100000],
+    "countsByXP": {
+      "5": [20, 100, 300, 1050, 2800, 6800, 20000],
+      "10": [10, 50, 150, 525, 1400, 3400, 10000],
+      "12": [9, 42, 125, 438, 1167, 2834, 8334],
+      "15": [7, 34, 100, 350, 934, 2267, 6667],
+      "25": [4, 20, 60, 210, 560, 1360, 4000],
+      "30": [4, 17, 50, 175, 467, 1134, 3334],
+      "37": [3, 14, 41, 142, 379, 919, 2703],
+      "50": [2, 10, 30, 105, 280, 680, 2000],
+      "60": [2, 9, 25, 88, 234, 567, 1667],
+      "75": [2, 7, 20, 70, 187, 454, 1334],
+      "80": [2, 7, 19, 66, 175, 425, 1250],
+      "100": [1, 5, 15, 53, 140, 340, 1000],
+      "120": [1, 5, 13, 44, 117, 284, 834],
+      "125": [1, 4, 12, 42, 112, 272, 800],
+      "150": [1, 4, 10, 35, 94, 227, 667],
+      "250": [1, 2, 6, 21, 56, 136, 400],
+      "500": [1, 1, 3, 11, 28, 68, 200],
+      "750": [1, 1, 2, 7, 19, 46, 134],
+      "1000": [1, 1, 2, 6, 14, 34, 100]
+    }
+  },
+  "bookRules": {
+    "seconds": 15,
+    "stance": ["erect", "crouch"],
+    "requires": "Non-ruined TerjeBookBase with registered skill, living reader with profile, valid inclusive range with positive maximum, positive scaled XP. Default once per profile, skill and class. Delete on accepted read.",
+    "award": "int(xp * Skills.SkillbookExpModifier), bypass ordinary modifiers"
+  },
+  "gates": {
+    "movement": "Vehicles reset and force fresh baseline. Clear excess on award.",
+    "melee": "Dedicated server, damageable living target, player root, Melee damage, exclude Dummy_ and FlashLight prefixes and terjeIgnoreExpStrength.",
+    "fire": "U < base + clamp(1-base,0,1) * clamp(startfire,0,1) and directional ignition test",
+    "catch": "Base spawn required. U <= b + (1-b) * clamp(catchmod,0,1), b = clamped override. Extra fish does not repeat award.",
+    "craft": "Registered perk rank >=1 unless AllowCraftingWithoutPerks. First tier level 1, cost 1."
+  }
+}
