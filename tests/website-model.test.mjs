@@ -77,7 +77,7 @@ test("linked blood treatments use their own strength and seconds",()=>{
  const read=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8")).entries;
  const items=read("item-catalog.raw");
  const injuries=read("medical-injuries");
- for(const [id,level,seconds] of [["hemostasis",3,300],["blood_regeneration",2,150]]){
+ for(const [id,configured,effective,seconds] of [["hemostasis",3,1,300],["blood_regeneration",2,2,150]]){
   const {config_property,item_ids}=injuries.find(c=>c.id===id).medicine_links;
   assert.ok(item_ids.includes("TerjeInjectorErytromixelin"));
   for(const item of item_ids){
@@ -85,11 +85,22 @@ test("linked blood treatments use their own strength and seconds",()=>{
    const effect=treatmentEffect(raw,config_property);
    assert.ok(effect,item);
    assert.equal(effect.id,id);
-   if(item==="TerjeInjectorErytromixelin")assert.deepEqual([effect.level,effect.seconds],[level,seconds]);
+   if(item==="TerjeInjectorErytromixelin"){
+    assert.equal(raw[config_property],configured,id+" configured strength");
+    assert.deepEqual([effect.level,effect.seconds],[effective,seconds],id+" effective strength and configured duration");
+   }
   }
  }
  assert.equal(treatmentEffect({medBloodRegenValue:2},"medBloodRegenValue"),null);
  assert.equal(treatmentEffect({medBloodRegenTimeSec:150},"medBloodRegenValue"),null);
  assert.equal(treatmentEffect({medAntisepsisTimeSec:60},"medAntisepsisTimeSec").seconds,60);
  assert.equal(treatmentEffect({medAntibioticTimeSec:120,medAntibioticLevel:2},"medAntibioticLevel").level,2);
+});
+
+test("hemostasis preserves fractional strength and caps only values above one",()=>{
+ for(const [value,expected] of [[0.5,0.5],[1,1],[3,1],[5,1]]){
+  const effect=treatmentEffect({medBloodHemostaticValue:value,medBloodHemostaticTimeSec:300},"medBloodHemostaticValue");
+  assert.equal(effect.level,expected);
+  assert.equal(effect.seconds,300);
+ }
 });

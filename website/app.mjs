@@ -131,7 +131,7 @@ function treatmentPanel(c,initial=1){
   results.append(add(el("div",undefined,"treatment-selected-item"),el("span","Selected treatment","tag"),itemLink(item)));
   const grid=el("div",undefined,"result-grid");
   const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
-  if(strength!=null)grid.append(metric("Treatment strength",String(strength)));
+  if(strength!=null)grid.append(metric(c.id==="hemostasis"?"Effective strength":"Treatment strength",String(strength)));
   grid.append(
    metric("Effect duration",duration(seconds)),
    metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
@@ -148,7 +148,7 @@ function treatmentPanel(c,initial=1){
     el("p","Applications are coverage estimates, not simultaneous doses or a safe dosing schedule. Monitor overdose and recheck the status.")
    );
   }else{
-   results.append(grid,el("p",c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
+   results.append(grid,el("p",c.id==="hemostasis"?`Configured strength is ${raw[prop]}. The game caps it at 1, which halves wound bleeding while active. Duration shown is the configured time.`:c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
   }
  }
 
