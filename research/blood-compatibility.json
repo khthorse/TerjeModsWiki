@@ -1,0 +1,82 @@
+{
+  "scope": "DayZ gameplay only",
+  "vanilla": {
+    "evidence": "verified",
+    "source": "https://github.com/BohemiaInteractive/DayZ-Script-Diff/blob/806f1085c4f350b96ea2adfb314d16738f634659/scripts/4_world/static/bloodtype.c",
+    "symbol": "BloodTypes.MatchBloodCompatibility(donor, recipient)",
+    "constants": "https://github.com/BohemiaInteractive/DayZ-Script-Diff/blob/806f1085c4f350b96ea2adfb314d16738f634659/scripts/3_game/playerconstants.c"
+  },
+  "terje": {
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+    "compatibility": "inferred inherited",
+    "actionHooks": "verified",
+    "source": "https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveBlood.c"
+  },
+  "types": [
+    "O-",
+    "O+",
+    "A-",
+    "A+",
+    "B-",
+    "B+",
+    "AB-",
+    "AB+"
+  ],
+  "aliases": {
+    "0-": "O-",
+    "0+": "O+"
+  },
+  "recipientsByDonor": {
+    "O-": [
+      "O-",
+      "O+",
+      "A-",
+      "A+",
+      "B-",
+      "B+",
+      "AB-",
+      "AB+"
+    ],
+    "O+": [
+      "O+",
+      "A+",
+      "B+",
+      "AB+"
+    ],
+    "A-": [
+      "A-",
+      "A+",
+      "AB-",
+      "AB+"
+    ],
+    "A+": [
+      "A+",
+      "AB+"
+    ],
+    "B-": [
+      "B-",
+      "B+",
+      "AB-",
+      "AB+"
+    ],
+    "B+": [
+      "B+",
+      "AB+"
+    ],
+    "AB-": [
+      "AB-",
+      "AB+"
+    ],
+    "AB+": [
+      "AB+"
+    ]
+  },
+  "mismatch": {
+    "shockAbove": 75,
+    "hemolysisAbove": 175,
+    "drainPerSecond": 7,
+    "durationNumerator": 500,
+    "salineRate": 3
+  },
+  "unknownInput": "unknown"
+}
