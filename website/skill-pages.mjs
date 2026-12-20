@@ -59,7 +59,61 @@ export function showSkills(root,data,mechanics){
  let details=h("details");details.append(h("summary","Cumulative XP thresholds"),table(["Level","Total XP"],data.levels.map((v,i)=>[i+1,v])));root.append(details);
 }
 // One player-facing explanation shared by the catalog, skill and item pages.
-export function skillbookGuide(training){
+// Local footnotes deliberately do not change location.hash, which drives wiki routes.
+export function pageSources(commit){
+ const entries=[],byKey=new Map();
+ function cite(refs){
+  const group=h("sup",undefined,"source-footnotes");
+  for(const [path,line] of refs){
+   if(!path)continue;
+   const key=path+":"+(line??"");
+   let entry=byKey.get(key);
+   if(!entry){entry={path,line,number:entries.length+1};entries.push(entry);byKey.set(key,entry);}
+   const marker=h("button","["+entry.number+"]","source-note");marker.type="button";
+   marker.setAttribute("aria-label","Go to source "+entry.number);
+   marker.onclick=()=>{entry.node?.focus({preventScroll:true});entry.node?.scrollIntoView({block:"center"});};
+   group.append(marker);
+  }
+  return group;
+ }
+ function section(){
+  const result=h("section",undefined,"page-sources");result.append(h("h2","Sources & evidence"),h("p","Numbered references link to the original code at the pinned upstream revision.","muted"));
+  const list=h("ol");
+  for(const entry of entries){const row=h("li");row.tabIndex=-1;row.append(source(commit,entry.path,entry.line));entry.node=row;list.append(row);}
+  result.append(list);return result;
+ }
+ return {cite,section};
+}
+function withRefs(node,refs,notes){if(notes&&refs.length)node.append(notes.cite(refs));return node;}
+function indexedRefs(files,refs){return (refs||[]).map(([file,line])=>[files[file],line]).filter(([path])=>path);}
+export function trainingIntro(training){
+ const box=h("div",undefined,"training-intro");
+ box.append(h("p",training.playerGuide?.intro||"Training activities are ways to earn experience (XP) in a skill."),h("p",training.playerGuide?.defaults||"Base XP uses upstream defaults; server settings may change rewards.","muted"));return box;
+}
+export function trainingTable(training,skillId,notes){
+ const rows=training.events.filter(e=>e.skill===skillId).map(e=>{
+  const activity=h("span",e.player?.activity||e.id);
+  withRefs(activity,indexedRefs(training.files,e.awardLines),notes);
+  const description=h("div");
+  description.append(h("span",e.player?.description||"Player-facing explanation pending."));
+  if(e.cooldownSeconds>0)description.append(h("small","XP award cooldown: "+e.cooldownSeconds/60+" min","training-cooldown"));
+  return [activity,e.baseXP??"Varies",description];
+ });
+ return table(["Activity","Base XP","When you earn XP"],rows);
+}
+function skillNavigation(data,current,isPerk){
+ const nav=h("nav",undefined,"skill-quick-nav");nav.setAttribute("aria-label","Skill navigation");
+ const back=link("← Skill overview","#skills");back.className="action";nav.append(back);
+ const grid=h("div",undefined,"skill-quick-grid");
+ for(const skill of data.skills){
+  const item=link("","#skill/"+skill.id);item.className="skill-quick-item";item.title=skill.displayNameEn;
+  if(skill.id===current){item.dataset.current="true";if(!isPerk)item.setAttribute("aria-current","page");}
+  const img=skillIcon(skill);if(img)item.append(img);
+  item.append(h("span",skill.displayNameEn));grid.append(item);
+ }
+ nav.append(grid);return nav;
+}
+export function skillbookGuide(training,notes){
  const rules=training.bookRules,section=h("section",undefined,"card skillbook-guide");
  section.append(h("h3","How skillbooks work"),h("p",rules.requires),h("p",rules.award));
  if(rules.example)section.append(h("p",rules.example));
@@ -67,33 +121,45 @@ export function skillbookGuide(training){
  const technical=rules.technical;
  if(technical){
   const details=h("details");details.append(h("summary","Technical details and source evidence"),h("p","XP reward: "+technical.scaledXP+". Ordinary XP gain modifiers do not apply."),h("p",technical.outOfMap));
-  for(const ref of technical.sources||[]){const path=training.files[ref.file];if(path)details.append(h("br"),source(training.commit,path,ref.line));}
+  const refs=(technical.sources||[]).map(ref=>[training.files[ref.file],ref.line]).filter(([path])=>path);
+  if(notes){withRefs(section.children[2],refs,notes);}
+  else for(const [path,line] of refs)details.append(h("br"),source(training.commit,path,line));
   section.append(details);
  }
  return section;
 }
 export function showSkill(root,data,mechanics,sources,skillId,perkId,training,medical,visuals){
- let s=data.skills.find(x=>x.id===skillId);if(!s)return false;
- let p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
- root.append(link("All skills","#skills"),iconLabel(s,p,h("h1",p?.displayNameEn||s.displayNameEn)),h("p",p?.descriptionEn||s.descriptionEn),h("p","Upstream defaults · "+s.id+(p?":"+p.id:""),"muted"));
+ const s=data.skills.find(x=>x.id===skillId);if(!s)return false;
+ const p=perkId?s.perks.find(x=>x.id===perkId):null;if(perkId&&!p)return false;
+ const notes=pageSources(data.commit);
+ const refs=id=>indexedRefs(sources.files,sources.routes[s.id+":"+id]);
+ root.append(skillNavigation(data,s.id,!!p),iconLabel(s,p,h("h1",p?.displayNameEn||s.displayNameEn)),withRefs(h("p",p?.descriptionEn||s.descriptionEn),[[p?.path||s.path]],notes),h("p","Upstream defaults","muted"));
  if(p){
-  root.append(link(s.displayNameEn,"#skill/"+s.id));
+  root.append(link("← "+s.displayNameEn,"#skill/"+s.id));
   if(p.requires)root.append(h("p","Requires optional module: "+p.requires));
-  root.append(h("h2","Unlock requirements"),table(["Tier","Skill level","Point cost","Configured value"],p.values.map((v,i)=>[i+1,p.requiredSkillLevels[i],p.requiredPerkPoints[i],v])),h("p","Configured values are not universal percentages. Only the highest active purchased tier applies."),h("h2","Runtime behavior"),h("p",mechanics.operations[s.id+":"+p.id]||"Runtime operation not verified."),h("h2","Source evidence"),source(data.commit,p.path||s.path));
-  const interaction=medical?.operations?.[s.id+":"+p.id];if(interaction)root.append(h("h3","Medical interaction"),h("p",interaction.role+" — "+interaction.rule));
-  for(let [f,l] of sources.routes[s.id+":"+p.id]||[])root.append(h("br"),source(data.commit,sources.files[f],l));
+  root.append(h("h2","Unlock requirements"),table(["Tier","Skill level","Point cost","Configured value"],p.values.map((v,i)=>[i+1,p.requiredSkillLevels[i],p.requiredPerkPoints[i],v])),h("p","Configured values are not universal percentages. Only the highest active purchased tier applies."),h("h2","Runtime behavior"),withRefs(h("p",mechanics.operations[s.id+":"+p.id]||"Runtime operation not verified."),refs(p.id),notes));
+  const interaction=medical?.operations?.[s.id+":"+p.id];if(interaction)root.append(h("h3","Medical interaction"),withRefs(h("p",interaction.role+" — "+interaction.rule),refs(p.id),notes));
  }else{
-  root.append(h("p","Maximum level "+data.levels.length+" · "+s.perkPointsPerLevel+" points per level"),h("h2","Experience sources"),h("p",mechanics.xpBeforeGlobalModifiers[s.id]||"Unknown"),h("p","Before global XP multipliers; action conditions and server settings apply."),source(data.commit,s.path));
-  for(let m of s.modifiers)root.append(h("h3",m.textEn),h("p",mechanics.operations[s.id+":"+m.id]||"Configured per-level value: "+m.value));
-  if(training){
-   root.append(h("h2","Training activities"),table(["Activity","Base XP","Conditions"],training.events.filter(e=>e.skill===s.id).map(e=>[e.id.replace(/([a-z])([A-Z])/g,"$1 $2"),e.baseXP??"Variable",e.condition])));
-   let books=training.books.filter(b=>b[1]===s.id);
-   if(books.length)root.append(h("h2","Skillbooks"),skillbookGuide(training),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],b[4]])));
+  root.append(h("p","Maximum level "+data.levels.length+" · "+s.perkPointsPerLevel+" points per level"),h("h2","How to level this skill"),h("p",training?.playerGuide?.summaries?.[s.id]||"Earn experience through the activities below."));
+  if(s.modifiers.some(m=>m.enabled)){
+   root.append(h("h2","Benefits of higher skill levels"));
+   for(const m of s.modifiers.filter(m=>m.enabled)){
+    const copy=training?.playerGuide?.modifiers?.[s.id+":"+m.id];
+    root.append(h("h3",copy?.[0]||m.textEn),withRefs(h("p",copy?.[1]||"Configured per-level modifier: "+m.value),[[s.path],...refs(m.id)],notes));
+    const operation=mechanics.operations[s.id+":"+m.id];
+    if(operation){const detail=h("details");detail.append(h("summary","Technical calculation"),h("p",operation));root.append(detail);}
+   }
   }
-  root.append(h("h2","Perks"));let grid=h("div",undefined,"grid");for(let perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
+  if(training){
+   root.append(h("h2","Training activities"),trainingIntro(training),trainingTable(training,s.id,notes));
+   const books=training.books.filter(b=>b[1]===s.id);
+   if(books.length)root.append(h("h2","Skillbooks"),skillbookGuide(training,notes),table(["Book","Min level","Max level","XP"],books.map(b=>[link(visuals?.books?.[b[0]]?.displayName||b[0],"#item/"+encodeURIComponent(b[0])),b[2],b[3],withRefs(h("span",String(b[4])),[[training.files[b[5]],b[6]]],notes)])));
+  }
+  root.append(h("h2","Perks"));const grid=h("div",undefined,"grid");for(const perk of s.perks)grid.append(skillCard({skill:s,perk}));root.append(grid);
  }
- root.append(h("p"),link("Plan your character","#planner"));return true;
+ root.append(link("Plan your character","#planner"),notes.section());return true;
 }
+
 // Shared accordion layout; each skill owns its controls and refreshes only its
 // own body. No skill selector and no shared selected-skill state.
 function characterSections(root,data,render){
