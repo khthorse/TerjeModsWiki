@@ -42,3 +42,7 @@ This is an independent, unofficial, noncommercial project, not affiliated with t
 Original project: https://github.com/TerjeBruoygard/TerjeMods
 
 See [credits](CREDITS.md) and [license](LICENSE.md). Wiki content is intended exclusively for in-game use, not real-world medical advice.
+
+## Skills and player guides
+
+W09–W12 research is merged. The wiki now displays beginner progression guides, training activities and skillbook requirements on skill pages, and medical role notes on perk pages. My Character records current active tiers separately from the progression planner; unknown inputs are preserved. The original icon atlas inventory is pending extraction/review and is not published yet. Calculator formula integration is not complete.
