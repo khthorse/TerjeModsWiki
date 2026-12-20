@@ -74,6 +74,7 @@ def render_vanilla_codeine(args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor", "vanilla-probe", "vanilla-render", "vanilla-plan", "vanilla-dependencies"])
+    parser.add_argument("--category", help="Only render the named catalog category")
     parser.add_argument("--select", action="append", help="Exact canonical batch job ID; repeat for multiple jobs")
     parser.add_argument("--include-vanilla", action="store_true", help="Include explicit private vanilla base models with mod overrides")
     parser.add_argument("--dry-run", action="store_true")
@@ -116,7 +117,7 @@ def main():
         return
     if args.command == "render-all":
         from render_all import run as render_all
-        render_all(rev, UPSTREAM, WIKI, WORK, args.dry_run, args.force, args.limit, args.samples, args.resolution, item=args.item, include_vanilla=args.include_vanilla, selected=args.select)
+        render_all(rev, UPSTREAM, WIKI, WORK, args.dry_run, args.force, args.limit, args.samples, args.resolution, item=args.item, include_vanilla=args.include_vanilla, selected=args.select, category=args.category)
         return
     if args.command == "scan":
         run("python3", str(WIKI / "scripts/asset_inventory.py"), "--upstream", str(UPSTREAM))
