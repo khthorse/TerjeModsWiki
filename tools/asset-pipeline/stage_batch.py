@@ -26,9 +26,16 @@ def stage(batch, wiki=ROOT):
     entries = {e["id"]: e for e in catalog["entries"]}
     pending = {}
     staged, skipped = [], []
+    appearances = {}
+    touched = set()
     for job in manifest["results"]:
         ident = job["id"]
         d = decisions.get(ident, {})
+        if d.get("reference_only"):
+            for a in job.get("aliases", []):
+                if a["id"] in entries:
+                    touched.add(a["id"])
+            continue
         if d.get("decision") != "approved" or d.get("model_decision") != "approved":
             continue
         folder = (batch / job["output_rel"]).resolve()
@@ -67,19 +74,33 @@ def stage(batch, wiki=ROOT):
             pending[thumb], pending[model] = png, glb
             pending[dest + "/provenance.json"] = (json.dumps({"revision":lock["commit"],"report":report,"sha256":{thumb:digest(png),model:digest(glb)},"review":"independent PNG and GLB approvals"},indent=2)+"\n").encode()
             for alias in aliases:
-                pres = entries[alias].setdefault("presentation", {})
+                touched.add(alias)
+                pres = {}
                 pres["thumbnail"] = {"status":"verified","path":thumb,"kind":"source_model_render","source_revision":lock["commit"]}
                 pres["model"] = {"status":"verified","path":model,"kind":"source_model_glb","source_revision":lock["commit"],"camera_orbit":orbit}
+                appearances.setdefault(alias, []).append({"id":ident,"label":job.get("state_label") or entries[alias].get("presentation",{}).get("label") or job["display_name"],"primary":bool(d.get("primary")),**pres})
             staged.append(ident)
         except (ValueError, KeyError, OSError) as exc:
             skipped.append({"id":ident,"reason":str(exc)})
+    for alias in touched:
+        pres = entries[alias].setdefault("presentation", {})
+        options = appearances.get(alias, [])
+        options.sort(key=lambda x: (not x["primary"], x["id"]))
+        if options:
+            pres["appearances"] = options
+            pres["thumbnail"] = options[0]["thumbnail"]
+            pres["model"] = options[0]["model"]
+            pres["primary_appearance"] = options[0]["id"]
+        else:
+            for key in ("appearances","thumbnail","model","primary_appearance"):
+                pres.pop(key, None)
     for rel, data in pending.items():
         target = (wiki / rel).resolve()
         if not target.is_relative_to((wiki / "assets").resolve()):
             raise ValueError("Invalid destination")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    if staged:
+    if touched:
         tmp = catalog_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         tmp.replace(catalog_path)
