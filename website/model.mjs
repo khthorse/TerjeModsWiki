@@ -189,3 +189,11 @@ export function treatmentEffect(raw,property){
   if(mapping[2]&&(!Number.isFinite(effect.level)||effect.level<=0))return null;
   return effect;
 }
+
+export function sharedEffectItems(item,entries){
+  const channels=item.pharmacology?.channels || [];
+  return entries.filter(other=>other.id!==item.id && other.scope!==0 &&
+    other.presentation?.kind!=="technical_base" &&
+    other.pharmacology?.channels.some(id=>channels.includes(id)));
+}
+
