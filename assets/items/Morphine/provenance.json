@@ -1,0 +1,88 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "Morphine",
+    "aliases": [
+      "Morphine"
+    ],
+    "display_name": "Morphine",
+    "category": "Injectors",
+    "model_path": "dz/gear/medical/Morphine.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\morphine_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/morphine_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 70521,
+        "sha256": "8bf63a529853163dbc30468c72b368639b6fa703561f23ea92c40764eda66fac",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 172
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.32877087593078613,
+      0.9032905101776123,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 160,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "160.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.156,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/Morphine.p3d",
+      "dz\\gear\\medical\\data\\morphine.rvmat",
+      "dz\\gear\\medical\\data\\morphine_co.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/Morphine/thumbnail.png": "4be1eecf5b070fad77a7f034d7820d96704d010aae706e05aa37eeb807ca71e9",
+    "assets/items/Morphine/model.glb": "8ab542cd5bb1fe1be5b9735b2fd8a7a442c6a32149e485b3b36378d19b807639"
+  },
+  "review": "independent PNG and GLB approvals"
+}

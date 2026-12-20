@@ -1,0 +1,116 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "BloodBagIV",
+    "aliases": [
+      "BloodBagIV"
+    ],
+    "display_name": "BloodBagIV",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/medical/BloodBag_Full_IV.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\bloodbag_full_iv_ca.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/bloodbag_full_iv_ca.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 298529,
+        "sha256": "eb0e9895e44688733d44863ff17a2b6142b2b6f7fe2e630f751926c30e0e4ccf",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\bloodbag_full_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/bloodbag_full_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 281196,
+        "sha256": "bec526e9c213d70ba8fde566c8b71185c919a03720a33d3486c3c67d7f8b70f8",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\bloodbag_full_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/bloodbag_full_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 127517,
+        "sha256": "a23983d1ee59994a4c50cbfcfbc2be830a710179e1737cde9a6471594b31c9d9",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 1162
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.976,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/BloodBag_Full_IV.p3d",
+      "dz\\gear\\medical\\data\\bloodbag_full.rvmat",
+      "dz\\gear\\medical\\data\\bloodbag_full_iv_ca.paa",
+      "dz\\gear\\medical\\data\\bloodbag_full_nohq.paa",
+      "dz\\gear\\medical\\data\\bloodbag_full_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/BloodBagIV/thumbnail.png": "5cbdd33011f8cc96c0fd7d5d2e77a505523021690c3fcd2c14fe9603c426bdf2",
+    "assets/items/BloodBagIV/model.glb": "b2c826653e7709be74c791973068f1329f9563bde746c97caf1b107f064d30f1"
+  },
+  "review": "independent PNG and GLB approvals"
+}

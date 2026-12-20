@@ -1,0 +1,118 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "PainkillerTablets",
+    "aliases": [
+      "PainkillerTablets"
+    ],
+    "display_name": "Codeine",
+    "category": "Pills",
+    "model_path": "dz/gear/medical/painkillers2.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\painkiller2_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/painkiller2_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 143850,
+        "sha256": "81f33358ce201d68fb893b7e3cd5c2383d0ff56cc48411f2bc41811288de9dcf",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\painkiller2_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/painkiller2_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 264066,
+        "sha256": "f1117ffbdeb6eb7e303c697c9cab5a7a7b93e9ad5bddafc4461585776677f81f",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\painkiller2_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/painkiller2_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 125713,
+        "sha256": "22cc3b1ad01ed2bc671f0e142e3b31d6d1f7f37fb17232c6253af4f0612c5937",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 420,
+      "zbytek": 420
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.55,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/painkillers2.p3d",
+      "dz\\gear\\medical\\data\\painkiller2.rvmat",
+      "dz\\gear\\medical\\data\\painkiller2_co.paa",
+      "dz\\gear\\medical\\data\\painkiller2_nohq.paa",
+      "dz\\gear\\medical\\data\\painkiller2_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/PainkillerTablets/thumbnail.png": "cac88d5aec4cd14ca6bec9e9f0f839c0ecd0aa5f34e48434acb44dc3fdeeb06b",
+    "assets/items/PainkillerTablets/model.glb": "b5a427f00842406c4fe553cd108c3b1487a2724a85afdefa7618abc68de250ee"
+  },
+  "review": "independent PNG and GLB approvals"
+}

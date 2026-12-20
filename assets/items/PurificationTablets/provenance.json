@@ -1,0 +1,88 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "PurificationTablets",
+    "aliases": [
+      "PurificationTablets"
+    ],
+    "display_name": "PurificationTablets",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/medical/Water_purification_tablets.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\water_purification_tablets_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/water_purification_tablets_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 130042,
+        "sha256": "87e31b90ef0b4b47f1caeed94c136dbcea8d4007dff3e12ebbb487f54ff00d83",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 140
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.329806923866272,
+      0.9391525983810425,
+      0.09601948410272598
+    ],
+    "thumbnail_orientation": {
+      "theta": 199.35,
+      "phi": 84.49,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-160.6deg 84.5deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.411,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/Water_purification_tablets.p3d",
+      "dz\\gear\\medical\\data\\water_purification_tablets.rvmat",
+      "dz\\gear\\medical\\data\\water_purification_tablets_co.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/PurificationTablets/thumbnail.png": "21e42dd3d6a0beb1c285cc822a51e52762a65e688ffcf3639032cdcfa97fe0de",
+    "assets/items/PurificationTablets/model.glb": "3412acfbc42d7cf9f02ab0743ba3cbdb90eea28f73f2d70cb7ab969e6c274d21"
+  },
+  "review": "independent PNG and GLB approvals"
+}

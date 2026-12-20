@@ -1,0 +1,127 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "ChelatingTablets",
+    "aliases": [
+      "ChelatingTablets"
+    ],
+    "display_name": "Chelating Tablets",
+    "category": "Pills",
+    "model_path": "dz/gear/medical/ChelatingTablets.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "dz\\gear\\medical\\data\\chelating_tablets_co.paa",
+        "material": "dz\\gear\\medical\\data\\chelating_tablets.rvmat",
+        "faces": 360
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\chelating_tablets_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/chelating_tablets_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 135029,
+        "sha256": "0e6af2ee55ed28ed363c732dfec466d6ac2044cb0b3fa95bf5c6fe84e2782e13",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\chelating_tablets_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/chelating_tablets_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 171700,
+        "sha256": "0add861fb00dea844ab0d46abe2f34895a2c3fb5715687fe9ce3506ec67cc38d",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\chelating_tablets_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/chelating_tablets_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 144351,
+        "sha256": "89d0dac33be5459672e97b98404463e030d8a08cfd8c54d7516e3e57c851f674",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 360
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.6178870797157288,
+      0.7363691926002502,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 220,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-140.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.222,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/ChelatingTablets.p3d",
+      "dz\\gear\\medical\\data\\chelating_tablets.rvmat",
+      "dz\\gear\\medical\\data\\chelating_tablets_co.paa",
+      "dz\\gear\\medical\\data\\chelating_tablets_nohq.paa",
+      "dz\\gear\\medical\\data\\chelating_tablets_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/ChelatingTablets/thumbnail.png": "a981f17af376b1c59e183e0688d67ecf867b0fcb27b85f62408acd981eeb8e48",
+    "assets/items/ChelatingTablets/model.glb": "221cefdc4578ceadb01a62b3cf9efa8284da0763d3ac238d292ff4ff2e544b24"
+  },
+  "review": "independent PNG and GLB approvals"
+}

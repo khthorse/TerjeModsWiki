@@ -1,0 +1,145 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeDrinkYaguar",
+    "aliases": [
+      "TerjeDrinkYaguar"
+    ],
+    "display_name": "Yaguar\u00ae Energy Drink",
+    "category": "Drinks",
+    "model_path": "dz/gear/drinks/SodaCan.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "camoGround",
+        "texture": "TerjeMedicine\\Drinks\\data\\yaguar.paa",
+        "material": null,
+        "faces": 264
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\drinks\\data\\sodacan_pipsi_co.paa",
+        "resolved": "/vanilla/DZ/gear/drinks/data/sodacan_pipsi_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 366046,
+        "sha256": "f60ee34a8d0c2d5332222827e718e5fe0590f47697ef7165906eea09bc7a9b89",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "dz\\gear\\drinks\\data\\sodacan_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/drinks/data/sodacan_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 669653,
+        "sha256": "b73932db0149f2e97feb4d0a9dbafc98f908383a53ccc5ed5702c36941595b83",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "dz\\gear\\drinks\\data\\sodacan_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/drinks/data/sodacan_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 407874,
+        "sha256": "5d3a7cd541ac4909cd7ec174319afca4e1c40416c8a6c2dce2369327e609dbd6",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Drinks\\data\\yaguar.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Drinks/data/yaguar.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1326643,
+        "sha256": "39cf8e0016668cd6f9a7b977ffda720cf48fbd56859bca5b755eb994fd47bb03",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 264,
+      "zbytek": 264
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.8324770331382751,
+      0.4806308448314667,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 120,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "120.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.47,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/drinks/SodaCan.p3d",
+      "dz\\gear\\drinks\\data\\sodacan.rvmat",
+      "dz\\gear\\drinks\\data\\sodacan_nohq.paa",
+      "dz\\gear\\drinks\\data\\sodacan_pipsi_co.paa",
+      "dz\\gear\\drinks\\data\\sodacan_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ",
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeDrinkYaguar/thumbnail.png": "5f55f1e8b5f532b23ca24e30df65ee6543ca6eb67b09863289b27030cf14e80b",
+    "assets/items/TerjeDrinkYaguar/model.glb": "fa61565bff7fcdfdd3a5117cc2311bdd52af7c3dd3ac329f06273d2114b3333b"
+  },
+  "review": "independent PNG and GLB approvals"
+}

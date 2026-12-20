@@ -1,0 +1,147 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "SurgicalGloves_Blue",
+    "aliases": [
+      "SurgicalGloves_ColorBase"
+    ],
+    "display_name": "SurgicalGloves_Blue",
+    "category": "FixVanilla",
+    "model_path": "DZ/characters/gloves/Surgical_gloves_g.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "camoGround",
+        "texture": "\\dz\\characters\\gloves\\Data\\Surgical_Gloves_blue_co.paa",
+        "material": null,
+        "faces": 2208
+      }
+    ],
+    "omitted_wearable_selections": [
+      "camoFemale",
+      "camoMale"
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\characters\\gloves\\data\\surgical_gloves_blue_co.paa",
+        "resolved": "/vanilla/DZ/characters/gloves/data/surgical_gloves_blue_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 448770,
+        "sha256": "c0e82cb037a6654e887bac32da1e230bc403a67163a5a2290238d7b1804feccb",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "dz\\characters\\gloves\\data\\surgical_gloves_g_nohq.paa",
+        "resolved": "/vanilla/DZ/characters/gloves/data/surgical_gloves_g_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 3274047,
+        "sha256": "4d48fd0cb24eea8fd571b35b4002ff35082345b983bb678e0c3d1d1776012aad",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "dz\\characters\\gloves\\data\\surgical_gloves_smdi.paa",
+        "resolved": "/vanilla/DZ/characters/gloves/data/surgical_gloves_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 322904,
+        "sha256": "1588a4f6f3d43df1ebb6fbf43785ba00776a281aadbafeff13d49b838fe241fb",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "\\dz\\characters\\gloves\\Data\\Surgical_Gloves_blue_co.paa",
+        "resolved": "/vanilla/DZ/characters/gloves/data/surgical_gloves_blue_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 448770,
+        "sha256": "c0e82cb037a6654e887bac32da1e230bc403a67163a5a2290238d7b1804feccb",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 2208
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.24501806497573853,
+      -0.6746466755867004,
+      0.6962887048721313
+    ],
+    "thumbnail_orientation": {
+      "theta": 19.96,
+      "phi": 45.87,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "20.0deg 45.9deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.348,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "DZ/characters/gloves/Surgical_gloves_g.p3d",
+      "\\dz\\characters\\gloves\\Data\\Surgical_Gloves_blue_co.paa",
+      "dz\\characters\\gloves\\data\\surgical_gloves_blue_co.paa",
+      "dz\\characters\\gloves\\data\\surgical_gloves_g.rvmat",
+      "dz\\characters\\gloves\\data\\surgical_gloves_g_nohq.paa",
+      "dz\\characters\\gloves\\data\\surgical_gloves_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/SurgicalGloves_Blue/thumbnail.png": "66ba602d60fb43fb67ac66d6247b880883498bad8eca7e04fda1127688d0e348",
+    "assets/items/SurgicalGloves_Blue/model.glb": "c8eee72da7fdf1a02b2ce859fb477be793221a3212c5f1853e134df061b0da6b"
+  },
+  "review": "independent PNG and GLB approvals"
+}

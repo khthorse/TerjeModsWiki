@@ -1,0 +1,118 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TetracyclineAntibiotics",
+    "aliases": [
+      "TetracyclineAntibiotics"
+    ],
+    "display_name": "Tetracycline",
+    "category": "Pills",
+    "model_path": "dz/gear/medical/tetracycline.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\tetracycline_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/tetracycline_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 125686,
+        "sha256": "57197dc49f6227233aa82da25585030b12f0122d50d70ea890563843bc790d9d",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\tetracycline_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/tetracycline_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 252387,
+        "sha256": "aa0154584969717dd3b240575635454cc4fcf6f1173ec0fd418af5252292db05",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\tetracycline_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/tetracycline_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 96626,
+        "sha256": "9e329339a8380362096abbd3f02bd482e5fde6ebd125ee92618e5abfcfc67d40",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 786,
+      "zbytek": 786
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.579,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/tetracycline.p3d",
+      "dz\\gear\\medical\\data\\tetracycline.rvmat",
+      "dz\\gear\\medical\\data\\tetracycline_co.paa",
+      "dz\\gear\\medical\\data\\tetracycline_nohq.paa",
+      "dz\\gear\\medical\\data\\tetracycline_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/TetracyclineAntibiotics/thumbnail.png": "10257554d5714ab70c9b6e63ebef6814d616eda8d208aa6a544d43d05beb1dd5",
+    "assets/items/TetracyclineAntibiotics/model.glb": "282f51873b215639c5ec1ae49b1f5de14c0cf01a4b684084cfff8daed16335ed"
+  },
+  "review": "independent PNG and GLB approvals"
+}

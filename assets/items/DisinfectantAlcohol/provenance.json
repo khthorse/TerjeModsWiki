@@ -1,0 +1,118 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "DisinfectantAlcohol",
+    "aliases": [
+      "DisinfectantAlcohol"
+    ],
+    "display_name": "DisinfectantAlcohol",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/medical/alfa.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\alfa_ca.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/alfa_ca.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 313748,
+        "sha256": "16dd0833d575884931eed285a5b83bdc4f406ac0925556b6d93304c23aea1362",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\alfa_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/alfa_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 139098,
+        "sha256": "2c63a1abb2547d16ea04560d0f2a57b63c42ebe2edcb0df8763d6013dcee8d14",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\alfa_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/alfa_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 140413,
+        "sha256": "ae7b1838e9038ef7f9cc47a363183d4b88238f5fb3679dd3bad08f7177c7ea72",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 616,
+      "zbytek": 616
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.654,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/alfa.p3d",
+      "dz\\gear\\medical\\data\\alfa.rvmat",
+      "dz\\gear\\medical\\data\\alfa_ca.paa",
+      "dz\\gear\\medical\\data\\alfa_nohq.paa",
+      "dz\\gear\\medical\\data\\alfa_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/DisinfectantAlcohol/thumbnail.png": "a93385f21e390362db8b516eba5ff40bc399d71e3e31819c76ef9fff383680b1",
+    "assets/items/DisinfectantAlcohol/model.glb": "6d3d40e5d8f79be1c490a5c6ba9a8a25b7ccda51bf8cd49a5739bf52bb91b19c"
+  },
+  "review": "independent PNG and GLB approvals"
+}

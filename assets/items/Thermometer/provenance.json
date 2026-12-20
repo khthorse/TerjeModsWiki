@@ -1,0 +1,109 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "Thermometer",
+    "aliases": [
+      "Thermometer"
+    ],
+    "display_name": "Thermometer",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/medical/med_tmeter.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\med_tmeter_ca.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/med_tmeter_ca.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          256,
+          512
+        ],
+        "source_bytes": 123692,
+        "sha256": "decbd42d4b5b091c031cbadab322c79692177dfcac94a0b8497f5804b2acd599",
+        "first_mip_size": [
+          256,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\med_tmeter_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/med_tmeter_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          256,
+          512
+        ],
+        "source_bytes": 60589,
+        "sha256": "03c7b4e7ffdd9e5709e1e5ee5a0fefe2564f0f21759d5c29c3d83d61ab01b207",
+        "first_mip_size": [
+          256,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "mercury_tip": 24,
+      "zbytek": 1067
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ],
+      "statepart_1": [
+        "mercury_tip",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.9851697683334351,
+      -0.07200060784816742,
+      0.15574489533901215
+    ],
+    "thumbnail_orientation": {
+      "theta": -274.18,
+      "phi": 81.04,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "85.8deg 81.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.367,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/med_tmeter.p3d",
+      "dz\\gear\\medical\\data\\med_tmeter.rvmat",
+      "dz\\gear\\medical\\data\\med_tmeter_ca.paa",
+      "dz\\gear\\medical\\data\\med_tmeter_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/Thermometer/thumbnail.png": "5c860d4bda398fdf2d28e6554647784439dc081c55afd81de18faa4cca20bbc2",
+    "assets/items/Thermometer/model.glb": "b40537ccde274635a6cc5c5c2f7bd49a716a52fa1dc282945581073c8f52916f"
+  },
+  "review": "independent PNG and GLB approvals"
+}

@@ -1,0 +1,143 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "AntiChemInjector",
+    "aliases": [
+      "AntiChemInjector"
+    ],
+    "display_name": "Anti-Chem Injector",
+    "category": "Injectors",
+    "model_path": "dz/gear/medical/Epinephrine.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "\\dz\\gear\\medical\\data\\antidote_co.paa",
+        "material": null,
+        "faces": 189
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\epipen_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/epipen_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 126145,
+        "sha256": "c3f7dc0b9cc5ddbe43625ab6801750d8c2165d488c71ad065e2894afc4439993",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\epipen_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/epipen_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 71316,
+        "sha256": "2651342e43a18312ee81df033f681a4cd92249abb4950288b984e245cb6620c9",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\epipen_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/epipen_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 222641,
+        "sha256": "2a2f29d3759388b65bb9de33bfcce03edaee9ef1450e5a5a01b9f731f3d276ab",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      },
+      {
+        "requested": "\\dz\\gear\\medical\\data\\antidote_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/antidote_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 134695,
+        "sha256": "5d40f0f0f563cb59ed5bd6b71e27904d431e203f48d394230da44b6a473e9d70",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 189
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.6178870797157288,
+      -0.7363691926002502,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 40,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "40.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.225,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "\\dz\\gear\\medical\\data\\antidote_co.paa",
+      "dz/gear/medical/Epinephrine.p3d",
+      "dz\\gear\\medical\\data\\epipen.rvmat",
+      "dz\\gear\\medical\\data\\epipen_co.paa",
+      "dz\\gear\\medical\\data\\epipen_nohq.paa",
+      "dz\\gear\\medical\\data\\epipen_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/AntiChemInjector/thumbnail.png": "44196ef006e4551c00420c39f7a372779f30965e00c26a37d03ac617ecc0b2e0",
+    "assets/items/AntiChemInjector/model.glb": "076a784c6de3d5ad528fe7f7f4417330a1f4577c86183c3d400c2d8dc830659c"
+  },
+  "review": "independent PNG and GLB approvals"
+}

@@ -1,0 +1,120 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "FirstAidKit",
+    "aliases": [
+      "FirstAidKit"
+    ],
+    "display_name": "Small First Aid Kit",
+    "category": "FirstAidKit",
+    "model_path": "dz/gear/containers/FirstAidKit.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\containers\\data\\firstaidkit_co.paa",
+        "resolved": "/vanilla/DZ/gear/containers/data/firstaidkit_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 143587,
+        "sha256": "e7716383e8e691e7f9e752d267fc975a3eb4c41e2bf3fcc761e210aa3c53fecc",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\containers\\data\\firstaidkit_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/containers/data/firstaidkit_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 299393,
+        "sha256": "7075762dba81a56cfad24f70f9e41dcf454a7eeaf0ec13df95734aeb0bb04890",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\containers\\data\\firstaidkit_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/containers/data/firstaidkit_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 124246,
+        "sha256": "273150989d861cb25aff38906eb7971b7698ae085e4360aa57d37dd87618580f",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 846
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.4806308448314667,
+      0.8324770331382751,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 210,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-150.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.381,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/containers/FirstAidKit.p3d",
+      "dz\\gear\\containers\\data\\firsaidkit.rvmat",
+      "dz\\gear\\containers\\data\\firstaidkit_co.paa",
+      "dz\\gear\\containers\\data\\firstaidkit_nohq.paa",
+      "dz\\gear\\containers\\data\\firstaidkit_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/FirstAidKit/thumbnail.png": "c55770790847a9ff311bf0bba3bb214f8b44f8a35311cabcc9a1b7e4ffb3d803",
+    "assets/items/FirstAidKit/model.glb": "b4b8670ccfacf3167cfd7bc811412976e89036d06954ba658faf31551257b4c9"
+  },
+  "review": "independent PNG and GLB approvals"
+}

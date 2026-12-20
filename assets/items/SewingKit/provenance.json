@@ -1,0 +1,116 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "SewingKit",
+    "aliases": [
+      "SewingKit"
+    ],
+    "display_name": "Sewing Kit",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/tools/sewing_kit.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\tools\\data\\sewingkit_co.paa",
+        "resolved": "/vanilla/DZ/gear/tools/data/sewingkit_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 135621,
+        "sha256": "91ab3ec1814aaf5b2edd764b79437f210a9a6d696e7c5d7a01172deec25f3878",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\tools\\data\\sewingkit_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/tools/data/sewingkit_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 116578,
+        "sha256": "f8f484b54fc52ef5cf07037dc68b47798a45b6963ca7d34bfa570bb3fd2f4584",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\tools\\data\\sewingkit_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/tools/data/sewingkit_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 92598,
+        "sha256": "10b1e10369c65fa00d4bdd705978472fd586bae587350a18ef63770c9bc342b6",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 373
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.557,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/tools/sewing_kit.p3d",
+      "dz\\gear\\tools\\data\\sewing_kit.rvmat",
+      "dz\\gear\\tools\\data\\sewingkit_co.paa",
+      "dz\\gear\\tools\\data\\sewingkit_nohq.paa",
+      "dz\\gear\\tools\\data\\sewingkit_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/SewingKit/thumbnail.png": "09470588c0c3efc9abf7253575771c39ba28f37563958f709fa5421e8e03a224",
+    "assets/items/SewingKit/model.glb": "47babda43932aed9c8f037388c0de94b8757125310bb2e6af236e35c738a12fa"
+  },
+  "review": "independent PNG and GLB approvals"
+}

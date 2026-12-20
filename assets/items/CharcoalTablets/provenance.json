@@ -1,0 +1,118 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "CharcoalTablets",
+    "aliases": [
+      "CharcoalTablets"
+    ],
+    "display_name": "Charcoal Tablets",
+    "category": "Pills",
+    "model_path": "dz/gear/medical/charcoal_tablets.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\charcoal_tablets_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/charcoal_tablets_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 143528,
+        "sha256": "43694ac5060574946ca97be0a5ace3c446bcc1ee2c929b90bac26c7011a674c4",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\charcoal_tablets_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/charcoal_tablets_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 243278,
+        "sha256": "44e18e4cd882fd76dcf004c1b5f3186095443de86cdd96e6952e39568722c9ff",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\charcoal_tablets_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/charcoal_tablets_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 102073,
+        "sha256": "44f086cc78b51edb9eba2fe80e01e55d83b160e413e7a91dfacb120c83277b61",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camoground": 388,
+      "zbytek": 388
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "camoground",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.659,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/charcoal_tablets.p3d",
+      "dz\\gear\\medical\\data\\charcoal_tablets.rvmat",
+      "dz\\gear\\medical\\data\\charcoal_tablets_co.paa",
+      "dz\\gear\\medical\\data\\charcoal_tablets_nohq.paa",
+      "dz\\gear\\medical\\data\\charcoal_tablets_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/CharcoalTablets/thumbnail.png": "3e896dcd8bafd4e2cc84b50e4287164336de4bed997780c1d1212542b6ae138b",
+    "assets/items/CharcoalTablets/model.glb": "59b1ad795af1a7a50327833167cca05b8d281d46adfe969c47f74dc2ca1038d8"
+  },
+  "review": "independent PNG and GLB approvals"
+}

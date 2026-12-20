@@ -1,0 +1,116 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "Rag",
+    "aliases": [
+      "Rag"
+    ],
+    "display_name": "Rag",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/consumables/Rags.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\consumables\\data\\rag_co.paa",
+        "resolved": "/vanilla/DZ/gear/consumables/data/rag_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 581393,
+        "sha256": "903a13094425ede41bfcbbef7cde256d2f4816b5601a02e7532b5a48f6bbf599",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "dz\\gear\\consumables\\data\\rag_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/consumables/data/rag_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 927439,
+        "sha256": "2642a2ee61fa4898dc1036b32430a3a28adda624f8c974e77d52f986e18b043c",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "dz\\gear\\consumables\\data\\rag_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/consumables/data/rag_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 546083,
+        "sha256": "aaa6e4116ed6aa64c8693e0cc850fcb30e2ef52e4b08fb86cfa3815579607143",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 671
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.343,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/consumables/Rags.p3d",
+      "dz\\gear\\consumables\\data\\rag_co.paa",
+      "dz\\gear\\consumables\\data\\rag_nohq.paa",
+      "dz\\gear\\consumables\\data\\rag_smdi.paa",
+      "dz\\gear\\consumables\\data\\rags_bandages.rvmat"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/Rag/thumbnail.png": "7c5a7605cf59eda2c5421791013b49bdbc781593c978d93e0dbf0c434b5fe405",
+    "assets/items/Rag/model.glb": "411d7f1cf4193dce733e6b5a4676247d199d5806e27a137fc7b4fcb22c6e1af9"
+  },
+  "review": "independent PNG and GLB approvals"
+}

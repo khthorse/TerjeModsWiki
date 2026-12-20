@@ -1,0 +1,116 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "SalineBagIV",
+    "aliases": [
+      "SalineBagIV"
+    ],
+    "display_name": "SalineBagIV",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/medical/TransfusionKit.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\saline_bag_ca.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/saline_bag_ca.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 308859,
+        "sha256": "6514d396971eb4c0c0cab9d16ca688d3f98d71560e62d2e92f2b9f10bc2b68bb",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\saline_bag_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/saline_bag_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 248333,
+        "sha256": "092feaffffac1e043a9ae3b524a4b4b2d72e5cc08c1545d6b6dd8d0daf57011d",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\saline_bag_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/saline_bag_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 115719,
+        "sha256": "4381b3fd655ac68b648e4cb1b01b93e54f1fa1aa552eb4323538bf89fd612e87",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 1292
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.426,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/TransfusionKit.p3d",
+      "dz\\gear\\medical\\data\\saline_bag_ca.paa",
+      "dz\\gear\\medical\\data\\saline_bag_nohq.paa",
+      "dz\\gear\\medical\\data\\saline_bag_smdi.paa",
+      "dz\\gear\\medical\\data\\transfusion_kit.rvmat"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/SalineBagIV/thumbnail.png": "d4011b277f818dd3bd04422cb4aec76368611ee79942226f4de02b096021abd5",
+    "assets/items/SalineBagIV/model.glb": "9a80b2569f9e113a6e381b2ca8bd8c46e3c779d57194cac803f491088ac5ef4e"
+  },
+  "review": "independent PNG and GLB approvals"
+}

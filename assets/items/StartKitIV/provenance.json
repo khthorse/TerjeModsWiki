@@ -1,0 +1,116 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "StartKitIV",
+    "aliases": [
+      "StartKitIV"
+    ],
+    "display_name": "StartKitIV",
+    "category": "FixVanilla",
+    "model_path": "dz/gear/medical/StartKit.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\starter_kit_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/starter_kit_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 296137,
+        "sha256": "ebf8be0add44f0189d63332360b1feeb192527286c7cefeea0fa1986d3e18bfb",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\starter_kit_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/starter_kit_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 489344,
+        "sha256": "f98cefcd0ee463dbbf75a683e583f186d2031e16d61dc4d36722dcf8449909c2",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\starter_kit_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/starter_kit_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          512
+        ],
+        "source_bytes": 226140,
+        "sha256": "74d528937e955e55dd226794ba0e7764a8aa1829f62471a394e8b27f9f4c958d",
+        "first_mip_size": [
+          1024,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 317
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.773,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/StartKit.p3d",
+      "dz\\gear\\medical\\data\\start_kit.rvmat",
+      "dz\\gear\\medical\\data\\starter_kit_co.paa",
+      "dz\\gear\\medical\\data\\starter_kit_nohq.paa",
+      "dz\\gear\\medical\\data\\starter_kit_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/StartKitIV/thumbnail.png": "bfaa6ca79ef7aaef60fcd6bb2f8901d0275451af28086631dabd675fd3a3a3f5",
+    "assets/items/StartKitIV/model.glb": "c03ce3093ae25bbdd3ff7b7ef06da4c48c08a4d64666574e32f01c3be70eff01"
+  },
+  "review": "independent PNG and GLB approvals"
+}

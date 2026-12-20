@@ -41,7 +41,41 @@
         "group_id": "CharcoalTablets",
         "kind": "vanilla_override",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
-        "availability": "Server loot configuration determines which variant appears."
+        "availability": "Server loot configuration determines which variant appears.",
+        "appearances": [
+          {
+            "id": "CharcoalTablets",
+            "label": "Charcoal Tablets",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/CharcoalTablets/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/CharcoalTablets/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/CharcoalTablets/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/CharcoalTablets/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "CharcoalTablets"
       },
       "inheritance": [
         "Edible_Base"
@@ -94,6 +128,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "ChelatingTablets",
+            "label": "Chelating Tablets",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/ChelatingTablets/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/ChelatingTablets/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-140.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/ChelatingTablets/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/ChelatingTablets/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-140.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "ChelatingTablets"
       }
     },
     {
@@ -136,10 +206,39 @@
         "availability": "Server loot configuration determines availability.",
         "label": "Original DayZ model",
         "thumbnail": {
-          "status": "pending",
-          "path": null,
-          "kind": "in_game_item_render"
-        }
+          "status": "verified",
+          "path": "assets/items/PainkillerTablets/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "appearances": [
+          {
+            "id": "PainkillerTablets",
+            "label": "Original DayZ model",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/PainkillerTablets/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/PainkillerTablets/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "model": {
+          "status": "verified",
+          "path": "assets/items/PainkillerTablets/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "PainkillerTablets"
       },
       "inheritance": [
         "Edible_Base"
@@ -189,7 +288,41 @@
         "group_id": "TetracyclineAntibiotics",
         "kind": "vanilla_override",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
-        "availability": "Server loot configuration determines which variant appears."
+        "availability": "Server loot configuration determines which variant appears.",
+        "appearances": [
+          {
+            "id": "TetracyclineAntibiotics",
+            "label": "Tetracycline",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TetracyclineAntibiotics/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TetracyclineAntibiotics/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TetracyclineAntibiotics/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TetracyclineAntibiotics/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TetracyclineAntibiotics"
       },
       "inheritance": [
         "Edible_Base"
@@ -5957,6 +6090,42 @@
           "adrenaline"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "Epinephrine",
+            "label": "Epinephrine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Epinephrine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Epinephrine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "40.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/Epinephrine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/Epinephrine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "40.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "Epinephrine"
       }
     },
     {
@@ -5997,6 +6166,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "Morphine",
+            "label": "Morphine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Morphine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Morphine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/Morphine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/Morphine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "Morphine"
       }
     },
     {
@@ -6037,6 +6242,42 @@
           "anti_biohazard"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "AntiChemInjector",
+            "label": "Anti-Chem Injector",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/AntiChemInjector/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/AntiChemInjector/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "40.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/AntiChemInjector/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/AntiChemInjector/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "40.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "AntiChemInjector"
       }
     },
     {
@@ -10163,6 +10404,42 @@
           "sleep_accumulation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeDrinkMadBull",
+            "label": "MadBull® Energy Drink",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkMadBull/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkMadBull/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-140.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkMadBull/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkMadBull/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-140.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeDrinkMadBull"
       }
     },
     {
@@ -10203,6 +10480,42 @@
           "sleep_accumulation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeDrinkGang",
+            "label": "Gang® Energy Drink",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkGang/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkGang/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "180.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkGang/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkGang/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "180.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeDrinkGang"
       }
     },
     {
@@ -10243,6 +10556,42 @@
           "sleep_accumulation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeDrinkYaguar",
+            "label": "Yaguar® Energy Drink",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkYaguar/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkYaguar/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "120.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkYaguar/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkYaguar/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "120.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeDrinkYaguar"
       }
     },
     {
@@ -10283,6 +10632,42 @@
           "sleep_accumulation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeDrinkPrayboy",
+            "label": "PrayBoy® Energy Drink",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkPrayboy/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrinkPrayboy/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkPrayboy/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrinkPrayboy/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeDrinkPrayboy"
       }
     },
     {
@@ -10323,6 +10708,42 @@
           "sleep_accumulation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeDrink6Energy",
+            "label": "Energy 6-Hour Energy®",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrink6Energy/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeDrink6Energy/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "180.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrink6Energy/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeDrink6Energy/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "180.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeDrink6Energy"
       }
     },
     {
@@ -10359,6 +10780,42 @@
         "route": "dressing",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "BandageDressing",
+            "label": "Bandage",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/BandageDressing/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/BandageDressing/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "180.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/BandageDressing/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/BandageDressing/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "180.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "BandageDressing"
       }
     },
     {
@@ -10393,6 +10850,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "Thermometer",
+            "label": "Thermometer",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Thermometer/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Thermometer/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "85.8deg 81.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/Thermometer/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/Thermometer/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "85.8deg 81.0deg 100%"
+        },
+        "primary_appearance": "Thermometer"
       }
     },
     {
@@ -10429,6 +10922,168 @@
         "route": "dressing",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "Bandana_RedPattern",
+            "label": "RedPattern",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_RedPattern/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_RedPattern/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_BlackPattern",
+            "label": "BlackPattern",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_BlackPattern/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_BlackPattern/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_Blue",
+            "label": "Blue",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Blue/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Blue/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_CamoPattern",
+            "label": "CamoPattern",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_CamoPattern/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_CamoPattern/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_Greenpattern",
+            "label": "Greenpattern",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Greenpattern/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Greenpattern/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_Pink",
+            "label": "Pink",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Pink/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Pink/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_PolkaPattern",
+            "label": "PolkaPattern",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_PolkaPattern/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_PolkaPattern/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          },
+          {
+            "id": "Bandana_Yellow",
+            "label": "Yellow",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Yellow/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Bandana_Yellow/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/Bandana_RedPattern/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/Bandana_RedPattern/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "Bandana_RedPattern"
       }
     },
     {
@@ -10465,6 +11120,42 @@
         "route": "dressing",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "Rag",
+            "label": "Rag",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/Rag/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/Rag/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/Rag/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/Rag/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "Rag"
       }
     },
     {
@@ -10501,6 +11192,96 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "SurgicalGloves_Blue",
+            "label": "Blue",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_Blue/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_Blue/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "20.0deg 45.9deg 100%"
+            }
+          },
+          {
+            "id": "SurgicalGloves_Green",
+            "label": "Green",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_Green/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_Green/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "20.0deg 45.9deg 100%"
+            }
+          },
+          {
+            "id": "SurgicalGloves_LightBlue",
+            "label": "LightBlue",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_LightBlue/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_LightBlue/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "20.0deg 45.9deg 100%"
+            }
+          },
+          {
+            "id": "SurgicalGloves_White",
+            "label": "White",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_White/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SurgicalGloves_White/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "20.0deg 45.9deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/SurgicalGloves_Blue/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/SurgicalGloves_Blue/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "20.0deg 45.9deg 100%"
+        },
+        "primary_appearance": "SurgicalGloves_Blue"
       }
     },
     {
@@ -10542,6 +11323,42 @@
           "internal_immunity"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "VitaminBottle",
+            "label": "VitaminBottle",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/VitaminBottle/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/VitaminBottle/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-140.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/VitaminBottle/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/VitaminBottle/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-140.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "VitaminBottle"
       }
     },
     {
@@ -10576,6 +11393,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "PurificationTablets",
+            "label": "PurificationTablets",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/PurificationTablets/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/PurificationTablets/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.6deg 84.5deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/PurificationTablets/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/PurificationTablets/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.6deg 84.5deg 100%"
+        },
+        "primary_appearance": "PurificationTablets"
       }
     },
     {
@@ -10610,6 +11463,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "IodineTincture",
+            "label": "IodineTincture",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/IodineTincture/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/IodineTincture/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "120.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/IodineTincture/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/IodineTincture/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "120.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "IodineTincture"
       }
     },
     {
@@ -10644,6 +11533,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "DisinfectantAlcohol",
+            "label": "DisinfectantAlcohol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/DisinfectantAlcohol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/DisinfectantAlcohol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/DisinfectantAlcohol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/DisinfectantAlcohol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "DisinfectantAlcohol"
       }
     },
     {
@@ -10678,6 +11603,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "DisinfectantSpray",
+            "label": "DisinfectantSpray",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/DisinfectantSpray/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/DisinfectantSpray/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/DisinfectantSpray/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/DisinfectantSpray/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "DisinfectantSpray"
       }
     },
     {
@@ -10712,6 +11673,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "SalineBag",
+            "label": "SalineBag",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SalineBag/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SalineBag/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/SalineBag/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/SalineBag/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "SalineBag"
       }
     },
     {
@@ -10746,6 +11743,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "StartKitIV",
+            "label": "StartKitIV",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/StartKitIV/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/StartKitIV/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/StartKitIV/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/StartKitIV/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "StartKitIV"
       }
     },
     {
@@ -10780,6 +11813,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "SalineBagIV",
+            "label": "SalineBagIV",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SalineBagIV/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SalineBagIV/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/SalineBagIV/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/SalineBagIV/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "SalineBagIV"
       }
     },
     {
@@ -10814,6 +11883,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "BloodBagEmpty",
+            "label": "BloodBagEmpty",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/BloodBagEmpty/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/BloodBagEmpty/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/BloodBagEmpty/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/BloodBagEmpty/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "BloodBagEmpty"
       }
     },
     {
@@ -10848,6 +11953,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "BloodBagFull",
+            "label": "BloodBagFull",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/BloodBagFull/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/BloodBagFull/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/BloodBagFull/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/BloodBagFull/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "BloodBagFull"
       }
     },
     {
@@ -10882,6 +12023,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "BloodBagIV",
+            "label": "BloodBagIV",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/BloodBagIV/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/BloodBagIV/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/BloodBagIV/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/BloodBagIV/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "BloodBagIV"
       }
     },
     {
@@ -10916,6 +12093,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "BloodTestKit",
+            "label": "BloodTestKit",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/BloodTestKit/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/BloodTestKit/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/BloodTestKit/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/BloodTestKit/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "BloodTestKit"
       }
     },
     {
@@ -10958,6 +12171,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "SewingKit",
+            "label": "Sewing Kit",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/SewingKit/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/SewingKit/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/SewingKit/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/SewingKit/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "SewingKit"
       }
     },
     {
@@ -10998,6 +12247,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "FirstAidKit",
+            "label": "Small First Aid Kit",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/FirstAidKit/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/FirstAidKit/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-150.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/FirstAidKit/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/FirstAidKit/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-150.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "FirstAidKit"
       }
     },
     {
