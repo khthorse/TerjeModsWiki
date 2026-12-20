@@ -86,3 +86,7 @@ Skill and perk pages share a compact ten-skill icon navigator, an overview link,
 Skill encyclopedia book tables and the skillbook catalogue reuse the same verified item thumbnails and clickable book cells. Reading guidance describes only source-supported behavior and relevant configurable defaults; anecdotal server behavior is not presented as a mechanic.
 
 The mind depletion selector keeps all valid antidepressant strengths selectable across HUD levels I–V, displaying estimated restoration and remaining mind after one configured effect. Stronger antidepressants restore faster, but incoming strength is compared with the currently active medicine rather than the HUD severity. See the pinned mind treatment research in research/hud-notifiers.md.
+
+### Condition and injury recovery estimates
+
+The existing treatment selector now estimates continuous medicine coverage and recovery time for influenza, food poisoning, biohazard, rabies, zombie virus, bruises, concussion and radiation after its buffer is removed. Mind and sepsis retain their specialized calculations. Surgical injury pages embed the appropriate existing surgery calculator. Symptoms appear before treatment; duration, strength, overdose and adverse effects are explained in context. See [recovery calculator research](research/medical-recovery-calculators.md) for assumptions, hidden severity ranges, exact source paths and remaining models.
