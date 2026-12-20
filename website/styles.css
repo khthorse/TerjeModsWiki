@@ -287,3 +287,16 @@ details.character-skill{margin:0;padding:0;background:var(--panel);border:1px so
 .character-level-stepper input{min-width:0;min-height:46px;text-align:center;padding:6px 3px;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
 .character-level-stepper input::-webkit-inner-spin-button,.character-level-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .character-controls .character-field:has(.character-level-stepper){flex:0 1 220px;min-width:190px}
+
+/* Shared explanation of recorded versus planned characters. */
+.character-mode-guide{margin:16px 0 20px;padding:14px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.character-mode-guide>h2{margin:0 0 12px;font-size:1.1rem}
+.character-mode-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.character-mode-option{min-width:0;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--panel2)}
+.character-mode-option[data-current=true]{border-color:var(--accent)}
+.character-mode-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.character-mode-heading h3{margin:0}
+.character-mode-current{font-size:11px;color:var(--accent);font-weight:600}
+.character-mode-option>strong{font-size:13px}
+.character-mode-option>p,.character-mode-note{font-size:13px;margin:7px 0 10px}
+.character-mode-guide>.character-mode-note:last-child{margin-bottom:0}
