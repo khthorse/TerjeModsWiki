@@ -1,4 +1,4 @@
-import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard} from "./skill-pages.mjs";
+import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide} from "./skill-pages.mjs";
 import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json"];
@@ -127,7 +127,7 @@ function showPlannedSection(page){
 }
 function showTrainingCatalogue(books=false){
  root.append(title(books?"Skillbooks":"Training","Verified upstream defaults; server settings and active perks may affect results."));
- if(books)root.append(el("p",skillTraining.bookRules.requires),el("p",skillTraining.bookRules.award));
+ if(books)root.append(skillbookGuide(skillTraining));
  const filter=el("select");filter.setAttribute("aria-label","Filter by skill");
  const all=el("option","All skills");all.value="";filter.append(all);
  for(const skill of skillData.skills){const option=el("option",skill.displayNameEn);option.value=skill.id;filter.append(option);}
@@ -692,7 +692,7 @@ function itemPropertiesTable(variants){
  }
  return add(el("div",undefined,"table-scroll"),add(table,head,body));
 }
-function showItem(i){const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),itemCategory(i)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(itemSection(i)==="skillbooks"){const b=skillTraining.books.find(b=>b[0]===i.id);if(b){const skill=skillData.skills.find(x=>x.id===b[1]);root.append(el("h2","Reading requirements"),dl([["Skill",skill?.displayNameEn||b[1]],["Eligible skill levels",b[2]+"–"+b[3]+" inclusive"],["Base XP",b[4]],["Reading time",skillTraining.bookRules.seconds+" s"]]),el("p",skillTraining.bookRules.requires),el("p",skillTraining.bookRules.award),action("All skillbooks","#skillbooks","research"),action("Skill details","#skill/"+b[1],"research"));}}if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));if(i.gameplay){root.append(el("h2","Gameplay mechanics"),el("p",i.gameplay.summary),el("h3","How to use"),el("p",i.gameplay.usage),add(el("ul"),...i.gameplay.facts.map(x=>el("li",x))),details("Gameplay source evidence",...i.gameplay.sources.map(([p,l])=>add(el("p"),linkSource(p,l)))));}
+function showItem(i){const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),itemCategory(i)+" · "+i.id),el("p",i.description||"No localized item description resolved. This entry is based on configuration."));const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(itemSection(i)==="skillbooks"){const b=skillTraining.books.find(b=>b[0]===i.id);if(b){const skill=skillData.skills.find(x=>x.id===b[1]);root.append(el("h2","Reading requirements"),dl([["Skill",skill?.displayNameEn||b[1]],["Eligible skill levels",b[2]+"–"+b[3]+" inclusive"],["Base XP",b[4]],["Reading time",skillTraining.bookRules.seconds+" s"]]),skillbookGuide(skillTraining),action("All skillbooks","#skillbooks","research"),action("Skill details","#skill/"+b[1],"research"));}}if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));if(i.gameplay){root.append(el("h2","Gameplay mechanics"),el("p",i.gameplay.summary),el("h3","How to use"),el("p",i.gameplay.usage),add(el("ul"),...i.gameplay.facts.map(x=>el("li",x))),details("Gameplay source evidence",...i.gameplay.sources.map(([p,l])=>add(el("p"),linkSource(p,l)))));}
 const alternatives=sharedEffectItems(i,items);
 if(alternatives.length){
   const list=el("ul");
