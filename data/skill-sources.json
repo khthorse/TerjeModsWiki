@@ -1,0 +1,1031 @@
+{
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "files": ["TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c", "TerjeMedicine/Ampouls/config.cpp", "TerjeMedicine/Books/config.cpp", "TerjeMedicine/Injectors/config.cpp", "TerjeMedicine/Pills/config.cpp", "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSource.c", "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c", "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/BloodRegenMdfr.c", "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/ShockMdfr.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBase.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierImmunity.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c", "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCollectBlood.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveBlood.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveSaline.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionStethoscopeInspect.c", "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTestBlood.c", "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c", "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c", "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c", "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c", "TerjeRadiation/Injectors/config.cpp", "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c", "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c", "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c", "TerjeSkills/Animals/config.cpp", "TerjeSkills/Books/config.cpp", "TerjeSkills/Fishing/config.cpp", "TerjeSkills/Knifes/config.cpp", "TerjeSkills/Scripts/4_World/Classes/BleedingSourcesManagerBase.c", "TerjeSkills/Scripts/4_World/Classes/Cooking.c", "TerjeSkills/Scripts/4_World/Classes/DayZPlayerImplementFallDamage.c", "TerjeSkills/Scripts/4_World/Classes/Environment/Environment.c", "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c", "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c", "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c", "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c", "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c", "TerjeSkills/Scripts/4_World/Classes/Recipes/CutOutSeeds.c", "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareAnimal.c", "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c", "TerjeSkills/Scripts/4_World/Classes/Recipes/TerjeCutRottenMeat.c", "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c", "TerjeSkills/Scripts/4_World/Classes/TerjeDamageHandler.c", "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPerkStrongHands.c", "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSkillAthletic.c", "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSkillStealth.c", "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c", "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDigGardenPlot.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDigWorms.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFertilizeSlot.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionHarvestCrops.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionPlantSeed.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeMaskStash.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeReadSkillbook.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionWaterGardenSlot.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/CAContinuousMineWood.c", "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/CAContinuousWaterSlot.c", "TerjeSkills/Scripts/4_World/Entities/AITargetCallbacksPlayer.c", "TerjeSkills/Scripts/4_World/Entities/AnimalBase.c", "TerjeSkills/Scripts/4_World/Entities/DayZPlayerImplement.c", "TerjeSkills/Scripts/4_World/Entities/DayZPlayerImplementMeleeCombat.c", "TerjeSkills/Scripts/4_World/Entities/DayZPlayerMeleeFightLogic.c", "TerjeSkills/Scripts/4_World/Entities/EdibleBase.c", "TerjeSkills/Scripts/4_World/Entities/GardenBase.c", "TerjeSkills/Scripts/4_World/Entities/ItemBase.c", "TerjeSkills/Scripts/4_World/Entities/MushroomBase.c", "TerjeSkills/Scripts/4_World/Entities/PlantBase.c", "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c", "TerjeSkills/Scripts/4_World/Entities/TrapSpawnBase.c", "TerjeSkills/Scripts/4_World/Entities/ZombieBase.c", "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c", "TerjeSkills/Scripts/5_Mission/MissionGameplay.c", "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c"],
+  "settings": [
+    ["MEDICINE_IMMUNITY_VITAMINS_EXP_GAIN", "Medicine.ImmunityVitaminsExpGain", 5, 36, 621],
+    ["MEDICINE_IMMUNITY_BIOHAZARD_EXP_GAIN", "Medicine.ImmunityBiohazardExpGain", 100, 36, 622],
+    ["MEDICINE_IMMUNITY_CONTUSION_EXP_GAIN", "Medicine.ImmunityContusionExpGain", 50, 36, 623],
+    ["MEDICINE_IMMUNITY_HEMATOMA_EXP_GAIN", "Medicine.ImmunityHematomaExpGain", 10, 36, 624],
+    ["MEDICINE_IMMUNITY_INFLUENZA_EXP_GAIN", "Medicine.ImmunityInfluenzaExpGain", 120, 36, 625],
+    ["MEDICINE_IMMUNITY_PAIN_EXP_GAIN", "Medicine.ImmunityPainExpGain", 25, 36, 626],
+    ["MEDICINE_IMMUNITY_POISON_EXP_GAIN", "Medicine.ImmunityPoisonExpGain", 80, 36, 627],
+    ["MEDICINE_IMMUNITY_SEPSIS_EXP_GAIN", "Medicine.ImmunitySepsisExpGain", 100, 36, 628],
+    ["MEDICINE_IMMUNITY_ZOMBIE_EXP_GAIN", "Medicine.ImmunityZombieExpGain", 250, 36, 629],
+    ["MEDICINE_IMMUNITY_RABIES_EXP_GAIN", "Medicine.ImmunityRabiesExpGain", 150, 36, 630],
+    ["MEDICINE_IMMUNITY_FIX_LEGS_EXP_GAIN", "Medicine.ImmunityFixLegsExpGain", 100, 36, 631],
+    ["MEDICINE_MEDICINE_BANDAGE_EXP_GAIN", "Medicine.MedicineBandageExpGain", 50, 36, 634],
+    ["MEDICINE_MEDICINE_STUB_SURGERY_EXP_GAIN", "Medicine.MedicineStubSurgeryExpGain", 500, 36, 635],
+    ["MEDICINE_MEDICINE_BULLET_SURGERY_EXP_GAIN", "Medicine.MedicineBulletSurgeryExpGain", 750, 36, 636],
+    ["MEDICINE_MEDICINE_VISCERA_SURGERY_EXP_GAIN", "Medicine.MedicineVisceraSurgeryExpGain", 1000, 36, 637],
+    ["MEDICINE_MEDICINE_COLLECT_BLOOD_EXP_GAIN", "Medicine.MedicineCollectBloodExpGain", 50, 36, 638],
+    ["MEDICINE_MEDICINE_GIVE_BLOOD_EXP_GAIN", "Medicine.MedicineGiveBloodExpGain", 50, 36, 639],
+    ["MEDICINE_MEDICINE_GIVE_SALINE_EXP_GAIN", "Medicine.MedicineGiveSalineExpGain", 25, 36, 640],
+    ["MEDICINE_MEDICINE_TEST_BLOOD_EXP_GAIN", "Medicine.MedicineTestBloodExpGain", 50, 36, 641],
+    ["MEDICINE_MEDICINE_SPLINT_EXP_GAIN", "Medicine.MedicineSplintExpGain", 100, 36, 642],
+    ["RADIATION_IMMUNITY_EXP_GAIN", "Radiation.ImmunityExpGain", 100, 40, 64],
+    ["SKILLS_ALLOW_SKILLS_RESET", "Skills.AllowSkillsReset", true, 92, 99],
+    ["SKILLS_RESET_ALL_ON_DEATH", "Skills.ResetAllOnDeath", false, 92, 100],
+    ["SKILLS_EXPERIENCE_GAIN_MODIFIER", "Skills.ExperienceGainModifier", 1, 92, 101],
+    ["SKILLS_EXPERIENCE_LOSE_MODIFIER", "Skills.ExperienceLoseModifier", 1, 92, 102],
+    ["SKILLS_EXPERIENCE_LOSE_PERCENTAGE", "Skills.ExperienceLosePercentage", -1, 92, 103],
+    ["SKILLS_EXPERIENCE_LOSE_ON_RESET_PERKS", "Skills.ExperienceLoseOnResetPerks", 0.5, 92, 104],
+    ["SKILLS_MELEE_EVOID_STAMINA_MIN", "Skills.MeleeEvoidStaminaMin", 1, 92, 105],
+    ["SKILLS_MELEE_EVOID_STAMINA_MAX", "Skills.MeleeEvoidStaminaMax", 3, 92, 106],
+    ["SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS", "Skills.AllowCraftingWithoutPerks", false, 92, 107],
+    ["SKILLS_CRAFTING_EXPERIENCE_GAIN", "Skills.CraftingExpGain", 10, 92, 108],
+    ["SKILLS_SINGLE_SKILLBOOK_READING", "Skills.SingleSkillbookReading", true, 92, 109],
+    ["SKILLS_DELETE_SKILLBOOK_READING", "Skills.DeleteSkillbookAfterReading", true, 92, 110],
+    ["SKILLS_SKILLBOOK_EXP_MOD", "Skills.SkillbookExpModifier", 1, 92, 111],
+    ["SKILLS_ATHLETIC_CHECK_DISTANCE", "Skills.AthleticCheckDistance", 100, 92, 114],
+    ["SKILLS_ATHLETIC_EXP_GAIN", "Skills.AthleticExpGain", 10, 92, 115],
+    ["SKILLS_ATHLETIC_COOLDOWN_MODIFIER", "Skills.AthleticCooldownModifier", 10, 92, 116],
+    ["SKILLS_STRENGTH_MELEE_LIGHT_GAIN_CHANCE", "Skills.StrengthMeleeLightGainChance", 0.1, 92, 119],
+    ["SKILLS_STRENGTH_MELEE_LIGHT_GAIN_EXP", "Skills.StrengthMeleeLightGainExp", 15, 92, 120],
+    ["SKILLS_STRENGTH_MELEE_HEAVY_GAIN_CHANCE", "Skills.StrengthMeleeHeavyGainChance", 0.5, 92, 121],
+    ["SKILLS_STRENGTH_MELEE_HEAVY_GAIN_EXP", "Skills.StrengthMeleeHeavyGainExp", 30, 92, 122],
+    ["SKILLS_STRENGTH_ITEMS_USE_GAIN_CHANCE", "Skills.StrengthItemsUseGainChance", 0.2, 92, 123],
+    ["SKILLS_STRENGTH_ITEMS_USE_GAIN_EXP", "Skills.StrengthItemsUseGainExp", 10, 92, 124],
+    ["SKILLS_STRENGTH_STRONG_HANDS_THRESHOLD", "Skills.StrengthHandsPerkThreshold", 20, 92, 125],
+    ["SKILLS_METABOLISM_CONSUME_FOOD_EXP_MOD", "Skills.MetabolismConsumeFoodExpMod", 1, 92, 128],
+    ["SKILLS_METABOLISM_CONSUME_WATER_EXP_MOD", "Skills.MetabolismConsumeWaterExpMod", 1, 92, 129],
+    ["SKILLS_STEALTH_CAT_VISION_POWER", "Skills.StealthCatVisionPower", 1, 92, 132],
+    ["SKILLS_STEALTH_CHECK_DISTANCE", "Skills.StealthCheckDistance", 30, 92, 133],
+    ["SKILLS_STEALTH_EXP_GAIN", "Skills.StealthExpGain", 10, 92, 134],
+    ["SKILLS_STEALTH_ZOMBIES_VISIBLE_MODIFIER", "Skills.StealthZombiesVisibilityModifier", 1.5, 92, 135],
+    ["SKILLS_STEALTH_WOLVES_VISIBLE_MODIFIER", "Skills.StealthWolvesVisibilityModifier", 1, 92, 136],
+    ["SKILLS_STEALTH_BEARS_VISIBLE_MODIFIER", "Skills.StealthBearsVisibilityModifier", 1, 92, 137],
+    ["SKILLS_STEALTH_PLAYER_NOISE_MODIFIER", "Skills.StealthPlayerNoiseModifier", 1.5, 92, 138],
+    ["SKILLS_STEALTH_FINISHER_GAIN_CHANCE", "Skills.StealthFinisherGainChance", 1, 92, 139],
+    ["SKILLS_STEALTH_FINISHER_GAIN_EXP", "Skills.StealthFinisherGainExp", 10, 92, 140],
+    ["SKILLS_SURV_TEMPERATURE_MODIFIER", "Skills.SurvTemperatureModifier", 0.5, 92, 143],
+    ["SKILLS_SURV_IGNITE_FIRE_BASE_CHANCE", "Skills.SurvIgniteFireBaseChance", 0.2, 92, 144],
+    ["SKILLS_SURV_MAKE_FIRE_SUCCESS_GAIN_EXP", "Skills.SurvMakeFireSuccessGainExp", 50, 92, 145],
+    ["SKILLS_SURV_MAKE_FIRE_FAIL_GAIN_EXP", "Skills.SurvMakeFireFailGainExp", 10, 92, 146],
+    ["SKILLS_SURV_KILL_ZOMBIE_GAIN_EXP", "Skills.SurvKillZombieGainExp", 5, 92, 147],
+    ["SKILLS_SURV_LIFETIME_GAIN_EXP", "Skills.SurvLifetimeGainExp", 100, 92, 148],
+    ["SKILLS_SURV_LIFETIME_OFFSET", "Skills.SurvLifetimeOffset", 3600, 92, 149],
+    ["SKILLS_SURV_OVERRIDE_START_FIRE_TIME", "Skills.SurvOverrideStartFireTime", 15, 92, 150],
+    ["SKILLS_SURV_COOKING_ON_STICK_EXP_GAIN", "Skills.SurvCookingOnStickExpGain", 5, 92, 151],
+    ["SKILLS_HUNTING_KILL_ANIMAL_EXP_GAIN_MODIFIER", "Skills.HuntingKillAnimalExpGainModifier", 1, 92, 154],
+    ["SKILLS_HUNTING_HEADSHOT_ANIMAL_EXP_GAIN_MODIFIER", "Skills.HuntingHeadshotAnimalExpGainModifier", 1, 92, 155],
+    ["SKILLS_HUNTING_BUTCH_ANIMAL_EXP_GAIN_MODIFIER", "Skills.HuntingButchAnimalExpGainModifier", 1, 92, 156],
+    ["SKILLS_HUNTING_TRAP_ANIMAL_EXP_GAIN_MODIFIER", "Skills.HuntingTrapAnimalExpGainModifier", 1, 92, 157],
+    ["SKILLS_HUNTING_OVERRIDE_SKINNING_TIME", "Skills.HuntingOverrideSkinningTime", 60, 92, 158],
+    ["SKILLS_HUNTING_OVERRIDE_KNIFE_DAMAGE", "Skills.HuntingOverrideKnifeDamage", 100, 92, 159],
+    ["SKILLS_HUNTING_OVERRIDE_MEAT_INIT_QUANTITY", "Skills.HuntingOverrideMeatInitQuantity", 0.25, 92, 160],
+    ["SKILLS_HUNTING_OVERRIDE_MEAT_MIN_QUANTITY", "Skills.HuntingOverrideMeatMinQuantity", 0.25, 92, 161],
+    ["SKILLS_HUNTING_OVERRIDE_BONES_INIT_HP", "Skills.HuntingOverrideBonesInitHp", 0, 92, 162],
+    ["SKILLS_HUNTING_SMALL_SKINNING_MOD", "Skills.HuntingSmallSkinningMod", 0.25, 92, 163],
+    ["SKILLS_FISHING_SUCCESS_CATCH_EXP_GAIN", "Skills.FishingSuccessCatchGainExp", 50, 92, 166],
+    ["SKILLS_FISHING_FAILED_CATCH_EXP_GAIN", "Skills.FishingFailedCatchGainExp", 10, 92, 167],
+    ["SKILLS_FISHING_OVERRIDE_FILLET_MIN_QUANTITY", "Skills.FishingOverrideFilletMinQuantity", 0.2, 92, 168],
+    ["SKILLS_FISHING_OVERRIDE_ROD_DAMAGE", "Skills.FishingOverrideRodDamage", 5, 92, 169],
+    ["SKILLS_FISHING_OVERRIDE_HOOK_DAMAGE", "Skills.FishingOverrideHookDamage", 5, 92, 170],
+    ["SKILLS_FISHING_OVERRIDE_KNIFE_DAMAGE", "Skills.FishingOverrideKnifeDamage", 50, 92, 171],
+    ["SKILLS_FISHING_FISH_SIZE_MODIFIER", "Skills.FishingFishSizeModifier", 0.2, 92, 172],
+    ["SKILLS_FISHING_BUTCH_EXP_GAIN_MODIFIER", "Skills.FishingButchExpGainModifier", 1, 92, 173],
+    ["SKILLS_FISHING_OVERRIDE_SKINNING_TIME", "Skills.FishingOverrideSkinningTime", 30, 92, 174],
+    ["SKILLS_FISHING_OVERRIDE_BASE_CATCH_CHANCE", "Skills.FishingOverrideBaseCatchChance", 0.25, 92, 175],
+    ["SKILLS_FARMING_GARDEN_PLOT_EXP_GAIN", "Skills.FarmingGardenPlotExpGain", 25, 92, 178],
+    ["SKILLS_FARMING_SEED_PLANTED_EXP_GAIN", "Skills.FarmingSeedPlantedExpGain", 10, 92, 179],
+    ["SKILLS_FARMING_WATER_EXP_GAIN", "Skills.FarmingWaterExpGain", 10, 92, 180],
+    ["SKILLS_FARMING_FERTILIZE_EXP_GAIN", "Skills.FarmingFertilizeExpGain", 10, 92, 181],
+    ["SKILLS_FARMING_HARVEST_EXP_GAIN", "Skills.FarmingHarvestExpGain", 60, 92, 182],
+    ["SKILLS_FARMING_OVERRIDE_TILL_DAMAGE", "Skills.FarmingOverrideTillDamage", 80, 92, 183],
+    ["SKILLS_FARMING_OVERRIDE_CROP_DECAY_TIME", "Skills.FarmingOverrideCropDecayTime", 18000, 92, 184],
+    ["SKILLS_FARMING_OVERRIDE_DIG_TIME_MULT", "Skills.FarmingOverrideDigTimeMult", 2.5, 92, 185],
+    ["SKILLS_FARMING_OVERRIDE_WATER_USAGE_MULT", "Skills.FarmingOverrideWaterUsageMult", 2, 92, 186],
+    ["SKILLS_FARMING_OVERRIDE_FERTILIZE_USAGE_MULT", "Skills.FarmingOverrideFertilizeUsageMult", 0.3, 92, 187],
+    ["SKILLS_FARMING_OVERRIDE_BASE_YIELD_MULT", "Skills.FarmingOverrideBaseYieldMult", 0.5, 92, 188],
+    ["SKILLS_FARMING_OVERRIDE_CROP_BASE_QUANTITY", "Skills.FarmingOverrideCropBaseQuantity", 0.5, 92, 189],
+    ["SKILLS_FARMING_OVERRIDE_SEED_CUT_MULT", "Skills.FarmingOverrideSeedCutMult", 0.3, 92, 190],
+    ["STARTSCREEN_SKILLS_PAGE_ENABLED", "StartScreen.SkillsPageEnabled", true, 94, 98],
+    ["STARTSCREEN_SKILLS_PAGE_POINTS", "StartScreen.SkillsPagePoints", 10, 94, 99]
+  ],
+  "items": [
+    ["TerjeAmpouleBase", "medSkillExpAddToSelf", 50, 1, 36],
+    ["TerjeAmpouleAlcohol", "medSkillExpAddToSelf", 0, 1, 79],
+    ["TerjeAmpouleAdrenalin", "medSkillExpAddToSelf", 10, 1, 139],
+    ["TerjeAmpouleZerivax", "medSkillExpAddToSelf", 100, 1, 178],
+    ["TerjeAmpouleRabivax", "medSkillExpAddToSelf", 100, 1, 188],
+    ["TerjeAmpouleZivirol", "medSkillExpAddToSelf", 200, 1, 336],
+    ["TerjeBookImmunity1", "terjeSkillId", "immunity", 2, 25],
+    ["TerjeBookImmunity1", "terjeSkillMinLevel", 0, 2, 26],
+    ["TerjeBookImmunity1", "terjeSkillMaxLevel", 10, 2, 27],
+    ["TerjeBookImmunity1", "terjeSkillExpGain", 300, 2, 28],
+    ["TerjeBookImmunity2", "terjeSkillId", "immunity", 2, 36],
+    ["TerjeBookImmunity2", "terjeSkillMinLevel", 10, 2, 37],
+    ["TerjeBookImmunity2", "terjeSkillMaxLevel", 20, 2, 38],
+    ["TerjeBookImmunity2", "terjeSkillExpGain", 600, 2, 39],
+    ["TerjeBookImmunity3", "terjeSkillId", "immunity", 2, 47],
+    ["TerjeBookImmunity3", "terjeSkillMinLevel", 20, 2, 48],
+    ["TerjeBookImmunity3", "terjeSkillMaxLevel", 30, 2, 49],
+    ["TerjeBookImmunity3", "terjeSkillExpGain", 1200, 2, 50],
+    ["TerjeBookImmunity4", "terjeSkillId", "immunity", 2, 58],
+    ["TerjeBookImmunity4", "terjeSkillMinLevel", 30, 2, 59],
+    ["TerjeBookImmunity4", "terjeSkillMaxLevel", 40, 2, 60],
+    ["TerjeBookImmunity4", "terjeSkillExpGain", 3000, 2, 61],
+    ["TerjeBookImmunity5", "terjeSkillId", "immunity", 2, 69],
+    ["TerjeBookImmunity5", "terjeSkillMinLevel", 40, 2, 70],
+    ["TerjeBookImmunity5", "terjeSkillMaxLevel", 50, 2, 71],
+    ["TerjeBookImmunity5", "terjeSkillExpGain", 6000, 2, 72],
+    ["TerjeBookMedicine1", "terjeSkillId", "med", 2, 80],
+    ["TerjeBookMedicine1", "terjeSkillMinLevel", 0, 2, 81],
+    ["TerjeBookMedicine1", "terjeSkillMaxLevel", 10, 2, 82],
+    ["TerjeBookMedicine1", "terjeSkillExpGain", 300, 2, 83],
+    ["TerjeBookMedicine2", "terjeSkillId", "med", 2, 91],
+    ["TerjeBookMedicine2", "terjeSkillMinLevel", 10, 2, 92],
+    ["TerjeBookMedicine2", "terjeSkillMaxLevel", 20, 2, 93],
+    ["TerjeBookMedicine2", "terjeSkillExpGain", 600, 2, 94],
+    ["TerjeBookMedicine3", "terjeSkillId", "med", 2, 102],
+    ["TerjeBookMedicine3", "terjeSkillMinLevel", 20, 2, 103],
+    ["TerjeBookMedicine3", "terjeSkillMaxLevel", 30, 2, 104],
+    ["TerjeBookMedicine3", "terjeSkillExpGain", 1200, 2, 105],
+    ["TerjeBookMedicine4", "terjeSkillId", "med", 2, 113],
+    ["TerjeBookMedicine4", "terjeSkillMinLevel", 30, 2, 114],
+    ["TerjeBookMedicine4", "terjeSkillMaxLevel", 40, 2, 115],
+    ["TerjeBookMedicine4", "terjeSkillExpGain", 3000, 2, 116],
+    ["TerjeBookMedicine5", "terjeSkillId", "med", 2, 124],
+    ["TerjeBookMedicine5", "terjeSkillMinLevel", 40, 2, 125],
+    ["TerjeBookMedicine5", "terjeSkillMaxLevel", 50, 2, 126],
+    ["TerjeBookMedicine5", "terjeSkillExpGain", 6000, 2, 127],
+    ["TerjeInjectorBase", "medSkillExpAddToSelf", 100, 3, 28],
+    ["Epinephrine", "medSkillExpAddToSelf", 50, 3, 75],
+    ["TerjeInjectorZivirol", "medSkillExpAddToSelf", 250, 3, 108],
+    ["TerjeInjectorNovichek", "medSkillExpAddToSelf", 10, 3, 149],
+    ["TerjePillsBase", "medSkillExpAddToSelf", 10, 4, 41],
+    ["CharcoalTablets", "medSkillExpAddToSelf", 5, 4, 225],
+    ["ChelatingTablets", "medSkillExpAddToSelf", 15, 4, 236],
+    ["PainkillerTablets", "medSkillExpAddToSelf", 10, 4, 244],
+    ["TetracyclineAntibiotics", "medSkillExpAddToSelf", 10, 4, 254],
+    ["TerjeAntiradInjector", "medSkillExpAddToSelf", 50, 37, 41],
+    ["Animal_UrsusArctos", "terjeOnKillHuntingExp", 500, 41, 42],
+    ["Animal_UrsusArctos", "terjeOnHeadshotHuntingExp", 250, 41, 43],
+    ["Animal_UrsusArctos", "terjeOnButchHuntingExp", 250, 41, 44],
+    ["Animal_UrsusArctos", "terjeSkinningTimeModifier", 2, 41, 46],
+    ["Animal_UrsusArctos", "terjeSkinningKnifeDamageModifier", 2, 41, 47],
+    ["Animal_VulpesVulpes", "terjeOnKillHuntingExp", 50, 41, 52],
+    ["Animal_VulpesVulpes", "terjeOnHeadshotHuntingExp", 50, 41, 53],
+    ["Animal_VulpesVulpes", "terjeOnButchHuntingExp", 50, 41, 54],
+    ["Animal_VulpesVulpes", "terjeSkinningTimeModifier", 0.5, 41, 56],
+    ["Animal_VulpesVulpes", "terjeSkinningKnifeDamageModifier", 0.75, 41, 57],
+    ["Animal_SusScrofa", "terjeOnKillHuntingExp", 200, 41, 62],
+    ["Animal_SusScrofa", "terjeOnHeadshotHuntingExp", 100, 41, 63],
+    ["Animal_SusScrofa", "terjeOnButchHuntingExp", 100, 41, 64],
+    ["Animal_SusScrofa", "terjeSkinningTimeModifier", 1, 41, 66],
+    ["Animal_SusScrofa", "terjeSkinningKnifeDamageModifier", 1, 41, 67],
+    ["Animal_SusDomesticus", "terjeOnKillHuntingExp", 25, 41, 72],
+    ["Animal_SusDomesticus", "terjeOnHeadshotHuntingExp", 10, 41, 73],
+    ["Animal_SusDomesticus", "terjeOnButchHuntingExp", 100, 41, 74],
+    ["Animal_SusDomesticus", "terjeSkinningTimeModifier", 1, 41, 75],
+    ["Animal_SusDomesticus", "terjeSkinningKnifeDamageModifier", 1, 41, 76],
+    ["Animal_RangiferTarandusF", "terjeOnKillHuntingExp", 150, 41, 81],
+    ["Animal_RangiferTarandusF", "terjeOnHeadshotHuntingExp", 150, 41, 82],
+    ["Animal_RangiferTarandusF", "terjeOnButchHuntingExp", 100, 41, 83],
+    ["Animal_RangiferTarandusF", "terjeSkinningTimeModifier", 1.5, 41, 85],
+    ["Animal_RangiferTarandusF", "terjeSkinningKnifeDamageModifier", 1.5, 41, 86],
+    ["Animal_RangiferTarandus", "terjeOnKillHuntingExp", 200, 41, 91],
+    ["Animal_RangiferTarandus", "terjeOnHeadshotHuntingExp", 200, 41, 92],
+    ["Animal_RangiferTarandus", "terjeOnButchHuntingExp", 100, 41, 93],
+    ["Animal_RangiferTarandus", "terjeSkinningTimeModifier", 1.5, 41, 95],
+    ["Animal_RangiferTarandus", "terjeSkinningKnifeDamageModifier", 1.5, 41, 96],
+    ["Animal_OvisAriesF", "terjeOnKillHuntingExp", 25, 41, 101],
+    ["Animal_OvisAriesF", "terjeOnHeadshotHuntingExp", 25, 41, 102],
+    ["Animal_OvisAriesF", "terjeOnButchHuntingExp", 100, 41, 103],
+    ["Animal_OvisAriesF", "terjeSkinningTimeModifier", 1, 41, 104],
+    ["Animal_OvisAriesF", "terjeSkinningKnifeDamageModifier", 1, 41, 105],
+    ["Animal_OvisAries", "terjeOnKillHuntingExp", 25, 41, 110],
+    ["Animal_OvisAries", "terjeOnHeadshotHuntingExp", 25, 41, 111],
+    ["Animal_OvisAries", "terjeOnButchHuntingExp", 100, 41, 112],
+    ["Animal_OvisAries", "terjeSkinningTimeModifier", 1, 41, 113],
+    ["Animal_OvisAries", "terjeSkinningKnifeDamageModifier", 1, 41, 114],
+    ["Animal_LepusEuropaeus", "terjeOnKillHuntingExp", 50, 41, 119],
+    ["Animal_LepusEuropaeus", "terjeOnHeadshotHuntingExp", 150, 41, 120],
+    ["Animal_LepusEuropaeus", "terjeOnButchHuntingExp", 50, 41, 121],
+    ["Animal_LepusEuropaeus", "terjeSkinningTimeModifier", 0.25, 41, 123],
+    ["Animal_LepusEuropaeus", "terjeSkinningKnifeDamageModifier", 0.3, 41, 124],
+    ["Animal_GallusGallusDomesticusF", "terjeOnKillHuntingExp", 10, 41, 129],
+    ["Animal_GallusGallusDomesticusF", "terjeOnHeadshotHuntingExp", 10, 41, 130],
+    ["Animal_GallusGallusDomesticusF", "terjeOnButchHuntingExp", 10, 41, 131],
+    ["Animal_GallusGallusDomesticusF", "terjeSkinningTimeModifier", 0.25, 41, 132],
+    ["Animal_GallusGallusDomesticusF", "terjeSkinningKnifeDamageModifier", 0.3, 41, 133],
+    ["Animal_GallusGallusDomesticus", "terjeOnKillHuntingExp", 10, 41, 138],
+    ["Animal_GallusGallusDomesticus", "terjeOnHeadshotHuntingExp", 10, 41, 139],
+    ["Animal_GallusGallusDomesticus", "terjeOnButchHuntingExp", 10, 41, 140],
+    ["Animal_GallusGallusDomesticus", "terjeSkinningTimeModifier", 0.25, 41, 141],
+    ["Animal_GallusGallusDomesticus", "terjeSkinningKnifeDamageModifier", 0.3, 41, 142],
+    ["Animal_CervusElaphusF", "terjeOnKillHuntingExp", 150, 41, 147],
+    ["Animal_CervusElaphusF", "terjeOnHeadshotHuntingExp", 150, 41, 148],
+    ["Animal_CervusElaphusF", "terjeOnButchHuntingExp", 100, 41, 149],
+    ["Animal_CervusElaphusF", "terjeSkinningTimeModifier", 1.25, 41, 151],
+    ["Animal_CervusElaphusF", "terjeSkinningKnifeDamageModifier", 1.25, 41, 152],
+    ["Animal_CervusElaphus", "terjeOnKillHuntingExp", 200, 41, 157],
+    ["Animal_CervusElaphus", "terjeOnHeadshotHuntingExp", 200, 41, 158],
+    ["Animal_CervusElaphus", "terjeOnButchHuntingExp", 100, 41, 159],
+    ["Animal_CervusElaphus", "terjeSkinningTimeModifier", 1.25, 41, 161],
+    ["Animal_CervusElaphus", "terjeSkinningKnifeDamageModifier", 1.25, 41, 162],
+    ["Animal_CapreolusCapreolusF", "terjeOnKillHuntingExp", 150, 41, 167],
+    ["Animal_CapreolusCapreolusF", "terjeOnHeadshotHuntingExp", 150, 41, 168],
+    ["Animal_CapreolusCapreolusF", "terjeOnButchHuntingExp", 100, 41, 169],
+    ["Animal_CapreolusCapreolusF", "terjeSkinningTimeModifier", 1.25, 41, 171],
+    ["Animal_CapreolusCapreolusF", "terjeSkinningKnifeDamageModifier", 1.25, 41, 172],
+    ["Animal_CapreolusCapreolus", "terjeOnKillHuntingExp", 150, 41, 177],
+    ["Animal_CapreolusCapreolus", "terjeOnHeadshotHuntingExp", 150, 41, 178],
+    ["Animal_CapreolusCapreolus", "terjeOnButchHuntingExp", 100, 41, 179],
+    ["Animal_CapreolusCapreolus", "terjeSkinningTimeModifier", 1.25, 41, 181],
+    ["Animal_CapreolusCapreolus", "terjeSkinningKnifeDamageModifier", 1.25, 41, 182],
+    ["Animal_CapraHircusF", "terjeOnKillHuntingExp", 50, 41, 187],
+    ["Animal_CapraHircusF", "terjeOnHeadshotHuntingExp", 50, 41, 188],
+    ["Animal_CapraHircusF", "terjeOnButchHuntingExp", 50, 41, 189],
+    ["Animal_CapraHircusF", "terjeSkinningTimeModifier", 1, 41, 190],
+    ["Animal_CapraHircusF", "terjeSkinningKnifeDamageModifier", 1, 41, 191],
+    ["Animal_CapraHircus", "terjeOnKillHuntingExp", 50, 41, 196],
+    ["Animal_CapraHircus", "terjeOnHeadshotHuntingExp", 50, 41, 197],
+    ["Animal_CapraHircus", "terjeOnButchHuntingExp", 50, 41, 198],
+    ["Animal_CapraHircus", "terjeSkinningTimeModifier", 1, 41, 199],
+    ["Animal_CapraHircus", "terjeSkinningKnifeDamageModifier", 1, 41, 200],
+    ["Animal_CanisLupus", "terjeOnKillHuntingExp", 25, 41, 205],
+    ["Animal_CanisLupus", "terjeOnHeadshotHuntingExp", 25, 41, 206],
+    ["Animal_CanisLupus", "terjeOnButchHuntingExp", 50, 41, 207],
+    ["Animal_CanisLupus", "terjeSkinningTimeModifier", 1, 41, 209],
+    ["Animal_CanisLupus", "terjeSkinningKnifeDamageModifier", 1, 41, 210],
+    ["Animal_BosTaurusF", "terjeOnKillHuntingExp", 10, 41, 215],
+    ["Animal_BosTaurusF", "terjeOnHeadshotHuntingExp", 10, 41, 216],
+    ["Animal_BosTaurusF", "terjeOnButchHuntingExp", 50, 41, 217],
+    ["Animal_BosTaurusF", "terjeSkinningTimeModifier", 2, 41, 218],
+    ["Animal_BosTaurusF", "terjeSkinningKnifeDamageModifier", 2, 41, 219],
+    ["Animal_BosTaurus", "terjeOnKillHuntingExp", 10, 41, 224],
+    ["Animal_BosTaurus", "terjeOnHeadshotHuntingExp", 10, 41, 225],
+    ["Animal_BosTaurus", "terjeOnButchHuntingExp", 50, 41, 226],
+    ["Animal_BosTaurus", "terjeSkinningTimeModifier", 2, 41, 227],
+    ["Animal_BosTaurus", "terjeSkinningKnifeDamageModifier", 2, 41, 228],
+    ["DeadChicken_ColorBase", "terjeOnButchHuntingExp", 10, 41, 234],
+    ["DeadChicken_ColorBase", "terjeSkinningKnifeDamageModifier", 0.3, 41, 235],
+    ["DeadRabbit", "terjeOnButchHuntingExp", 50, 41, 239],
+    ["DeadRabbit", "terjeSkinningKnifeDamageModifier", 0.3, 41, 240],
+    ["DeadFox", "terjeOnButchHuntingExp", 50, 41, 244],
+    ["DeadFox", "terjeSkinningKnifeDamageModifier", 0.6, 41, 245],
+    ["Carp", "terjeOnButchFishingExp", 25, 41, 249],
+    ["Carp", "terjeSkinningKnifeDamageModifier", 0.6, 41, 250],
+    ["Mackerel", "terjeOnButchFishingExp", 25, 41, 254],
+    ["Mackerel", "terjeSkinningKnifeDamageModifier", 0.6, 41, 255],
+    ["WalleyePollock", "terjeOnButchFishingExp", 25, 41, 259],
+    ["WalleyePollock", "terjeSkinningKnifeDamageModifier", 0.6, 41, 260],
+    ["SteelheadTrout", "terjeOnButchFishingExp", 25, 41, 264],
+    ["SteelheadTrout", "terjeSkinningKnifeDamageModifier", 0.6, 41, 265],
+    ["Sardines", "terjeOnButchFishingExp", 25, 41, 269],
+    ["Sardines", "terjeSkinningKnifeDamageModifier", 0.6, 41, 270],
+    ["Bitterlings", "terjeOnButchFishingExp", 25, 41, 274],
+    ["Bitterlings", "terjeSkinningKnifeDamageModifier", 0.6, 41, 275],
+    ["TerjeBookAthletic1", "terjeSkillId", "athlc", 42, 25],
+    ["TerjeBookAthletic1", "terjeSkillMinLevel", 0, 42, 26],
+    ["TerjeBookAthletic1", "terjeSkillMaxLevel", 10, 42, 27],
+    ["TerjeBookAthletic1", "terjeSkillExpGain", 300, 42, 28],
+    ["TerjeBookAthletic2", "terjeSkillId", "athlc", 42, 36],
+    ["TerjeBookAthletic2", "terjeSkillMinLevel", 10, 42, 37],
+    ["TerjeBookAthletic2", "terjeSkillMaxLevel", 20, 42, 38],
+    ["TerjeBookAthletic2", "terjeSkillExpGain", 600, 42, 39],
+    ["TerjeBookAthletic3", "terjeSkillId", "athlc", 42, 47],
+    ["TerjeBookAthletic3", "terjeSkillMinLevel", 20, 42, 48],
+    ["TerjeBookAthletic3", "terjeSkillMaxLevel", 30, 42, 49],
+    ["TerjeBookAthletic3", "terjeSkillExpGain", 1200, 42, 50],
+    ["TerjeBookAthletic4", "terjeSkillId", "athlc", 42, 58],
+    ["TerjeBookAthletic4", "terjeSkillMinLevel", 30, 42, 59],
+    ["TerjeBookAthletic4", "terjeSkillMaxLevel", 40, 42, 60],
+    ["TerjeBookAthletic4", "terjeSkillExpGain", 3000, 42, 61],
+    ["TerjeBookAthletic5", "terjeSkillId", "athlc", 42, 69],
+    ["TerjeBookAthletic5", "terjeSkillMinLevel", 40, 42, 70],
+    ["TerjeBookAthletic5", "terjeSkillMaxLevel", 50, 42, 71],
+    ["TerjeBookAthletic5", "terjeSkillExpGain", 6000, 42, 72],
+    ["TerjeBookFishing1", "terjeSkillId", "fish", 42, 80],
+    ["TerjeBookFishing1", "terjeSkillMinLevel", 0, 42, 81],
+    ["TerjeBookFishing1", "terjeSkillMaxLevel", 10, 42, 82],
+    ["TerjeBookFishing1", "terjeSkillExpGain", 300, 42, 83],
+    ["TerjeBookFishing2", "terjeSkillId", "fish", 42, 91],
+    ["TerjeBookFishing2", "terjeSkillMinLevel", 10, 42, 92],
+    ["TerjeBookFishing2", "terjeSkillMaxLevel", 20, 42, 93],
+    ["TerjeBookFishing2", "terjeSkillExpGain", 600, 42, 94],
+    ["TerjeBookFishing3", "terjeSkillId", "fish", 42, 102],
+    ["TerjeBookFishing3", "terjeSkillMinLevel", 20, 42, 103],
+    ["TerjeBookFishing3", "terjeSkillMaxLevel", 30, 42, 104],
+    ["TerjeBookFishing3", "terjeSkillExpGain", 1200, 42, 105],
+    ["TerjeBookFishing4", "terjeSkillId", "fish", 42, 113],
+    ["TerjeBookFishing4", "terjeSkillMinLevel", 30, 42, 114],
+    ["TerjeBookFishing4", "terjeSkillMaxLevel", 40, 42, 115],
+    ["TerjeBookFishing4", "terjeSkillExpGain", 3000, 42, 116],
+    ["TerjeBookFishing5", "terjeSkillId", "fish", 42, 124],
+    ["TerjeBookFishing5", "terjeSkillMinLevel", 40, 42, 125],
+    ["TerjeBookFishing5", "terjeSkillMaxLevel", 50, 42, 126],
+    ["TerjeBookFishing5", "terjeSkillExpGain", 6000, 42, 127],
+    ["TerjeBookHunting1", "terjeSkillId", "hunt", 42, 135],
+    ["TerjeBookHunting1", "terjeSkillMinLevel", 0, 42, 136],
+    ["TerjeBookHunting1", "terjeSkillMaxLevel", 10, 42, 137],
+    ["TerjeBookHunting1", "terjeSkillExpGain", 300, 42, 138],
+    ["TerjeBookHunting2", "terjeSkillId", "hunt", 42, 146],
+    ["TerjeBookHunting2", "terjeSkillMinLevel", 10, 42, 147],
+    ["TerjeBookHunting2", "terjeSkillMaxLevel", 20, 42, 148],
+    ["TerjeBookHunting2", "terjeSkillExpGain", 600, 42, 149],
+    ["TerjeBookHunting3", "terjeSkillId", "hunt", 42, 157],
+    ["TerjeBookHunting3", "terjeSkillMinLevel", 20, 42, 158],
+    ["TerjeBookHunting3", "terjeSkillMaxLevel", 30, 42, 159],
+    ["TerjeBookHunting3", "terjeSkillExpGain", 1200, 42, 160],
+    ["TerjeBookHunting4", "terjeSkillId", "hunt", 42, 168],
+    ["TerjeBookHunting4", "terjeSkillMinLevel", 30, 42, 169],
+    ["TerjeBookHunting4", "terjeSkillMaxLevel", 40, 42, 170],
+    ["TerjeBookHunting4", "terjeSkillExpGain", 3000, 42, 171],
+    ["TerjeBookHunting5", "terjeSkillId", "hunt", 42, 179],
+    ["TerjeBookHunting5", "terjeSkillMinLevel", 40, 42, 180],
+    ["TerjeBookHunting5", "terjeSkillMaxLevel", 50, 42, 181],
+    ["TerjeBookHunting5", "terjeSkillExpGain", 6000, 42, 182],
+    ["TerjeBookMetabolism1", "terjeSkillId", "mtblsm", 42, 190],
+    ["TerjeBookMetabolism1", "terjeSkillMinLevel", 0, 42, 191],
+    ["TerjeBookMetabolism1", "terjeSkillMaxLevel", 10, 42, 192],
+    ["TerjeBookMetabolism1", "terjeSkillExpGain", 300, 42, 193],
+    ["TerjeBookMetabolism2", "terjeSkillId", "mtblsm", 42, 201],
+    ["TerjeBookMetabolism2", "terjeSkillMinLevel", 10, 42, 202],
+    ["TerjeBookMetabolism2", "terjeSkillMaxLevel", 20, 42, 203],
+    ["TerjeBookMetabolism2", "terjeSkillExpGain", 600, 42, 204],
+    ["TerjeBookMetabolism3", "terjeSkillId", "mtblsm", 42, 212],
+    ["TerjeBookMetabolism3", "terjeSkillMinLevel", 20, 42, 213],
+    ["TerjeBookMetabolism3", "terjeSkillMaxLevel", 30, 42, 214],
+    ["TerjeBookMetabolism3", "terjeSkillExpGain", 1200, 42, 215],
+    ["TerjeBookMetabolism4", "terjeSkillId", "mtblsm", 42, 223],
+    ["TerjeBookMetabolism4", "terjeSkillMinLevel", 30, 42, 224],
+    ["TerjeBookMetabolism4", "terjeSkillMaxLevel", 40, 42, 225],
+    ["TerjeBookMetabolism4", "terjeSkillExpGain", 3000, 42, 226],
+    ["TerjeBookMetabolism5", "terjeSkillId", "mtblsm", 42, 234],
+    ["TerjeBookMetabolism5", "terjeSkillMinLevel", 40, 42, 235],
+    ["TerjeBookMetabolism5", "terjeSkillMaxLevel", 50, 42, 236],
+    ["TerjeBookMetabolism5", "terjeSkillExpGain", 6000, 42, 237],
+    ["TerjeBookStealth1", "terjeSkillId", "stlth", 42, 245],
+    ["TerjeBookStealth1", "terjeSkillMinLevel", 0, 42, 246],
+    ["TerjeBookStealth1", "terjeSkillMaxLevel", 10, 42, 247],
+    ["TerjeBookStealth1", "terjeSkillExpGain", 300, 42, 248],
+    ["TerjeBookStealth2", "terjeSkillId", "stlth", 42, 256],
+    ["TerjeBookStealth2", "terjeSkillMinLevel", 10, 42, 257],
+    ["TerjeBookStealth2", "terjeSkillMaxLevel", 20, 42, 258],
+    ["TerjeBookStealth2", "terjeSkillExpGain", 600, 42, 259],
+    ["TerjeBookStealth3", "terjeSkillId", "stlth", 42, 267],
+    ["TerjeBookStealth3", "terjeSkillMinLevel", 20, 42, 268],
+    ["TerjeBookStealth3", "terjeSkillMaxLevel", 30, 42, 269],
+    ["TerjeBookStealth3", "terjeSkillExpGain", 1200, 42, 270],
+    ["TerjeBookStealth4", "terjeSkillId", "stlth", 42, 278],
+    ["TerjeBookStealth4", "terjeSkillMinLevel", 30, 42, 279],
+    ["TerjeBookStealth4", "terjeSkillMaxLevel", 40, 42, 280],
+    ["TerjeBookStealth4", "terjeSkillExpGain", 3000, 42, 281],
+    ["TerjeBookStealth5", "terjeSkillId", "stlth", 42, 289],
+    ["TerjeBookStealth5", "terjeSkillMinLevel", 40, 42, 290],
+    ["TerjeBookStealth5", "terjeSkillMaxLevel", 50, 42, 291],
+    ["TerjeBookStealth5", "terjeSkillExpGain", 6000, 42, 292],
+    ["TerjeBookStrength1", "terjeSkillId", "strng", 42, 300],
+    ["TerjeBookStrength1", "terjeSkillMinLevel", 0, 42, 301],
+    ["TerjeBookStrength1", "terjeSkillMaxLevel", 10, 42, 302],
+    ["TerjeBookStrength1", "terjeSkillExpGain", 300, 42, 303],
+    ["TerjeBookStrength2", "terjeSkillId", "strng", 42, 311],
+    ["TerjeBookStrength2", "terjeSkillMinLevel", 10, 42, 312],
+    ["TerjeBookStrength2", "terjeSkillMaxLevel", 20, 42, 313],
+    ["TerjeBookStrength2", "terjeSkillExpGain", 600, 42, 314],
+    ["TerjeBookStrength3", "terjeSkillId", "strng", 42, 322],
+    ["TerjeBookStrength3", "terjeSkillMinLevel", 20, 42, 323],
+    ["TerjeBookStrength3", "terjeSkillMaxLevel", 30, 42, 324],
+    ["TerjeBookStrength3", "terjeSkillExpGain", 1200, 42, 325],
+    ["TerjeBookStrength4", "terjeSkillId", "strng", 42, 333],
+    ["TerjeBookStrength4", "terjeSkillMinLevel", 30, 42, 334],
+    ["TerjeBookStrength4", "terjeSkillMaxLevel", 40, 42, 335],
+    ["TerjeBookStrength4", "terjeSkillExpGain", 3000, 42, 336],
+    ["TerjeBookStrength5", "terjeSkillId", "strng", 42, 344],
+    ["TerjeBookStrength5", "terjeSkillMinLevel", 40, 42, 345],
+    ["TerjeBookStrength5", "terjeSkillMaxLevel", 50, 42, 346],
+    ["TerjeBookStrength5", "terjeSkillExpGain", 6000, 42, 347],
+    ["TerjeBookSurvival1", "terjeSkillId", "surv", 42, 355],
+    ["TerjeBookSurvival1", "terjeSkillMinLevel", 0, 42, 356],
+    ["TerjeBookSurvival1", "terjeSkillMaxLevel", 10, 42, 357],
+    ["TerjeBookSurvival1", "terjeSkillExpGain", 300, 42, 358],
+    ["TerjeBookSurvival2", "terjeSkillId", "surv", 42, 366],
+    ["TerjeBookSurvival2", "terjeSkillMinLevel", 10, 42, 367],
+    ["TerjeBookSurvival2", "terjeSkillMaxLevel", 20, 42, 368],
+    ["TerjeBookSurvival2", "terjeSkillExpGain", 600, 42, 369],
+    ["TerjeBookSurvival3", "terjeSkillId", "surv", 42, 377],
+    ["TerjeBookSurvival3", "terjeSkillMinLevel", 20, 42, 378],
+    ["TerjeBookSurvival3", "terjeSkillMaxLevel", 30, 42, 379],
+    ["TerjeBookSurvival3", "terjeSkillExpGain", 1200, 42, 380],
+    ["TerjeBookSurvival4", "terjeSkillId", "surv", 42, 388],
+    ["TerjeBookSurvival4", "terjeSkillMinLevel", 30, 42, 389],
+    ["TerjeBookSurvival4", "terjeSkillMaxLevel", 40, 42, 390],
+    ["TerjeBookSurvival4", "terjeSkillExpGain", 3000, 42, 391],
+    ["TerjeBookSurvival5", "terjeSkillId", "surv", 42, 399],
+    ["TerjeBookSurvival5", "terjeSkillMinLevel", 40, 42, 400],
+    ["TerjeBookSurvival5", "terjeSkillMaxLevel", 50, 42, 401],
+    ["TerjeBookSurvival5", "terjeSkillExpGain", 6000, 42, 402],
+    ["ImprovisedFishingRod", "terjeFishingExpModifier", 0.5, 43, 22],
+    ["FishingRod", "terjeFishingExpModifier", 1, 43, 27],
+    ["BoneKnife", "terjeSkinningTimeModifier", 2, 44, 23],
+    ["BoneKnife", "terjeSkinningExpModifier", 0.5, 44, 24],
+    ["Cleaver", "terjeSkinningTimeModifier", 0.5, 44, 32],
+    ["Cleaver", "terjeSkinningExpModifier", 1, 44, 33],
+    ["CrudeMachete", "terjeSkinningTimeModifier", 1, 44, 38],
+    ["CrudeMachete", "terjeSkinningExpModifier", 1, 44, 39],
+    ["FangeKnife", "terjeSkinningTimeModifier", 0.5, 44, 44],
+    ["FangeKnife", "terjeSkinningExpModifier", 1.5, 44, 45],
+    ["FirefighterAxe", "terjeSkinningTimeModifier", 1, 44, 50],
+    ["FirefighterAxe", "terjeSkinningExpModifier", 0.5, 44, 51],
+    ["Crowbar", "terjeSkinningTimeModifier", 5, 44, 56],
+    ["Crowbar", "terjeSkinningExpModifier", 0.5, 44, 57],
+    ["HandSaw", "terjeSkinningTimeModifier", 1, 44, 62],
+    ["HandSaw", "terjeSkinningExpModifier", 0.5, 44, 63],
+    ["HayHook", "terjeSkinningTimeModifier", 5, 44, 68],
+    ["HayHook", "terjeSkinningExpModifier", 0.5, 44, 69],
+    ["Iceaxe", "terjeSkinningTimeModifier", 3, 44, 74],
+    ["Iceaxe", "terjeSkinningExpModifier", 0.5, 44, 75],
+    ["Hacksaw", "terjeSkinningTimeModifier", 1, 44, 80],
+    ["Hacksaw", "terjeSkinningExpModifier", 0.5, 44, 81],
+    ["Hatchet", "terjeSkinningTimeModifier", 1, 44, 86],
+    ["Hatchet", "terjeSkinningExpModifier", 0.5, 44, 87],
+    ["HuntingKnife", "terjeSkinningTimeModifier", 0.75, 44, 92],
+    ["HuntingKnife", "terjeSkinningExpModifier", 2, 44, 93],
+    ["KitchenKnife", "terjeSkinningTimeModifier", 1.5, 44, 98],
+    ["KitchenKnife", "terjeSkinningExpModifier", 1, 44, 99],
+    ["KukriKnife", "terjeSkinningTimeModifier", 0.75, 44, 104],
+    ["KukriKnife", "terjeSkinningExpModifier", 1, 44, 105],
+    ["Machete", "terjeSkinningTimeModifier", 1, 44, 110],
+    ["Machete", "terjeSkinningExpModifier", 1, 44, 111],
+    ["OrientalMachete", "terjeSkinningTimeModifier", 1, 44, 116],
+    ["OrientalMachete", "terjeSkinningExpModifier", 1, 44, 117],
+    ["Pickaxe", "terjeSkinningTimeModifier", 3, 44, 122],
+    ["Pickaxe", "terjeSkinningExpModifier", 0.5, 44, 123],
+    ["Screwdriver", "terjeSkinningTimeModifier", 5, 44, 128],
+    ["Screwdriver", "terjeSkinningExpModifier", 0.5, 44, 129],
+    ["Sickle", "terjeSkinningTimeModifier", 2, 44, 134],
+    ["Sickle", "terjeSkinningExpModifier", 0.5, 44, 135],
+    ["SteakKnife", "terjeSkinningTimeModifier", 2, 44, 140],
+    ["SteakKnife", "terjeSkinningExpModifier", 0.5, 44, 141],
+    ["StoneKnife", "terjeSkinningTimeModifier", 2, 44, 146],
+    ["StoneKnife", "terjeSkinningExpModifier", 0.5, 44, 147],
+    ["Sword", "terjeSkinningTimeModifier", 1.5, 44, 152],
+    ["Sword", "terjeSkinningExpModifier", 0.5, 44, 153],
+    ["WoodAxe", "terjeSkinningTimeModifier", 1, 44, 158],
+    ["WoodAxe", "terjeSkinningExpModifier", 0.5, 44, 159]
+  ],
+  "xp": [
+    ["skill.GetId(), (int)skillIncrement", 0, 53],
+    ["skill.GetId(), (int)skillIncrement", 0, 62],
+    ["\"immunity\", immunityBiohazardExpGain", 11, 183],
+    ["\"immunity\", immunityExpGain", 12, 69],
+    ["\"immunity\", immunityExpGain", 13, 76],
+    ["\"immunity\", expGain", 14, 33],
+    ["\"immunity\", immunityExpGain", 15, 202],
+    ["\"immunity\", immunityExpGain", 18, 168],
+    ["\"immunity\", immunityExpGain", 19, 160],
+    ["\"immunity\", immunityExpGain", 20, 140],
+    ["\"immunity\", immunityExpGain", 21, 99],
+    ["\"immunity\", immunityExpGain", 23, 494],
+    ["\"immunity\", immunityExpGain", 24, 129],
+    ["\"med\", bandageExpGain", 25, 84],
+    ["\"med\", bandageExpGain", 25, 238],
+    ["\"med\", bandageExpGain", 25, 294],
+    ["\"med\", bandageExpGain", 25, 368],
+    ["\"med\", bandageExpGain", 25, 449],
+    ["\"med\", (int)skillIncrement", 27, 13],
+    ["\"med\", (int)skillIncrement", 27, 31],
+    ["\"med\", (int)skillIncrement", 28, 13],
+    ["\"med\", (int)skillIncrement", 28, 31],
+    ["\"med\", (int)skillIncrement", 29, 13],
+    ["\"med\", (int)skillIncrement", 29, 31],
+    ["\"med\", (int)skillIncrement", 30, 13],
+    ["\"med\", (int)skillIncrement", 30, 31],
+    ["\"med\", (int)skillIncrement", 32, 19],
+    ["\"med\", (int)skillIncrement", 32, 41],
+    ["\"immunity\", immunityExpGain", 38, 153],
+    ["\"surv\", expGain", 46, 16],
+    ["\"mtblsm\", (int)m_terjeMetabolismSkillExpBuffer", 51, 16],
+    ["\"hunt\", huntExp", 55, 216],
+    ["\"fish\", incExp", 56, 85],
+    ["\"strng\", strengthMeleeHeavyGainExp", 59, 68],
+    ["\"strng\", strengthMeleeLightGainExp", 59, 89],
+    ["\"athlc\", athleticExpGain", 61, 57],
+    ["\"stlth\", stealthExpGain", 62, 58],
+    ["skillId, newExp - curExp, false, showNotification", 63, 77],
+    ["skillId, newExp, false, showNotification", 63, 85],
+    ["skillId, newExp, false", 63, 281],
+    ["skillId, expGain", 64, 48],
+    ["\"farm\", expGain", 66, 72],
+    ["\"farm\", expGain", 66, 138],
+    ["\"farm\", expGain", 68, 15],
+    ["\"fish\", expGainValue", 69, 77],
+    ["\"farm\", expGain", 70, 15],
+    ["\"surv\", expGain", 71, 71],
+    ["\"farm\", expGain", 72, 25],
+    ["\"hunt\", huntExp", 73, 86],
+    ["skillId, skillExpGain, false, true", 75, 112],
+    ["\"farm\", expGain", 76, 15],
+    ["\"farm\", expGain", 76, 34],
+    ["\"strng\", gainExp", 77, 13],
+    ["\"strng\", gainExp", 77, 36],
+    ["\"hunt\", totalExp", 80, 153],
+    ["\"stlth\", stealthFinisherGainExp", 83, 62],
+    ["skillId, initialExp, false, false", 89, 54],
+    ["skillId, initialExp, false, false", 89, 72],
+    ["skill_1.GetId(), -calculatedExpLosePercentage, false", 89, 198],
+    ["skill_2.GetId(), skill_2.GetExpLoseOnDeath()", 89, 205],
+    ["\"surv\", expGain", 89, 280],
+    ["\"surv\", expGainSurv", 91, 59],
+    ["\"hunt\", (int)(settingModifier * expGainHunt)", 91, 69]
+  ],
+  "routes": {
+    "med:pharmac": [
+      [0, 73]
+    ],
+    "immunity:whealing": [
+      [5, 11],
+      [23, 27]
+    ],
+    "immunity:impactres": [
+      [6, 161],
+      [6, 774]
+    ],
+    "immunity:durleath": [
+      [6, 166],
+      [6, 743]
+    ],
+    "immunity:sepsisres": [
+      [6, 171],
+      [6, 842],
+      [23, 32],
+      [25, 103],
+      [25, 161],
+      [35, 77]
+    ],
+    "immunity:zmbvirres": [
+      [6, 226],
+      [6, 823]
+    ],
+    "immunity:bloodreg": [
+      [7, 16]
+    ],
+    "immunity:recshock": [
+      [8, 9]
+    ],
+    "med:anestlog": [
+      [9, 25]
+    ],
+    "med:expantib": [
+      [9, 43],
+      [9, 61]
+    ],
+    "immunity:resdiseasesmod": [
+      [10, 7],
+      [10, 10],
+      [38, 88]
+    ],
+    "immunity:biohzres": [
+      [11, 86]
+    ],
+    "immunity:hematomrec": [
+      [13, 46]
+    ],
+    "immunity:coldres": [
+      [15, 67]
+    ],
+    "immunity:ftwarm": [
+      [15, 123]
+    ],
+    "immunity:irnmind": [
+      [16, 80]
+    ],
+    "immunity:intoxicres": [
+      [17, 24]
+    ],
+    "immunity:lowpain": [
+      [18, 85]
+    ],
+    "immunity:poisonres": [
+      [19, 56]
+    ],
+    "immunity:svdinner": [
+      [19, 61]
+    ],
+    "immunity:rabres": [
+      [20, 63]
+    ],
+    "immunity:fsleep": [
+      [22, 117]
+    ],
+    "immunity:thkblood": [
+      [23, 37]
+    ],
+    "med:mastdress": [
+      [25, 11],
+      [25, 45]
+    ],
+    "med:cleanstr": [
+      [25, 129],
+      [25, 191],
+      [35, 66]
+    ],
+    "med:brnlife": [
+      [26, 10],
+      [26, 12]
+    ],
+    "med:stethscp": [
+      [31, 164],
+      [31, 166]
+    ],
+    "med:surgint": [
+      [33, 14]
+    ],
+    "med:surgeon": [
+      [33, 41],
+      [33, 94],
+      [33, 147]
+    ],
+    "med:surgbw": [
+      [33, 67]
+    ],
+    "med:surgsw": [
+      [33, 120]
+    ],
+    "med:pillrecog": [
+      [33, 235]
+    ],
+    "med:amplrecog": [
+      [33, 242]
+    ],
+    "med:injrecog": [
+      [33, 249]
+    ],
+    "immunity:qhealing": [
+      [34, 117]
+    ],
+    "immunity:radregen": [
+      [38, 93]
+    ],
+    "immunity:radres": [
+      [39, 147]
+    ],
+    "surv:rghfeet": [
+      [45, 10]
+    ],
+    "surv:rghhands": [
+      [45, 17]
+    ],
+    "athlc:stuntman": [
+      [47, 9]
+    ],
+    "surv:survtempmod": [
+      [48, 10]
+    ],
+    "surv:coldres": [
+      [48, 20]
+    ],
+    "mtblsm:energconsmod": [
+      [49, 9],
+      [50, 9]
+    ],
+    "mtblsm:enrgsave": [
+      [49, 17]
+    ],
+    "mtblsm:enrgcontr": [
+      [49, 25]
+    ],
+    "mtblsm:enrgconta": [
+      [49, 33]
+    ],
+    "mtblsm:reshunger": [
+      [49, 49]
+    ],
+    "mtblsm:watrsave": [
+      [50, 17]
+    ],
+    "mtblsm:hydrcontr": [
+      [50, 25]
+    ],
+    "mtblsm:watrconta": [
+      [50, 33]
+    ],
+    "mtblsm:reswater": [
+      [50, 49]
+    ],
+    "mtblsm:incalorie": [
+      [51, 65]
+    ],
+    "mtblsm:incrhydr": [
+      [51, 73]
+    ],
+    "mtblsm:wmlover": [
+      [51, 80]
+    ],
+    "fish:craftsman": [
+      [52, 11],
+      [52, 16],
+      [52, 35],
+      [52, 40],
+      [52, 59],
+      [52, 64],
+      [52, 83],
+      [52, 88]
+    ],
+    "surv:anctech": [
+      [53, 11],
+      [53, 16]
+    ],
+    "surv:bushcraft": [
+      [53, 35],
+      [53, 40],
+      [53, 59],
+      [53, 64],
+      [53, 83],
+      [53, 88],
+      [53, 107],
+      [53, 112],
+      [53, 131],
+      [53, 136],
+      [53, 155],
+      [53, 160],
+      [53, 179],
+      [53, 184],
+      [53, 203],
+      [53, 208],
+      [53, 227],
+      [53, 232],
+      [53, 251],
+      [53, 256],
+      [53, 275],
+      [53, 280],
+      [53, 299],
+      [53, 304],
+      [53, 323],
+      [53, 328],
+      [53, 347],
+      [53, 352],
+      [53, 371],
+      [53, 376],
+      [53, 395],
+      [53, 400],
+      [65, 5],
+      [65, 12],
+      [65, 21],
+      [65, 28]
+    ],
+    "farm:seedgain": [
+      [54, 24]
+    ],
+    "hunt:mknife": [
+      [55, 78],
+      [55, 85],
+      [73, 97],
+      [73, 103]
+    ],
+    "hunt:meatcountmod": [
+      [55, 130],
+      [73, 140]
+    ],
+    "hunt:meathunt": [
+      [55, 154],
+      [55, 156],
+      [73, 164],
+      [73, 166]
+    ],
+    "hunt:plmaster": [
+      [55, 163],
+      [55, 165],
+      [73, 173],
+      [73, 175]
+    ],
+    "hunt:quickcut": [
+      [55, 226],
+      [55, 229],
+      [73, 15],
+      [73, 18]
+    ],
+    "fish:strgarms": [
+      [56, 24],
+      [56, 31],
+      [69, 90],
+      [69, 95]
+    ],
+    "fish:masterf": [
+      [56, 66],
+      [56, 70]
+    ],
+    "fish:quickclean": [
+      [56, 95],
+      [56, 98]
+    ],
+    "hunt:remvrot": [
+      [57, 55]
+    ],
+    "fish:remrotf": [
+      [57, 60]
+    ],
+    "farm:remrotv": [
+      [57, 65]
+    ],
+    "athlc:maxstaminamod": [
+      [58, 112]
+    ],
+    "athlc:enduring": [
+      [58, 117]
+    ],
+    "strng:jumper": [
+      [58, 136]
+    ],
+    "strng:mrdefence": [
+      [58, 144]
+    ],
+    "strng:lattkspeed": [
+      [58, 150]
+    ],
+    "strng:hattkspeed": [
+      [58, 156]
+    ],
+    "athlc:quickf": [
+      [58, 191]
+    ],
+    "athlc:marathon": [
+      [58, 198]
+    ],
+    "athlc:pbreath": [
+      [58, 205]
+    ],
+    "athlc:ladder": [
+      [58, 220]
+    ],
+    "athlc:swimmer": [
+      [58, 241]
+    ],
+    "athlc:npant": [
+      [58, 266]
+    ],
+    "strng:hattkforce": [
+      [59, 53]
+    ],
+    "strng:lattkforce": [
+      [59, 76]
+    ],
+    "strng:mrstroke": [
+      [59, 101]
+    ],
+    "strng:strhands": [
+      [60, 17]
+    ],
+    "farm:quickdig": [
+      [66, 14],
+      [66, 50],
+      [66, 90],
+      [66, 118]
+    ],
+    "fish:wormhunt": [
+      [67, 12]
+    ],
+    "farm:richsoil": [
+      [68, 39]
+    ],
+    "fish:catchmod": [
+      [69, 10]
+    ],
+    "fish:fishmluck": [
+      [69, 53],
+      [69, 166],
+      [69, 171]
+    ],
+    "fish:skfishman": [
+      [69, 124],
+      [69, 139],
+      [69, 154]
+    ],
+    "fish:reliabgear": [
+      [69, 186],
+      [69, 201]
+    ],
+    "surv:survfiremod": [
+      [71, 13]
+    ],
+    "surv:startfire": [
+      [71, 53]
+    ],
+    "surv:maintngfire": [
+      [71, 74]
+    ],
+    "surv:stashes": [
+      [74, 40]
+    ],
+    "farm:wtrbal": [
+      [78, 32],
+      [78, 73]
+    ],
+    "stlth:invisman": [
+      [79, 21],
+      [81, 94]
+    ],
+    "stlth:wolfinst": [
+      [79, 39]
+    ],
+    "stlth:bearfrnd": [
+      [79, 51]
+    ],
+    "hunt:pathfindr": [
+      [80, 85]
+    ],
+    "hunt:exphunter": [
+      [80, 177]
+    ],
+    "hunt:knwanatomy": [
+      [80, 185]
+    ],
+    "stlth:shadowtrc": [
+      [81, 14],
+      [89, 395]
+    ],
+    "stlth:qtstep": [
+      [81, 25],
+      [89, 398]
+    ],
+    "stlth:ninja": [
+      [81, 30],
+      [81, 71],
+      [89, 313],
+      [89, 396]
+    ],
+    "stlth:coldbldd": [
+      [81, 51],
+      [89, 293],
+      [89, 400]
+    ],
+    "stlth:fitequip": [
+      [81, 58],
+      [89, 300],
+      [89, 401]
+    ],
+    "stlth:qshooter": [
+      [81, 65],
+      [89, 307],
+      [89, 399]
+    ],
+    "stlth:silentkilr": [
+      [82, 6]
+    ],
+    "strng:mrevasion": [
+      [83, 15]
+    ],
+    "surv:expert": [
+      [84, 10]
+    ],
+    "farm:cropyieldmod": [
+      [85, 20]
+    ],
+    "farm:fastgrow": [
+      [85, 32]
+    ],
+    "farm:toughcrp": [
+      [85, 38]
+    ],
+    "farm:weathprf": [
+      [85, 44]
+    ],
+    "farm:hothouse": [
+      [85, 50]
+    ],
+    "surv:durequip": [
+      [86, 14]
+    ],
+    "surv:mushprem": [
+      [87, 33]
+    ],
+    "farm:richhrv": [
+      [88, 100]
+    ],
+    "farm:freshhrv": [
+      [88, 124]
+    ],
+    "farm:coldgrnd": [
+      [89, 32]
+    ],
+    "surv:survinst": [
+      [89, 227]
+    ],
+    "strng:maxweightmod": [
+      [89, 244]
+    ],
+    "strng:hvweight": [
+      [89, 250]
+    ],
+    "strng:ltarmor": [
+      [89, 261]
+    ],
+    "athlc:strbones": [
+      [89, 347]
+    ],
+    "surv:survzmbmod": [
+      [89, 379]
+    ],
+    "hunt:trapexp": [
+      [90, 12]
+    ],
+    "fish:mastrap": [
+      [90, 17]
+    ],
+    "stlth:catvis": [
+      [93, 23]
+    ]
+  }
+}
