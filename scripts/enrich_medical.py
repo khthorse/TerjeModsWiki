@@ -36,6 +36,8 @@ def enrich(items, conditions, translations):
         )
         entry["name_source"] = NAME_PATH if name else None
     for condition in conditions:
+        if "treatment" not in condition:
+            continue
         field = condition["treatment"]["config_property"]
         condition["treatment"]["matching_item_ids"] = [
             item["id"] for item in items if item["raw_config"].get(field, 0) > 0
@@ -79,7 +81,7 @@ def main():
         for path, document in ((item_path, items), (condition_path, conditions)):
             path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Localized:", sum(x["name_status"] == "upstream_localized" for x in items["entries"]))
-    print("Condition links:", sum(len(x["treatment"]["matching_item_ids"]) for x in conditions["entries"]))
+    print("Condition links:", sum(len(x["treatment"]["matching_item_ids"]) for x in conditions["entries"] if "treatment" in x))
 
 
 if __name__ == "__main__":

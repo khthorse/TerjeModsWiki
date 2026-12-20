@@ -3,7 +3,7 @@
     "repository": "https://github.com/TerjeBruoygard/TerjeMods",
     "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
   },
-  "scope": "Five condition runtime investigations; partial evidence; links to initial item inventory; not complete symptom checker.",
+  "scope": "W03 partial runtime audit. Join data/medical-injuries.json by id. Settings are upstream defaults. Observations are nonexclusive proposals, never likelihoods.",
   "entries": [
     {
       "id": "influenza",
@@ -169,6 +169,813 @@
         "recovery_per_sec": 0.001
       },
       "notes": "Rabies vaccine halves growth while active and clears values below 1; Rabies Resistance reduces growth. Exact infection entry points still need audit."
+    },
+    {
+      "id": "z_virus",
+      "name": "Zombie virus",
+      "icon_id": "TERJE_BADGE_ZVIRUS",
+      "status": "verified_runtime_partial",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c"
+      ],
+      "stages": [
+        ">1 vomiting possible",
+        ">2 light pain also possible with attempted bleeding",
+        ">3 health damage and possible zombie voice"
+      ],
+      "summary": "Positive load grows by IncPerSec × clamp(1 − immunity, 0.35, 1) per second. Vaccine timer >1 clears load <0.5 or halves growth otherwise. Active Z antidote subtracts DecPerSec independently. medZombieVirusIncrement can add load.",
+      "treatment": {
+        "config_property": "medZAntidotTimeSec",
+        "matching_item_ids": [
+          "TerjeAmpouleZivirol",
+          "TerjeInjectorZivirol"
+        ]
+      }
+    },
+    {
+      "id": "overdose",
+      "name": "Overdose",
+      "icon_id": "TERJE_BADGE_OVERDOSE",
+      "status": "verified_runtime_partial",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c"
+      ],
+      "stages": [
+        ">2 and shock >50 allows a shock-zero roll",
+        ">3 health damage"
+      ],
+      "summary": "Consumables can add overdosedIncrement × amount. Check cumulative exposure before repeat treatment. Clearance per second is DecPerSec × (1 + intoxicres)."
+    },
+    {
+      "id": "radiation",
+      "name": "Radiation sickness",
+      "icon_id": null,
+      "status": "verified_runtime_partial",
+      "source_paths": [
+        "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+        "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeRadiation/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+        "TerjeRadiation/Scripts/3_Game/Constants.c"
+      ],
+      "stages": [
+        ">1 possible vomiting",
+        ">2 damage, possible light pain with attempted bleeding"
+      ],
+      "summary": "Leave exposure and track buffer separately. After clearance, buffer >1500 drives critical growth, else >500 grows disease below 2.5, else >100 below 1.5 (defaults). Positive antirad replaces common clearance with MedsDecPerSec × (drug level − integer disease + 1), before immunity and radregen factors. A two-level deficit reverses the sign.",
+      "hud_key": "TERJE_BADGE_RADIATION",
+      "treatment": {
+        "config_property": "medAntiradLevel",
+        "matching_item_ids": [
+          "TerjePillsB190",
+          "TerjePillsPotassiumIodide",
+          "TerjePillsHexacyanoferrate",
+          "TerjePillsMexamine",
+          "TerjeAmpoulePentacin",
+          "TerjeAmpouleCarboxyme"
+        ]
+      }
+    },
+    {
+      "id": "mind",
+      "name": "Mind depletion",
+      "icon_id": null,
+      "status": "verified_runtime_partial",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/Scripts/3_Game/Constants.c"
+      ],
+      "stages": [
+        "Levels 2–5 below 80, 50, 20, 10",
+        "<20 possible laughter",
+        "<5 health loss"
+      ],
+      "summary": "Brain agents become degradation lasting count × 5, then are removed. Avoid psionic exposure and critical sleep depletion. Antidepressant replaces common restoration with medical rate × (level + 1). irnmind modifies gain and degradation.",
+      "hud_key": "TERJE_NOTIFIER_MIND",
+      "treatment": {
+        "config_property": "medAntidepresantLevel",
+        "matching_item_ids": [
+          "TerjePillsAdepress",
+          "TerjePillsAgteminol",
+          "TerjePillsVenlafaxine",
+          "TerjeAmpouleMetralindole",
+          "TerjeAmpouleActaparoxetine",
+          "TerjeAmpouleAmitriptyline",
+          "TerjeInjectorAmfitalicyne"
+        ]
+      }
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep deprivation",
+      "icon_id": null,
+      "status": "verified_runtime_partial",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/Scripts/3_Game/Constants.c"
+      ],
+      "stages": [
+        "Levels 2–5 below 10000, 5000, 1000, 250",
+        "<50 shock set to zero",
+        "<10 configurable health, blood and mind losses"
+      ],
+      "summary": "Baseline depletion competes with timed effects. Rest in comfortable conditions. Check fsleep, heat buffer, unconscious recovery, energy effects and the optional injury block.",
+      "hud_key": "TERJE_NOTIFIER_SLEEPING",
+      "treatment": {
+        "config_property": "medSleepingIncrementValue",
+        "matching_item_ids": []
+      }
+    },
+    {
+      "id": "coma",
+      "name": "Medical coma and knockout",
+      "icon_id": null,
+      "status": "verified_runtime_partial",
+      "source_paths": [
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+      ],
+      "stages": [
+        "Critical state can force zero shock",
+        "Knockout timer and finisher checks can kill"
+      ],
+      "summary": "Check medical coma and knockout switches. Address critical state. Active adrenaline bypasses the final critical shock check in the non-knockout path. Knockout entry can clear adrenaline."
     }
+  ],
+  "injury_source": "medical-injuries.json",
+  "runtime": {
+    "influenza": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.InfluenzaEnabled": true,
+        "Medicine.InfluenzaIncPerSec": 0.001,
+        "Medicine.InfluenzaTemperatureEmptyModifier": 1,
+        "Medicine.InfluenzaTemperatureCritModifier": 0.5,
+        "Medicine.InfluenzaTemperatureWarnModifier": 0.1,
+        "Medicine.InfluenzaTransferAgentsModifier": 0.002,
+        "Medicine.InfluenzaDecPerSec": 0.005,
+        "Medicine.InfluenzaImmunityHealThreshold": 1.25,
+        "Medicine.InfluenzaDefaultImmunityStrength": 0.2,
+        "Medicine.InfluenzaLightSymptomChance": 0.02,
+        "Medicine.InfluenzaHeavySymptomChance": 0.02,
+        "Medicine.InfluenzaCriticalDmgMultiplier": 0.75,
+        "Medicine.InfluenzaCriticalSymptomChance": 0.05,
+        "Medicine.ImmunityInfluenzaExpGain": 120
+      },
+      "skills": [
+        "immunity.coldres",
+        "immunity.ftwarm"
+      ]
+    },
+    "food_poisoning": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.PosionEnabled": true,
+        "Medicine.PoisonTransferFoodPosionAgentsModifier": 0.02,
+        "Medicine.PoisonTransferSalmonellaAgentsModifier": 0.1,
+        "Medicine.PoisonTransferCholeraAgentsModifier": 0.05,
+        "Medicine.PoisonTransferHeavyMetalAgentsModifier": 0.025,
+        "Medicine.PoisonDecPerSec": 0.003,
+        "Medicine.PoisonAntidoteHealMultiplier": 1,
+        "Medicine.PoisonLightSymptomChance": 0.004,
+        "Medicine.PoisonVomitForceModifier": 1,
+        "Medicine.PoisonHeavySymptomChance": 0.01,
+        "Medicine.PoisonCriticalDmgMultiplier": 0.25,
+        "Medicine.PoisonCriticalSymptomChance": 0.05,
+        "Medicine.ImmunityPoisonExpGain": 80
+      },
+      "skills": [
+        "immunity.poisonres",
+        "immunity.svdinner"
+      ]
+    },
+    "biohazard": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.BiohazardEnabled": true,
+        "Medicine.BiohazardTransferAgentsModifier": 0.01,
+        "Medicine.BiohazardDecPerSec": 0.001,
+        "Medicine.BiohazardAntidoteHealMultiplier": 3,
+        "Medicine.BiohazardLightSymptomIntervalMin": 20,
+        "Medicine.BiohazardLightSymptomIntervalMax": 40,
+        "Medicine.BiohazardHeavySymptomIntervalMin": 200,
+        "Medicine.BiohazardHeavySymptomIntervalMax": 400,
+        "Medicine.BiohazardVomitForceModifier": 2.5,
+        "Medicine.BiohazardCriticalDmgMultiplier": 0.35,
+        "Medicine.ImmunityBiohazardExpGain": 100
+      },
+      "skills": [
+        "immunity.biohzres"
+      ]
+    },
+    "sepsis": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.SepsisEnabled": true,
+        "Medicine.SepsisIncPerSec": 0.001,
+        "Medicine.SepsisDecPerSec": 0.01,
+        "Medicine.SepsisLightSymptomChance": 0.01,
+        "Medicine.SepsisHeavySymptomChance": 0.03,
+        "Medicine.SepsisCriticalDmgMultiplier": 1,
+        "Medicine.SepsisCriticalSymptomChance": 0.02,
+        "Medicine.ImmunitySepsisExpGain": 100
+      },
+      "skills": []
+    },
+    "rabies": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.RabiesEnabled": true,
+        "Medicine.RabiesIncPerSec": 0.0001,
+        "Medicine.RabiesDecPerSec": 0.001,
+        "Medicine.RabiesLightSymptomChance": 0.025,
+        "Medicine.RabiesHeavySymptomChance": 0.1,
+        "Medicine.RabiesCriticalDmgMultiplier": 1,
+        "Medicine.RabiesCriticalSymptomChance": 0.1,
+        "Medicine.ImmunityRabiesExpGain": 150
+      },
+      "skills": [
+        "immunity.rabres"
+      ]
+    },
+    "z_virus": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.ZVirusEnabled": true,
+        "Medicine.ZVirusIncPerSec": 0.001,
+        "Medicine.ZVirusDecPerSec": 0.01,
+        "Medicine.ZVirusLightSymptomChance": 0.004,
+        "Medicine.ZVirusVomitForceModifier": 0.5,
+        "Medicine.ZVirusHeavySymptomChance": 0.015,
+        "Medicine.ZVirusCriticalDmgMultiplier": 2,
+        "Medicine.ZVirusCriticalSymptomChance": 0.05,
+        "Medicine.ImmunityZombieExpGain": 250
+      },
+      "skills": []
+    },
+    "overdose": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.OverdoseEnabled": true,
+        "Medicine.OverdoseDecPerSec": 0.0015,
+        "Medicine.OverdoseUnconsciousChance": 0.025,
+        "Medicine.OverdoseCriticalDmgMultiplier": 2.5
+      },
+      "skills": [
+        "immunity.intoxicres"
+      ]
+    },
+    "radiation": {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+      "settings": "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Radiation.BufferMedsDecPerSec": 1,
+        "Radiation.BufferCommonDecPerSec": 0.1,
+        "Radiation.BufferCriticalDiseaseThrshld": 1500,
+        "Radiation.BufferCriticalDiseaseIncrement": 0.05,
+        "Radiation.BufferHeavyDiseaseThrshld": 500,
+        "Radiation.BufferHeavyDiseaseIncrement": 0.015,
+        "Radiation.BufferLightDiseaseThrshld": 100,
+        "Radiation.BufferLightDiseaseIncrement": 0.005,
+        "Radiation.MedsDecPerSec": 0.003,
+        "Radiation.CommonDecPerSec": 0.001,
+        "Radiation.LightSymptomChance": 0.005,
+        "Radiation.VomitForceModifier": 1,
+        "Radiation.HeavySymptomChance": 0.004,
+        "Radiation.CriticalDmgMultiplier": 1.5,
+        "Radiation.ImmunityExpGain": 100
+      },
+      "skills": [
+        "immunity.resdiseasesmod",
+        "immunity.radregen"
+      ]
+    },
+    "mind": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.MindEnabled": true,
+        "Medicine.MindRestoreMedsPerSec": 0.02,
+        "Medicine.MindRestoreCommonPerSec": 0.005,
+        "Medicine.MindTransferAgentsModifier": 0.25,
+        "Medicine.MindDegradationModifier": 1,
+        "Medicine.MindCriticalDamage": 0.1
+      },
+      "skills": [
+        "immunity.irnmind"
+      ]
+    },
+    "sleep": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.SleepingEnabled": true,
+        "Medicine.SleepingBlockOnFull": true,
+        "Medicine.SleepingAwakeOnFull": true,
+        "Medicine.SleepingDecPerSecCommon": 1,
+        "Medicine.SleepingIncUnconscin": 2.5,
+        "Medicine.SleepingBlockWithWounds": true,
+        "Medicine.SleepingIncComfort": 25,
+        "Medicine.SleepingIncCommon": 10,
+        "Medicine.SleepingUseSnore": true,
+        "Medicine.SleepingHealthInc": 0.25,
+        "Medicine.SleepingBloodInc": 1,
+        "Medicine.SleepingMindInc": 1,
+        "Medicine.SleepingHealthDec": 0.5,
+        "Medicine.SleepingBloodDec": 0,
+        "Medicine.SleepingMindDec": 0
+      },
+      "skills": [
+        "immunity.fsleep"
+      ]
+    },
+    "coma": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.EnableMedicalComa": true,
+        "Medicine.EnableKnockoutToComa": true,
+        "Medicine.KnockoutTimeMax": 900,
+        "Medicine.KnockoutTimeSafe": 3,
+        "Medicine.KnockoutFinisherCount": 3,
+        "Medicine.KnockoutTimeCooldown": 3600
+      },
+      "skills": []
+    },
+    "pain": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.PainEnabled": true,
+        "Medicine.PainDecLevel0": 0.006,
+        "Medicine.PainDecLevel1": 0.005,
+        "Medicine.PainDecLevel2": 0.002,
+        "Medicine.PainDecLevel3": 0.001,
+        "Medicine.PainLightSymptomChance": 0.03,
+        "Medicine.PainHeavySymptomChance": 0.05,
+        "Medicine.PainLevel3MaxShock": 10,
+        "Medicine.PainLevel3UncouncionChance": 0.01,
+        "Medicine.PainLevel2MaxShock": 30,
+        "Medicine.ImmunityPainExpGain": 25
+      },
+      "skills": []
+    },
+    "hematoma": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.HematomasEnabled": true,
+        "Medicine.HematomasHealMedsModifier": 0.01,
+        "Medicine.HematomasHealCommonModifier": 0.003,
+        "Medicine.HematomasCriticalCount": 3,
+        "Medicine.HematomasCriticalDamage": 0.02,
+        "Medicine.ImmunityHematomaExpGain": 10
+      },
+      "skills": [
+        "immunity.hematomrec"
+      ]
+    },
+    "concussion": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.ContusionEnabled": true,
+        "Medicine.ContusionDecPerSec": 0.002,
+        "Medicine.ContusionHealModifier": 5,
+        "Medicine.ContusionUnconsciousChance": 0.005,
+        "Medicine.ImmunityContusionExpGain": 50
+      },
+      "skills": []
+    },
+    "wounds": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.VisceraEnabled": true,
+        "Medicine.VisceraHealthLose": 0.1,
+        "Medicine.VisceraBloodLose": 5,
+        "Medicine.VisceraSymptonPeriod": 2.5,
+        "Medicine.StubsEnabled": true,
+        "Medicine.StubsHealthLose": 0.01,
+        "Medicine.StubsBloodLose": 12,
+        "Medicine.BulletsEnabled": true,
+        "Medicine.BulletsHealthLose": 0.01,
+        "Medicine.BulletsBloodLose": 0.5,
+        "Medicine.CleanToDirtyBandageTime": 300,
+        "Medicine.CleanBandagedWoundsHealthLose": 0,
+        "Medicine.CleanBandagedWoundsBloodLose": 0.15,
+        "Medicine.DirtyBandagedWoundsHealthLose": 0.04,
+        "Medicine.DirtyBandagedWoundsBloodLose": 0.3,
+        "Medicine.DirtyBandageInfectionChance": 0.005,
+        "Medicine.DirtyBandageInfectionTimeout": 180,
+        "Medicine.BandagedWoundsHealTime": 3400,
+        "Medicine.DirtyBandageWoundsHealModifier": 0.25,
+        "Medicine.SuturesEnabled": true,
+        "Medicine.CleanToDirtySutureTime": 300,
+        "Medicine.CleanSutureWoundsHealthLose": 0,
+        "Medicine.CleanSutureWoundsBloodLose": 0,
+        "Medicine.DirtySutureWoundsHealthLose": 0.01,
+        "Medicine.DirtySutureWoundsBloodLose": 0,
+        "Medicine.DirtySutureInfectionChance": 0.01,
+        "Medicine.DirtySutureInfectionTimeout": 60,
+        "Medicine.SutureWoundsHealTime": 1800,
+        "Medicine.DirtySutureWoundsHealModifier": 0.25,
+        "Medicine.CleanToDirtySutureBandagedTime": 600,
+        "Medicine.CleanSutureBandagedWoundsHealthLose": 0,
+        "Medicine.CleanSutureBandagedWoundsBloodLose": 0,
+        "Medicine.DirtySutureBandagedWoundsHealthLose": 0.005,
+        "Medicine.DirtySutureBandagedWoundsBloodLose": 0,
+        "Medicine.DirtySutureBandagedInfectionChance": 0.005,
+        "Medicine.DirtySutureBandagedInfectionTimeout": 300,
+        "Medicine.SutureBandagedWoundsHealTime": 900,
+        "Medicine.DirtySutureBandagedWoundsHealModifier": 0.5,
+        "Medicine.ImmunityFixLegsExpGain": 100
+      },
+      "skills": [
+        "immunity.whealing",
+        "immunity.sepsisres",
+        "immunity.thkblood"
+      ],
+      "covers": [
+        "bullet_wound",
+        "stab_wound",
+        "internal_injury",
+        "bandaged_wound",
+        "sutured_wound"
+      ]
+    },
+    "hemostasis": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHemostatic.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {},
+      "skills": []
+    },
+    "blood_regeneration": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBloodRegen.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.BloodRegenMedsModifier": 1
+      },
+      "skills": []
+    },
+    "hand": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHand.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.DetailedSanitaryDisplay": true
+      },
+      "skills": []
+    },
+    "disinfection": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierDisinfected.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.GlovesDisinfectionTime": 300
+      },
+      "skills": []
+    },
+    "immunity": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierImmunity.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.MedicineInternalImmunityGainMod": 0.25,
+        "Medicine.ImmunityVitaminsExpGain": 5,
+        "Medicine.MedicineInternalImmunityLoseMod": 0.001
+      },
+      "skills": []
+    },
+    "health_gain": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHealthGain.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.HealthRegenMedsPerSec": 0.5
+      },
+      "skills": []
+    },
+    "adrenaline": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierAdrenalin.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.AdrenalinEnabled": true,
+        "Medicine.KnockoutReviveByAdrnl": true
+      },
+      "skills": []
+    },
+    "psi_area": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPsionicScriptableAreas.c",
+      "settings": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Medicine.PsionicAreasPowerMod": 1
+      },
+      "skills": []
+    },
+    "radiation_area": {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadioactiveScriptableAreas.c",
+      "settings": "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "defaults": {
+        "Radiation.NearestObjectsTransferRadius": 3,
+        "Radiation.NearestObjectsTransferThreshold": 0.25,
+        "Radiation.AreasPowerMod": 1,
+        "Radiation.ZonePowerRadLimit": 1000,
+        "Radiation.TransferWithParent": true,
+        "Radiation.TransferThreshold": 0.25,
+        "Radiation.TransferPerSecond": 0.75,
+        "Radiation.ZoneGasMaskFilterConsumption": 0.1
+      },
+      "skills": []
+    }
+  },
+  "hud_sources": [
+    "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+    "TerjeRadiation/Scripts/5_Mission/IngameHud.c"
+  ],
+  "hud": {
+    "TERJE_NOTIFIER_SLEEPING": {
+      "image": "tm_sleeping_{ID}",
+      "stat": "TerjeSleeping",
+      "type": "notifier"
+    },
+    "TERJE_NOTIFIER_MIND": {
+      "image": "tm_mind_{ID}",
+      "stat": "TerjeMind",
+      "type": "notifier"
+    },
+    "TERJE_NOTIFIER_HAND": {
+      "image": "tm_hand_{ID}",
+      "stat": "TerjeHand",
+      "type": "notifier"
+    },
+    "TERJE_BADGE_RADIATION": {
+      "image": "tr_rad_sickness",
+      "stat": "TerjeRadiation",
+      "type": "LEVELED"
+    },
+    "TERJE_BADGE_ANTIRAD": {
+      "image": "tr_antirad",
+      "stat": "TerjeAntirad",
+      "type": "LEVELED"
+    }
+  },
+  "tests": {
+    "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeExpressTestBlood.c",
+    "positive_when": ">",
+    "raw_value": 0.01,
+    "conditions": [
+      "z_virus",
+      "rabies",
+      "sepsis"
+    ],
+    "subjects": [
+      "self",
+      "target"
+    ]
+  },
+  "observations": {
+    "sneeze": [
+      {
+        "id": "influenza",
+        "gate": "L=1",
+        "runtime": "influenza",
+        "lines": [
+          164
+        ]
+      }
+    ],
+    "cough": [
+      {
+        "id": "influenza",
+        "gate": "L>=2",
+        "runtime": "influenza",
+        "lines": [
+          173,
+          192
+        ]
+      },
+      {
+        "id": "biohazard",
+        "gate": "L>=1",
+        "runtime": "biohazard",
+        "lines": [
+          128
+        ]
+      },
+      {
+        "id": "internal_injury",
+        "gate": "viscera",
+        "runtime": "wounds",
+        "lines": [
+          84
+        ]
+      }
+    ],
+    "vomit": [
+      {
+        "id": "food_poisoning",
+        "gate": "L>=1",
+        "runtime": "food_poisoning",
+        "lines": [
+          117,
+          128,
+          149
+        ]
+      },
+      {
+        "id": "biohazard",
+        "gate": "L>=2",
+        "runtime": "biohazard",
+        "lines": [
+          159
+        ]
+      },
+      {
+        "id": "z_virus",
+        "gate": "V>1",
+        "runtime": "z_virus",
+        "lines": [
+          81
+        ]
+      },
+      {
+        "id": "radiation",
+        "gate": "V>1",
+        "runtime": "radiation",
+        "lines": [
+          122
+        ]
+      }
+    ],
+    "light_pain": [
+      {
+        "id": "pain",
+        "gate": "effectiveL=2",
+        "runtime": "pain",
+        "lines": [
+          129
+        ]
+      },
+      {
+        "id": "sepsis",
+        "gate": "V>1",
+        "runtime": "sepsis",
+        "lines": [
+          59
+        ]
+      },
+      {
+        "id": "z_virus",
+        "gate": "V>2",
+        "runtime": "z_virus",
+        "lines": [
+          91
+        ]
+      },
+      {
+        "id": "radiation",
+        "gate": "V>2",
+        "runtime": "radiation",
+        "lines": [
+          132
+        ]
+      }
+    ],
+    "heavy_pain": [
+      {
+        "id": "pain",
+        "gate": "effectiveL=3",
+        "runtime": "pain",
+        "lines": [
+          137
+        ]
+      },
+      {
+        "id": "sepsis",
+        "gate": "V>3",
+        "runtime": "sepsis",
+        "lines": [
+          89
+        ]
+      }
+    ],
+    "hot": [
+      {
+        "id": "sepsis",
+        "gate": "V>2",
+        "runtime": "sepsis",
+        "lines": [
+          69
+        ]
+      },
+      {
+        "id": "rabies",
+        "gate": "L>=1",
+        "runtime": "rabies",
+        "lines": [
+          100
+        ]
+      }
+    ],
+    "hand_shiver": [
+      {
+        "id": "rabies",
+        "gate": "L>=2",
+        "runtime": "rabies",
+        "lines": [
+          110
+        ]
+      }
+    ],
+    "gasp": [
+      {
+        "id": "rabies",
+        "gate": "L>=3",
+        "runtime": "rabies",
+        "lines": [
+          130
+        ]
+      }
+    ],
+    "laughter": [
+      {
+        "id": "mind",
+        "gate": "V<20",
+        "runtime": "mind",
+        "lines": [
+          146
+        ]
+      }
+    ],
+    "zombie_voice": [
+      {
+        "id": "z_virus",
+        "gate": "V>3",
+        "runtime": "z_virus",
+        "lines": [
+          118
+        ]
+      }
+    ],
+    "shock_zero": [
+      {
+        "id": "sleep",
+        "gate": "V<50",
+        "runtime": "sleep",
+        "lines": [
+          234
+        ]
+      },
+      {
+        "id": "overdose",
+        "gate": "V>2&shock>50",
+        "runtime": "overdose",
+        "lines": [
+          47
+        ]
+      },
+      {
+        "id": "concussion",
+        "gate": "V>2",
+        "runtime": "concussion",
+        "lines": [
+          59
+        ]
+      },
+      {
+        "id": "coma",
+        "gate": "critical",
+        "runtime": "coma",
+        "lines": [
+          63,
+          79,
+          116
+        ]
+      }
+    ]
+  },
+  "rule_status": "proposal_positive_evidence_only",
+  "evidence_paths": [
+    "TerjeMedicine/Scripts/4_World/Classes/Environment/Environment.c",
+    "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeExpressTestAgents.c",
+    "TerjeMedicine/Scripts/4_World/Entities/Animal_CanisLupus.c",
+    "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+    "TerjeMedicine/Scripts/4_World/Classes/PlayerSymptoms/CoughSymptom.c",
+    "TerjeMedicine/Scripts/4_World/Classes/PlayerSymptoms/LaughterSymptom.c",
+    "TerjeMedicine/Scripts/4_World/Classes/PlayerSymptoms/VomitSymptom.c",
+    "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+    "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+    "TerjeRadiation/Scripts/4_World/Classes/TerjePlayerStats.c",
+    "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c",
+    "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBase.c"
   ]
 }
