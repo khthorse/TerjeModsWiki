@@ -64,3 +64,5 @@ Survival / Equipment now has its first reviewed camping item, the sleeping bag. 
 ### Skill visuals and books
 
 The W12 extractor now supports exact native PNG generation, private review and hash-checked publication. Skill/perk cards and character tools consume approved original sprites. All 45 skillbooks are searchable catalog entries with linked XP/level requirements and slots for reviewed thumbnails and interactive models. The existing Asset Studio supports a targeted Skillbooks batch using the inherited vanilla book model and original cover textures. Visual extraction/rendering and maintainer approval are pending; see [asset pipeline instructions](tools/asset-pipeline/README.md).
+
+Asset Studio's local interactive preview now opens with closer, aspect-aware camera framing and explicit zoom/fit controls; angle edits preserve zoom. No existing render or approval data is changed.
