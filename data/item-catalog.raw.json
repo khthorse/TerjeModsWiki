@@ -12397,6 +12397,1941 @@
         ],
         "contraindications": null
       }
+    },
+    {
+      "id": "TerjeBookImmunity1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Immunity for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "immunity",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 25
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookImmunity2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Immunity Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "immunity",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 36
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookImmunity3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Immunity Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "immunity",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 47
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookImmunity4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Immunity Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "immunity",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 58
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookImmunity5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Immunity",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "immunity",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 69
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMedicine1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Medicine for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "med",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 80
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMedicine2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Medicine Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "med",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 91
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMedicine3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Medicine Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "med",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 102
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMedicine4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Medicine Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "med",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 113
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMedicine5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Medicine",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "med",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeMedicine/Books/config.cpp",
+        "line": 124
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookAthletic1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Athletics for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "athlc",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 25
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookAthletic2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Athletics Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "athlc",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 36
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookAthletic3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Athletics Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "athlc",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 47
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookAthletic4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Athletics Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "athlc",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 58
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookAthletic5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Athletics",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "athlc",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 69
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookFishing1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Fishing for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "fish",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 80
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookFishing2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Fishing Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "fish",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 91
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookFishing3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Fishing Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "fish",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 102
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookFishing4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Fishing Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "fish",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 113
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookFishing5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Fishing",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "fish",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 124
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookHunting1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Hunting for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "hunt",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 135
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookHunting2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Hunting Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "hunt",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 146
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookHunting3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Hunting Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "hunt",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 157
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookHunting4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Hunting Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "hunt",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 168
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookHunting5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Hunting",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "hunt",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 179
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMetabolism1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Nutrition for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "mtblsm",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 190
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMetabolism2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Nutrition Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "mtblsm",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 201
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMetabolism3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Nutrition Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "mtblsm",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 212
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMetabolism4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Nutrition Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "mtblsm",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 223
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookMetabolism5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Nutrition",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "mtblsm",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 234
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStealth1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Stealth for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "stlth",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 245
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStealth2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Stealth Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "stlth",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 256
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStealth3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Stealth Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "stlth",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 267
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStealth4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Stealth Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "stlth",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 278
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStealth5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Stealth",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "stlth",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 289
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStrength1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Strength for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "strng",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 300
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStrength2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Strength Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "strng",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 311
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStrength3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Strength Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "strng",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 322
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStrength4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Strength Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "strng",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 333
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookStrength5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Strength",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "strng",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 344
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookSurvival1",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "1. Survival for Beginners",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "surv",
+        "terjeSkillMinLevel": 0,
+        "terjeSkillMaxLevel": 10,
+        "terjeSkillExpGain": 300
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 355
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookSurvival2",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "2. Survival Fundamentals",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "surv",
+        "terjeSkillMinLevel": 10,
+        "terjeSkillMaxLevel": 20,
+        "terjeSkillExpGain": 600
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 366
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookSurvival3",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "3. Advanced Survival Techniques",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "surv",
+        "terjeSkillMinLevel": 20,
+        "terjeSkillMaxLevel": 30,
+        "terjeSkillExpGain": 1200
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 377
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookSurvival4",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "4. Professional Survival Strategies",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "surv",
+        "terjeSkillMinLevel": 30,
+        "terjeSkillMaxLevel": 40,
+        "terjeSkillExpGain": 3000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 388
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
+    },
+    {
+      "id": "TerjeBookSurvival5",
+      "parent": "TerjeBookBase",
+      "category": "Skillbooks",
+      "wiki_section": "skillbooks",
+      "wiki_category": "Skillbook",
+      "name": "5. Expert-Level Survival",
+      "name_status": "upstream_localized",
+      "description": "Skill training book. Reading requirements and rewards are listed in the skillbook guide.",
+      "description_status": "editorial",
+      "scope": 2,
+      "quantity": {
+        "initial": null,
+        "min": null,
+        "max": null,
+        "destroy_on_min": null
+      },
+      "size": null,
+      "cargo": null,
+      "weight_g": null,
+      "raw_config": {
+        "terjeSkillId": "surv",
+        "terjeSkillMinLevel": 40,
+        "terjeSkillMaxLevel": 50,
+        "terjeSkillExpGain": 6000
+      },
+      "source": {
+        "path": "TerjeSkills/Books/config.cpp",
+        "line": 399
+      },
+      "limitations": "Physical properties inherit from DayZ ItemBook; game build and economy availability not verified.",
+      "inheritance": [
+        "TerjeBookBase",
+        "ItemBook",
+        "Book_Base"
+      ],
+      "can_split": null,
+      "pharmacology": {
+        "route": null,
+        "channels": [],
+        "contraindications": null
+      }
     }
   ],
   "pharmacology": {
