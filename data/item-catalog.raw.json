@@ -9267,6 +9267,40 @@
           "camera_orbit": "-150.3deg 68.4deg 100%"
         },
         "primary_appearance": "TerjeSleepingBag_Blue--state-packed"
+      },
+      "wiki_section": "equipment",
+      "wiki_category": "Camping & sleep",
+      "gameplay": {
+        "summary": "Portable deployable camping equipment. When pitched, it creates a small heat source and provides a convenient Use action to lie down. Sleeping itself uses the general fatigue recovery system, not a bag-specific bonus.",
+        "usage": "Deploy on a suitable surface. Stand or crouch within 0.65 m, then use the bag to lie down if the server enables the action. Pack it again after resting.",
+        "facts": [
+          "Pitched heat source: full range 0.5 m, maximum range 1 m, temperature cap 5 (game temperature units). Packed bags deactivate the source.",
+          "Normal sleep restores 10 reserve points/sec; sleep with an active heat buffer restores 25/sec, before baseline depletion of 1/sec and perk modifiers (upstream defaults).",
+          "The bag does not directly set the heat buffer or guarantee comfortable sleep. Temperature, wounds, fatigue and server settings can block sleep.",
+          "No bag-specific respawn or direct fatigue-restoration function was found in the audited class and actions."
+        ],
+        "related_conditions": [
+          "sleep",
+          "mind"
+        ],
+        "sources": [
+          [
+            "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+            1
+          ],
+          [
+            "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionUseTerjeSleepingBag.c",
+            11
+          ],
+          [
+            "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+            105
+          ],
+          [
+            "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+            412
+          ]
+        ]
       }
     },
     {
@@ -9362,6 +9396,40 @@
           "camera_orbit": "40.0deg 35.0deg 100%"
         },
         "primary_appearance": "TerjeSleepingBag_Woodland--state-deployed"
+      },
+      "wiki_section": "equipment",
+      "wiki_category": "Camping & sleep",
+      "gameplay": {
+        "summary": "Portable deployable camping equipment. When pitched, it creates a small heat source and provides a convenient Use action to lie down. Sleeping itself uses the general fatigue recovery system, not a bag-specific bonus.",
+        "usage": "Deploy on a suitable surface. Stand or crouch within 0.65 m, then use the bag to lie down if the server enables the action. Pack it again after resting.",
+        "facts": [
+          "Pitched heat source: full range 0.5 m, maximum range 1 m, temperature cap 5 (game temperature units). Packed bags deactivate the source.",
+          "Normal sleep restores 10 reserve points/sec; sleep with an active heat buffer restores 25/sec, before baseline depletion of 1/sec and perk modifiers (upstream defaults).",
+          "The bag does not directly set the heat buffer or guarantee comfortable sleep. Temperature, wounds, fatigue and server settings can block sleep.",
+          "No bag-specific respawn or direct fatigue-restoration function was found in the audited class and actions."
+        ],
+        "related_conditions": [
+          "sleep",
+          "mind"
+        ],
+        "sources": [
+          [
+            "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+            1
+          ],
+          [
+            "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionUseTerjeSleepingBag.c",
+            11
+          ],
+          [
+            "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+            105
+          ],
+          [
+            "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+            412
+          ]
+        ]
       }
     },
     {
