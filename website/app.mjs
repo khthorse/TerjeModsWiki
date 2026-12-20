@@ -75,7 +75,13 @@ function treatmentPanel(c,initial=1){
   if(!matching.length)return null;
   return matching.find(v=>Number.isFinite(v.raw_config?.[prop])&&v.raw_config[prop]>0)||matching[0];
  }).filter(Boolean);
- const hasSeverity=icon?.type==="LEVELED"&&icon.hud_color?.rule!=="no_override";
+ const notifierLevels=c.notifier_levels||[];
+ const hasNotifierLevels=icon?.type==="NOTIFIER"&&notifierLevels.length>0;
+ const hasSeverity=hasNotifierLevels||(icon?.type==="LEVELED"&&icon.hud_color?.rule!=="no_override");
+ const severityLevels=hasNotifierLevels?notifierLevels.map(x=>x.level):[1,2,3];
+ function severityLabel(level){return "Level "+(hasNotifierLevels?level:romans[level]);}
+ function severityBadge(level){if(!hasNotifierLevels)return coloredBadge(icon,level);const v=icon.visual_variants?.find(v=>v.index===level-1);if(!v)return iconImage(icon.id);const img=el("img",undefined,"hud-icon atlas-icon");img.src=localAsset(v.path);img.alt=severityLabel(level);return img;}
+ function severityRange(level){const v=notifierLevels.find(x=>x.level===level);return v?v.min+"–"+(v.max_inclusive?v.max:"<"+v.max)+"% mental health":"";}
  if(!candidates.length)return null;
 
  const section=el("section",undefined,"calculator treatment-calculator");
@@ -87,7 +93,7 @@ function treatmentPanel(c,initial=1){
  const modifiersPanel=el("section",undefined,"treatment-modifiers");
  const candidateHeading=el("h4","Related treatment candidates");
  const candidateHelp=el("p","Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
- let selectedSeverity=[1,2,3].includes(initial)?initial:1;
+ let selectedSeverity=severityLevels.includes(initial)?initial:1;
  let selectedItemId=null;
 
  const immunity=el("input");
@@ -118,8 +124,8 @@ function treatmentPanel(c,initial=1){
   results.replaceChildren();
   if(hasSeverity){
    results.append(
-    add(el("div",undefined,"treatment-selected-severity"),coloredBadge(icon,selectedSeverity),el("strong","Level "+romans[selectedSeverity])),
-    el("p",statusDescription(icon,c,selectedSeverity))
+    add(el("div",undefined,"treatment-selected-severity"),severityBadge(selectedSeverity),el("strong",severityLabel(selectedSeverity))),
+    el("p",hasNotifierLevels?severityRange(selectedSeverity):statusDescription(icon,c,selectedSeverity))
    );
   }
   const item=candidates.find(v=>v.id===selectedItemId);
@@ -137,7 +143,11 @@ function treatmentPanel(c,initial=1){
    metric("Effect duration",duration(seconds)),
    metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
   );
-  if(c.id==="sepsis"&&seconds>0){
+  if(c.id==="mind"&&seconds>0&&strength>0&&c.recovery_defaults){
+   const range=notifierLevels.find(x=>x.level===selectedSeverity),rate=c.recovery_defaults.medicated_per_second*(strength+1),gain=rate*seconds;
+   grid.append(metric("Restoration per second",rate.toFixed(3)),metric("Potential restoration",gain.toFixed(2)+" points"),metric("Time to full at medicated rate",duration((100-range.max)/rate)+"–"+duration((100-range.min)/rate)));
+   results.append(grid,el("p","Default rates, no Iron Mind bonus or ongoing degradation. Time assumes uninterrupted medication; one effect may expire before full recovery. Restoration is capped at 100. No dosing recommendation.","muted"));
+  }else if(c.id==="sepsis"&&seconds>0){
    const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
    grid.append(
     metric("Continuous effect needed",Math.ceil(coverage.minSeconds/60)+"–"+Math.ceil(coverage.maxSeconds/60)+" min"),
@@ -207,14 +217,14 @@ function treatmentPanel(c,initial=1){
   if(!hasSeverity)return;
   severityPanel.append(
    el("h4","Select condition severity"),
-   el("p","Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
+   el("p",hasNotifierLevels?"Choose the matching notifier. Each level represents a range of remaining mental health.":"Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
   );
   const tiles=el("div",undefined,"treatment-severity-grid");
-  for(let level=1;level<=3;level++){
+  for(const level of severityLevels){
    const button=el("button",undefined,"treatment-severity-option"+(selectedSeverity===level?" is-selected":""));
    button.type="button";
    button.setAttribute("aria-pressed",String(selectedSeverity===level));
-   button.append(coloredBadge(icon,level),el("span","Level "+romans[level]));
+   button.append(severityBadge(level),el("span",severityLabel(level)));if(hasNotifierLevels)button.append(el("small",severityRange(level)));
    button.addEventListener("click",()=>chooseSeverity(level));
    tiles.append(button);
   }
