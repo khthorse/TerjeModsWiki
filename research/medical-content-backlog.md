@@ -37,6 +37,10 @@ This document is the detailed checklist behind Phase 2 (Medical knowledge base) 
 
 These are foundations, not completion. Category-level administration notes are not a substitute for full step-by-step guides. The current treatment panel is not yet a general medicine calculator, and the condition pages are not yet complete long-form guides.
 
+### W02 catalogue and dose audit
+
+[Evidence and validation](medical-encyclopedia.md) cover nine configs, 141 catalogue rows, 21 timer channels, oral forwarding, express tests, overdose, hemostatic clamping and sleep direction. The website lists shared effects and the model supports limited timer previews. Open work includes external DayZ inheritance and use counts, liquid dispatch, fractional blood regeneration, IV and purification actions, runtime checks and cross-module completeness.
+
 ## 1. Medicine encyclopedia
 
 ### Research and data
@@ -68,6 +72,8 @@ These are foundations, not completion. Category-level administration notes are n
 - [ ] Include worked examples for common situations and cross-links to conditions and calculators.
 
 ## 2. Conditions, symptoms and treatment
+
+W03 [runtime inventory and overlap rules](conditions-symptoms.md) covers 11 condition entries and links the existing injury records. Live verification and external exposure hooks remain open.
 
 - [ ] Complete the condition inventory and trace each condition from cause/exposure through internal value, visible stages, symptoms, damage and recovery.
 - [ ] Document how to recognize a condition from HUD indicators and symptoms, including ambiguous or shared symptoms.
@@ -102,6 +108,9 @@ These are foundations, not completion. Category-level administration notes are n
 - [ ] Add concise step-by-step guides with screenshots or verified interaction references where useful.
 
 ## 4. Gloves, disinfection and infection risk
+
+- [x] W01 traced DayZ recipe doses, wound action priority, zombie/animal overrides, consumable increments, immunity lookup and progression boundaries. See [evidence and remaining checks](infection-sterility.md#10-remaining-research-and-validation), [defaults](infection-defaults.json) and [21 calculation checks](infection-model.cjs).
+- [ ] Confirm loaded DayZ scripts and effective immunity registration. Test target consumption, glove changes and post-injection cleanness on a named build.
 
 This is a priority research area, not yet a complete user-facing guide or calculator.
 

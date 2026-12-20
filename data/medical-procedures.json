@@ -1,0 +1,368 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+  },
+  "scope": "TerjeMedicine defaults. Join equipment by id to surgery-tools.raw.json. Raw damage and XP precede downstream modifiers.",
+  "procedures": {
+    "internal": {
+      "action": "ActionSurgeryViscera",
+      "gate": "HasTerjeViscera",
+      "perk": "surgint",
+      "fallback_seconds": 60,
+      "settings_prefix": "Medicine.MedicineVisceraSurgery",
+      "injury_prefix": "Medicine.Viscera"
+    },
+    "bullet": {
+      "action": "ActionSurgeryBullet",
+      "gate": "HasTerjeBulletWounds",
+      "perk": "surgbw",
+      "fallback_seconds": 30,
+      "settings_prefix": "Medicine.MedicineBulletSurgery",
+      "injury_prefix": "Medicine.Bullets"
+    },
+    "stab": {
+      "action": "ActionSurgeryStub",
+      "gate": "HasTerjeStubReadyToSurgery",
+      "perk": "surgsw",
+      "fallback_seconds": 20,
+      "settings_prefix": "Medicine.MedicineStubSurgery",
+      "injury_prefix": "Medicine.Stubs"
+    }
+  },
+  "perks": {
+    "surgsw": {
+      "requiredSkillLevels": [
+        1,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "requiredPerkPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "values": [
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1
+      ]
+    },
+    "surgbw": {
+      "requiredSkillLevels": [
+        1,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "requiredPerkPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "values": [
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1
+      ]
+    },
+    "surgint": {
+      "requiredSkillLevels": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "requiredPerkPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "values": [
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1
+      ]
+    },
+    "mastdress": {
+      "requiredSkillLevels": [
+        1,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "requiredPerkPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "values": [
+        -0.1,
+        -0.2,
+        -0.3,
+        -0.4,
+        -0.5,
+        -0.75
+      ]
+    },
+    "surgeon": {
+      "requiredSkillLevels": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "requiredPerkPoints": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "values": [
+        -0.05,
+        -0.1,
+        -0.2,
+        -0.3,
+        -0.5,
+        -0.75
+      ]
+    },
+    "brnlife": {
+      "requiredSkillLevels": [
+        1
+      ],
+      "requiredPerkPoints": [
+        1
+      ],
+      "values": [
+        0
+      ]
+    },
+    "stethscp": {
+      "requiredSkillLevels": [
+        5,
+        15,
+        30
+      ],
+      "requiredPerkPoints": [
+        1,
+        1,
+        1
+      ],
+      "values": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "settings": {
+    "Medicine.VisceraSuturesMin": 1,
+    "Medicine.VisceraSuturesMax": 3,
+    "Medicine.VisceraSurgFailedHealthLose": 10,
+    "Medicine.VisceraSurgFailedBloodLose": 200,
+    "Medicine.VisceraSurgFailedShockLose": 90,
+    "Medicine.VisceraForceSurgeryPain": 4.5,
+    "Medicine.StubsSuturesMin": 1,
+    "Medicine.StubsSuturesMax": 1,
+    "Medicine.StubsSurgFailedHealthLose": 0,
+    "Medicine.StubsSurgFailedBloodLose": 0,
+    "Medicine.StubsSurgFailedShockLose": 40,
+    "Medicine.StubsForceSurgeryPain": 2.5,
+    "Medicine.BulletsSuturesMin": 1,
+    "Medicine.BulletsSuturesMax": 1,
+    "Medicine.BulletsSurgFailedHealthLose": 0,
+    "Medicine.BulletsSurgFailedBloodLose": 100,
+    "Medicine.BulletsSurgFailedShockLose": 60,
+    "Medicine.BulletsForceSurgeryPain": 3.5,
+    "Medicine.CleanToDirtyBandageTime": 300,
+    "Medicine.MedicineBandagingTimeMod": 1,
+    "Medicine.MedicineStubSurgeryEffMod": 1,
+    "Medicine.MedicineBulletSurgeryEffMod": 1,
+    "Medicine.MedicineVisceraSurgeryEffMod": 1,
+    "Medicine.MedicineStubSurgeryTimeMod": 1,
+    "Medicine.MedicineBulletSurgeryTimeMod": 1,
+    "Medicine.MedicineVisceraSurgeryTimeMod": 1,
+    "Medicine.MedicineBandageExpGain": 50,
+    "Medicine.MedicineStubSurgeryExpGain": 500,
+    "Medicine.MedicineBulletSurgeryExpGain": 750,
+    "Medicine.MedicineVisceraSurgeryExpGain": 1000,
+    "Medicine.MedicineCollectBloodExpGain": 50,
+    "Medicine.MedicineGiveBloodExpGain": 50,
+    "Medicine.MedicineGiveSalineExpGain": 25,
+    "Medicine.MedicineTestBloodExpGain": 50,
+    "Medicine.MedicineSplintExpGain": 100,
+    "Medicine.KnockoutReviveByCPR": true
+  },
+  "dressings": {
+    "TerjePlaster": {
+      "quantity": 10,
+      "effectivity": 2.5,
+      "medBloodStop": 1
+    },
+    "TerjeBandageHemostatic": {
+      "quantity": 1,
+      "medBloodStop": 3,
+      "hemostatic": [
+        5,
+        270
+      ]
+    },
+    "TerjeFirstAidKitAdvancedBase": {
+      "effectivity": 3,
+      "medBloodStop": 3,
+      "hemostatic": [
+        3,
+        60
+      ]
+    },
+    "TerjeFirstAidKitIndividualBase": {
+      "effectivity": 3,
+      "medBloodStop": 2
+    }
+  },
+  "syringe": {
+    "damage_per_injection": 5,
+    "health": {
+      "TerjeSyringeFull": 80,
+      "TerjeImprovisedSyringeFull": 30
+    },
+    "fill_cost": 1,
+    "ampoule_max": {
+      "TerjeAmpouleBase": 5,
+      "TerjeAmpouleAlcohol": 10
+    },
+    "salvage_tool_damage": 2,
+    "salvage_tools": [
+      "Sickle",
+      "Hacksaw",
+      "HandSaw",
+      "KitchenKnife",
+      "SteakKnife",
+      "HayHook",
+      "StoneKnife",
+      "Cleaver",
+      "CombatKnife",
+      "HuntingKnife",
+      "KukriKnife",
+      "FangeKnife",
+      "Machete",
+      "CrudeMachete",
+      "OrientalMachete",
+      "Screwdriver",
+      "Crowbar",
+      "Pickaxe",
+      "WoodAxe",
+      "Hatchet",
+      "FirefighterAxe",
+      "Sword",
+      "AK_Bayonet",
+      "M9A1_Bayonet",
+      "Mosin_Bayonet",
+      "SKS_Bayonet",
+      "FarmingHoe",
+      "Shovel",
+      "FieldShovel",
+      "BoneKnife",
+      "Iceaxe"
+    ]
+  },
+  "variants": {
+    "TerjeFirstAidKitAdvance_Black": "TerjeFirstAidKitAdvancedBase",
+    "TerjeFirstAidKitAdvance_Brown": "TerjeFirstAidKitAdvancedBase",
+    "TerjeFirstAidKitAdvance_Green": "TerjeFirstAidKitAdvancedBase",
+    "TerjeFirstAidKitAdvance_Camo": "TerjeFirstAidKitAdvancedBase",
+    "TerjeFirstAidKitIndividual_Black": "TerjeFirstAidKitIndividualBase",
+    "TerjeFirstAidKitIndividual_Brown": "TerjeFirstAidKitIndividualBase",
+    "TerjeFirstAidKitIndividual_Green": "TerjeFirstAidKitIndividualBase",
+    "TerjeFirstAidKitIndividual_Camo": "TerjeFirstAidKitIndividualBase",
+    "TerjeSurgicalTool_White": "TerjeSurgicalTool_ColorBase",
+    "TerjeSurgicalTool_Ceramic": "TerjeSurgicalTool_ColorBase"
+  },
+  "diagnostics": {
+    "express_positive_above": 0.01,
+    "agent_test_cost": 1,
+    "stethoscope_cycle_seconds": 5
+  },
+  "evidence": {
+    "Ampouls": "TerjeMedicine/Ampouls/config.cpp",
+    "FirstAidKit": "TerjeMedicine/FirstAidKit/config.cpp",
+    "FixVanilla": "TerjeMedicine/FixVanilla/config.cpp",
+    "Injectors": "TerjeMedicine/Injectors/config.cpp",
+    "BleedingSourcesManagerServer.c": "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+    "TerjeCraftSyringeFromInjector.c": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeCraftSyringeFromInjector.c",
+    "TerjeRefillSurgicalKit.c": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+    "TerjeSyringeFill.c": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeSyringeFill.c",
+    "ActionBandageBase.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+    "ActionCPR.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+    "ActionCollectBlood.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCollectBlood.c",
+    "ActionDisinfectBandagedWound.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDisinfectBandagedWound.c",
+    "ActionDisinfectSuture.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDisinfectSuture.c",
+    "ActionEmptySyringe.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionEmptySyringe.c",
+    "ActionGiveBlood.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveBlood.c",
+    "ActionGiveSaline.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionGiveSaline.c",
+    "ActionInjectSyringeSelf.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionInjectSyringeSelf.c",
+    "ActionInjectSyringeTarget.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionInjectSyringeTarget.c",
+    "ActionRebandageBase.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionRebandageBase.c",
+    "ActionSplint.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c",
+    "ActionStethoscopeInspect.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionStethoscopeInspect.c",
+    "ActionSurgeryBullet.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryBullet.c",
+    "ActionSurgeryStub.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryStub.c",
+    "ActionSurgeryViscera.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryViscera.c",
+    "ActionTerjeExpressTestAgents.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeExpressTestAgents.c",
+    "ActionTerjeExpressTestBlood.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeExpressTestBlood.c",
+    "ActionTestBlood.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTestBlood.c",
+    "ActionUnpackBox.c": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionUnpackBox.c",
+    "ItemBase.c": "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c",
+    "PlayerBase.c": "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+    "TerjeAmpouleBase.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeAmpouleBase.c",
+    "TerjeFirstAidKitAdvancedBase.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeFirstAidKitAdvancedBase.c",
+    "TerjeFirstAidKitIndividualBase.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeFirstAidKitIndividualBase.c",
+    "TerjeFirstAidKitLarge.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeFirstAidKitLarge.c",
+    "TerjeFirstAidKitMedium.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeFirstAidKitMedium.c",
+    "TerjeInjectorBase.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeInjectorBase.c",
+    "TerjePlaster.c": "TerjeMedicine/Scripts/4_World/Entities/TerjePlaster.c",
+    "TerjeSurgicalKit.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalKit.c",
+    "TerjeSurgicalTool_ColorBase.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalTool_ColorBase.c",
+    "TerjeSyringeEmpty.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeEmpty.c",
+    "TerjeSyringeFull.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c",
+    "TerjeSyringeNew.c": "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeNew.c",
+    "TerjeSettingsCollection.c": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+    "Tools": "TerjeMedicine/Tools/config.cpp",
+    "medicine.hpp": "TerjeMedicine/medicine.hpp"
+  }
+}

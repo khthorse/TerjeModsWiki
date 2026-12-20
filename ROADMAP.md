@@ -51,3 +51,11 @@ Completion means verified coverage, not merely a populated page. Unknowns remain
 ## Detailed medical content backlog
 
 The medical work is intentionally split into research, short-form quick lookup, long-form guides and interactive tools. Track the detailed checklist in [Medical content and tools backlog](research/medical-content-backlog.md). It explicitly covers medicine effects and adverse effects, condition explanations and treatment, ampoule/syringe and injector administration, gloves and disinfection, infection-risk research and calculators. The existing surgery calculator and limited treatment panel are foundations, not completion.
+
+## Suite coverage beyond medicine and skills
+
+- [x] Inventory module patches, source locations and research ownership in the [W07 assignment queue](research/module-inventory.md).
+- [ ] Verify shared Core settings, persistence, conditions, crafting and areas.
+- [ ] Document radiation, character creation, respawns, souls and passports.
+- [ ] Cover PartyMod, DeathMatch and optional admin and spawn integrations.
+- [ ] Audit unfinished Electronics before listing usable devices or apps.

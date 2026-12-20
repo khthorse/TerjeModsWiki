@@ -34,3 +34,5 @@ These are statistical illustrations rather than guarantees; actual damage, infec
 ## Evidence
 
 See [structured equipment data](../data/surgery-tools.raw.json). All five base equipment records now include consumption and hygiene notes. No vanilla or live server test performed.
+
+See the [W04 follow-up](equipment-surgery.md) for variant inheritance, action eligibility, refill caveats, syringe durability and the calculator audit.
