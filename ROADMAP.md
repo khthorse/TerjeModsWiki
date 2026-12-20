@@ -113,7 +113,7 @@ This is a future scope decision, not a claim that every map or server configurat
 - [x] Add beginner guides, detailed training tables and skillbook requirements.
 - [x] Separate active character entry from purchase planning.
 - [ ] Validate active character storage and add multiple profiles/import/export.
-- [ ] Extract and approve skill/perk sprites before publishing.
+- [x] Extract and approve skill/perk sprites before publishing.
 - [ ] Implement tested formula adapters and integrate medical role-specific inputs before expanding calculators.
 
 
@@ -154,4 +154,12 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 
 - [x] Extend W12 audit with PNG extraction, private review and explicit approval staging; integrate published sprite registry in website and build validation.
 - [x] Register all 45 skillbooks and add reusable synchronization, detail links and targeted batch rendering support.
-- [ ] Run extraction and book rendering on the maintainer host; visually approve and commit assets. Validate desktop/mobile display and planner state icons.
+- [x] Run extraction and book rendering on the maintainer host; visually approve and commit assets.
+- [ ] Validate desktop/mobile display and planner state icons.
+
+### Medical state presentation
+
+- [x] Publish reviewed original skill/perk sprites (267) and all 45 skillbook PNG/GLB pairs; deployment succeeded for both asset commits.
+- [x] Resolve coma/knockout wiki symbol separately from genuine HUD sprites; document actual screen text, thresholds, revival methods and setting defaults.
+- [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
+- [ ] Next: W13 crafting and W14 vanilla-vs-mod changes, with reusable extraction and source evidence.
