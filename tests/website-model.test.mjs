@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
+import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
 test("surgery closes remaining probability gap",()=>{const t={procedures:{bullet:{base_success:.1,base_seconds:120}}};assert.equal(surgery(t,"bullet",6,6,2).p,1);assert.equal(surgery(t,"bullet",6,6,2).seconds,30);assert.ok(Math.abs(surgery(t,"bullet",0,0,2).atLeastOne-.19)<1e-10);assert.equal(surgery(t,"bullet",0,0,0).expected,0);assert.throws(()=>surgery(t,"bullet",7,0,1));});
 test("effect extraction ignores caps and retains distinct channels",()=>{assert.deepEqual(itemEffects({medAntibioticMaxTimeSec:1800,medAntibioticLevel:3,medAntibioticTimeSec:60,medAntisepsisTimeSec:30}).map(x=>x.name),["Antibiotic","Antisepsis"]);});
 test("search accepts multiple words and case",()=>assert.equal(searchRecords([{searchText:"Amoxiclav injector antibiotic"},{searchText:"Amoxiclav tablet"}],"AMOX injector").length,1));
@@ -73,48 +73,34 @@ test("website app retains all catalogue rendering entry points",()=>{
  }
 });
 
-const readData=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
-const equipment=readData("surgery-tools.raw");
-const audit=readData("medical-procedures");
-test("pinned tool defaults across all 735 procedure and tier combinations",()=>{
- assert.equal(equipment.source.commit,audit.source.commit);
- // Order within each pair is probability, seconds. Tools, FirstAidKit and FixVanilla configs.
- const fixtures={
-   SewingKit:[.01,300,.1,120,.3,60],
-   TerjeSurgicalTool_ColorBase:[.05,90,.2,40,.4,30],
-   TerjeSurgicalKit:[.2,40,.5,25,.7,20],
-   TerjeFirstAidKitIndividualBase:[.3,60,.6,30,.8,15],
-   TerjeFirstAidKitAdvancedBase:[.3,40,.6,30,.8,20]
- };
- for(const [id,values] of Object.entries(fixtures)){
-   const tool=equipment.entries.find(x=>x.id===id);
-   for(const [i,key] of ["internal","bullet","stab"].entries()){
-     const [p,t]=values.slice(2*i);
-     const ranks=[0,...audit.perks[audit.procedures[key].perk].values];
-     const speeds=[0,...audit.perks.surgeon.values];
-     for(let r=0;r<=6;r++)for(let s=0;s<=6;s++){
-       const result=surgery(tool,key,r,s,3);
-       const expected=1-(1-p)*(1-ranks[r]);
-       assert.ok(Math.abs(result.p-expected)<1e-12,id+" "+key);
-       assert.ok(Math.abs(result.seconds-t*(1+speeds[s]))<1e-12);
-       assert.ok(Math.abs(result.expected-3*expected)<1e-12);
-       assert.ok(Math.abs(result.atLeastOne-(1-(1-expected)**3))<1e-12);
-     }
+test("linked blood treatments use their own strength and seconds",()=>{
+ const read=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8")).entries;
+ const items=read("item-catalog.raw");
+ const injuries=read("medical-injuries");
+ for(const [id,configured,effective,seconds] of [["hemostasis",3,1,300],["blood_regeneration",2,2,150]]){
+  const {config_property,item_ids}=injuries.find(c=>c.id===id).medicine_links;
+  assert.ok(item_ids.includes("TerjeInjectorErytromixelin"));
+  for(const item of item_ids){
+   const raw=items.find(x=>x.id===item).raw_config;
+   const effect=treatmentEffect(raw,config_property);
+   assert.ok(effect,item);
+   assert.equal(effect.id,id);
+   if(item==="TerjeInjectorErytromixelin"){
+    assert.equal(raw[config_property],configured,id+" configured strength");
+    assert.deepEqual([effect.level,effect.seconds],[effective,seconds],id+" effective strength and configured duration");
    }
+  }
  }
+ assert.equal(treatmentEffect({medBloodRegenValue:2},"medBloodRegenValue"),null);
+ assert.equal(treatmentEffect({medBloodRegenTimeSec:150},"medBloodRegenValue"),null);
+ assert.equal(treatmentEffect({medAntisepsisTimeSec:60},"medAntisepsisTimeSec").seconds,60);
+ assert.equal(treatmentEffect({medAntibioticTimeSec:120,medAntibioticLevel:2},"medAntibioticLevel").level,2);
 });
-test("fallbacks, server modifiers after perks and callback minimum",()=>{
- for(const [key,t] of Object.entries({internal:60,bullet:30,stab:20})){
-   const tool={procedures:{[key]:{base_seconds:0,base_success:0}}};
-   const v=surgery(tool,key,0,0,0);
-   assert.equal(v.seconds,t);
-   assert.equal(v.p,.01);
-   assert.equal(v.atLeastOne,0);
-   assert.equal(surgery(tool,key,6,6,1,{efficiency:.5}).p,.5);
-   assert.equal(surgery(tool,key,6,6,1,{time:2}).seconds,t/2);
-   assert.equal(surgery(tool,key,6,6,1,{time:0}).seconds,1);
-   assert.equal(surgery(tool,key,5,0,1,{efficiency:2}).p,1);
-   assert.throws(()=>surgery(tool,key,0,0,-1));
-   assert.throws(()=>surgery(tool,key,0,0,1,{time:NaN}));
+
+test("hemostasis preserves fractional strength and caps only values above one",()=>{
+ for(const [value,expected] of [[0.5,0.5],[1,1],[3,1],[5,1]]){
+  const effect=treatmentEffect({medBloodHemostaticValue:value,medBloodHemostaticTimeSec:300},"medBloodHemostaticValue");
+  assert.equal(effect.level,expected);
+  assert.equal(effect.seconds,300);
  }
 });

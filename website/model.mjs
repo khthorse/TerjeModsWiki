@@ -180,32 +180,12 @@ export function hudDisplayRows(icon){
   return [{value:1,label:"Active"}];
 }
 
-// Only projects the timer write. Caller supplies the target state and enabled modules.
-export function previewTimer(rules,item,id,{amount,seconds,strength,pharmac,perks,modules}){
-  const rule=rules.channels[id], route=rules.routes[item.pharmacology.route];
-  if(!route || !rule?.timer_preview || !item.pharmacology.channels.includes(id)
-    || !modules?.includes(rule.module) || !(amount>0) || !Number.isFinite(amount)
-    || (route.amount!==null && amount!==route.amount)
-    || !Number.isFinite(seconds) || seconds<0 || !Number.isFinite(pharmac) || pharmac<0
-    || !Array.isArray(perks))return null;
-  const raw=item.raw_config, duration=raw[rule.time]*amount*(1+pharmac);
-  if(!(duration>0) || !Number.isFinite(duration))return null;
-  if(rule.mode==="replace")return {seconds:duration,strength:null};
-  let value=null;
-  if(rule.strength){
-    value=raw[rule.strength];
-    if(!(value>0) || !Number.isFinite(strength) || strength<0)return null;
-    if(rule.level_perk && perks.includes(rule.level_perk) && value<3)value++;
-    if(value<strength)return {seconds,strength};
-    if(id==="hemostasis")value=Math.min(1,value);
-  }
-  const cap=raw[rule.cap_key];
-  return {seconds:Math.min(cap>0?cap:rules.default_cap_seconds,seconds+duration),strength:value};
-}
-
-export function sharedEffectItems(item,entries){
-  const channels=item.pharmacology?.channels || [];
-  return entries.filter(other=>other.id!==item.id && other.scope!==0 &&
-    other.presentation?.kind!=="technical_base" &&
-    other.pharmacology?.channels.some(id=>channels.includes(id)));
+// Use the same strength/timer pair as the item page. A Value is never seconds.
+export function treatmentEffect(raw,property){
+  const mapping=effects.find(([, ,strength,time])=>property && (property===strength||property===time));
+  if(!mapping)return null;
+  const effect=itemEffects(raw).find(e=>e.id===mapping[0]);
+  if(!effect||!Number.isFinite(effect.seconds)||effect.seconds<=0)return null;
+  if(mapping[2]&&(!Number.isFinite(effect.level)||effect.level<=0))return null;
+  return effect;
 }

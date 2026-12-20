@@ -132,7 +132,7 @@
       "stages": [
         "Chance of light pain above 1",
         "Additional hot symptom above 2",
-        "Health damage and heavy pain above 3"
+        "Health damage and a chance of heavy pain above 3"
       ],
       "summary": "Sepsis grows while positive and is reduced by an active antisepsis timer, independent of ordinary antibiotic level.",
       "default_rates": {

@@ -7,7 +7,7 @@
 
 ## Executive findings
 
-1. TerjeMedicine has separate infection checks for the operator's hands/gloves and the medical item being used. Bandaging and surgery can therefore make two independent sepsis rolls in one action.
+1. TerjeMedicine has separate infection checks for the operator's hands/gloves and the medical item being used. Bandaging and surgery can therefore make two separate sepsis rolls in one action.
 2. Surgery is substantially stricter than bandaging about bare-hand hygiene. Clean, unbloodied bare hands have no hand-contamination roll when bandaging, but do have an 80% base hand roll for surgery unless the hands are disinfected.
 3. The operator's **Cleanliness/Sterility** perk reduces contamination chances. The patient's **Resist Sepsis** perk reduces the same exposure chances from the patient's side. These are different from the general Immunity skill modifier that slows sepsis progression after infection.
 4. Cleanliness of tools is checked independently of hand/glove state. Explicit dirty-item base chances include sewing kit 80%, Terje surgical tools 80%, surgical kit 40%, and IFAK/AFAK 20%; clean items return zero for these overrides.
@@ -20,7 +20,7 @@
 
 The infection code distinguishes three actors/factors:
 
-- **Operator:** the player performing bandaging, surgery or administering a syringe. Their gloves/hands and Cleanliness/Sterility perk are read.
+- **Operator:** the player performing bandaging, surgery or administering a syringe. Bandaging and surgery check hand or glove state. The refillable syringe roll reads the operator’s Cleanliness/Sterility perk when available, with no hand or glove term in `TerjeSyringeFull.OnApply` (lines 57–93).
 - **Patient/target:** the player receiving the procedure or injection. Their Resist Sepsis perk reduces exposure chance.
 - **Equipment:** the item used for bandaging/surgery or the refillable syringe. Its own cleanliness/infection chance is checked separately.
 
@@ -147,7 +147,7 @@ Let:
 - `R` = patient Resist Sepsis multiplier;
 - `M_b` = `Medicine.BandagingSepsisModifier` (default 1.0).
 
-Then the two independent rolls are:
+The code makes separate random draws. Assuming independence, the probabilities are:
 
 ```text
 p_hand = H × S × R

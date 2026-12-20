@@ -35,6 +35,6 @@ Initial priority is medical item inventory and effect pipeline, then conditions 
 
 See [infection, sterility and disinfection research](infection-sterility.md) and [the detailed medical content and tools backlog](medical-content-backlog.md) for the planned short-form and long-form medicine/condition guides, ampoule and injector instructions, glove/disinfection research, infection-risk model, calculators and validation gates. Keep research notes and structured data ahead of publication; do not infer unknown mechanics.
 
-## W04 equipment and procedure audit
+## Independent verification
 
-[Implementation findings, calculator validation and open runtime checks](equipment-surgery.md) · [Structured procedure defaults and evidence](../data/medical-procedures.json)
+See the [W08 quality audit](quality-audit.md) for the reviewed baseline, corrections, evidence gaps and regression proposals.
