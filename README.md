@@ -70,3 +70,7 @@ Asset Studio's local interactive preview now opens with closer, aspect-aware cam
 ### Medical coma and knockout
 
 The condition page now distinguishes critical thresholds from knockout revival targets, documents CPR/adrenaline/defibrillator routes, displays upstream setting defaults and links original sources. The existing heartbeat symbol is explicitly wiki-only; the actual game presentation is optional centered unconscious-screen text, not a dedicated verified HUD sprite. See [HUD research](research/hud-notifiers.md#medical-coma-and-knockout-presentation-and-revival).
+
+### Crafting research
+
+See the [crafting inventory](research/crafting.md) for ingredient and output lookup, skill effects, server recipes and evidence limits. The Crafting menu remains planned.

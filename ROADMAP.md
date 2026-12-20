@@ -162,4 +162,6 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Publish reviewed original skill/perk sprites (267) and all 45 skillbook PNG/GLB pairs; deployment succeeded for both asset commits.
 - [x] Resolve coma/knockout wiki symbol separately from genuine HUD sprites; document actual screen text, thresholds, revival methods and setting defaults.
 - [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
-- [ ] Next: W13 crafting and W14 vanilla-vs-mod changes, with reusable extraction and source evidence.
+- [x] W13 [crafting inventory](research/crafting.md), class-based lookup, extraction and XML inspection.
+- [ ] Validate W13 against full clean checkouts and live gameplay, expand missing item classes and integrate the Crafting menu.
+- [ ] W14 vanilla-vs-mod changes using shared runtime class IDs and separate revision evidence.

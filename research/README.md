@@ -42,3 +42,7 @@ See the [W08 quality audit](quality-audit.md) for the reviewed baseline, correct
 ## Definition of done
 
 Every mechanic change must preserve written research with pinned source evidence, structured values and units, reusable extraction code where practical (or an explicit reason it needs manual analysis), player-facing explanation, and regression validation. Update the roadmap and README. Distinguish extracted declarations from runtime-verified semantics. Review upstream changes before publication. See [HUD notifier research](hud-notifiers.md).
+
+## Crafting
+
+[W13 evidence and schema](crafting.md) connect generated [recipe declarations](../data/crafting.json) with [reviewed runtime annotations](crafting-reviewed.json). Use runtime classes for W14 joins and keep private W15 server recipes separate.
