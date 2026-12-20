@@ -40,8 +40,14 @@ class Conditions(unittest.TestCase):
 
     def test_links_survive_refresh(self):
         rows = read("data/medical-conditions.json")["entries"]
-        enrich(read("data/medical-items.raw.json")["entries"], rows, {})
+        catalog = read("data/item-catalog.raw.json")["entries"]
+        enrich(read("data/medical-items.raw.json")["entries"], rows, {}, catalog)
         self.assertEqual(rows, DATA["entries"])
+        sleep = next(row for row in rows if row["id"] == "sleep")
+        self.assertEqual(len(sleep["treatment"]["matching_item_ids"]), 5)
+        self.assertEqual(sleep["treatment"]["matching_item_ids"],
+                         [item["id"] for item in catalog
+                          if item["raw_config"].get("medSleepingIncrementValue", 0) > 0])
 
     def test_keep_alternatives(self):
         self.assertEqual(candidates("cough", "vomit"),
