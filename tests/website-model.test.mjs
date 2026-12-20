@@ -72,3 +72,49 @@ test("website app retains all catalogue rendering entry points",()=>{
   assert.match(app,new RegExp("\\bfunction\\s+"+name+"\\s*\\("),name+" must be defined");
  }
 });
+
+const readData=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
+const equipment=readData("surgery-tools.raw");
+const audit=readData("medical-procedures");
+test("pinned tool defaults across all 735 procedure and tier combinations",()=>{
+ assert.equal(equipment.source.commit,audit.source.commit);
+ // Order within each pair is probability, seconds. Tools, FirstAidKit and FixVanilla configs.
+ const fixtures={
+   SewingKit:[.01,300,.1,120,.3,60],
+   TerjeSurgicalTool_ColorBase:[.05,90,.2,40,.4,30],
+   TerjeSurgicalKit:[.2,40,.5,25,.7,20],
+   TerjeFirstAidKitIndividualBase:[.3,60,.6,30,.8,15],
+   TerjeFirstAidKitAdvancedBase:[.3,40,.6,30,.8,20]
+ };
+ for(const [id,values] of Object.entries(fixtures)){
+   const tool=equipment.entries.find(x=>x.id===id);
+   for(const [i,key] of ["internal","bullet","stab"].entries()){
+     const [p,t]=values.slice(2*i);
+     const ranks=[0,...audit.perks[audit.procedures[key].perk].values];
+     const speeds=[0,...audit.perks.surgeon.values];
+     for(let r=0;r<=6;r++)for(let s=0;s<=6;s++){
+       const result=surgery(tool,key,r,s,3);
+       const expected=1-(1-p)*(1-ranks[r]);
+       assert.ok(Math.abs(result.p-expected)<1e-12,id+" "+key);
+       assert.ok(Math.abs(result.seconds-t*(1+speeds[s]))<1e-12);
+       assert.ok(Math.abs(result.expected-3*expected)<1e-12);
+       assert.ok(Math.abs(result.atLeastOne-(1-(1-expected)**3))<1e-12);
+     }
+   }
+ }
+});
+test("fallbacks, server modifiers after perks and callback minimum",()=>{
+ for(const [key,t] of Object.entries({internal:60,bullet:30,stab:20})){
+   const tool={procedures:{[key]:{base_seconds:0,base_success:0}}};
+   const v=surgery(tool,key,0,0,0);
+   assert.equal(v.seconds,t);
+   assert.equal(v.p,.01);
+   assert.equal(v.atLeastOne,0);
+   assert.equal(surgery(tool,key,6,6,1,{efficiency:.5}).p,.5);
+   assert.equal(surgery(tool,key,6,6,1,{time:2}).seconds,t/2);
+   assert.equal(surgery(tool,key,6,6,1,{time:0}).seconds,1);
+   assert.equal(surgery(tool,key,5,0,1,{efficiency:2}).p,1);
+   assert.throws(()=>surgery(tool,key,0,0,-1));
+   assert.throws(()=>surgery(tool,key,0,0,1,{time:NaN}));
+ }
+});
