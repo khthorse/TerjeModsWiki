@@ -203,7 +203,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def discover_jobs(revision, upstream, wiki):
+def discover_jobs(revision, upstream, wiki, include_vanilla=False):
     all_paths = git_output(upstream, "ls-tree", "-r", "--name-only", revision).decode().splitlines()
     path_by_lower = {p.lower(): p for p in all_paths}
     config_paths = [
@@ -256,8 +256,9 @@ def discover_jobs(revision, upstream, wiki):
                 "textures": as_list(props.get("hiddenSelectionsTextures")),
                 "materials": as_list(props.get("hiddenSelectionsMaterials")),
             })
-            continue
-        if not model.lower().startswith("terjemedicine/") or not model.lower().endswith(".p3d"):
+            if not include_vanilla or not model.lower().startswith("dz/"):
+                continue
+        if not model.lower().startswith(("terjemedicine/", "dz/")) or not model.lower().endswith(".p3d"):
             unresolved_model_classes.append({"id": entry.get("id"), "parent": entry.get("parent"),
                                              "source": entry.get("source")})
             continue
@@ -267,7 +268,7 @@ def discover_jobs(revision, upstream, wiki):
                 continue
         except (TypeError, ValueError):
             pass
-        actual_model = path_by_lower.get(model.lower())
+        actual_model = model if model.lower().startswith("dz/") else path_by_lower.get(model.lower())
         if not actual_model:
             missing_models.append({"item_id": entry.get("id"), "model": model})
             continue
@@ -326,7 +327,8 @@ def discover_jobs(revision, upstream, wiki):
     return jobs, all_paths, {
         "config_files": len(config_paths),
         "catalog_entries": len(catalog.get("entries", [])),
-        "custom_item_appearances": len(grouped),
+        "custom_item_appearances": sum(j["model_path"].lower().startswith("terjemedicine/") for j in grouped.values()),
+        "vanilla_item_appearances": sum(j["model_path"].lower().startswith("dz/") for j in grouped.values()),
         "custom_model_files": len(model_paths),
         "unmapped_model_files": len(model_paths) - len(used_models),
         "skipped_vanilla_references": skipped_vanilla,
@@ -374,12 +376,12 @@ h1{margin:0 0 8px}.intro{color:#aeb6b1;margin:0 0 22px}.grid{display:grid;grid-t
     (output_root / "index.html").write_text(document, encoding="utf-8")
 
 
-def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None):
+def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None, include_vanilla=False):
     upstream, wiki, work = Path(upstream), Path(wiki), Path(work)
     output_root = work / "output" / "models" / revision
     review_path = output_root / "thumbnail-review.json"
     review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else {}
-    jobs, all_paths, stats = discover_jobs(revision, upstream, wiki)
+    jobs, all_paths, stats = discover_jobs(revision, upstream, wiki, include_vanilla=include_vanilla)
     if item:
         wanted = item.casefold()
         jobs = [j for j in jobs if j["id"].casefold() == wanted or any(
@@ -413,6 +415,10 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         return
 
     output_root.mkdir(parents=True, exist_ok=True)
+    previous_manifest = output_root / "manifest.json"
+    previous_rows = json.loads(previous_manifest.read_text(encoding="utf-8")).get("results", []) if previous_manifest.is_file() else []
+    selected_ids = {j["id"] for j in jobs}
+    retained = [j for j in previous_rows if j["id"] not in selected_ids]
     results = []
     for index, job in enumerate(jobs, 1):
         slug = safe_slug(job["id"])
@@ -512,9 +518,9 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
             "stats": stats,
             "selected_jobs": len(jobs),
             "completed_jobs": len(results),
-            "results": results,
+            "results": retained + results,
         })
-        make_index(output_root, results)
+        make_index(output_root, retained + results)
 
     summary = {
         "revision": revision,
@@ -533,8 +539,8 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         "summary": summary,
         "selected_jobs": len(jobs),
         "completed_jobs": len(results),
-        "results": results,
+        "results": retained + results,
     })
-    make_index(output_root, results)
+    make_index(output_root, retained + results)
     print("BATCH COMPLETE:", json.dumps(summary, ensure_ascii=False))
     print("Review page:", output_root / "index.html")
