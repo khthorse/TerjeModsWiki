@@ -142,3 +142,10 @@ Keep TerjeMods as the active project; build reusable components incrementally, n
 - W19: upstream change detection, dependency invalidation and review workflow.
 
 Each assignment delivers written evidence, structured data, reusable extraction where possible, tests and explicit unknowns. Reuse existing asset pipeline, skill extractor, catalog and site components. Source lock changes require review. See research/hud-notifiers.md for a worked example of written evidence. Future vanilla and map projects remain deferred until TerjeMods is functional.
+
+### Navigation implementation
+
+- [x] Implement expandable section registry and preserve existing hash routes.
+- [x] Add cross-skill training and skillbook catalogues from existing research datasets, plus medical procedures and radiation entry points.
+- [x] Reserve clearly labeled planned routes for crafting, equipment, environment, Electronics, server profiles and revision history.
+- [ ] Verify navigation on desktop/mobile and replace planned pages as verified datasets become available.
