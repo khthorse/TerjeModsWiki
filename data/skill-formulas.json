@@ -1,0 +1,1570 @@
+{
+  "schema": 1,
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "status": "verified",
+  "scope": "Local operations on eligible branches, upstream defaults",
+  "catalog": "skills.raw.json",
+  "sourceIndex": "skill-sources.json",
+  "extraFiles": {
+    "x0": "TerjeCore/Scripts/4_World/Entities/DayZPlayerImplement.c",
+    "x1": "TerjeSkills/Scripts/4_World/Entities/FireplaceBase.c",
+    "x2": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjePlayerInspectableStats.c",
+    "x3": "TerjeRadiation/Scripts/4_World/Classes/TerjePlayerInspectableStats.c",
+    "x4": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerInspectableStats.c",
+    "x5": "TerjeRadiation/Scripts/4_World/Classes/TerjeConsumableEffects.c"
+  },
+  "settingDefaults": {
+    "Radiation.MedsDecPerSec": [
+      0.003,
+      40,
+      45
+    ],
+    "Radiation.CommonDecPerSec": [
+      0.001,
+      40,
+      44
+    ],
+    "Medicine.HealthRegenCommonModifier": [
+      0.1,
+      36,
+      403
+    ],
+    "Medicine.BloodRegenCommonModifier": [
+      0.1,
+      36,
+      399
+    ],
+    "Medicine.MedicineStubSurgeryEffMod": [
+      1,
+      36,
+      380
+    ],
+    "Medicine.MedicineStubSurgeryTimeMod": [
+      1,
+      36,
+      383
+    ],
+    "Medicine.MedicineBulletSurgeryEffMod": [
+      1,
+      36,
+      381
+    ],
+    "Medicine.MedicineBulletSurgeryTimeMod": [
+      1,
+      36,
+      384
+    ],
+    "Medicine.MedicineVisceraSurgeryEffMod": [
+      1,
+      36,
+      382
+    ],
+    "Medicine.MedicineVisceraSurgeryTimeMod": [
+      1,
+      36,
+      385
+    ],
+    "Medicine.MedicineBandagingTimeMod": [
+      1,
+      36,
+      354
+    ]
+  },
+  "accessors": [
+    [
+      63,
+      372,
+      "TerjePlayerSkillsAccessor.GetPerkLevel"
+    ],
+    [
+      63,
+      420,
+      "TerjePlayerSkillsAccessor.GetPerkValue"
+    ],
+    [
+      63,
+      533,
+      "TerjePlayerSkillsAccessor.GetSkillModifierValue"
+    ],
+    [
+      63,
+      566,
+      "TerjePlayerSkillsAccessor.IsPerkRegistered"
+    ]
+  ],
+  "formulas": {
+    "capacity": {
+      "refs": ["athlc:maxstaminamod","athlc:enduring"],
+      "unit": "factor",
+      "when": "Multiply stamina and cap for sufficiency checks. Divide depletion and setter inputs for depletion/recovery by this factor. Handler refreshes every 10 s.",
+      "expr": ["max",1,["+",1,"v0",["*",3,"v1"]]],
+      "sources": [[58,112,"StaminaHandler.Update"],[58,117,"StaminaHandler.Update"],[58,25,"StaminaConsumers.HasEnoughStaminaFor"],[58,168,"StaminaHandler.Update"],[58,179,"StaminaHandler.SetRecoveryMultiplier"],[58,30,"StaminaConsumers.HasEnoughStaminaToStart"],[58,105,"StaminaHandler.Update"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "sprint": {
+      "refs": ["athlc:quickf"],
+      "unit": "stamina delta",
+      "when": "Sprint, negative delta",
+      "expr": ["*","delta",["clip",["+",1,"v0"],0,1]],
+      "sources": [[58,191,"StaminaHandler.StaminaProcessor_Move"]],
+      "inputs": ["delta"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "marathon": {
+      "refs": ["athlc:marathon"],
+      "unit": "stamina delta",
+      "when": "Run or walk, positive delta",
+      "expr": ["*","delta",["max",1,["+",1,"v0"]]],
+      "sources": [[58,198,"StaminaHandler.StaminaProcessor_Move"]],
+      "inputs": ["delta"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "pbreath": {
+      "refs": ["athlc:pbreath"],
+      "unit": "stamina delta",
+      "when": "Idle, positive delta",
+      "expr": ["*","delta",["max",1,["+",1,"v0"]]],
+      "sources": [[58,205,"StaminaHandler.StaminaProcessor_Move"]],
+      "inputs": ["delta"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "swimmer": {
+      "refs": ["athlc:swimmer"],
+      "unit": "stamina delta",
+      "when": "After base processor",
+      "expr": ["*","delta",["if",["<","delta",0],["clip",["-",1,"v0"],0,1],["max",1,["+",1,"v0"]]]],
+      "sources": [[58,241,"StaminaHandler.StaminaProcessor_Swimming"]],
+      "inputs": ["delta"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "ladder": {
+      "refs": ["athlc:ladder"],
+      "unit": "stamina delta",
+      "when": "After base processor",
+      "expr": ["*","delta",["if",["<","delta",0],["clip",["-",1,"v0"],0,1],["max",1,["+",1,"v0"]]]],
+      "sources": [[58,220,"StaminaHandler.StaminaProcessor_Ladder"]],
+      "inputs": ["delta"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "cooldown": {
+      "refs": ["athlc:npant"],
+      "unit": "seconds",
+      "when": "Before base cooldown",
+      "expr": ["*","time","Skills.AthleticCooldownModifier",["clip",["+",1,"v0"],0,1]],
+      "sources": [[58,266,"StaminaHandler.SetCooldown"]],
+      "inputs": ["time"],
+      "settings": ["Skills.AthleticCooldownModifier"],
+      "kind": "numeric"
+    },
+    "fall": {
+      "refs": ["athlc:stuntman"],
+      "unit": "m",
+      "when": "Before base fall damage",
+      "expr": ["*","height",["clip",["+",1,"v0"],0,1]],
+      "sources": [[47,9,"DayZPlayerImplementFallDamage.HandleFallDamage"]],
+      "inputs": ["height"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "saveLimbs": {
+      "refs": ["athlc:strbones"],
+      "unit": "boolean",
+      "when": "Server allows damage, no broken legs modifier. On success set each leg/foot with HP <=1 to 2.",
+      "expr": ["and","a0",["<=","lowestHP",1],[">","roll",["clip",["+",1,"v0"],0,1]]],
+      "sources": [[89,347,"PlayerBase.TerjeStrongBonesPerkEEHitByHandler"]],
+      "inputs": ["lowestHP","roll"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "weight": {
+      "refs": ["strng:maxweightmod","strng:hvweight","strng:ltarmor"],
+      "unit": "g",
+      "when": "Armor is sum of modified config weights of Vest and Headgear",
+      "expr": ["max",0,["+",["/","grams",["max",1,["+",1,"v0","v1"]]],["*","armorGrams","v2"]]],
+      "sources": [[89,244,"PlayerBase.GetWeightSpecialized"],[89,250,"PlayerBase.GetWeightSpecialized"],[89,261,"PlayerBase.GetWeightSpecialized"],[89,267,"PlayerBase.GetWeightSpecialized"],[89,329,"PlayerBase.TerjeCalculateVestAndHelmetWeight"]],
+      "inputs": ["grams","armorGrams"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "jumper": {
+      "refs": ["strng:jumper"],
+      "unit": "stamina",
+      "when": "Jump/climb/vault, apply separately to min and max on refresh",
+      "expr": ["*","base",["clip",["+",1,"v0"],0.001,1]],
+      "sources": [[58,136,"StaminaHandler.Update"],[58,56,"StaminaModifier.SetTerjeModifier"],[58,61,"StaminaModifier.GetMinValue"],[58,66,"StaminaModifier.GetMaxValue"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "mrdefence": {
+      "refs": ["strng:mrdefence"],
+      "unit": "stamina",
+      "when": "Evade (Skills.MeleeEvoidStaminaMin/Max), apply separately to min and max on refresh",
+      "expr": ["*","base",["clip",["+",1,"v0"],0.001,1]],
+      "sources": [[58,144,"StaminaHandler.Update"],[58,56,"StaminaModifier.SetTerjeModifier"],[58,61,"StaminaModifier.GetMinValue"],[58,66,"StaminaModifier.GetMaxValue"],[58,81,"StaminaHandler.RegisterStaminaConsumers"],[58,96,"StaminaHandler.RegisterStaminaModifiers"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "lattkspeed": {
+      "refs": ["strng:lattkspeed"],
+      "unit": "stamina",
+      "when": "Light melee, apply separately to min and max on refresh",
+      "expr": ["*","base",["clip",["+",1,"v0"],0.001,1]],
+      "sources": [[58,150,"StaminaHandler.Update"],[58,56,"StaminaModifier.SetTerjeModifier"],[58,61,"StaminaModifier.GetMinValue"],[58,66,"StaminaModifier.GetMaxValue"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "hattkspeed": {
+      "refs": ["strng:hattkspeed"],
+      "unit": "stamina",
+      "when": "Heavy melee, apply separately to min and max on refresh",
+      "expr": ["*","base",["clip",["+",1,"v0"],0.001,1]],
+      "sources": [[58,156,"StaminaHandler.Update"],[58,56,"StaminaModifier.SetTerjeModifier"],[58,61,"StaminaModifier.GetMinValue"],[58,66,"StaminaModifier.GetMaxValue"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "block": {
+      "refs": ["strng:mrevasion"],
+      "unit": "result code",
+      "when": "While blocking with sufficient stamina, spend evade cost before roll. Otherwise return 1.",
+      "expr": ["if",["and","blocking","canEvade","a0",["<=","roll","v0"]],2,1],
+      "sources": [[83,15,"DayZPlayerMeleeFightLogic_LightHeavy.TerjeSkills_BlockAttackExtended"]],
+      "inputs": ["blocking","canEvade","roll"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "drop": {
+      "refs": ["strng:strhands"],
+      "unit": "boolean",
+      "when": "Server fixed tick (1 s), identified player, droppable held item. At third qualifying tick reset count and drop. No reset on skipped ticks here.",
+      "expr": ["and","r0",["not","a0"],[">=","grams",["*",1000,"Skills.StrengthHandsPerkThreshold"]],[">=","priorTicks",2]],
+      "sources": [[60,17,"TerjePlayerModifierPerkStrongHands.OnServerFixedTick"]],
+      "inputs": ["grams","priorTicks"],
+      "settings": ["Skills.StrengthHandsPerkThreshold"],
+      "kind": "gate"
+    },
+    "strike": {
+      "refs": ["strng:mrstroke"],
+      "unit": "boolean",
+      "when": "Heavy melee Head hit, schedule coefficient 1 after 200 ms. Man uses MStroke, animal or zombie MStrokeAlt.",
+      "expr": ["and","a0","eligibleTarget"],
+      "sources": [[59,101,"TerjeDamageHandler.EEHitBy_MasterStrikePerk"],[59,58,"TerjeDamageHandler.EEHitBy"]],
+      "inputs": ["eligibleTarget"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "lattkforce": {
+      "refs": ["strng:lattkforce"],
+      "unit": "direct damage coefficient",
+      "when": "Melee without Heavy, player source, active only. Queue separate dummy hit after 100 ms.",
+      "expr": ["*","zoneHealthDamage","v0"],
+      "sources": [[59,76,"TerjeDamageHandler.EEHitBy"]],
+      "inputs": ["zoneHealthDamage"],
+      "settings": [],
+      "kind": "numeric",
+      "requires": "active"
+    },
+    "hattkforce": {
+      "refs": ["strng:hattkforce"],
+      "unit": "direct damage coefficient",
+      "when": "Melee containing Heavy, player source, active only. Queue separate dummy hit after 100 ms.",
+      "expr": ["*","zoneHealthDamage","v0"],
+      "sources": [[59,53,"TerjeDamageHandler.EEHitBy"]],
+      "inputs": ["zoneHealthDamage"],
+      "settings": [],
+      "kind": "numeric",
+      "requires": "active"
+    },
+    "ingest": {
+      "refs": ["mtblsm:incalorie","mtblsm:incrhydr"],
+      "unit": "stomach amount",
+      "when": "Use both tests on the same profile before AddToStomach",
+      "expr": ["*","amount",["if",[">","energy",0],["+",1,"v0"],1],["if",[">","water",0],["+",1,"v1"],1]],
+      "sources": [[51,65,"PlayerStomach.AddToStomach"],[51,73,"PlayerStomach.AddToStomach"]],
+      "inputs": ["amount","energy","water"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "salmonella": {
+      "refs": ["mtblsm:wmlover"],
+      "unit": "boolean",
+      "when": "SALMONELLA bit remaining on ingestion, other bits unchanged",
+      "expr": ["and","present",["not","a0"]],
+      "sources": [[51,80,"PlayerStomach.AddToStomach"]],
+      "inputs": ["present"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "enrgsave": {
+      "refs": ["mtblsm:energconsmod","mtblsm:enrgsave"],
+      "unit": "hunger rate",
+      "when": "Idle",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["clip",["+",1,"v1"],0,1]],
+      "sources": [[49,9,"HungerMdfr.GetTerjeMetabolicSpeedModifier"],[50,9,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"],[49,17,"HungerMdfr.GetTerjeMetabolicSpeedModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "watrsave": {
+      "refs": ["mtblsm:energconsmod","mtblsm:watrsave"],
+      "unit": "thirst rate",
+      "when": "Idle",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["clip",["+",1,"v1"],0,1]],
+      "sources": [[49,9,"HungerMdfr.GetTerjeMetabolicSpeedModifier"],[50,9,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"],[50,17,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "enrgcontr": {
+      "refs": ["mtblsm:energconsmod","mtblsm:enrgcontr"],
+      "unit": "hunger rate",
+      "when": "Sprint",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["clip",["+",1,"v1"],0,1]],
+      "sources": [[49,9,"HungerMdfr.GetTerjeMetabolicSpeedModifier"],[50,9,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"],[49,25,"HungerMdfr.GetTerjeMetabolicSpeedModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "hydrcontr": {
+      "refs": ["mtblsm:energconsmod","mtblsm:hydrcontr"],
+      "unit": "thirst rate",
+      "when": "Sprint",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["clip",["+",1,"v1"],0,1]],
+      "sources": [[49,9,"HungerMdfr.GetTerjeMetabolicSpeedModifier"],[50,9,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"],[50,25,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "enrgconta": {
+      "refs": ["mtblsm:energconsmod","mtblsm:enrgconta"],
+      "unit": "hunger rate",
+      "when": "Other",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["clip",["+",1,"v1"],0,1]],
+      "sources": [[49,9,"HungerMdfr.GetTerjeMetabolicSpeedModifier"],[50,9,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"],[49,33,"HungerMdfr.GetTerjeMetabolicSpeedModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "watrconta": {
+      "refs": ["mtblsm:energconsmod","mtblsm:watrconta"],
+      "unit": "thirst rate",
+      "when": "Other",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["clip",["+",1,"v1"],0,1]],
+      "sources": [[49,9,"HungerMdfr.GetTerjeMetabolicSpeedModifier"],[50,9,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"],[50,33,"ThirstMdfr.GetTerjeMetabolicSpeedModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "reswater": {
+      "refs": ["mtblsm:reswater"],
+      "unit": "health damage",
+      "when": "Dehydration",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1]],
+      "sources": [[50,49,"ThirstMdfr.GetTerjeHealthDammageModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "reshunger": {
+      "refs": ["mtblsm:reshunger"],
+      "unit": "health damage",
+      "when": "Starvation",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1]],
+      "sources": [[49,49,"HungerMdfr.GetTerjeHealthDammageModifier"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "yield": {
+      "refs": ["farm:cropyieldmod","farm:hothouse"],
+      "unit": "harvesting efficiency",
+      "when": "Planter, greenhouse includes polytunnel",
+      "expr": ["+","Skills.FarmingOverrideBaseYieldMult","v0",["if","greenhouse","v1",0]],
+      "sources": [[85,20,"Slot.TerjeStampFarmingPerks"],[85,50,"Slot.TerjeStampFarmingPerks"],[85,88,"GardenBase.CreatePlant"]],
+      "inputs": ["greenhouse"],
+      "settings": ["Skills.FarmingOverrideBaseYieldMult"],
+      "kind": "numeric"
+    },
+    "maturity": {
+      "refs": ["farm:fastgrow","farm:hothouse"],
+      "unit": "plant timer units",
+      "when": "Planter at creation. For changed growth, recalculate state interval using maturity / (stages - 2) only for stages > 2.",
+      "expr": ["trunc",["*","timer",["clip",["-",["+",1,"v0"],["if","greenhouse","v1",0]],0.2,1]]],
+      "sources": [[85,32,"Slot.TerjeStampFarmingPerks"],[85,50,"Slot.TerjeStampFarmingPerks"],[85,104,"GardenBase.CreatePlant"],[88,9,"PlantBase.TerjeBakeFarmingPerks"],[88,30,"PlantBase.TerjeRecalcStateChangeTime"],[85,107,"GardenBase.CreatePlant"],[85,110,"GardenBase.CreatePlant"]],
+      "inputs": ["timer","greenhouse"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "wither": {
+      "refs": ["farm:toughcrp"],
+      "unit": "plant timer units",
+      "when": "Each dry deletion and ripe spoil timer at creation",
+      "expr": ["trunc",["*","timer",["+",1,"v0"]]],
+      "sources": [[85,38,"Slot.TerjeStampFarmingPerks"],[88,15,"PlantBase.TerjeBakeFarmingPerks"]],
+      "inputs": ["timer"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "advance": {
+      "refs": ["farm:weathprf"],
+      "unit": "boolean",
+      "when": "Paused tick, add ticker duration times debug speed on success",
+      "expr": ["and","a0",["<","roll","v0"]],
+      "sources": [[85,44,"Slot.TerjeStampFarmingPerks"],[88,35,"PlantBase.Tick"]],
+      "inputs": ["roll"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "crop": {
+      "refs": ["farm:richhrv"],
+      "unit": "quantity",
+      "when": "Harvester, crop has quantity",
+      "expr": ["*","capacity",["clip",["+","Skills.FarmingOverrideCropBaseQuantity","v0"],0,1]],
+      "sources": [[88,100,"PlantBase.TerjeApplyCropQuantity"]],
+      "inputs": ["capacity"],
+      "settings": ["Skills.FarmingOverrideCropBaseQuantity"],
+      "kind": "numeric"
+    },
+    "decay": {
+      "refs": ["farm:freshhrv"],
+      "unit": "seconds",
+      "when": "Harvester active, edible crop only, otherwise retain base timer",
+      "expr": ["if","a0",["*","Skills.FarmingOverrideCropDecayTime",["+",1,"v0"]],"original"],
+      "sources": [[88,124,"PlantBase.TerjeApplyFreshHarvestPerk"]],
+      "inputs": ["original"],
+      "settings": ["Skills.FarmingOverrideCropDecayTime"],
+      "kind": "numeric"
+    },
+    "seeds": {
+      "refs": ["farm:seedgain"],
+      "unit": "count",
+      "when": "First recipe result with quantity at index 0",
+      "expr": ["min","capacity",["ceil",["*","vanilla",["max",0,["+","Skills.FarmingOverrideSeedCutMult","v0"]]]]],
+      "sources": [[54,24,"CutOutSeeds.Do"]],
+      "inputs": ["capacity","vanilla"],
+      "settings": ["Skills.FarmingOverrideSeedCutMult"],
+      "kind": "numeric"
+    },
+    "dig": {
+      "refs": ["farm:quickdig"],
+      "unit": "seconds",
+      "when": "Garden and greenhouse plot",
+      "expr": ["*","digSeconds",["if",[">","Skills.FarmingOverrideDigTimeMult",0],"Skills.FarmingOverrideDigTimeMult",1],["clip",["+",1,"v0"],0.15,1]],
+      "sources": [[66,14,"ActionDigGardenPlotCB.CreateActionComponent"],[66,50,"ActionDigGardenPlot.TerjeAdjustDigToolDamage"],[66,90,"ActionCreateGreenhouseGardenPlotCB.CreateActionComponent"],[66,118,"ActionCreateGreenhouseGardenPlot.OnFinishProgressServer"]],
+      "inputs": ["digSeconds"],
+      "settings": ["Skills.FarmingOverrideDigTimeMult"],
+      "kind": "numeric"
+    },
+    "till": {
+      "refs": ["farm:quickdig"],
+      "unit": "tool HP adjustment",
+      "when": "After digging, add to tool health when adjustment runs",
+      "expr": ["-","actualSpent",["*","Skills.FarmingOverrideTillDamage",["clip",["+",1,"v0"],0.15,1]]],
+      "sources": [[66,14,"ActionDigGardenPlotCB.CreateActionComponent"],[66,50,"ActionDigGardenPlot.TerjeAdjustDigToolDamage"],[66,90,"ActionCreateGreenhouseGardenPlotCB.CreateActionComponent"],[66,118,"ActionCreateGreenhouseGardenPlot.OnFinishProgressServer"]],
+      "inputs": ["actualSpent"],
+      "settings": ["Skills.FarmingOverrideTillDamage"],
+      "kind": "numeric"
+    },
+    "water": {
+      "refs": ["farm:wtrbal"],
+      "unit": "bottle quantity",
+      "when": "Slot or plant, server",
+      "expr": ["*","spent","Skills.FarmingOverrideWaterUsageMult",["clip",["+",1,"v0"],0.15,1]],
+      "sources": [[78,32,"CAContinuousWaterSlot.TerjeGetWaterBottleCostMultiplier"],[78,73,"CAContinuousWaterPlant.TerjeGetWaterBottleCostMultiplier"]],
+      "inputs": ["spent"],
+      "settings": ["Skills.FarmingOverrideWaterUsageMult"],
+      "kind": "numeric"
+    },
+    "fertilizer": {
+      "refs": ["farm:richsoil"],
+      "unit": "quantity",
+      "when": "Passed to base FertilizeSlot",
+      "expr": ["*","consumed","Skills.FarmingOverrideFertilizeUsageMult",["+",1,"v0"]],
+      "sources": [[68,39,"CAContinuousFertilizeGardenSlot.FertilizeSlot"]],
+      "inputs": ["consumed"],
+      "settings": ["Skills.FarmingOverrideFertilizeUsageMult"],
+      "kind": "numeric"
+    },
+    "coldArea": {
+      "refs": ["farm:coldgrnd"],
+      "unit": "boolean",
+      "when": "Player cold area result",
+      "expr": ["and","base",["not","a0"]],
+      "sources": [[89,32,"PlayerBase.GetInColdArea"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "remrotv": {
+      "refs": ["farm:remrotv"],
+      "unit": "boolean",
+      "when": "Fruit or mushroom, rotten with quantity and OpenItemSpillRange tool. Test meat first, then fish, then produce.",
+      "expr": "a0",
+      "sources": [[57,65,"TerjeCutRottenMeat.CanDo"],[57,73,"TerjeCutRottenMeat.CanDo"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "catch": {
+      "refs": ["fish:catchmod"],
+      "unit": "retention threshold",
+      "when": "With skills accessor, discard base catch if roll > result",
+      "expr": ["+",["clip","Skills.FishingOverrideBaseCatchChance",0,1],["*",["-",1,["clip","Skills.FishingOverrideBaseCatchChance",0,1]],["clip","v0",0,1]]],
+      "sources": [[69,10,"ActionFishingNew.TrySpawnCatch"]],
+      "inputs": [],
+      "settings": ["Skills.FishingOverrideBaseCatchChance"],
+      "kind": "numeric"
+    },
+    "fillet": {
+      "refs": ["fish:masterf"],
+      "unit": "normalized quantity",
+      "when": "Dedicated server after base recipe",
+      "expr": ["*","original",["if","r0",["+","Skills.FishingOverrideFilletMinQuantity",["*",["-",1,"Skills.FishingOverrideFilletMinQuantity"],["clip","v0",0,1]]],1]],
+      "sources": [[56,66,"PrepareFish.Do"],[56,70,"PrepareFish.Do"]],
+      "inputs": ["original"],
+      "settings": ["Skills.FishingOverrideFilletMinQuantity"],
+      "kind": "numeric"
+    },
+    "fishTime": {
+      "refs": ["fish:quickclean"],
+      "unit": "factor",
+      "when": "Live preparer, positive Skills.FishingOverrideSkinningTime replaces base seconds before modifier",
+      "expr": ["clip",["+",1,"v0"],0,1],
+      "sources": [[56,95,"PrepareFish.GetTerjeCraftingTimeModifier"],[56,98,"PrepareFish.GetTerjeCraftingTimeModifier"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "fishKnife": {
+      "refs": ["fish:strgarms"],
+      "unit": "HP cost",
+      "when": "Registered server path only. Body terjeSkinningKnifeDamageModifier defaults to 1",
+      "expr": ["*","Skills.FishingOverrideKnifeDamage",["clip",["+",1,"v0"],0,1],"bodyFactor"],
+      "sources": [[56,24,"PrepareFish.Do"],[56,31,"PrepareFish.Do"],[69,90,"CatchingContextFishingRodAction.TryDamageItems"],[69,95,"CatchingContextFishingRodAction.TryDamageItems"]],
+      "inputs": ["bodyFactor"],
+      "settings": ["Skills.FishingOverrideKnifeDamage"],
+      "kind": "numeric",
+      "requires": "registered"
+    },
+    "fishHook": {
+      "refs": ["fish:strgarms"],
+      "unit": "HP cost",
+      "when": "Registered server path only. Present and not deleting",
+      "expr": ["*","Skills.FishingOverrideHookDamage",["clip",["+",1,"v0"],0,1],1],
+      "sources": [[56,24,"PrepareFish.Do"],[56,31,"PrepareFish.Do"],[69,90,"CatchingContextFishingRodAction.TryDamageItems"],[69,95,"CatchingContextFishingRodAction.TryDamageItems"]],
+      "inputs": [],
+      "settings": ["Skills.FishingOverrideHookDamage"],
+      "kind": "numeric",
+      "requires": "registered"
+    },
+    "fishRod": {
+      "refs": ["fish:strgarms"],
+      "unit": "HP cost",
+      "when": "Registered server path only. Present and not deleting",
+      "expr": ["*","Skills.FishingOverrideRodDamage",["clip",["+",1,"v0"],0,1],1],
+      "sources": [[56,24,"PrepareFish.Do"],[56,31,"PrepareFish.Do"],[69,90,"CatchingContextFishingRodAction.TryDamageItems"],[69,95,"CatchingContextFishingRodAction.TryDamageItems"]],
+      "inputs": [],
+      "settings": ["Skills.FishingOverrideRodDamage"],
+      "kind": "numeric",
+      "requires": "registered"
+    },
+    "mastrap": {
+      "refs": ["fish:mastrap"],
+      "unit": "boolean",
+      "when": "Surface water trap setup on server by living player. Reuse indicator on SetCanCatch.",
+      "expr": ["and","baseCanCatch",["if","r0",["<","roll","v0"],"priorIndicator"]],
+      "sources": [[90,17,"TrapSpawnBase.SetupTrapPlayer"],[90,26,"TrapSpawnBase.SetupTrapPlayer"],[90,34,"TrapSpawnBase.SetCanCatch"]],
+      "inputs": ["baseCanCatch","roll","priorIndicator"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "signal": {
+      "refs": ["fish:skfishman"],
+      "unit": "factor",
+      "when": "Multiply chance coefficient and randomized duration",
+      "expr": ["max",1,["+",1,"v0"]],
+      "sources": [[69,124,"CatchingContextFishingRodAction.GetChanceCoef"],[69,139,"CatchingContextFishingRodAction.RandomizeSignalDuration"],[69,154,"CatchingContextFishingRodAction.RandomizeSignalStartTime"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "signalStart": {
+      "refs": ["fish:skfishman"],
+      "unit": "seconds",
+      "when": "Randomized signal start",
+      "expr": ["/","base",["max",1,["+",1,"v0"]]],
+      "sources": [[69,124,"CatchingContextFishingRodAction.GetChanceCoef"],[69,139,"CatchingContextFishingRodAction.RandomizeSignalDuration"],[69,154,"CatchingContextFishingRodAction.RandomizeSignalStartTime"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "extraFish": {
+      "refs": ["fish:fishmluck"],
+      "unit": "boolean",
+      "when": "Whole fish catch, server extra spawn request",
+      "expr": ["<","roll",["*",0.5,"v0"]],
+      "sources": [[69,53,"ActionFishingNew.TerjeProcessingSpawnCatch"],[69,166,"CatchingContextFishingRodAction.GetQualityModifier"],[69,171,"CatchingContextFishingRodAction.GetQualityModifier"]],
+      "inputs": ["roll"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "quality": {
+      "refs": ["fish:fishmluck"],
+      "unit": "quality coefficient",
+      "when": "Dedicated server",
+      "expr": ["if","r0",["+",["*","base","Skills.FishingFishSizeModifier"],["max",0,"v0"]],"base"],
+      "sources": [[69,53,"ActionFishingNew.TerjeProcessingSpawnCatch"],[69,166,"CatchingContextFishingRodAction.GetQualityModifier"],[69,171,"CatchingContextFishingRodAction.GetQualityModifier"]],
+      "inputs": ["base"],
+      "settings": ["Skills.FishingFishSizeModifier"],
+      "kind": "numeric"
+    },
+    "loss": {
+      "refs": ["fish:reliabgear"],
+      "unit": "factor",
+      "when": "Each hook and bait loss modifier after base clamp",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1]],
+      "sources": [[69,186,"CatchingContextFishingRodAction.GetHookLossChanceModifierClamped"],[69,201,"CatchingContextFishingRodAction.GetBaitLossChanceModifierClamped"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "worms": {
+      "refs": ["fish:wormhunt"],
+      "unit": "count",
+      "when": "Additional spawn loop after super. Input is tool GetOnDigWormsAmount.",
+      "expr": ["if","a0",["round",["*","count","v0"]],"count"],
+      "sources": [[67,12,"ActionDigWorms.OnFinishProgressServer"]],
+      "inputs": ["count"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "craftsmanAccess": {
+      "refs": ["fish:craftsman"],
+      "unit": "boolean",
+      "when": "Listed recipes, base conditions must pass",
+      "expr": ["and","base",["or",["not","r0"],"Skills.AllowCraftingWithoutPerks","a0"]],
+      "sources": [[52,11,"CraftFishingRod.Do"],[52,16,"CraftFishingRod.TerjeCanDo"],[52,35,"CraftFishNetTrap.Do"],[52,40,"CraftFishNetTrap.TerjeCanDo"],[52,59,"CraftBoneHook.Do"],[52,64,"CraftBoneHook.TerjeCanDo"],[52,83,"CraftWoodenHook.Do"],[52,88,"CraftWoodenHook.TerjeCanDo"],[64,13,"TerjeSkillsCraftingHelper.CanDoCraftPerkRequired"]],
+      "inputs": ["base"],
+      "settings": ["Skills.AllowCraftingWithoutPerks"],
+      "kind": "gate"
+    },
+    "craftsmanHealth": {
+      "refs": ["fish:craftsman"],
+      "unit": "normalized HP",
+      "when": "On completion for each result, including permitted inactive crafting",
+      "expr": ["if","r0",["clip","v0",0.1,1],"original"],
+      "sources": [[52,11,"CraftFishingRod.Do"],[52,16,"CraftFishingRod.TerjeCanDo"],[52,35,"CraftFishNetTrap.Do"],[52,40,"CraftFishNetTrap.TerjeCanDo"],[52,59,"CraftBoneHook.Do"],[52,64,"CraftBoneHook.TerjeCanDo"],[52,83,"CraftWoodenHook.Do"],[52,88,"CraftWoodenHook.TerjeCanDo"],[64,39,"TerjeSkillsCraftingHelper.DoCraftPerkRequired"]],
+      "inputs": ["original"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "deleteDuplicate": {
+      "refs": ["hunt:meatcountmod"],
+      "unit": "boolean",
+      "when": "Repeated cached type only, successful modifier lookup",
+      "expr": ["and","r0","duplicate",[">","roll","v0"]],
+      "sources": [[55,130,"PrepareAnimal.TerjeSkillsSpecificLogic"],[73,140,"ActionSkinning.TerjeProcessServerSpawnedItems"]],
+      "inputs": ["duplicate","roll"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "bones": {
+      "refs": ["hunt:meatcountmod"],
+      "unit": "normalized HP",
+      "when": "Bone output",
+      "expr": ["max","Skills.HuntingOverrideBonesInitHp",["clip","v0",0,1]],
+      "sources": [[55,130,"PrepareAnimal.TerjeSkillsSpecificLogic"],[73,140,"ActionSkinning.TerjeProcessServerSpawnedItems"],[73,205,"ActionSkinning.TerjeProcessServerSpawnedItems"]],
+      "inputs": [],
+      "settings": ["Skills.HuntingOverrideBonesInitHp"],
+      "kind": "numeric"
+    },
+    "meat": {
+      "refs": ["hunt:meathunt"],
+      "unit": "quantity",
+      "when": "Meat with quantity, before engine setter. PrepareAnimal missing settings fall back to 0.1 each.",
+      "expr": ["max",["*","capacity","Skills.HuntingOverrideMeatMinQuantity"],["+",["*","capacity","roll","Skills.HuntingOverrideMeatInitQuantity"],["*",["-","capacity",["*","capacity","Skills.HuntingOverrideMeatMinQuantity"]],["if","r0","v0",1]]]],
+      "sources": [[55,154,"PrepareAnimal.TerjeSkillsSpecificLogic"],[55,156,"PrepareAnimal.TerjeSkillsSpecificLogic"],[73,164,"ActionSkinning.TerjeProcessServerSpawnedItems"],[73,166,"ActionSkinning.TerjeProcessServerSpawnedItems"]],
+      "inputs": ["capacity","roll"],
+      "settings": ["Skills.HuntingOverrideMeatMinQuantity","Skills.HuntingOverrideMeatInitQuantity"],
+      "kind": "numeric"
+    },
+    "pelt": {
+      "refs": ["hunt:plmaster"],
+      "unit": "normalized HP and quantity",
+      "when": "Pelt, quantity only if supported",
+      "expr": ["if","r0","v0",1],
+      "sources": [[55,163,"PrepareAnimal.TerjeSkillsSpecificLogic"],[55,165,"PrepareAnimal.TerjeSkillsSpecificLogic"],[73,173,"ActionSkinning.TerjeProcessServerSpawnedItems"],[73,175,"ActionSkinning.TerjeProcessServerSpawnedItems"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "smallTime": {
+      "refs": ["hunt:quickcut"],
+      "unit": "factor",
+      "when": "PrepareAnimal, alive with skills. Positive Skills.HuntingOverrideSkinningTime supplies duration.",
+      "expr": ["max",0,["*","base",["clip",["+",1,"v0"],0,1],["if",[">","Skills.HuntingSmallSkinningMod",0],"Skills.HuntingSmallSkinningMod",1]]],
+      "sources": [[55,226,"PrepareAnimal.GetTerjeCraftingTimeModifier"],[55,229,"PrepareAnimal.GetTerjeCraftingTimeModifier"],[73,15,"ActionSkinningCB.CreateActionComponent"],[73,18,"ActionSkinningCB.CreateActionComponent"]],
+      "inputs": ["base"],
+      "settings": ["Skills.HuntingSmallSkinningMod"],
+      "kind": "numeric"
+    },
+    "skinTime": {
+      "refs": ["hunt:quickcut"],
+      "unit": "seconds",
+      "when": "Positive Skills.HuntingOverrideSkinningTime, registered. Knife time modifier then override (legacy names accepted), then animal time modifier. Negative result leaves base component.",
+      "expr": ["*","bodyFactor",["if","hasOverride","knifeOverride",["*","Skills.HuntingOverrideSkinningTime",["clip",["+",1,"v0"],0,1],"knifeFactor"]]],
+      "sources": [[55,226,"PrepareAnimal.GetTerjeCraftingTimeModifier"],[55,229,"PrepareAnimal.GetTerjeCraftingTimeModifier"],[73,15,"ActionSkinningCB.CreateActionComponent"],[73,18,"ActionSkinningCB.CreateActionComponent"]],
+      "inputs": ["bodyFactor","hasOverride","knifeOverride","knifeFactor"],
+      "settings": ["Skills.HuntingOverrideSkinningTime"],
+      "kind": "numeric",
+      "requires": "registered"
+    },
+    "prepareWear": {
+      "refs": ["hunt:mknife"],
+      "unit": "HP cost",
+      "when": "PrepareAnimal registered, body terjeSkinningKnifeDamageModifier defaults to 1",
+      "expr": ["*","Skills.HuntingOverrideKnifeDamage","bodyFactor",["clip",["+",1,"v0"],0,1]],
+      "sources": [[55,78,"PrepareAnimal.TerjeSkillsSpecificLogicDoSuper"],[55,85,"PrepareAnimal.TerjeSkillsSpecificLogicDoSuper"],[73,97,"ActionSkinning.OnFinishProgressServer"],[73,103,"ActionSkinning.OnFinishProgressServer"]],
+      "inputs": ["bodyFactor"],
+      "settings": ["Skills.HuntingOverrideKnifeDamage"],
+      "kind": "numeric",
+      "requires": "registered"
+    },
+    "skinWear": {
+      "refs": ["hunt:mknife"],
+      "unit": "HP cost",
+      "when": "ActionSkinning registered, body terjeSkinningKnifeDamageModifier defaults to 1",
+      "expr": ["*","Skills.HuntingOverrideKnifeDamage","bodyFactor",["if","a0",["-",["clip",["+",1,"v0"],0.1,1],0.1],1]],
+      "sources": [[55,78,"PrepareAnimal.TerjeSkillsSpecificLogicDoSuper"],[55,85,"PrepareAnimal.TerjeSkillsSpecificLogicDoSuper"],[73,97,"ActionSkinning.OnFinishProgressServer"],[73,103,"ActionSkinning.OnFinishProgressServer"]],
+      "inputs": ["bodyFactor"],
+      "settings": ["Skills.HuntingOverrideKnifeDamage"],
+      "kind": "numeric",
+      "requires": "registered"
+    },
+    "tracks": {
+      "refs": ["hunt:pathfindr"],
+      "unit": "boolean",
+      "when": "Client, living animal with terjeHighlightWithPathfinder and previous nonzero position",
+      "expr": ["and","a0",[">=","distanceMeters",2.5]],
+      "sources": [[80,85,"AnimalBase.OnTerjeClientUpdate"]],
+      "inputs": ["distanceMeters"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "temperature": {
+      "refs": ["surv:survtempmod","surv:coldres"],
+      "unit": "degrees C",
+      "when": "Living player, comfort is ENVIRO_PLAYER_COMFORT_TEMP",
+      "expr": ["+","comfort",["if",["<",["*",["-","temperature","comfort"],["clip",["+",1,["*","v0","Skills.SurvTemperatureModifier"]],0,1]],0],["*",["*",["-","temperature","comfort"],["clip",["+",1,["*","v0","Skills.SurvTemperatureModifier"]],0,1]],["clip",["-",1,"v1"],0,1]],["*",["-","temperature","comfort"],["clip",["+",1,["*","v0","Skills.SurvTemperatureModifier"]],0,1]]]],
+      "sources": [[48,10,"Environment.GetEnvironmentTemperature"],[48,20,"Environment.GetEnvironmentTemperature"]],
+      "inputs": ["comfort","temperature"],
+      "settings": ["Skills.SurvTemperatureModifier"],
+      "kind": "numeric"
+    },
+    "fireTime": {
+      "refs": ["surv:survfiremod"],
+      "unit": "seconds",
+      "when": "Live actor with skills, positive override",
+      "expr": ["max",1,["*","Skills.SurvOverrideStartFireTime",["clip",["+",1,"v0"],0,1]]],
+      "sources": [[71,13,"ActionLightItemOnFireCB.CreateActionComponent"]],
+      "inputs": [],
+      "settings": ["Skills.SurvOverrideStartFireTime"],
+      "kind": "numeric"
+    },
+    "ignition": {
+      "refs": ["surv:startfire"],
+      "unit": "threshold",
+      "when": "Require roll < threshold and Streatman_CanIgnite",
+      "expr": ["+","Skills.SurvIgniteFireBaseChance",["*",["clip",["-",1,"Skills.SurvIgniteFireBaseChance"],0,1],["clip","v0",0,1]]],
+      "sources": [[71,53,"ActionLightItemOnFire.OnFinishProgressServer"]],
+      "inputs": [],
+      "settings": ["Skills.SurvIgniteFireBaseChance"],
+      "kind": "numeric"
+    },
+    "fuel": {
+      "refs": ["surv:maintngfire"],
+      "unit": "factor",
+      "when": "Successful fireplace ignition with active perk, setter input",
+      "expr": ["+",1,"v0"],
+      "sources": [[71,74,"ActionLightItemOnFire.OnFinishProgressServer"],["x1",7,"FireplaceBase.SetTerjeSkillSurvFuelModifier"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "numeric",
+      "requires": "active"
+    },
+    "rghfeet": {
+      "refs": ["surv:rghfeet"],
+      "unit": "boolean",
+      "when": "Veto Left/RightFoot bleed",
+      "expr": ["and","a0",["<=","roll",["abs","v0"]]],
+      "sources": [[45,10,"BleedingSourcesManagerBase.AttemptAddBleedingSourceBySelection"]],
+      "inputs": ["roll"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "rghhands": {
+      "refs": ["surv:rghhands"],
+      "unit": "boolean",
+      "when": "Veto Left/RightForeArmRoll bleed before bloody hands",
+      "expr": ["and","a0",["<=","roll",["abs","v0"]]],
+      "sources": [[45,17,"BleedingSourcesManagerBase.AttemptAddBleedingSourceBySelection"]],
+      "inputs": ["roll"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "durequipRefund": {
+      "refs": ["surv:durequip"],
+      "unit": "HP restored",
+      "when": "Server, clothing HP > 0, living owner, overall Health. Positive refund only.",
+      "expr": ["max",0,["*","healthDamage",["clip",["abs","v0"],0,1]]],
+      "sources": [[86,14,"ItemBase.EEHitBy"]],
+      "inputs": ["healthDamage"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "survzmbmodRefund": {
+      "refs": ["surv:survzmbmod"],
+      "unit": "HP restored",
+      "when": "Server, damage allowed, zombie source, zone Health",
+      "expr": ["max",0,["*","healthDamage",["clip",["abs","v0"],0,1]]],
+      "sources": [[89,379,"PlayerBase.TerjeSurvDmgModEEHitByHandler"]],
+      "inputs": ["healthDamage"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "contents": {
+      "refs": ["surv:durequip"],
+      "unit": "damage",
+      "when": "Cargo and attachments during clothing hit callback, living owner and clothing HP > 0",
+      "expr": ["*","damage",["clip",["+",1,"v0"],0,1]],
+      "sources": [[86,14,"ItemBase.EEHitBy"],[86,32,"ItemBase.DamageItemInCargo"],[86,37,"ItemBase.DamageItemAttachments"]],
+      "inputs": ["damage"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "foodInfo": {
+      "refs": ["surv:expert"],
+      "unit": "description code",
+      "when": "Client edible without medicalPillsCategory",
+      "expr": ["if","a0",2,"superCode"],
+      "sources": [[84,10,"Edible_Base.TerjeOverrideDescriptionByConsumableEffects"]],
+      "inputs": ["superCode"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "mask": {
+      "refs": ["surv:stashes"],
+      "unit": "boolean",
+      "when": "Visible diggable underground stash, base conditions and free space 1 m forward",
+      "expr": "a0",
+      "sources": [[74,40,"ActionTerjeMaskStash.ActionCondition"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "targetable": {
+      "refs": ["surv:survinst"],
+      "unit": "boolean",
+      "when": "Dedicated server, living unconscious player outside vehicle, animal or zombie AI",
+      "expr": ["or","base",["and","r0",["not","a0"]]],
+      "sources": [[89,227,"PlayerBase.CanBeTargetedByAI"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "mushroom": {
+      "refs": ["surv:mushprem"],
+      "unit": "boolean",
+      "when": "Client particles, parentless raw, rotten or dried mushroom",
+      "expr": "a0",
+      "sources": [[87,33,"MushroomBase.OnTerjeClientUpdate"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "qtstep": {
+      "refs": ["stlth:qtstep","stlth:ninja"],
+      "unit": "volume factor",
+      "when": "Step event unless muted, replicated channel and night bit. Client factors are separate wave calls. Applies even without boots. Shadow Trace mute wins.",
+      "expr": ["*",["clip",["+",1,"v0"],0,1],["if",["and","night","a1"],0.5,1]],
+      "sources": [[81,25,"DayZPlayerImplement.OnStepEvent"],[89,398,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[81,30,"DayZPlayerImplement.OnStepEvent"],[81,71,"DayZPlayerImplement.OnSoundEvent"],[89,313,"PlayerBase.TerjeSendSoundEvent"],[89,396,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[89,436,"PlayerBase.GetTerjeSkillsStealthPerkValueFromBitmask"],[89,456,"PlayerBase.UpdateTerjeSkillsStealthBitmask_Perk"],["x0",7,"DayZPlayerImplement.ModifyTerjeWaveMasterVolume"],["x0",20,"DayZPlayerImplement.PlaySound"]],
+      "inputs": ["night"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "coldbldd": {
+      "refs": ["stlth:coldbldd","stlth:ninja"],
+      "unit": "volume factor",
+      "when": "Voice, replicated channel and night bit. Client factors are separate wave calls.",
+      "expr": ["*",["clip",["+",1,"v0"],0,1],["if",["and","night","a1"],0.5,1]],
+      "sources": [[81,51,"DayZPlayerImplement.OnSoundEvent"],[89,293,"PlayerBase.TerjeSendSoundEvent"],[89,400,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[81,30,"DayZPlayerImplement.OnStepEvent"],[81,71,"DayZPlayerImplement.OnSoundEvent"],[89,313,"PlayerBase.TerjeSendSoundEvent"],[89,396,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[89,436,"PlayerBase.GetTerjeSkillsStealthPerkValueFromBitmask"],[89,456,"PlayerBase.UpdateTerjeSkillsStealthBitmask_Perk"],["x0",7,"DayZPlayerImplement.ModifyTerjeWaveMasterVolume"],["x0",20,"DayZPlayerImplement.PlaySound"]],
+      "inputs": ["night"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "qshooter": {
+      "refs": ["stlth:qshooter","stlth:ninja"],
+      "unit": "volume factor",
+      "when": "Weapon or Sound, replicated channel and night bit. Client factors are separate wave calls.",
+      "expr": ["*",["clip",["+",1,"v0"],0,1],["if",["and","night","a1"],0.5,1]],
+      "sources": [[81,65,"DayZPlayerImplement.OnSoundEvent"],[89,307,"PlayerBase.TerjeSendSoundEvent"],[89,399,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[81,30,"DayZPlayerImplement.OnStepEvent"],[81,71,"DayZPlayerImplement.OnSoundEvent"],[89,313,"PlayerBase.TerjeSendSoundEvent"],[89,396,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[89,436,"PlayerBase.GetTerjeSkillsStealthPerkValueFromBitmask"],[89,456,"PlayerBase.UpdateTerjeSkillsStealthBitmask_Perk"],["x0",7,"DayZPlayerImplement.ModifyTerjeWaveMasterVolume"],["x0",20,"DayZPlayerImplement.PlaySound"]],
+      "inputs": ["night"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "fitequip": {
+      "refs": ["stlth:fitequip","stlth:ninja"],
+      "unit": "volume factor",
+      "when": "Attachment or equipment, replicated channel and night bit. Client factors are separate wave calls.",
+      "expr": ["*",["clip",["+",1,"v0"],0,1],["if",["and","night","a1"],0.5,1]],
+      "sources": [[81,58,"DayZPlayerImplement.OnSoundEvent"],[89,300,"PlayerBase.TerjeSendSoundEvent"],[89,401,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[81,30,"DayZPlayerImplement.OnStepEvent"],[81,71,"DayZPlayerImplement.OnSoundEvent"],[89,313,"PlayerBase.TerjeSendSoundEvent"],[89,396,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],[89,436,"PlayerBase.GetTerjeSkillsStealthPerkValueFromBitmask"],[89,456,"PlayerBase.UpdateTerjeSkillsStealthBitmask_Perk"],["x0",7,"DayZPlayerImplement.ModifyTerjeWaveMasterVolume"],["x0",20,"DayZPlayerImplement.PlaySound"]],
+      "inputs": ["night"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "mute": {
+      "refs": ["stlth:shadowtrc"],
+      "unit": "boolean",
+      "when": "Client step with boots type None, not sprinting",
+      "expr": "a0",
+      "sources": [[81,14,"DayZPlayerImplement.OnStepEvent"],[89,395,"PlayerBase.UpdateTerjeSkillsStealthBitmask"],["x0",7,"DayZPlayerImplement.ModifyTerjeWaveMasterVolume"],["x0",20,"DayZPlayerImplement.PlaySound"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "Zombies": {
+      "refs": ["stlth:invisman"],
+      "unit": "vision coefficient",
+      "when": "Server, Zombies applicant",
+      "expr": ["*","base",["max",0,"Skills.StealthZombiesVisibilityModifier"],["if","receivedDamage",1,["clip",["+",1,"v0"],0,1]]],
+      "sources": [[79,21,"AITargetCallbacksPlayer.GetMaxVisionRangeModifier"],[81,94,"DayZPlayerImplement.AddNoise"]],
+      "inputs": ["base","receivedDamage"],
+      "settings": ["Skills.StealthZombiesVisibilityModifier"],
+      "kind": "numeric"
+    },
+    "Wolves": {
+      "refs": ["stlth:wolfinst"],
+      "unit": "vision coefficient",
+      "when": "Server, Wolves applicant",
+      "expr": ["*","base",["max",0,"Skills.StealthWolvesVisibilityModifier"],["if","receivedDamage",1,["clip",["+",1,"v0"],0,1]]],
+      "sources": [[79,39,"AITargetCallbacksPlayer.GetMaxVisionRangeModifier"]],
+      "inputs": ["base","receivedDamage"],
+      "settings": ["Skills.StealthWolvesVisibilityModifier"],
+      "kind": "numeric"
+    },
+    "Bears": {
+      "refs": ["stlth:bearfrnd"],
+      "unit": "vision coefficient",
+      "when": "Server, Bears applicant",
+      "expr": ["*","base",["max",0,"Skills.StealthBearsVisibilityModifier"],["if","receivedDamage",1,["clip",["+",1,"v0"],0,1]]],
+      "sources": [[79,51,"AITargetCallbacksPlayer.GetMaxVisionRangeModifier"]],
+      "inputs": ["base","receivedDamage"],
+      "settings": ["Skills.StealthBearsVisibilityModifier"],
+      "kind": "numeric"
+    },
+    "noise": {
+      "refs": ["stlth:invisman"],
+      "unit": "noise multiplier",
+      "when": "Server positive noise only",
+      "expr": ["*","base",["max",0,"Skills.StealthPlayerNoiseModifier"],["clip",["+",1,"v0"],0,1]],
+      "sources": [[79,21,"AITargetCallbacksPlayer.GetMaxVisionRangeModifier"],[81,94,"DayZPlayerImplement.AddNoise"]],
+      "inputs": ["base"],
+      "settings": ["Skills.StealthPlayerNoiseModifier"],
+      "kind": "numeric"
+    },
+    "catEyes": {
+      "refs": ["stlth:catvis"],
+      "unit": "PPE power",
+      "when": "Camera NV type 0, night or underground, request only if positive",
+      "expr": ["*","v0","Skills.StealthCatVisionPower"],
+      "sources": [[93,23,"MissionGameplay.OnUpdateTerjeCustomGUI"]],
+      "inputs": [],
+      "settings": ["Skills.StealthCatVisionPower"],
+      "kind": "numeric"
+    },
+    "finisher": {
+      "refs": ["stlth:silentkilr"],
+      "unit": "selection code",
+      "when": "Registered inactive blocks selection",
+      "expr": ["if",["and","r0",["not","a0"]],-1,"superCode"],
+      "sources": [[82,6,"DayZPlayerImplementMeleeCombat.TrySelectFinisherType"]],
+      "inputs": ["superCode"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "immunityHelper": {
+      "refs": ["immunity:resdiseasesmod"],
+      "unit": "immunity fraction",
+      "when": "Stock FindPerk check misses modifier. Set sameNamePerk false for stock. In the registered branch a missing modifier gives zero.",
+      "expr": ["if","sameNamePerk",["clip","v0",0,1],"internalImmunity"],
+      "sources": [[10,7,"TerjePlayerModifierBase.GetPlayerImmunity"],[10,10,"TerjePlayerModifierBase.GetPlayerImmunity"],[38,88,"TerjePlayerModifierRadiation.OnServerFixedTick"],[63,575,"TerjePlayerSkillsAccessor.IsPerkRegistered"]],
+      "inputs": ["sameNamePerk","internalImmunity"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "radiation": {
+      "refs": ["immunity:resdiseasesmod","immunity:radregen"],
+      "unit": "radiation decrease per tick",
+      "when": "Radiation > 0. Signed decrement, no zero floor on medicine strength here.",
+      "expr": ["*",["if",[">","antirad",0],["*","Radiation.MedsDecPerSec",["+",["-","antirad",["trunc","radiation"]],1]],"Radiation.CommonDecPerSec"],["+",1,"v0"],["+",1,"v1"],"dt"],
+      "sources": [[10,7,"TerjePlayerModifierBase.GetPlayerImmunity"],[10,10,"TerjePlayerModifierBase.GetPlayerImmunity"],[38,88,"TerjePlayerModifierRadiation.OnServerFixedTick"],[38,93,"TerjePlayerModifierRadiation.OnServerFixedTick"]],
+      "inputs": ["antirad","radiation","dt"],
+      "settings": ["Radiation.MedsDecPerSec","Radiation.CommonDecPerSec"],
+      "kind": "numeric"
+    },
+    "shield": {
+      "refs": ["immunity:radres"],
+      "unit": "protection fraction",
+      "when": "Body protection from area calculation",
+      "expr": ["clip",["+","protection",["*",["-",1,"protection"],"v0"]],0,1],
+      "sources": [[39,147,"PlayerBase.GetTerjeRadiationProtection"]],
+      "inputs": ["protection"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "coldresReduction": {
+      "refs": ["immunity:coldres"],
+      "unit": "same as base",
+      "when": "Influenza growth including eligible agent transfer after vaccine and immunity factors",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[15,67,"TerjePlayerModifierInfluenza.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "impactresReduction": {
+      "refs": ["immunity:impactres"],
+      "unit": "roll threshold",
+      "when": "Zombie and melee hematoma or eligible contusion, custom hematomaChance. Heavy melee bypasses hematoma roll. Melee requires bleedThreshold < 0.5, contusion also requires two-handed melee headshot. Test roll < threshold.",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[6,161,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,774,"BleedingSourcesManagerServer.TerjeOverrideProcessHit_FromConfig"],[6,401,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,408,"BleedingSourcesManagerServer.TerjeCustomProcessHit"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "durleathReduction": {
+      "refs": ["immunity:durleath"],
+      "unit": "roll threshold",
+      "when": "Zombie bleed/stub, melee stub or torso viscera, custom lightBleedingChance. Animal/heavy melee bypass stub roll. Melee requires bleedThreshold >= 0.5, torso viscera nested inside stub success. Test roll < threshold.",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[6,166,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,743,"BleedingSourcesManagerServer.TerjeOverrideProcessHit_FromConfig"],[6,424,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,429,"BleedingSourcesManagerServer.TerjeCustomProcessHit"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "zmbvirresReduction": {
+      "refs": ["immunity:zmbvirres"],
+      "unit": "roll threshold",
+      "when": "After qualifying zombie hematoma, bleed or stub, or custom zombieVirusChance Test roll < threshold.",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[6,226,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,823,"BleedingSourcesManagerServer.TerjeOverrideProcessHit_FromConfig"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "sepsisresReduction": {
+      "refs": ["immunity:sepsisres"],
+      "unit": "roll threshold",
+      "when": "Bear trap, wire, qualifying melee, firearm, custom sepsisInfectionChance or dirty wound tick (include dirty count and dt in base) Test roll < threshold.",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[6,171,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,842,"BleedingSourcesManagerServer.TerjeOverrideProcessHit_FromConfig"],[23,32,"TerjePlayerModifierWounds.OnServerFixedTick"],[25,103,"ActionBandageBase.CheckInfectionBandaging"],[25,161,"ActionBandageBase.CheckInfectionSurgery"],[35,77,"TerjeSyringeFull.OnApply"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "rabresReduction": {
+      "refs": ["immunity:rabres"],
+      "unit": "same as base",
+      "when": "Rabies > 0.1 growth after vaccine and immunity factors",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[20,63,"TerjePlayerModifierRabies.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "irnmindReduction": {
+      "refs": ["immunity:irnmind"],
+      "unit": "same as base",
+      "when": "Brain transfer degradation strength and subsequent degradation loss separately",
+      "expr": ["*","base",["-",1,["clip","v0",0,1]]],
+      "sources": [[16,80,"TerjePlayerModifierMind.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "poisonres": {
+      "refs": ["immunity:poisonres"],
+      "unit": "same as base",
+      "when": "Poison decline including antidote multiplier",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[19,56,"TerjePlayerModifierPoison.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "biohzres": {
+      "refs": ["immunity:biohzres"],
+      "unit": "same as base",
+      "when": "Biohazard decline including antidote multiplier",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[11,86,"TerjePlayerModifierBiohazard.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "hematomrec": {
+      "refs": ["immunity:hematomrec"],
+      "unit": "same as base",
+      "when": "Hematoma healing modifier",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[13,46,"TerjePlayerModifierHematomas.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "whealing": {
+      "refs": ["immunity:whealing"],
+      "unit": "same as base",
+      "when": "Bandage, suture and combined healing seconds including applicable dirty modifier",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[5,11,"BleedingSource.OnUpdateServer"],[23,27,"TerjePlayerModifierWounds.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "intoxicres": {
+      "refs": ["immunity:intoxicres"],
+      "unit": "same as base",
+      "when": "Overdose decline",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[17,24,"TerjePlayerModifierOverdose.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "fsleep": {
+      "refs": ["immunity:fsleep"],
+      "unit": "same as base",
+      "when": "Unconscious, comfort or common sleep gain",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[22,117,"TerjePlayerModifierSleeping.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "irnmind": {
+      "refs": ["immunity:irnmind"],
+      "unit": "same as base",
+      "when": "Mind restoration",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[16,80,"TerjePlayerModifierMind.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "recshock": {
+      "refs": ["immunity:recshock"],
+      "unit": "same as base",
+      "when": "Shock refill speed",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[8,9,"ShockMdfr.GetRefillSpeed"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "ftwarm": {
+      "refs": ["immunity:ftwarm"],
+      "unit": "same as base",
+      "when": "Influenza immunity heal threshold and decline rate separately. Warm recovery requires positive heat buffer and value below adjusted threshold.",
+      "expr": ["*","base",["+",1,"v0"]],
+      "sources": [[15,123,"TerjePlayerModifierInfluenza.OnServerFixedTick"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "bleedClock": {
+      "refs": ["immunity:whealing"],
+      "unit": "seconds added",
+      "when": "Active time before super update",
+      "expr": ["*","dt","v0"],
+      "sources": [[5,11,"BleedingSource.OnUpdateServer"],[23,27,"TerjePlayerModifierWounds.OnServerFixedTick"]],
+      "inputs": ["dt"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "foodPoison": {
+      "refs": ["immunity:svdinner"],
+      "unit": "poison increment",
+      "when": "Poison < 2.5, FOOD_POISON transfer only",
+      "expr": ["*","transfer",["clip",["-",1,"immunity"],0.2,1],["clip",["+",1,"v0"],0,1]],
+      "sources": [[19,61,"TerjePlayerModifierPoison.OnServerFixedTick"]],
+      "inputs": ["transfer","immunity"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "health": {
+      "refs": ["immunity:qhealing"],
+      "unit": "HP rate",
+      "when": "Common regeneration",
+      "expr": ["if","sickOrInjured",0,["*","base","Medicine.HealthRegenCommonModifier",["+",1,"v0"]]],
+      "sources": [[34,117,"PlayerBase.GetHealthRegenSpeed"]],
+      "inputs": ["sickOrInjured","base"],
+      "settings": ["Medicine.HealthRegenCommonModifier"],
+      "kind": "numeric"
+    },
+    "blood": {
+      "refs": ["immunity:bloodreg"],
+      "unit": "energy regen modifier",
+      "when": "Common blood regeneration energy term",
+      "expr": ["*","base","Medicine.BloodRegenCommonModifier",["+",1,"v0"]],
+      "sources": [[7,16,"BloodRegenMdfr.GetRegenModifierEnergy"]],
+      "inputs": ["base"],
+      "settings": ["Medicine.BloodRegenCommonModifier"],
+      "kind": "numeric"
+    },
+    "bloodLoss": {
+      "refs": ["immunity:thkblood"],
+      "unit": "blood per tick",
+      "when": "Viscera, stub, bullet, bandaged, sutured or both. Use count 1 for viscera. Supply zero for no active hemostatic.",
+      "expr": ["*","rate","count","dt",["/",1,["+",1,["max",0,"hemostaticStrength"]]],["clip",["+",1,"v0"],0.1,1]],
+      "sources": [[23,37,"TerjePlayerModifierWounds.OnServerFixedTick"],[23,49,"TerjePlayerModifierWounds.OnServerFixedTick"]],
+      "inputs": ["rate","count","dt","hemostaticStrength"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "pain": {
+      "refs": ["immunity:lowpain"],
+      "unit": "pain level",
+      "when": "Positive computed level only",
+      "expr": ["if",["and","a0",[">","level",0]],["-","level",1],"level"],
+      "sources": [[18,85,"TerjePlayerModifierPain.OnServerFixedTick"]],
+      "inputs": ["level"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "StubEffect": {
+      "refs": ["med:surgsw"],
+      "unit": "effectivity",
+      "when": "Item terjeSurgeryStubEffectivity, before outcome resolution",
+      "expr": ["*",["+",["if",["<=","effectivity",0],0.01,"effectivity"],["*",["clip",["-",1,["if",["<=","effectivity",0],0.01,"effectivity"]],0,1],"v0"]],"Medicine.MedicineStubSurgeryEffMod"],
+      "sources": [[33,120,"ItemBase.GetTerjeSurgeryStubEffectivity"]],
+      "inputs": ["effectivity"],
+      "settings": ["Medicine.MedicineStubSurgeryEffMod"],
+      "kind": "numeric"
+    },
+    "StubTime": {
+      "refs": ["med:surgeon"],
+      "unit": "seconds",
+      "when": "Item terjeSurgeryStubTime",
+      "expr": ["*",["if",["<","seconds",1],20,"seconds"],["clip",["+",1,"v0"],0,1],"Medicine.MedicineStubSurgeryTimeMod"],
+      "sources": [[33,41,"ItemBase.GetTerjeSurgeryVisceraTime"],[33,94,"ItemBase.GetTerjeSurgeryBulletTime"],[33,147,"ItemBase.GetTerjeSurgeryStubTime"]],
+      "inputs": ["seconds"],
+      "settings": ["Medicine.MedicineStubSurgeryTimeMod"],
+      "kind": "numeric"
+    },
+    "BulletEffect": {
+      "refs": ["med:surgbw"],
+      "unit": "effectivity",
+      "when": "Item terjeSurgeryBulletEffectivity, before outcome resolution",
+      "expr": ["*",["+",["if",["<=","effectivity",0],0.01,"effectivity"],["*",["clip",["-",1,["if",["<=","effectivity",0],0.01,"effectivity"]],0,1],"v0"]],"Medicine.MedicineBulletSurgeryEffMod"],
+      "sources": [[33,67,"ItemBase.GetTerjeSurgeryBulletEffectivity"]],
+      "inputs": ["effectivity"],
+      "settings": ["Medicine.MedicineBulletSurgeryEffMod"],
+      "kind": "numeric"
+    },
+    "BulletTime": {
+      "refs": ["med:surgeon"],
+      "unit": "seconds",
+      "when": "Item terjeSurgeryBulletTime",
+      "expr": ["*",["if",["<","seconds",1],30,"seconds"],["clip",["+",1,"v0"],0,1],"Medicine.MedicineBulletSurgeryTimeMod"],
+      "sources": [[33,41,"ItemBase.GetTerjeSurgeryVisceraTime"],[33,94,"ItemBase.GetTerjeSurgeryBulletTime"],[33,147,"ItemBase.GetTerjeSurgeryStubTime"]],
+      "inputs": ["seconds"],
+      "settings": ["Medicine.MedicineBulletSurgeryTimeMod"],
+      "kind": "numeric"
+    },
+    "VisceraEffect": {
+      "refs": ["med:surgint"],
+      "unit": "effectivity",
+      "when": "Item terjeSurgeryVisceraEffectivity, before outcome resolution",
+      "expr": ["*",["+",["if",["<=","effectivity",0],0.01,"effectivity"],["*",["clip",["-",1,["if",["<=","effectivity",0],0.01,"effectivity"]],0,1],"v0"]],"Medicine.MedicineVisceraSurgeryEffMod"],
+      "sources": [[33,14,"ItemBase.GetTerjeSurgeryVisceraEffectivity"]],
+      "inputs": ["effectivity"],
+      "settings": ["Medicine.MedicineVisceraSurgeryEffMod"],
+      "kind": "numeric"
+    },
+    "VisceraTime": {
+      "refs": ["med:surgeon"],
+      "unit": "seconds",
+      "when": "Item terjeSurgeryVisceraTime",
+      "expr": ["*",["if",["<","seconds",1],60,"seconds"],["clip",["+",1,"v0"],0,1],"Medicine.MedicineVisceraSurgeryTimeMod"],
+      "sources": [[33,41,"ItemBase.GetTerjeSurgeryVisceraTime"],[33,94,"ItemBase.GetTerjeSurgeryBulletTime"],[33,147,"ItemBase.GetTerjeSurgeryStubTime"]],
+      "inputs": ["seconds"],
+      "settings": ["Medicine.MedicineVisceraSurgeryTimeMod"],
+      "kind": "numeric"
+    },
+    "contamination": {
+      "refs": ["med:cleanstr","immunity:sepsisres"],
+      "unit": "roll threshold",
+      "when": "Operator then patient. Apply separately to each hand/glove and item threshold including procedure setting, or dirty syringe threshold. Test roll < threshold.",
+      "expr": ["*","base",["clip",["+",1,"v0"],0,1],["-",1,["clip","v1",0,1]]],
+      "sources": [[25,129,"ActionBandageBase.CheckInfectionBandaging"],[25,191,"ActionBandageBase.CheckInfectionSurgery"],[35,66,"TerjeSyringeFull.OnApply"],[6,171,"BleedingSourcesManagerServer.TerjeCustomProcessHit"],[6,842,"BleedingSourcesManagerServer.TerjeOverrideProcessHit_FromConfig"],[23,32,"TerjePlayerModifierWounds.OnServerFixedTick"],[25,103,"ActionBandageBase.CheckInfectionBandaging"],[25,161,"ActionBandageBase.CheckInfectionSurgery"],[35,77,"TerjeSyringeFull.OnApply"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric",
+      "actors": ["operator","patient"]
+    },
+    "bandaging": {
+      "refs": ["med:mastdress"],
+      "unit": "seconds per repeat",
+      "when": "Self or target, operator skill",
+      "expr": ["max",1,["*",["if",[">","effectivity",0],["/","base","effectivity"],"base"],["+",1,"v0"],"Medicine.MedicineBandagingTimeMod"]],
+      "sources": [[25,11,"ActionBandageSelfCB.CreateActionComponent"],[25,45,"ActionBandageTargetCB.CreateActionComponent"]],
+      "inputs": ["effectivity","base"],
+      "settings": ["Medicine.MedicineBandagingTimeMod"],
+      "kind": "numeric"
+    },
+    "duration": {
+      "refs": ["med:pharmac"],
+      "unit": "seconds",
+      "when": "Recipient, eligible positive timer with strength check passed where applicable",
+      "expr": ["min",["if",["<=","cap",0],1800,"cap"],["+","current",["*","seconds","amount",["+",1,"v0"]]]],
+      "sources": [[0,73,"TerjeConsumableEffects.Apply"],[0,24,"TerjeConsumableEffects.TerjeGetMaxTimeSec"],[0,32,"TerjeConsumableEffects.TerjeGetActiveTimeSec"],[9,35,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],[9,240,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],["x5",18,"TerjeConsumableEffects.TerjeApplyPositiveEffects"]],
+      "inputs": ["cap","current","seconds","amount"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "vaccine": {
+      "refs": ["med:pharmac"],
+      "unit": "seconds",
+      "when": "Positive influenza, zombie virus or rabies vaccine time replaces current timer",
+      "expr": ["*","seconds","amount",["+",1,"v0"]],
+      "sources": [[0,73,"TerjeConsumableEffects.Apply"],[9,249,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],[9,255,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],[9,261,"TerjeConsumableEffects.TerjeApplyPositiveEffects"]],
+      "inputs": ["seconds","amount"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "expantib": {
+      "refs": ["med:expantib"],
+      "unit": "strength level",
+      "when": "Antibiotic or rabies antibiotic on recipient before comparison with active level",
+      "expr": ["if",["and","a0",[">","level",0],["<","level",3]],["+","level",1],"level"],
+      "sources": [[9,43,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],[9,61,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],[0,15,"TerjeConsumableEffects.TerjeSkillModification"]],
+      "inputs": ["level"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "anestlog": {
+      "refs": ["med:anestlog"],
+      "unit": "strength level",
+      "when": "Painkiller on recipient before comparison with active level",
+      "expr": ["if",["and","a0",[">","level",0],["<","level",3]],["+","level",1],"level"],
+      "sources": [[9,25,"TerjeConsumableEffects.TerjeApplyPositiveEffects"],[0,15,"TerjeConsumableEffects.TerjeSkillModification"]],
+      "inputs": ["level"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "cpr": {
+      "refs": ["med:brnlife"],
+      "unit": "boolean",
+      "when": "Base CPR action allowed, knockout revival separately configurable",
+      "expr": ["or",["not","r0"],"a0"],
+      "sources": [[26,10,"ActionCPR.ActionCondition"],[26,12,"ActionCPR.ActionCondition"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "pillrecog": {
+      "refs": ["med:pillrecog"],
+      "unit": "description code",
+      "when": "Client category medicalPillsCategory in this priority order",
+      "expr": ["if",["or",["not","r0"],"a0"],1,"superCode"],
+      "sources": [[33,235,"ItemBase.TerjeOverrideDescriptionByConsumableEffects"]],
+      "inputs": ["superCode"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "amplrecog": {
+      "refs": ["med:amplrecog"],
+      "unit": "description code",
+      "when": "Client category medicalAmpoulsCategory in this priority order",
+      "expr": ["if",["or",["not","r0"],"a0"],1,"superCode"],
+      "sources": [[33,242,"ItemBase.TerjeOverrideDescriptionByConsumableEffects"]],
+      "inputs": ["superCode"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "injrecog": {
+      "refs": ["med:injrecog"],
+      "unit": "description code",
+      "when": "Client category medicalInjectorsCategory in this priority order",
+      "expr": ["if",["or",["not","r0"],"a0"],1,"superCode"],
+      "sources": [[33,249,"ItemBase.TerjeOverrideDescriptionByConsumableEffects"]],
+      "inputs": ["superCode"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "inspect": {
+      "refs": ["med:stethscp"],
+      "unit": "inspection tier",
+      "when": "Server with skills, live target, usable stethoscope in eyewear. Zero means no stats filled. Empty hands required. Tier 1 reports presence, tier 2 adds severity, tier 3 also checks early infection.",
+      "expr": ["if","r0","t0",3],
+      "sources": [[31,164,"ActionStethoscopeInspect.SetupAction"],[31,166,"ActionStethoscopeInspect.SetupAction"],[31,188,"ActionStethoscopeInspect.ActionCondition"],["x2",14,"TerjePlayerInspectableStats.TerjePlayerInspectableStats"],["x3",12,"TerjePlayerInspectableStats.OnInit"],["x4",74,"TerjePlayerInspectableStats.OnInit"],["x4",118,"TerjePlayerInspectableStats.OnInit"],["x4",146,"TerjePlayerInspectableStats.OnInit"],["x4",174,"TerjePlayerInspectableStats.OnInit"],["x4",226,"TerjePlayerInspectableStats.OnInit"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "burn": {
+      "refs": ["surv:maintngfire"],
+      "unit": "fuel per time",
+      "when": "After active ignition, multiplayer burn rate while this modifier persists",
+      "expr": ["/","base",["max",1,["+",1,"v0"]]],
+      "sources": [[71,74,"ActionLightItemOnFire.OnFinishProgressServer"],["x1",7,"FireplaceBase.SetTerjeSkillSurvFuelModifier"],["x1",14,"FireplaceBase.GetFuelBurnRateMP"]],
+      "inputs": ["base"],
+      "settings": [],
+      "kind": "numeric",
+      "requires": "active"
+    },
+    "hunt_exphunter": {
+      "refs": ["hunt:exphunter"],
+      "unit": "direct damage coefficient",
+      "when": "Animal projectile, player source, active only. Queue separate dummy hit after 100 ms.",
+      "expr": ["*","zoneHealthDamage","v0"],
+      "sources": [[80,177,"AnimalBase.TerjeHuntingDamageProcessing"]],
+      "inputs": ["zoneHealthDamage"],
+      "settings": [],
+      "kind": "numeric",
+      "requires": "active"
+    },
+    "hunt_knwanatomy": {
+      "refs": ["hunt:knwanatomy"],
+      "unit": "direct damage coefficient",
+      "when": "Animal melee, player source, active only. Queue separate dummy hit after 100 ms.",
+      "expr": ["*","zoneHealthDamage","v0"],
+      "sources": [[80,185,"AnimalBase.TerjeHuntingDamageProcessing"]],
+      "inputs": ["zoneHealthDamage"],
+      "settings": [],
+      "kind": "numeric",
+      "requires": "active"
+    },
+    "fish_remrotf": {
+      "refs": ["fish:remrotf"],
+      "unit": "boolean",
+      "when": "Whole fish or fillet, rotten with quantity and OpenItemSpillRange tool. Test meat first, then fish, then produce.",
+      "expr": "a0",
+      "sources": [[57,60,"TerjeCutRottenMeat.CanDo"],[57,73,"TerjeCutRottenMeat.CanDo"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "hunt_remvrot": {
+      "refs": ["hunt:remvrot"],
+      "unit": "boolean",
+      "when": "Meat, rotten with quantity and OpenItemSpillRange tool. Test meat first, then fish, then produce.",
+      "expr": "a0",
+      "sources": [[57,55,"TerjeCutRottenMeat.CanDo"],[57,73,"TerjeCutRottenMeat.CanDo"]],
+      "inputs": [],
+      "settings": [],
+      "kind": "gate"
+    },
+    "hunt_trapexp": {
+      "refs": ["hunt:trapexp"],
+      "unit": "boolean",
+      "when": "Non-water trap setup on server by living player. Reuse indicator on SetCanCatch.",
+      "expr": ["and","baseCanCatch",["if","r0",["<","roll","v0"],"priorIndicator"]],
+      "sources": [[90,12,"TrapSpawnBase.SetupTrapPlayer"],[90,26,"TrapSpawnBase.SetupTrapPlayer"],[90,34,"TrapSpawnBase.SetCanCatch"]],
+      "inputs": ["baseCanCatch","roll","priorIndicator"],
+      "settings": [],
+      "kind": "roll"
+    },
+    "surv_anctechAccess": {
+      "refs": ["surv:anctech"],
+      "unit": "boolean",
+      "when": "Listed recipes, base conditions must pass",
+      "expr": ["and","base",["or",["not","r0"],"Skills.AllowCraftingWithoutPerks","a0"]],
+      "sources": [[53,11,"CraftHandDrillKit.Do"],[53,16,"CraftHandDrillKit.TerjeCanDo"],[64,13,"TerjeSkillsCraftingHelper.CanDoCraftPerkRequired"]],
+      "inputs": ["base"],
+      "settings": ["Skills.AllowCraftingWithoutPerks"],
+      "kind": "gate"
+    },
+    "surv_anctechHealth": {
+      "refs": ["surv:anctech"],
+      "unit": "normalized HP",
+      "when": "On completion for each result, including permitted inactive crafting",
+      "expr": ["if","r0",["clip","v0",0.1,1],"original"],
+      "sources": [[53,11,"CraftHandDrillKit.Do"],[53,16,"CraftHandDrillKit.TerjeCanDo"],[64,39,"TerjeSkillsCraftingHelper.DoCraftPerkRequired"]],
+      "inputs": ["original"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "surv_bushcraftAccess": {
+      "refs": ["surv:bushcraft"],
+      "unit": "boolean",
+      "when": "Listed recipes, base conditions must pass",
+      "expr": ["and","base",["or",["not","r0"],"Skills.AllowCraftingWithoutPerks","a0"]],
+      "sources": [[53,35,"CraftArrow.Do"],[53,40,"CraftArrow.TerjeCanDo"],[53,59,"CraftArrowBone.Do"],[53,64,"CraftArrowBone.TerjeCanDo"],[53,83,"CraftBaseBallBatBarbed.Do"],[53,88,"CraftBaseBallBatBarbed.TerjeCanDo"],[53,107,"CraftBaseBallBatNailed.Do"],[53,112,"CraftBaseBallBatNailed.TerjeCanDo"],[53,131,"CraftBoneKnife.Do"],[53,136,"CraftBoneKnife.TerjeCanDo"],[53,155,"CraftStoneKnife.Do"],[53,160,"CraftStoneKnife.TerjeCanDo"],[53,179,"CraftSpearStone.Do"],[53,184,"CraftSpearStone.TerjeCanDo"],[53,203,"CraftGhillieAttachment.Do"],[53,208,"CraftGhillieAttachment.TerjeCanDo"],[53,227,"CraftGhillieBushrag.Do"],[53,232,"CraftGhillieBushrag.TerjeCanDo"],[53,251,"CraftGhillieHood.Do"],[53,256,"CraftGhillieHood.TerjeCanDo"],[53,275,"CraftGhillieSuit.Do"],[53,280,"CraftGhillieSuit.TerjeCanDo"],[53,299,"CraftGhillieTop.Do"],[53,304,"CraftGhillieTop.TerjeCanDo"],[53,323,"CraftImprovisedLeatherBag.Do"],[53,328,"CraftImprovisedLeatherBag.TerjeCanDo"],[53,347,"CraftLeatherCourierBag.Do"],[53,352,"CraftLeatherCourierBag.TerjeCanDo"],[53,371,"CraftLeatherSack.Do"],[53,376,"CraftLeatherSack.TerjeCanDo"],[53,395,"CraftSpearBone.Do"],[53,400,"CraftSpearBone.TerjeCanDo"],[65,5,"ActionCraftStoneKnifeEnv.ActionCondition"],[65,12,"ActionCraftStoneKnifeEnv.OnFinishProgressServer"],[65,21,"ActionCraftBoneKnifeEnv.ActionCondition"],[65,28,"ActionCraftBoneKnifeEnv.OnFinishProgressServer"],[64,13,"TerjeSkillsCraftingHelper.CanDoCraftPerkRequired"]],
+      "inputs": ["base"],
+      "settings": ["Skills.AllowCraftingWithoutPerks"],
+      "kind": "gate"
+    },
+    "surv_bushcraftHealth": {
+      "refs": ["surv:bushcraft"],
+      "unit": "normalized HP",
+      "when": "On completion for each result, including permitted inactive crafting",
+      "expr": ["if","r0",["clip","v0",0.1,1],"original"],
+      "sources": [[53,35,"CraftArrow.Do"],[53,40,"CraftArrow.TerjeCanDo"],[53,59,"CraftArrowBone.Do"],[53,64,"CraftArrowBone.TerjeCanDo"],[53,83,"CraftBaseBallBatBarbed.Do"],[53,88,"CraftBaseBallBatBarbed.TerjeCanDo"],[53,107,"CraftBaseBallBatNailed.Do"],[53,112,"CraftBaseBallBatNailed.TerjeCanDo"],[53,131,"CraftBoneKnife.Do"],[53,136,"CraftBoneKnife.TerjeCanDo"],[53,155,"CraftStoneKnife.Do"],[53,160,"CraftStoneKnife.TerjeCanDo"],[53,179,"CraftSpearStone.Do"],[53,184,"CraftSpearStone.TerjeCanDo"],[53,203,"CraftGhillieAttachment.Do"],[53,208,"CraftGhillieAttachment.TerjeCanDo"],[53,227,"CraftGhillieBushrag.Do"],[53,232,"CraftGhillieBushrag.TerjeCanDo"],[53,251,"CraftGhillieHood.Do"],[53,256,"CraftGhillieHood.TerjeCanDo"],[53,275,"CraftGhillieSuit.Do"],[53,280,"CraftGhillieSuit.TerjeCanDo"],[53,299,"CraftGhillieTop.Do"],[53,304,"CraftGhillieTop.TerjeCanDo"],[53,323,"CraftImprovisedLeatherBag.Do"],[53,328,"CraftImprovisedLeatherBag.TerjeCanDo"],[53,347,"CraftLeatherCourierBag.Do"],[53,352,"CraftLeatherCourierBag.TerjeCanDo"],[53,371,"CraftLeatherSack.Do"],[53,376,"CraftLeatherSack.TerjeCanDo"],[53,395,"CraftSpearBone.Do"],[53,400,"CraftSpearBone.TerjeCanDo"],[65,5,"ActionCraftStoneKnifeEnv.ActionCondition"],[65,12,"ActionCraftStoneKnifeEnv.OnFinishProgressServer"],[65,21,"ActionCraftBoneKnifeEnv.ActionCondition"],[65,28,"ActionCraftBoneKnifeEnv.OnFinishProgressServer"],[64,39,"TerjeSkillsCraftingHelper.DoCraftPerkRequired"]],
+      "inputs": ["original"],
+      "settings": [],
+      "kind": "numeric"
+    },
+    "zVirusEarly": {
+      "refs": ["med:stethscp"],
+      "unit": "boolean",
+      "when": "Stethoscope setup passed, zVirus level not positive. Show incubation entry.",
+      "expr": ["and",[">=",["if","r0","t0",3],3],[">","value",0.01]],
+      "sources": [[31,164,"ActionStethoscopeInspect.SetupAction"],[31,166,"ActionStethoscopeInspect.SetupAction"],["x4",118,"TerjePlayerInspectableStats.OnInit"]],
+      "inputs": ["value"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "sepsisEarly": {
+      "refs": ["med:stethscp"],
+      "unit": "boolean",
+      "when": "Stethoscope setup passed, sepsis level not positive. Show incubation entry.",
+      "expr": ["and",[">=",["if","r0","t0",3],3],[">","value",0.01]],
+      "sources": [[31,164,"ActionStethoscopeInspect.SetupAction"],[31,166,"ActionStethoscopeInspect.SetupAction"],["x4",146,"TerjePlayerInspectableStats.OnInit"]],
+      "inputs": ["value"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "rabiesEarly": {
+      "refs": ["med:stethscp"],
+      "unit": "boolean",
+      "when": "Stethoscope setup passed, rabies level not positive. Show incubation entry.",
+      "expr": ["and",[">=",["if","r0","t0",3],3],[">","value",0.1]],
+      "sources": [[31,164,"ActionStethoscopeInspect.SetupAction"],[31,166,"ActionStethoscopeInspect.SetupAction"],["x4",174,"TerjePlayerInspectableStats.OnInit"]],
+      "inputs": ["value"],
+      "settings": [],
+      "kind": "gate"
+    },
+    "influenzaEarly": {
+      "refs": ["med:stethscp"],
+      "unit": "boolean",
+      "when": "Stethoscope setup passed, influenza level not positive. Show incubation entry.",
+      "expr": ["and",[">=",["if","r0","t0",3],3],[">","value",0.5]],
+      "sources": [[31,164,"ActionStethoscopeInspect.SetupAction"],[31,166,"ActionStethoscopeInspect.SetupAction"],["x4",226,"TerjePlayerInspectableStats.OnInit"]],
+      "inputs": ["value"],
+      "settings": [],
+      "kind": "gate"
+    }
+  }
+}
