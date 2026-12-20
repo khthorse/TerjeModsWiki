@@ -78,3 +78,7 @@ Both character views now use independent expandable sections for all ten skills 
 The skills overview and both character tools explain the distinction between observed current levels/active tiers and hypothetical purchases/point budgets, with a concrete example and links between the two. Profiles remain independent; automatic gameplay calculator integration is not yet implemented.
 
 Skillbook pages share a plain-language reading guide, with an additive XP example, level eligibility, consumption rules and expandable technical source evidence. See research/skill-training.md for the verification against the pinned implementation and limitations for server overrides.
+
+### Skill encyclopedia navigation and readable training
+
+Skill and perk pages share a compact ten-skill icon navigator, an overview link, and numbered footnotes leading to a single source list at the bottom. Training activities now explain XP rewards in player-facing language; all 48 researched activity conditions and exact award references remain in the training dataset. The Training and Skillbooks catalogues reuse the same presentation and local footnotes. Skillbook detail pages also place reading evidence at the bottom. Technical skill-level calculations remain accessible separately. Other wiki sections retain their existing source layouts pending a broader presentation review.
