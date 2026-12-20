@@ -40,3 +40,16 @@ Mind and sleep icons represent remaining reserves, not stacks of disease. As the
 ## Wiki representation and data
 
 Original sprites remain unmodified. Render level 5 as static red with a blinking-in-game label for accessibility. Store inherited rules separately from the Terje badge override (which remains no_override). Machine-readable evidence lives in data/medical-icons.raw.json and condition intervals in data/medical-conditions.json. Do not assert an official coma/knockout sprite without evidence. Browser rendering and runtime game comparison remain outstanding.
+
+
+## Sleeping bags and rest equipment
+
+The sleeping bag is a deployable TentBase subclass, not a consumable medicine. Both blue and woodland classes are configured in TerjeMedicine/Tools/config.cpp:955–975; retain that source category for extraction and asset jobs, but classify them under Survival / Equipment / Camping & sleep in the wiki.
+
+- [TerjeSleepingBag.c](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c): pitched state activates UniversalTemperatureSource; full radius 0.5 m, maximum radius 1 m, temperature cap 5, update interval 2.5 s. Packing deactivates it.
+- [ActionUseTerjeSleepingBag.c](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionUseTerjeSleepingBag.c): pitched bag, strict distance <0.65 m, erect/crouch, no vehicle, Medicine.EnableSleepingbagAction enabled, client emote eligibility. End action positions and rotates player on bag and plays lying-down emote. Default action enabled (settings line 307).
+- Sleeping modifier (above) has no bag-specific recovery branch. Ordinary sleeping adds 10 reserve points/sec by default, active heat buffer adds 25/sec instead; both multiplied by 1+active immunity:fsleep value. Subtract common depletion of 1/sec if damage allowed. Thus default net rates without perks or other effects are 9 and 24 points/sec respectively. Unconscious recovery has separate priority and default 2.5/sec gross. Temperature, wound and sickness block, energed state and full-reserve settings affect sleep. The bag's warmth can support sleep but does not directly grant a heat buffer or guarantee faster recovery.
+- While sleeping state is positive and the player is conscious, configured additions to health, blood and mind apply (defaults 0.25, 1 and 1 points/sec; settings lines 421,423,425). This is general sleeping behavior, not a property of the sleeping bag.
+- No respawn registration or bag-specific sleep multiplier found in audited bag class and actions. Actual heat comfort in specific weather, inherited vanilla tent mechanics and persistence remain unverified.
+
+Structured gameplay notes live with the sleeping bag catalog entries; the classification is a separate editorial field, so source paths, class IDs, reviewed appearances and extraction categories remain intact.
