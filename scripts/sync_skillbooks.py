@@ -15,7 +15,7 @@ def sync(catalog, training, visuals):
     seen = set()
     for ident, skill, minimum, maximum, xp, file, line in training["books"]:
         book = visuals["books"][ident]
-        if ident in seen or book["skill"] != skill or book["config"] != training["files"][file]:
+        if ident in seen or book["skill"] != skill or book["config"] != training["files"][str(file)]:
             raise ValueError("Skillbook source mismatch: " + ident)
         seen.add(ident)
         row = {
