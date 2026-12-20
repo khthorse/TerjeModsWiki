@@ -1,5 +1,6 @@
 """Validate pinned wiki data and assemble only the public website files."""
 import json
+import hashlib
 import math
 import shutil
 from pathlib import Path
@@ -147,6 +148,26 @@ def asset_paths(root):
                     require(header[:8] == b"glTF\x02\x00\x00\x00", f"Invalid GLB: {rel}")
                     need_viewer = True
                 paths.add(rel)
+    visuals = load(root / "data/skill-visuals.json")
+    publication = visuals.get("publication")
+    if publication:
+        require(publication["revision"] == visuals["commit"], "Skill sprite publication revision mismatch")
+        expected = {s["icon"] for s in visuals["skills"].values()}
+        expected.update(p[k] for s in visuals["skills"].values() for p in s["perks"].values() for k in ("enabled", "disabled"))
+        for atlas in ("TerjePerkLevels_icon", "TerjeSkillBorders_icon"):
+            expected.update(atlas + "/" + key for key in visuals["sets"][atlas]["sprites"])
+        require(set(publication["sprites"]) == expected, "Incomplete or unexpected published skill sprites")
+        for ref, record in publication["sprites"].items():
+            atlas, sprite = ref.split("/")
+            audited = visuals["sets"][atlas]["sprites"][sprite]
+            rel = record["path"]
+            require(rel == "assets/icons/skills/" + ref + ".png", "Unexpected sprite path")
+            p = root / rel
+            require(p.is_file() and p.resolve().is_relative_to((root / "assets").resolve()), "Missing skill sprite: " + rel)
+            data = p.read_bytes()
+            require(data.startswith(b"\x89PNG\r\n\x1a\n") and hashlib.sha256(data).hexdigest() == record["sha256"], "Skill sprite hash mismatch: " + rel)
+            require(record["rgbaSha256"] == audited["rgbaSha256"] and [record["width"], record["height"]] == audited["rect"][2:], "Skill sprite audit mismatch: " + rel)
+            paths.add(rel)
     if need_viewer:
         for rel in ("assets/vendor/model-viewer.min.js", "assets/vendor/model-viewer.LICENSE.txt"):
             require((root / rel).is_file(), f"Missing viewer asset: {rel}")
