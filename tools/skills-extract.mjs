@@ -98,6 +98,8 @@ function validate(db,index){
  check(db.skills.length===10&&count===121&&tiers===565,'inventory')
  const level=x=>db.levels.filter(n=>n<=x).length
  for(const [x,n] of [[0,0],[99,0],[100,1],[499,4],[500,5],[99999,49],[100000,50],[110000,50]])check(level(x)===n,'xp '+x)
+ const credit=(current,high,next,rate)=>next>current&&next>high?(next-current)*rate:0
+ check(credit(4,5,5,1)===0&&credit(4,5,6,1)===2&&credit(5,5,6,2)===2,'high range')
  const quick=db.skills.find(s=>s.id==='athlc').perks.find(p=>p.id==='quickf')
  const effective=(xp,bought)=>quick.values[quick.requiredSkillLevels.slice(0,bought).findLastIndex(n=>n<=level(xp))]??null
  check(effective(499,2)===-0.05&&effective(500,2)===-0.1&&effective(500,0)===null,'tier fallback')
