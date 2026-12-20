@@ -106,3 +106,12 @@ Finish a functional TerjeMods wiki and asset studio first. Expand the same struc
 - [ ] Reuse asset review tools for multiple appearances and manually curated presentation profiles. Keep extracted vanilla assets private unless publication rights are established; verify community source and asset permissions separately.
 
 This is a future scope decision, not a claim that every map or server configuration is available. Namalsk backpack lifetime changes remain an example motivating the feature, not a verified historical finding.
+
+## Skills integration update
+
+- [x] Merge W09–W12 research.
+- [x] Add beginner guides, detailed training tables and skillbook requirements.
+- [x] Separate active character entry from purchase planning.
+- [ ] Validate active character storage and add multiple profiles/import/export.
+- [ ] Extract and approve skill/perk sprites before publishing.
+- [ ] Implement tested formula adapters and integrate medical role-specific inputs before expanding calculators.
