@@ -1,0 +1,18 @@
+{
+  "project": "TerjeModsWiki",
+  "purpose": "Noncommercial DayZ companion wiki",
+  "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+  "sources": [
+    {
+      "prefix": "terjemedicine/",
+      "holder": "TerjeMods / Terje Bruoygard",
+      "allow_preview": true
+    },
+    {
+      "prefix": "dz/",
+      "holder": "Bohemia Interactive / DayZ",
+      "allow_preview": true
+    }
+  ],
+  "unknown_source": "block"
+}
