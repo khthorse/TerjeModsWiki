@@ -117,3 +117,30 @@ Runs a fresh ODOL probe, deduplicates paths case-insensitively (including Window
     docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-dependencies
 
 The first command lists explicit vanilla model references and unresolved inheritance separately. The second imports one first LOD per unique referenced vanilla model and combines discovered file hashes into work/vanilla-dependencies/<revision>/manifest.json. A single verified Codeine mapping is included. No vanilla model is rendered by this command; no assets are copied or published. Config overrides are recorded in plan.json but their files are not yet resolved, and proxies and inherited vanilla config still require work. A failed probe does not stop the rest of the inventory. Use --limit to test a subset; a limited run produces a partial manifest. Do not use it as a complete cache or sync list until the unresolved categories are handled.
+
+## Local Asset Studio: thumbnail and 3D review
+
+After completing the custom batch render, launch on the host (not inside Docker):
+
+    python review_thumbnails.py
+
+On Linux use python3 if necessary. The application opens http://127.0.0.1:8766 and binds only to loopback. No additional Python packages are required. The local model-viewer 4.1.0 bundle must exist at assets/vendor/model-viewer.min.js in the wiki checkout. Use --port for an alternate port or --root for an alternate compatible batch manifest directory.
+
+Search and filter the gallery, click a thumbnail to enlarge, then approve, reject or queue a rerender. A/R/F and arrow keys work in the thumbnail preview; Escape closes it. Bulk approval applies only to visible unreviewed clean PNGs, not GLBs.
+
+Open Adjust orientation in 3D to inspect the original GLB materials and review the model independently. The optional Solid preview suppresses transparency for inspection only; turn it off before approving a GLB. Material alpha modes are listed for troubleshooting. PNG and GLB decisions are independently associated with SHA-256 hashes so changed files require fresh review.
+
+Camera controls:
+- Drag to orbit or enter azimuth, polar angle (0.1–179.9 degrees), and roll (−180–180 degrees) numerically; Apply numbers updates the preview.
+- Roll rotates geometry about the viewing axis without rotating the viewport. Roll ±90 buttons provide quick corrections. The Blender renderer uses the corresponding camera roll rather than altering exported geometry.
+- Copy/paste angles within the review session, or queue the same orientation for all appearances sharing the model path. The latter replaces their thumbnail review decisions; check the confirmation count.
+- Save view & queue rerender records the angles and queues that thumbnail. Reset view restores the last rendered camera settings.
+
+Decisions and camera settings are stored in work/output/models/<revision>/thumbnail-review.json; keep this local file backed up. Close the review application before changing render files. On Windows with the GPU worker, apply queued corrections using:
+
+    docker compose -f compose.yaml -f compose.gpu.yaml build
+    docker compose -f compose.yaml -f compose.gpu.yaml run --rm assets render-all
+
+On the CPU worker use the default compose file. Completed unqueued jobs are reused. A queued PNG or GLB currently regenerates both files; changed hashes invalidate their respective approvals. Reopen the app to inspect the results. Do not use --force unless intentionally rerendering all selected jobs.
+
+The browser preview uses approximate lighting and perspective; final PNG uses Blender orthographic framing. Matching roll visually against Blender remains a maintainer test requirement. Public catalog integration of approved batch assets and matching initial 3D roll, geometry/state editing, mixed-source batch rendering and automatic publication remain outstanding. The app does not stage or publish assets. Private vanilla assets must remain private pending clearance.
