@@ -18,7 +18,8 @@ def stage(batch, wiki=ROOT):
     batch, wiki = Path(batch).resolve(), Path(wiki).resolve()
     lock = read(wiki / "research/source-lock.json")
     manifest = read(batch / "manifest.json")
-    decisions = read(batch / "thumbnail-review.json")
+    decisions_path = batch / "thumbnail-review.json"
+    decisions = read(decisions_path) if decisions_path.is_file() else {}
     catalog_path = wiki / "data/item-catalog.raw.json"
     catalog = read(catalog_path)
     if manifest["revision"] != lock["commit"] or catalog["source"]["commit"] != lock["commit"]:
@@ -32,11 +33,16 @@ def stage(batch, wiki=ROOT):
         ident = job["id"]
         d = decisions.get(ident, {})
         if d.get("reference_only"):
+            skipped.append({"id":ident,"reason":"Reference only"})
             for a in job.get("aliases", []):
                 if a["id"] in entries:
                     touched.add(a["id"])
             continue
         if d.get("decision") != "approved" or d.get("model_decision") != "approved":
+            missing_approvals = []
+            if d.get("decision") != "approved": missing_approvals.append("PNG")
+            if d.get("model_decision") != "approved": missing_approvals.append("3D")
+            skipped.append({"id":ident,"reason":"Approval required: " + " and ".join(missing_approvals)})
             continue
         folder = (batch / job["output_rel"]).resolve()
         if not folder.is_relative_to(batch):
