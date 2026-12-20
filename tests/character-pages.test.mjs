@@ -107,3 +107,15 @@ test("large skill steppers respect level bounds and preserve manual input",()=>{
  assert.equal(input(first,"Skill level").value,"1");
  assert.equal(get(planKey).skills.immunity.level,1);
 });
+
+test("both character pages explain the separate observed and planning profiles",()=>{
+ for(const [render,target] of [[showActiveCharacter,"#planner"],[showCharacter,"#character"]]){
+  const root=setup();render(root,data,mechanics);
+  const guide=cls(root,"character-mode-guide")[0];assert(guide);
+  assert.match(guide.textContent,/Your actual character/);
+  assert.match(guide.textContent,/Your possible future character/);
+  assert.match(guide.textContent,/saved separately/);
+  assert.equal(cls(guide,"character-mode-option").filter(n=>n.dataset.current==="true").length,1);
+  assert(all(guide,n=>n.tagName==="A"&&n.href===target).length);
+ }
+});
