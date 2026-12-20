@@ -38,8 +38,11 @@ def build(root, output):
                     if child["parent"]:
                         record["parent"] = child["parent"]
                     record["props"].update(child["props"])
+                    for nested in child["children"]:
+                        if nested["name"].casefold() == "clothingtypes":
+                            record.setdefault("clothing_types", {}).update(nested["props"])
                     record["source"] = rel
-    index = {"schema":1,"source_root":str(root),"text_configs":configs,"binary_configs":binaries,"classes":classes}
+    index = {"schema":2,"source_root":str(root),"text_configs":configs,"binary_configs":binaries,"classes":classes}
     output.parent.mkdir(parents=True, exist_ok=True)
     tmp = output.with_suffix(".tmp")
     tmp.write_text(json.dumps(index,ensure_ascii=False),encoding="utf-8")
