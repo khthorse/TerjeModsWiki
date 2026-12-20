@@ -83,7 +83,7 @@ def vanilla_dependency(raw, relative_to=None):
 
 
 def fetch_asset(raw, job, exact, by_name, warnings, missing, relative_to=None):
-    if not job.get("vanilla_root") and raw and (normalize_path(raw).lower().startswith("dz/") or (normalize_path(relative_to or "").lower().startswith("dz/") and not normalize_path(raw).lower().startswith("terjemedicine/"))):
+    if not job.get("vanilla_root") and raw and (normalize_path(raw).lower().startswith("dz/") or (normalize_path(relative_to or "").lower().startswith("dz/") and not normalize_path(raw).lower().startswith(("terjemedicine/","terjeskills/","terjecore/")))):
         source = vanilla_dependency(raw, relative_to)
         if source:
             job.setdefault("private_vanilla_dependencies", set()).add(str(raw))
