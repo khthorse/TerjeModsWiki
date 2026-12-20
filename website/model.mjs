@@ -101,7 +101,23 @@ export function effectStackingMechanics(){
 export function searchRecords(records,query){const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return records.filter(r=>words.every(w=>r.searchText.toLowerCase().includes(w)));}
 export const rankValues=[0,.1,.2,.3,.5,.75,1];
 export const speedValues=[0,.05,.1,.2,.3,.5,.75];
-export function surgery(tool,procedure,rank,speed,attempts){if(!Number.isInteger(rank)||rank<0||rank>6||!Number.isInteger(speed)||speed<0||speed>6||!Number.isInteger(attempts)||attempts<0)throw Error("Invalid calculator inputs");const row=tool.procedures[procedure];if(!row)throw Error("Unknown procedure");const p=row.base_success+(1-row.base_success)*rankValues[rank];return {p,seconds:Math.max(1,row.base_seconds*(1-speedValues[speed])),atLeastOne:1-(1-p)**attempts,expected:attempts*p};}
+// TerjeMedicine ItemBase.GetTerjeSurgery* and ActionSurgery*BaseCB.
+// Perk tiers are supplied by the caller. Server factors apply after perks.
+export function surgery(tool,procedure,rank,speed,attempts,{efficiency=1,time=1}={}){
+ const fallback={internal:60,bullet:30,stab:20};
+ if(!Object.hasOwn(fallback,procedure)||!Object.hasOwn(tool.procedures,procedure))throw Error("Unknown procedure");
+ if(![rank,speed].every(x=>Number.isInteger(x)&&x>=0&&x<=6)||
+    !Number.isSafeInteger(attempts)||attempts<0||![efficiency,time].every(Number.isFinite))
+   throw Error("Invalid calculator inputs");
+ const {base_success:raw,base_seconds:duration}=tool.procedures[procedure];
+ const base=raw>0?raw:.01;
+ const seconds=duration>=1?duration:fallback[procedure];
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ // Upstream compares a random draw with an unbounded threshold.
+ const p=clamp((base+clamp(1-base)*rankValues[rank])*efficiency);
+ return {p,seconds:Math.max(1,seconds*clamp(1-speedValues[speed])*time),
+   atLeastOne:1-(1-p)**attempts,expected:attempts*p};
+}
 
 // Only explicitly researched equivalent classes share a player-facing group.
 export function groupCatalog(items){
