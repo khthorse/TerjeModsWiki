@@ -1,5 +1,5 @@
 import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
-import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -194,7 +194,7 @@ function treatmentPanel(c,initial=1){
  const results=el("div",undefined,"calc-results treatment-results");
  const modifiersPanel=el("section",undefined,"treatment-modifiers");
  const candidateHeading=el("h4","Related treatment candidates");
- const candidateHelp=el("p","Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
+ const candidateHelp=el("p",c.id==="mind"?"Every antidepressant strength works at every mind depletion level. Stronger medicine restores mental health faster, while duration determines how much is restored. The estimates assume no ongoing mental loss or other recovery bonuses.":"Choose an available medicine tile to calculate its effects. Treatments that do not meet the selected level remain visible but cannot be selected.","muted");
  let selectedSeverity=severityLevels.includes(initial)?initial:1;
  let selectedItemId=null;
 
@@ -206,6 +206,15 @@ function treatmentPanel(c,initial=1){
  immunity.value="0";
  const immunityValue=el("output","0%");
 
+ function mindEstimate(effect){
+  const range=notifierLevels.find(x=>x.level===selectedSeverity);
+  return mindRecovery(range,effect.level,effect.seconds,c.recovery_defaults);
+ }
+ function mindRange(est){
+  const fmt=x=>String(Number(x.toFixed(2)));
+  if(est.minAfter===est.maxAfter)return fmt(est.minAfter)+"%";
+  return fmt(est.minAfter)+"–"+(est.maxAfterInclusive?"":"<")+fmt(est.maxAfter)+"%";
+ }
  function eligibility(item){
   if(!prop)return {available:false,reason:"Treatment rule not mapped"};
   const effect=treatmentEffect(item.raw_config,prop);
@@ -213,6 +222,10 @@ function treatmentPanel(c,initial=1){
   const value=effect.level;
   if(prop.endsWith("Level")){
    if(!Number.isFinite(value)||value<=0)return {available:false,reason:"No configured treatment strength"};
+   if(c.id==="mind"){
+    const estimate=mindEstimate(effect);
+    return {available:true,reason:"Strength "+romans[value]+" · "+Number(estimate.gain.toFixed(2))+" points restoration",projection:"After effect: "+mindRange(estimate)};
+   }
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
    if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · recovery only; level "+selectedSeverity+" suppresses symptoms"};
    if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
@@ -246,9 +259,11 @@ function treatmentPanel(c,initial=1){
    metric("Overdose increment",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
   );
   if(c.id==="mind"&&seconds>0&&strength>0&&c.recovery_defaults){
-   const range=notifierLevels.find(x=>x.level===selectedSeverity),rate=c.recovery_defaults.medicated_per_second*(strength+1),gain=rate*seconds;
-   grid.append(metric("Restoration per second",rate.toFixed(3)),metric("Potential restoration",gain.toFixed(2)+" points"),metric("Time to full at medicated rate",duration((100-range.max)/rate)+"–"+duration((100-range.min)/rate)));
-   results.append(grid,el("p","Default rates, no Iron Mind bonus or ongoing degradation. Time assumes uninterrupted medication; one effect may expire before full recovery. Restoration is capped at 100. No dosing recommendation.","muted"));
+   const est=mindEstimate({level:strength,seconds});
+   grid.append(metric("Restoration per second",est.rate.toFixed(3)+" points"),metric("Restoration during effect",est.gain.toFixed(2)+" points"),metric("Estimated mind after effect",mindRange(est)));
+   if(est.rate>0)grid.append(metric("Time to full with continuous effect",duration(Math.ceil(est.minSeconds))+"–"+duration(Math.ceil(est.maxSeconds))));
+   const coverage=est.fullRecovery==="all"?"One configured effect can reach full mind from this entire range.":est.fullRecovery==="some"?"One configured effect can reach full mind from part of this range.":"One configured effect cannot reach full mind from this range, but still restores mental health.";
+   results.append(grid,el("p",coverage),el("p","Estimates use one configured application, no existing antidepressant, no Pharmacology or Iron Mind bonus, no sleep recovery and no ongoing degradation. Restoration caps at 100. Time to full assumes continuous effect at the same rate.","muted"));
   }else if(c.id==="sepsis"&&seconds>0){
    const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
    grid.append(
@@ -309,6 +324,7 @@ function treatmentPanel(c,initial=1){
     el("small",cats[item.category]||item.category),
     el("span",state.reason,"treatment-candidate-status")
    );
+   if(state.projection)info.append(el("small",state.projection,"treatment-candidate-status"));
    card.append(preview,info);
    candidateGrid.append(card);
   }
@@ -319,7 +335,7 @@ function treatmentPanel(c,initial=1){
   if(!hasSeverity)return;
   severityPanel.append(
    el("h4","Select condition severity"),
-   el("p",hasNotifierLevels?"Choose the matching notifier. Each level represents a range of remaining mental health.":"Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
+   el("p",hasNotifierLevels?"Choose the matching notifier. Each level shows a range of remaining mental health, not the medicine strength required.":"Choose the matching in-game badge. Medicine availability updates with the selected level.","muted")
   );
   const tiles=el("div",undefined,"treatment-severity-grid");
   for(const level of severityLevels){
