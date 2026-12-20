@@ -34,8 +34,27 @@ export function skillCard({skill,perk}){
  let card=h("article",undefined,"card");card.append(iconLabel(skill,perk,link(perk?.displayNameEn||skill.displayNameEn,"#skill/"+skill.id+(perk?"/"+perk.id:""))),h("p",perk?skill.displayNameEn+" · "+perk.stagesCount+" tiers":skill.perks.length+" perks · "+skill.perkPointsPerLevel+" points / level"),h("p",perk?.descriptionEn||skill.descriptionEn));return card;
 }
 function table(headers,rows){let t=h("table",undefined,"severity-table"),head=h("thead"),tr=h("tr");headers.forEach(x=>tr.append(h("th",x)));head.append(tr);let body=h("tbody");for(let row of rows){let r=h("tr");row.forEach(x=>{let td=h("td");if(x instanceof Node)td.append(x);else td.textContent=String(x);r.append(td)});body.append(r)}t.append(head,body);let wrap=h("div");wrap.style.overflowX="auto";wrap.append(t);return wrap}
+// Shared comparison on both editors and the skills overview.
+function characterModeGuide(current){
+ const section=h("section",undefined,"character-mode-guide");
+ section.setAttribute("aria-label","Choose the right character tool");
+ section.append(h("h2","My character or progression planner?"));
+ const modes=h("div",undefined,"character-mode-options");
+ for(const mode of [
+  {id:"character",title:"My character",subtitle:"Your actual character",description:"Record the skill levels and active perk tiers you currently have in DayZ. Use this when you want to understand your current abilities. You do not need to know your XP, previously purchased tiers or remaining points.",action:"Open My character"},
+  {id:"planner",title:"Progression planner",subtitle:"Your possible future character",description:"Experiment with target levels, perk purchases and available points. See which tiers you can afford, which level unlocks them, and which purchased tiers remain active if your skill level drops.",action:"Open progression planner"}
+ ]){
+  const card=h("div",undefined,"character-mode-option");
+  const heading=h("div",undefined,"character-mode-heading");heading.append(h("h3",mode.title));if(current===mode.id){card.dataset.current="true";heading.append(h("span","Current page","character-mode-current"));}
+  card.append(heading,h("strong",mode.subtitle),h("p",mode.description));
+  if(current!==mode.id){const a=link(mode.action,"#"+mode.id);a.className="action";card.append(a);}
+  modes.append(card);
+ }
+ section.append(modes,h("p","Example: if you have Medicine level 15 today but want to plan a level 30 build, record level 15 in My character and experiment with level 30 in the planner. The two profiles are saved separately in this browser; changing one does not change the other or your in-game character.","character-mode-note"),h("p","Both tools use upstream default rules. Integration of recorded character stats into gameplay calculators is planned; it is not yet automatic.","muted character-mode-note"));
+ return section;
+}
 export function showSkills(root,data,mechanics){
- root.append(h("h1","Skills & progression"),h("p","Upstream defaults · 10 skills · 121 perks with optional Radiation. Server settings may differ."),link("My character","#character"),h("br"),link("Progression planner","#planner"),h("br"),link("Beginner guides","#guides"));
+ root.append(h("h1","Skills & progression"),h("p","Upstream defaults · 10 skills · 121 perks with optional Radiation. Server settings may differ."),characterModeGuide(),link("Beginner guides","#guides"));
  let grid=h("div",undefined,"grid");for(let skill of data.skills)grid.append(skillCard({skill}));root.append(grid);
  let details=h("details");details.append(h("summary","Cumulative XP thresholds"),table(["Level","Total XP"],data.levels.map((v,i)=>[i+1,v])));root.append(details);
 }
@@ -123,7 +142,7 @@ function perkDescription(skill,perk,mechanics){
 }
 export function showCharacter(root,data,mechanics){
  const profile=loadProfile(data),status=h("p","Changes are stored in this browser.");
- root.append(h("h1","Character progression planner"),h("p","Plan purchases across all ten skills. Points are skill-local; default budgets assume uninterrupted leveling. Purchased and active tiers can differ."),link("Enter your current character instead","#character"));
+ root.append(h("h1","Character progression planner"),h("p","Plan purchases across all ten skills. Points are skill-local; default budgets assume uninterrupted leveling. Purchased and active tiers can differ."),characterModeGuide("planner"));
  function save(){try{persist(profile);status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
  characterSettings(root,profile,save,rad=>{
   if(!rad.checked&&data.skills.some(s=>s.perks.some(p=>p.requires==="TerjeRadiation"&&profile.skills[s.id]?.purchases?.[p.id]>0))){rad.checked=true;status.textContent="Remove purchased Radiation tiers before disabling module.";return;}
@@ -177,7 +196,7 @@ export function loadActiveCharacter(data){
 }
 export function showActiveCharacter(root,data,mechanics){
  const profile=loadActiveCharacter(data),status=h("p","Changes are stored in this browser.");
- root.append(h("h1","My character"),h("p","Record your current skill levels and active perk tiers. Open any skill below to edit it; every category stays on this page. Unknown is not the same as inactive. Values use upstream defaults."),link("Plan future perk purchases instead","#planner"));
+ root.append(h("h1","My character"),h("p","Record your current skill levels and active perk tiers. Open any skill below to edit it; every category stays on this page. Unknown is not the same as inactive. Values use upstream defaults."),characterModeGuide("character"));
  function save(){try{localStorage.setItem(activeKey,JSON.stringify(profile));status.textContent="Saved locally."}catch{status.textContent="Browser storage unavailable; changes are only in this page."}}
  characterSettings(root,profile,save,rad=>{profile.modules=defaultModules.filter(m=>m!=="TerjeRadiation"||rad.checked);save();layout.refreshAll();},status);
  const layout=characterSections(root,data,render);
