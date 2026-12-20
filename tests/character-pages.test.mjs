@@ -1,0 +1,90 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {showActiveCharacter,showCharacter,setSkillVisuals} from "../website/skill-pages.mjs";
+
+const read=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url),"utf8"));
+const data=read("skills.raw"), mechanics=read("skill-mechanics"), visuals=read("skill-visuals");
+
+// Minimal DOM harness: exercise actual rendering/event callbacks and persistence.
+// CSS and browser layout still need browser verification.
+class Element{
+ constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.dataset={};this.open=false;this._text="";this._value="";}
+ set textContent(v){this._text=String(v);this.children=[];}
+ get textContent(){return this._text+this.children.map(x=>x.textContent).join("");}
+ set value(v){this._value=String(v);}
+ get value(){return this._value;}
+ append(...xs){this.children.push(...xs);}
+ replaceChildren(...xs){this._text="";this.children=xs;}
+ setAttribute(k,v){this.attrs[k]=String(v);}
+ checkValidity(){return this.value===""||this.type!=="number"||(Number.isInteger(Number(this.value))&&Number(this.value)>=Number(this.min??0)&&(!this.max||Number(this.value)<=Number(this.max)));}
+}
+function setup(){
+ const storage=new Map();
+ globalThis.document={createElement:tag=>new Element(tag)};
+ globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+ setSkillVisuals(visuals);
+ return new Element("main");
+}
+function all(root,p){return [ ...(p(root)?[root]:[]),...root.children.flatMap(x=>all(x,p))];}
+const one=(root,p)=>{const n=all(root,p)[0];assert(n,"control missing");return n;};
+const cls=(root,name)=>all(root,x=>x.className?.split(" ").includes(name));
+const button=(root,name)=>one(root,x=>x.tagName==="BUTTON"&&x.textContent===name);
+const input=(root,label)=>one(root,x=>x.attrs["aria-label"]===label);
+const change=(n,v)=>{n.value=v;n.onchange();};
+const activeKey="terje-active-character-v1",planKey="terje-character-profile-v1";
+const get=key=>JSON.parse(localStorage.getItem(key));
+
+test("active character keeps ten independent sections, saved observations and distinct unknown state",()=>{
+ const root=setup();
+ localStorage.setItem(activeKey,JSON.stringify({schema:1,revision:data.commit,name:"Existing",modules:["TerjeMedicine","TerjeSkills"],skills:{immunity:{level:20,activeTiers:{coldres:1}}}}));
+ showActiveCharacter(root,data,mechanics);
+ const sections=cls(root,"character-skill");
+ assert.equal(sections.length,10);
+ assert(sections.every(s=>!s.open));
+ assert.match(sections[0].children[0].textContent,/Level 20/);
+ assert.match(sections[1].children[0].textContent,/Level Unknown/);
+ sections[0].open=true;sections[1].open=true;
+ const perk=data.skills[0].perks.find(p=>p.id==="coldres");
+ const select=input(sections[0],perk.displayNameEn+" active tier");
+ assert.equal(select.value,"1");
+ change(select,0);
+ assert.equal(get(activeKey).skills.immunity.activeTiers.coldres,0);
+ assert.match(sections[0].children[0].textContent,/0 active · 1\//);
+ change(select,"");
+ assert.equal(get(activeKey).skills.immunity.activeTiers.coldres,null);
+ assert.match(sections[0].children[0].textContent,/0 active · 0\//);
+ change(input(sections[1],"Current skill level"),15);
+ assert.equal(get(activeKey).skills.med.level,15);
+ assert.equal(get(activeKey).skills.immunity.level,20);
+ assert(sections[0].open&&sections[1].open);
+ assert.equal(input(root,"Character name").value,"Existing");
+ button(root,"Expand all").onclick();assert(sections.every(s=>s.open));
+ button(root,"Collapse all").onclick();assert(sections.every(s=>!s.open));
+ const rad=one(root,n=>n.tagName==="INPUT"&&n.type==="checkbox");
+ const radPerk=data.skills[0].perks.find(p=>p.requires==="TerjeRadiation");
+ assert(!all(sections[0],x=>x.attrs["aria-label"]===radPerk.displayNameEn+" active tier").length);
+ rad.checked=true;rad.onchange();change(input(sections[0],radPerk.displayNameEn+" active tier"),1);
+ rad.checked=false;rad.onchange();assert.equal(get(activeKey).skills.immunity.activeTiers[radPerk.id],1);
+ rad.checked=true;rad.onchange();assert.equal(input(sections[0],radPerk.displayNameEn+" active tier").value,"1");
+});
+
+test("planner keeps purchased tiers separate from active tiers after a level decrease",()=>{
+ const root=setup();
+ showCharacter(root,data,mechanics);
+ const sections=cls(root,"character-skill");assert.equal(sections.length,10);
+ const skill=data.skills[0],p=skill.perks.find(p=>p.enabled&&!p.requires&&p.requiredSkillLevels[0]>0);
+ sections[0].open=true;sections[1].open=true;
+ change(input(sections[0],"Skill level"),50);
+ const plus=input(sections[0],"Purchase next tier: "+p.displayNameEn);
+ assert.equal(plus.disabled,false);plus.onclick();
+ assert.equal(get(planKey).skills[skill.id].purchases[p.id],1);
+ change(input(sections[0],"Skill level"),0);
+ const card=cls(sections[0],"character-perk").find(c=>c.textContent.includes(p.displayNameEn));
+ assert.match(card.textContent,/Purchased 1\/\d+ · Active 0/);
+ assert.equal(get(planKey).skills[skill.id].purchases[p.id],1);
+ assert(sections[0].open&&sections[1].open);
+ assert.equal(get(planKey).skills.med.level,0);
+ change(input(sections[0],"Skill level"),"");
+ assert.equal(input(sections[0],"Skill level").value,"0");
+});
