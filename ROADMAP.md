@@ -64,14 +64,29 @@ The medical work is intentionally split into research, short-form quick lookup, 
 
 - [x] Batch custom item renders and local thumbnail review.
 - [x] Independent GLB approval and browser alpha correction (maintainer tested).
-- [ ] Correct roll in a stationary 3D viewport; preserve numeric angles, polar limits, shared model orientations and saved decisions.
+- [x] Correct roll in a stationary 3D viewport (maintainer tested); preserve numeric angles, polar limits, shared model orientations and saved decisions.
 - [ ] Match initial wiki 3D view to approved thumbnail, including roll.
 - [ ] Inspect named selections and visual geometry; allow manual visibility and saved appearance states.
 - [ ] Generate independent PNG/GLB pairs for alternative states; optionally combine state thumbnails.
 - [ ] Support reusable appearance profiles and manual presentation choices; do not infer in-game states from geometry alone.
-- [ ] Resolve mixed vanilla/mod textures and inherited models, including the hemostatic bandage material issue.
+- [x] Resolve explicit vanilla textures/materials on custom geometry; hemostatic bandage verified by maintainer.
+- [ ] Resolve vanilla base models with mod texture overrides, including ampoules and injectors.
 - [ ] Add reviewed asset staging, selective regeneration and dependency-based invalidation.
 - [ ] Investigate modular equipment presentation and proxy resolution later; distinguish chosen presentation from actual default item configuration.
+
+## Reusable DayZ Asset Studio — architecture requirement
+
+TerjeMods is the first project profile, not a dependency of the reusable toolkit. Extend the existing working pipeline incrementally; preserve saved reviews, orientations and render outputs.
+
+- [ ] Introduce versioned project profiles for local extracted game data, mod directories and pinned Git sources; support multiple source roots and explicit dependency precedence.
+- [ ] Separate source adapters, config/inheritance parsing, asset resolution, discovery, render planning, rendering, review, appearance storage and export. Keep TerjeMods catalog integration in an adapter.
+- [ ] Implement a source-driven Batch Render Manager that lists unrendered as well as rendered assets, with search, source/module/category/status filters, individual selection, select matching/missing, device, samples and resolution. Show the job count before rendering; partial batches must preserve other manifest entries.
+- [ ] Keep project workspaces and approvals isolated. Use portable, versioned appearance profiles keyed to geometry identity and source fingerprints; permit deliberate reuse across projects without treating stale approvals as valid.
+- [ ] Support manual component visibility, named states, texture variants, attachment presentation and preferred camera settings; preserve source evidence and distinguish presentation from gameplay.
+- [ ] Group related visual variants and states beneath one wiki item without losing class-specific gameplay differences. Provide selectable thumbnails and 3D appearances, primary appearance choice, optional grid hover slideshow and accessible mobile/keyboard alternatives.
+- [ ] Separate generic local export from wiki-specific staging; retain independent PNG/GLB hash approvals and enforce source-dependent publication permissions. No automatic publication.
+- [ ] Maintain setup, usage, configuration and migration documentation alongside implementation. Add regression tests for source isolation, partial manifest updates, appearance reuse and export gates.
+- [ ] Consider standalone distribution only after the reusable interfaces are proven with TerjeMods and another project.
 
 ## Deferred expansion — broader DayZ encyclopedia
 
