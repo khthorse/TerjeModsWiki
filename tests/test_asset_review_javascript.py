@@ -18,6 +18,13 @@ class ReviewJavaScriptTest(unittest.TestCase):
                     and any(isinstance(t, ast.Name) and t.id == "PAGE" for t in n.targets))
         scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
         self.assertTrue(scripts)
+        # Keep the native FOV and explicit close-fit controls. The old
+        # 1-degree framing conflicted with model-viewer's default 12-degree minimum.
+        self.assertIn('field-of-view="auto"', page)
+        self.assertNotIn('field-of-view="1deg"', page)
+        self.assertIn("const REVIEW_FIT='90%'", page)
+        for control in ("zoomout", "fitview", "zoomin"):
+            self.assertIn('id="' + control + '"', page)
         for script in scripts:
             result = subprocess.run(["node", "--check", "-"], input=script,
                                     text=True, capture_output=True)
