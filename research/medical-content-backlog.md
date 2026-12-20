@@ -37,6 +37,10 @@ This document is the detailed checklist behind Phase 2 (Medical knowledge base) 
 
 These are foundations, not completion. Category-level administration notes are not a substitute for full step-by-step guides. The current treatment panel is not yet a general medicine calculator, and the condition pages are not yet complete long-form guides.
 
+### W02 catalogue and dose audit
+
+[Evidence and validation](medical-encyclopedia.md) cover nine configs, 141 catalogue rows, 21 timer channels, oral forwarding, express tests, overdose, hemostatic clamping and sleep direction. The website lists shared effects and the model supports limited timer previews. Open work includes external DayZ inheritance and use counts, liquid dispatch, fractional blood regeneration, IV and purification actions, runtime checks and cross-module completeness.
+
 ## 1. Medicine encyclopedia
 
 ### Research and data

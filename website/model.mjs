@@ -7,7 +7,7 @@ export const effects = [
 ["rabies_treatment","Rabies treatment","medRabiesAntibioticLevel","medRabiesAntibioticTimeSec","Strength","Provides treatment specifically for rabies.","The rabies-treatment level must meet or exceed the current rabies level. Ordinary antibiotic strength does not count as rabies treatment."],
 ["concussion_recovery","Concussion recovery",null,"medConcussionHealTimeSec","Duration","Activates a temporary window of faster concussion recovery.","The recovery multiplier is controlled by a server setting. This effect reduces the concussion value over time; it does not undo the original impact or other injuries."],
 ["hematoma_recovery","Hematoma recovery",null,"medHematomaHealTimeSec","Duration","Activates a temporary window of faster hematoma recovery.","The recovery multiplier is controlled by a server setting. Hematomas still heal as a separate condition and can cause health damage when their value is high."],
-["hemostasis","Hemostasis","medBloodHemostaticValue","medBloodHemostaticTimeSec","Strength","Reduces blood loss from Terje wound bleeding while active.","The wound-bleed rate is divided by strength + 1. It does not remove the wound or prevent the wound's separate direct health loss."],
+["hemostasis","Hemostasis","medBloodHemostaticValue","medBloodHemostaticTimeSec","Strength","Reduces blood loss from Terje wound bleeding while active.","The game caps stored strength at 1. Configured values of 1, 3 and 5 all halve the wound bleeding rate while active. It does not remove the wound or prevent the wound's separate direct health loss."],
 ["blood_regeneration","Blood regeneration","medBloodRegenValue","medBloodRegenTimeSec","Strength","Adds blood over time while the effect is active.","The added blood per second is strength multiplied by the server's medicine blood-regeneration modifier. It is additional to the normal regeneration system."],
 ["adrenaline","Adrenaline",null,"medAdrenalinTimeSec","Duration","Activates the adrenaline effect and immediately restores stamina.","While active it maintains the adrenaline modifier. It can revive a player from knockout if the server's adrenaline-revival setting is enabled."],
 ["antidepressant","Antidepressant","medAntidepresantLevel","medAntidepresantTimeSec","Strength","Accelerates recovery of the character's mental state.","While active, the configured medicine recovery rate is multiplied by level + 1. Ongoing sources of mental degradation can still reduce the mind value."],
@@ -18,15 +18,15 @@ export const effects = [
 ["zombie_vaccine","Zombie-virus vaccine",null,"medZVirusVacineTimeSec","Protection time","Temporarily reduces zombie-virus progression.","While active, the vaccine halves progression and can clear a very low infection value. It is preventive support, not the same as the active zombie-virus antidote."],
 ["anti_radiation","Anti-radiation","medAntiradLevel","medAntiradTimeSec","Strength","Treats radiation sickness and accelerates clearance of radiation accumulated in the body.","The active level improves radiation-buffer clearance and changes the sickness recovery rate. Exact rates depend on radiation level and server settings; it does not remove radioactive sources in the environment."],
 ["internal_immunity","Internal immunity gain","medImmunityGainValue","medImmunityGainTimeSec","Value","Temporarily increases the character's internal immunity.","The gain rate is proportional to the configured value and a server setting. This is separate from the named disease-resistance perks."],
-["sleep_reduction","Sleep-need reduction","medSleepDamageValue","medSleepDamageTimeSec","Value","Reduces accumulated sleep need over the configured time window.","This changes the sleep meter over time. It is not the same as restoring stamina or sleeping to recover."],
-["sleep_accumulation","Sleep-need increase","medSleepingIncrementValue","medSleepingIncrementTimeSec","Value","Increases accumulated sleep need over the configured time window.","The value is applied over time and can make the character become tired sooner."]
+["sleep_reduction","Fatigue increase","medSleepDamageValue","medSleepDamageTimeSec","Value","Drains the sleep meter while active. Low values increase fatigue.","This changes the sleep meter over time. It is not the same as restoring stamina or sleeping to recover."],
+["sleep_accumulation","Fatigue relief","medSleepingIncrementValue","medSleepingIncrementTimeSec","Value","Raises the sleep meter while active.","The configured rate adds meter units per second. Duration scales with the amount consumed when this configuration is used."]
 ];
 
 export function itemEffects(raw={}){
   return effects
     .filter(([,name,level,time])=>(level&&raw[level]>0)||(time&&raw[time]>0))
     .map(([id,name,level,time,levelLabel,description,mechanics])=>({
-      id,name,level:level?raw[level]??null:null,levelLabel,
+      id,name,level:id==="hemostasis" && raw[level]>0 ? Math.min(1,raw[level]) : level?raw[level]??null:null,levelLabel,
       seconds:time?raw[time]??null:null,description,mechanics
     }));
 }
@@ -43,10 +43,12 @@ export function itemEffectSummary(raw={}){
   ].filter(Boolean).join(" · ")).join(" · ");
 }
 export function itemUseGuide(item){
-  if(item.category==="Pills")return {title:"Oral tablets",text:"Taken orally. The stack quantity is shown in Item properties when it can be resolved; some vanilla tablet classes inherit their quantity from DayZ base-game definitions."};
+  if(item.category==="Drinks")return {title:"Drink",text:"The listed time is per ml in the can configuration. Liquid containers use the contents instead. The effective dose needs confirmation."};
+  if(item.pharmacology?.route==="dressing")return {title:"Bandaging",text:"Apply as a dressing. The bandage action passes amount 1 to the effect handler. Wound closure and timed hemostasis are separate."};
+  if(item.category==="Pills"||item.id==="VitaminBottle")return {title:"Oral tablets",text:"Successful consumption passes the actual amount to the effect handler. The stack quantity is shown in Item properties when it can be resolved; some vanilla tablet classes inherit their quantity from DayZ base-game definitions."};
   if(item.category==="Ampouls")return {title:"Ampoule and syringe",text:"Fill an empty syringe from the ampoule. Each fill consumes one ampoule unit; injecting the loaded syringe applies the selected medicine at amount 1. An unclean syringe can add sepsis, so keep the syringe sterile before injection."};
   if(item.category==="Injectors")return {title:"Disposable injector",text:"Inject directly into yourself or another player. The injector applies its configured effects at amount 1 and does not require a separate syringe."};
-  if(item.category==="Salves")return {title:"Topical salve",text:"Apply to yourself or another player. Each application applies amount 1 and consumes one quantity unit."};
+  if(item.category==="Salves")return {title:"Topical salve",text:"Apply to yourself or another player. Use a non-ruined salve while standing or crouching. Finishing the five-second action applies amount 1 and consumes one quantity unit."};
   if(item.category==="FixVanilla")return {title:"Vanilla item modification",text:"This is a DayZ base-game item with TerjeMedicine-specific behavior. Its handling follows the original item type."};
   return null;
 }
@@ -71,7 +73,7 @@ export function itemRisks(raw={}){
   }
   if(raw.medContussionLight>0)rows.push({id:"light_concussion",name:"Light concussion",value:raw.medContussionLight,display:"Applied",description:"Sets the character's concussion state to the light level."});
   if(raw.medContussionHeavy>0)rows.push({id:"heavy_concussion",name:"Heavy concussion",value:raw.medContussionHeavy,display:"Applied",description:"Sets the character's concussion state to the heavy level."});
-  if(raw.medPainSet>0)rows.push({id:"pain",name:"Pain",value:raw.medPainSet,display:"Level "+raw.medPainSet,description:"Sets the character's pain value to the configured amount."});
+  if(raw.medPainSet>0)rows.push({id:"pain",name:"Pain",value:raw.medPainSet,display:"Value "+raw.medPainSet,description:"Sets the character's pain value to the configured amount."});
   if(raw.medPsiDamageValue>0)rows.push({id:"mind_degradation",name:"Mental degradation",value:raw.medPsiDamageValue,display:"+"+raw.medPsiDamageValue,description:"Adds mental degradation over the configured duration."});
   return rows;
 }
@@ -85,7 +87,7 @@ export function itemDirectEffects(raw={}){
   ];
   return fields.filter(([,key])=>Number.isFinite(raw[key])&&raw[key]!==0).map(([name,key,unit])=>{
     const value=raw[key],direction=value>0?"Restores":"Reduces";
-    return {name,value,display:(value>0?"+":"")+value+" "+unit,description:direction+" "+name.toLowerCase()+" by "+Math.abs(value)+" "+unit+" immediately."};
+    return {name,value,display:(value>0?"+":"")+value+" "+unit,description:direction+" "+name.toLowerCase()+" by "+Math.abs(value)+" "+unit+" per applied unit before game limits."};
   });
 }
 export function itemRiskSummary(raw={}){
@@ -93,7 +95,7 @@ export function itemRiskSummary(raw={}){
   return rows.map(x=>x.name).join(" · ");
 }
 export function overdoseMechanics(){
-  return "Overdose accumulates from consumed amount, even when a medicine's positive effect is rejected because its level is lower than an already active effect. Under upstream default settings it decays by 0.0015 units per second, modified by Intoxication Resistance. Above 2, unconsciousness can occur when shock is above 50; above 3, health damage begins. Server settings can change these values. Do not interpret the increment as a percentage or as a universal safe-dose limit.";
+  return "Overdose accumulates from consumed amount, even when a medicine's positive effect is rejected because its level is lower than an already active effect. Under upstream default settings it decays by 0.0015 units per second, modified by Intoxication Resistance. Above 2, unconsciousness can occur when shock is above 50; above 3, health damage begins. The stored load caps at 5. Threshold checks follow decay. Servers can disable overdose or change decay, roll chance and damage. Do not interpret the increment as a percentage or as a universal safe-dose limit.";
 }
 export function effectStackingMechanics(){
   return "For levelled effects such as antibiotics, pain relief, antipoison, anti-biohazard, rabies treatment and antidepressants, an incoming effect must be at least as strong as the active effect. A qualifying dose adds time to the existing timer, up to the class-specific maximum (commonly 1,800 seconds in the audited configs), and sets the active strength to the incoming level. Different effect categories can run together. Vaccine timers are set directly rather than added to the existing timer. The pharmacology skill modifier can extend durations; the antibiotic and painkiller specialization perks can raise their corresponding incoming level by one, up to level 3.";
@@ -176,4 +178,34 @@ export function hudDisplayRows(icon){
   }
   if(icon.type==="COUNTER")return [{value:1,label:"Any count"}];
   return [{value:1,label:"Active"}];
+}
+
+// Only projects the timer write. Caller supplies the target state and enabled modules.
+export function previewTimer(rules,item,id,{amount,seconds,strength,pharmac,perks,modules}){
+  const rule=rules.channels[id], route=rules.routes[item.pharmacology.route];
+  if(!route || !rule?.timer_preview || !item.pharmacology.channels.includes(id)
+    || !modules?.includes(rule.module) || !(amount>0) || !Number.isFinite(amount)
+    || (route.amount!==null && amount!==route.amount)
+    || !Number.isFinite(seconds) || seconds<0 || !Number.isFinite(pharmac) || pharmac<0
+    || !Array.isArray(perks))return null;
+  const raw=item.raw_config, duration=raw[rule.time]*amount*(1+pharmac);
+  if(!(duration>0) || !Number.isFinite(duration))return null;
+  if(rule.mode==="replace")return {seconds:duration,strength:null};
+  let value=null;
+  if(rule.strength){
+    value=raw[rule.strength];
+    if(!(value>0) || !Number.isFinite(strength) || strength<0)return null;
+    if(rule.level_perk && perks.includes(rule.level_perk) && value<3)value++;
+    if(value<strength)return {seconds,strength};
+    if(id==="hemostasis")value=Math.min(1,value);
+  }
+  const cap=raw[rule.cap_key];
+  return {seconds:Math.min(cap>0?cap:rules.default_cap_seconds,seconds+duration),strength:value};
+}
+
+export function sharedEffectItems(item,entries){
+  const channels=item.pharmacology?.channels || [];
+  return entries.filter(other=>other.id!==item.id && other.scope!==0 &&
+    other.presentation?.kind!=="technical_base" &&
+    other.pharmacology?.channels.some(id=>channels.includes(id)));
 }
