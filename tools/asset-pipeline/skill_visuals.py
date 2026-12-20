@@ -2,6 +2,8 @@
 import argparse
 import csv
 import hashlib
+import html
+import zlib
 import json
 from pathlib import Path
 import re
@@ -13,7 +15,12 @@ ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--upstream", default=Path(__file__).parent / "work/upstream")
 parser.add_argument("--write", action="store_true")
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--extract", action="store_true", help="Write private PNG review candidates")
+mode.add_argument("--approve", action="store_true", help="Stage exact previously reviewed PNG candidates")
 args = parser.parse_args()
+if args.write and (args.extract or args.approve):
+    parser.error("--write cannot be combined with extraction or approval")
 
 
 def read(path):
@@ -98,7 +105,7 @@ def pixels(data, w, h):
             append_block(decoded, buf[offset:offset+length], w*h*4)
             offset += length
         if offset != len(buf) or total != len(decoded):
-            raise ValueError((texture,offset,len(buf),total,len(decoded),length))
+            raise ValueError(("Invalid mip block",offset,len(buf),total,len(decoded),length))
         buf = decoded
     elif codec != b"COPY":
         raise ValueError(codec)
@@ -109,6 +116,7 @@ def pixels(data, w, h):
     return rgba
 
 
+crops = {}
 sets = {}
 registry = "TerjeSkills/config.cpp"
 for path in re.findall(r'"([^"]+\.imageset)"', source(registry)):
@@ -125,6 +133,7 @@ for path in re.findall(r'"([^"]+\.imageset)"', source(registry)):
             raise ValueError(key)
         crop = b"".join(rgba[i:i+4*a] for i in range(4*(y*w+x), 4*((y+b)*w+x), 4*w))
         alpha = crop[3::4]
+        crops[name + "/" + key] = (a, b, crop)
         record = dict(rect=[x, y, a, b], alpha=[min(alpha), max(alpha), len(set(alpha))],
                             rgbaSha256=digest(crop))
         if key in sprites:
@@ -215,8 +224,63 @@ result = dict(schema=1, commit=rev, repository=lock["repository"],
                             damageMaterials=materials, materialOverride=None, extraction="cover hash only"),
               books=books)
 target = ROOT/"data/skill-visuals.json"
+# Publication is separate from the audited source inventory, so re-auditing
+# cannot discard approvals or silently change verified source records.
+def png(w, h, rgba):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    scan = b"".join(b"\x00" + rgba[y*w*4:(y+1)*w*4] for y in range(h))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w,h,8,6,0,0,0)) + chunk(b"IDAT", zlib.compress(scan,9)) + chunk(b"IEND",b"")
+
+existing = read(target)
+publication = existing.pop("publication", None)
 if args.write:
+    if publication and existing == result:
+        result["publication"] = publication
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
-elif result != read(target):
-    raise SystemExit("Visual inventory drift")
+elif result != existing:
+    raise SystemExit("Visual inventory drift; review source changes before extracting")
+
+if args.extract or args.approve:
+    refs = {s["icon"] for s in skills.values()}
+    refs.update(p[k] for s in skills.values() for p in s["perks"].values() for k in ("enabled","disabled"))
+    for atlas in ("TerjePerkLevels_icon","TerjeSkillBorders_icon"):
+        refs.update(atlas+"/"+key for key in sets[atlas]["sprites"])
+    review = Path(__file__).parent / "work/output/skill-icons" / rev
+    manifest = {}
+    pending = []
+    cards = []
+    for ref in sorted(refs):
+        atlas, sprite = ref.split("/")
+        record = sets[atlas]["sprites"][sprite]
+        w,h,rgba = crops[ref]
+        if digest(rgba) != record["rgbaSha256"]:
+            raise ValueError("Crop differs from W12: "+ref)
+        data = png(w,h,rgba)
+        rel = ref+".png"
+        candidate = review / rel
+        if args.extract:
+            candidate.parent.mkdir(parents=True, exist_ok=True)
+            candidate.write_bytes(data)
+        else:
+            if candidate.read_bytes() != data:
+                raise ValueError("Review candidate missing or changed: "+ref)
+            dest = "assets/icons/skills/"+rel
+            pending.append((ROOT/dest,data))
+            manifest[ref] = dict(path=dest,width=w,height=h,sha256=digest(data),rgbaSha256=record["rgbaSha256"])
+        cards.append('<figure><img src="'+html.escape(rel)+'" alt=""><figcaption>'+html.escape(ref)+'</figcaption></figure>')
+    if args.extract:
+        (review/"index.html").write_text('<!doctype html><meta charset="utf-8"><title>Skill icon review</title><style>body{background:#222;color:#eee;font:13px system-ui}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}figure{margin:0;padding:8px;border:1px solid #666;text-align:center;overflow-wrap:anywhere}img{width:100px;height:100px;object-fit:contain}</style><h1>Original skill sprites — review before approval</h1><main>'+"".join(cards)+'</main>',encoding="utf-8")
+        print("Review",len(refs),"sprites:",review/"index.html")
+    else:
+        policy = read("tools/asset-pipeline/release-policy.json")
+        if not any(r["prefix"].casefold()=="terjeskills/" and r.get("allow_preview") is True for r in policy["sources"]):
+            raise ValueError("TerjeSkills preview authorization missing")
+        for dest,data in pending:
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(data)
+        result["publication"] = dict(revision=rev,review="maintainer approved exact PNG candidates",sprites=manifest)
+        target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print("Staged",len(manifest),"sprites; commit reviewed assets and inventory.")
+
 print("Audited", len(skills), "skills and", len(books), "books at", rev)
