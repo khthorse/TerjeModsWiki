@@ -54,3 +54,7 @@ Radiation sickness, antirad, mind and sleeping notifier sprites are extracted fr
 ## Implementation direction
 
 See the [agreed priorities and W13–W19 queue](ROADMAP.md#agreed-implementation-priorities-2026-12-20). TerjeMods remains the active wiki; shared extractors, server profiles, crafting, economy/lifetime data and asset tooling are designed for later reuse by vanilla and community-map projects. Every mechanic requires written evidence and structured data, with repeatable extraction wherever practical. See [HUD notifier research](research/hud-notifiers.md).
+
+### Navigation
+
+The site now uses a section registry with expandable Medicine, Skills & perks, Survival and Electronics menus, plus standalone Radiation, My character, Server profiles, Calculators, What's new and Sources. Training and skillbook catalogues reuse W09/W12 data; medical procedures and radiation reuse the existing condition and calculator components. Planned sections are explicitly labeled and do not claim gameplay coverage. Original hash routes remain valid. Mobile navigation uses a collapsible menu.
