@@ -1,0 +1,197 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjePillsAmoxiclav",
+    "aliases": [
+      "TerjePillsAmoxiclav"
+    ],
+    "display_name": "TerjePillsAmoxiclav",
+    "category": "Pills",
+    "model_path": "TerjeMedicine/Pills/oval.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "tablets",
+        "texture": "TerjeMedicine\\Pills\\data\\oval_5_co.paa",
+        "material": null,
+        "faces": 3120
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\pills\\data\\oval_1_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/oval_1_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1575745,
+        "sha256": "664d407f46ee84f61eafecd17c62c0c067e6c6d0e716bef43db6d71e521fcd9e",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Pills\\data\\oval_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/oval_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 2027246,
+        "sha256": "84ec4b350b6907b909c4925bd917f59ace67dc30f9c5d7529259e11ceadbf939",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Pills\\data\\oval_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/oval_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1141308,
+        "sha256": "ca640c463b03d3bca7f68af6682f7d594985d1d8dfc8fdf3bdb9e209aa973f4c",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Pills\\data\\oval_5_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/oval_5_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1549300,
+        "sha256": "60dda07606737e0d9044a6c93b764e8bd9a3e6eb5fb59a2ddebc7bbe07d81651",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "glass": 2380,
+      "zbytek": 3196,
+      "Tablets": 3120,
+      "Tablet_01": 312,
+      "Tablet_02": 312,
+      "Tablet_03": 312,
+      "Tablet_04": 312,
+      "Tablet_05": 312,
+      "Tablet_06": 312,
+      "Tablet_07": 312,
+      "Tablet_08": 312,
+      "Tablet_09": 312,
+      "Tablet_10": 312,
+      "blister": 76
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "Tablet_10",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_1": [
+        "Tablet_09",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_2": [
+        "Tablet_08",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_3": [
+        "Tablet_07",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_4": [
+        "Tablet_06",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_5": [
+        "Tablet_05",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_6": [
+        "Tablet_04",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_7": [
+        "Tablet_03",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_8": [
+        "Tablet_02",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_9": [
+        "Tablet_01",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_10": [
+        "glass"
+      ],
+      "statepart_11": [
+        "blister",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.775,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjePillsAmoxiclav/thumbnail.png": "7b28a906b648d9877e4518b0f73831263a5b15381907a4a322cbd104dcf92606",
+    "assets/items/TerjePillsAmoxiclav/model.glb": "2c91e36ce4cc3bef1bfd6a4e4ba9a803239dd7a2c1a58b122c46da83a313b24b"
+  },
+  "review": "independent PNG and GLB approvals"
+}

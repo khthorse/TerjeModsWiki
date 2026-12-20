@@ -1,0 +1,134 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeSurgicalTool_Ceramic",
+    "aliases": [
+      "TerjeSurgicalTool_Ceramic"
+    ],
+    "display_name": "TerjeSurgicalTool_Ceramic",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/surgical_tool/surgical_tool_ceramic.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\surgical_tool\\data\\surgical_tool_ceramic_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_tool/data/surgical_tool_ceramic_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1600069,
+        "sha256": "bd70e9584d78e9e12d5bb406b27a21cf916825b85ab49ba70f347efa2fdaf9ed",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_tool\\data\\surgical_tool_ceramic_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_tool/data/surgical_tool_ceramic_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1651858,
+        "sha256": "50450200131356754a47efdd03497d1a8fbb8a02014c776b40cf0266e390a45a",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_tool\\data\\surgical_tool_ceramic_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_tool/data/surgical_tool_ceramic_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 794088,
+        "sha256": "6547fdff5c84a3613fa44dfa960ceb58d8cdb7ed4662534b704a0420e5133da5",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 11385,
+      "forceps_1": 1018,
+      "scissors_1": 1468,
+      "bowl": 1752,
+      "fabric": 6184,
+      "scalpel": 963
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "scalpel",
+        "zbytek"
+      ],
+      "statepart_1": [
+        "scissors_1",
+        "zbytek"
+      ],
+      "statepart_2": [
+        "forceps_1",
+        "zbytek"
+      ],
+      "statepart_3": [
+        "bowl",
+        "zbytek"
+      ],
+      "statepart_4": [
+        "fabric",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.5010966062545776,
+      0.600155770778656,
+      0.6234703063964844
+    ],
+    "thumbnail_orientation": {
+      "theta": -140.14,
+      "phi": 51.43,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-140.1deg 51.4deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.635,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeSurgicalTool_Ceramic/thumbnail.png": "ba340ae708d2caa056b70ea3c4e65b0965fc1cd8683489210fbcb336fd1c06e4",
+    "assets/items/TerjeSurgicalTool_Ceramic/model.glb": "18a7948fb272db21bb6bda57fc131baa544bba3bb292c67372cc1ff838be2ed3"
+  },
+  "review": "independent PNG and GLB approvals"
+}

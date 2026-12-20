@@ -1,0 +1,130 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeExpressTestAgents",
+    "aliases": [
+      "TerjeExpressTestAgents"
+    ],
+    "display_name": "TerjeExpressTestAgents",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/plaster/plaster.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Tools\\phstrips\\phstrips_co.paa",
+        "material": null,
+        "faces": 537
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\plaster\\data\\plaster_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/plaster/data/plaster_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 969922,
+        "sha256": "8b286995f36ecc1d060527d765553417a33ca086af71841fddedeac65c290983",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\plaster\\data\\plaster_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/plaster/data/plaster_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 52209,
+        "sha256": "5ef4c2a7d10bc90c35e68cad52f69da541a58c3c5393903cad20b721db4f8b22",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\plaster\\data\\plaster_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/plaster/data/plaster_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 209462,
+        "sha256": "a1ffce22157e815782854756bcefe0046dd7c221cf6eba55668f66cfc505afe7",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\phstrips\\phstrips_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/phstrips/phstrips_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 855937,
+        "sha256": "61d6f9d76831d42006808f87433694d1860d2e481f0a308216d48c543e030008",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 537
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.927,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeExpressTestAgents/thumbnail.png": "6b020c8d2a1ed982ff6c5d4763bd31bf4834fc5b03034b92c628de16c383af50",
+    "assets/items/TerjeExpressTestAgents/model.glb": "3649e6fd3e987186a3920a0e9c4e0bd9c6a5529317eb62f9d0694ee97a227a04"
+  },
+  "review": "independent PNG and GLB approvals"
+}

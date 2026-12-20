@@ -1,0 +1,190 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeImprovisedSyringeFull",
+    "aliases": [
+      "TerjeImprovisedSyringeFull"
+    ],
+    "display_name": "TerjeImprovisedSyringeFull",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/syringe/syringe_plast_full.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\syringe\\data\\syringe_pl_glass_ca.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_pl_glass_ca.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 80020,
+        "sha256": "deaee43a2fea64fd2db528a0636d9dae916df0bbec699357fdd169f9638565d8",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_pl_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_pl_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 3140842,
+        "sha256": "c37efe1fabfe31ad3c963a04132da9b28c655906969a28b7098ac80172f4096d",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_pl_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_pl_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 914226,
+        "sha256": "547bdd06fa20f362d0634986283aeb82a5e53dc3be5c49af5be009c603ce9fb3",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "terjemedicine\\tools\\syringe\\data\\syringe_pl_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_pl_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 497778,
+        "sha256": "17f0f6bd4beb23ed730f66bedeb78f29faa65f835c16c6078218d30cd03bb516",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_steel_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_steel_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 87719,
+        "sha256": "cd2009bf9ffc0b267e421036a3049cea629eb162f9042e1d3b6301ebea11fa55",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_steel_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_steel_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 351723,
+        "sha256": "80878d662318ede899f701e2f9e387fecf54c2a72ab0c705f2ff44d530a14d5c",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "terjemedicine\\tools\\syringe\\data\\syringe_liquid_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_liquid_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          128,
+          128
+        ],
+        "source_bytes": 11096,
+        "sha256": "11b215c25adf8d8d50275a3fe5b0756565a68b190f16b44d88727ac6b2fee454",
+        "first_mip_size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "liquid": 52,
+      "glass": 440,
+      "plast": 638,
+      "needle": 540
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "glass"
+      ],
+      "statepart_1": [
+        "plast"
+      ],
+      "statepart_2": [
+        "needle"
+      ],
+      "statepart_3": [
+        "needle"
+      ],
+      "statepart_4": [
+        "needle"
+      ],
+      "statepart_5": [
+        "liquid"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.3830222189426422,
+      -0.17860619723796844,
+      0.9063078165054321
+    ],
+    "thumbnail_orientation": {
+      "theta": 65,
+      "phi": 25,
+      "roll": -110
+    },
+    "viewer_camera_orbit": "65.0deg 25.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.382,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeImprovisedSyringeFull/thumbnail.png": "b642d56d903aef111be81fb6148c7799ec015309eb34508eaf403b8dc42c1a7a",
+    "assets/items/TerjeImprovisedSyringeFull/model.glb": "176b51437415e5eb2629bb41b69d6ccbcbd715638d601f3ecffb43b7ce7cc423"
+  },
+  "review": "independent PNG and GLB approvals"
+}

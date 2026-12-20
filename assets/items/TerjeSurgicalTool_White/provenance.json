@@ -1,0 +1,139 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeSurgicalTool_White",
+    "aliases": [
+      "TerjeSurgicalTool_White"
+    ],
+    "display_name": "TerjeSurgicalTool_White",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/surgical_tool/surgical_tool.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\surgical_tool\\data\\surgical_tool_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_tool/data/surgical_tool_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1388307,
+        "sha256": "16ecb085a63b0d107e3f13e33381e2192b6ea19abea00725396de72068546fe1",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_tool\\data\\surgical_tool_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_tool/data/surgical_tool_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 321341,
+        "sha256": "0e19ce230fd7a9ae324c63306e474f9118b234189008d038cae5f3cf1051cca4",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_tool\\data\\surgical_tool_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_tool/data/surgical_tool_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1278746,
+        "sha256": "b3099aa1107e23775decef9c4cf2d3496e96e868439c546490020b435ed5f32c",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 9972,
+      "scissors_2": 1992,
+      "forceps_1": 1018,
+      "scissors_1": 1496,
+      "forceps_2": 1018,
+      "bowl": 1752,
+      "fabric": 2696
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "forceps_1",
+        "zbytek"
+      ],
+      "statepart_1": [
+        "scissors_1",
+        "zbytek"
+      ],
+      "statepart_2": [
+        "scissors_2",
+        "zbytek"
+      ],
+      "statepart_3": [
+        "forceps_2",
+        "zbytek"
+      ],
+      "statepart_4": [
+        "bowl",
+        "zbytek"
+      ],
+      "statepart_5": [
+        "fabric",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.5010966062545776,
+      0.600155770778656,
+      0.6234703063964844
+    ],
+    "thumbnail_orientation": {
+      "theta": -140.14,
+      "phi": 51.43,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-140.1deg 51.4deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.381,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeSurgicalTool_White/thumbnail.png": "f16321daadc1dc2533bab545cb1c6dfcc744047671328835a487d5abbfe7797a",
+    "assets/items/TerjeSurgicalTool_White/model.glb": "9bf8398480030bb737b02657ebc697033030f58c6822fa9248df3e0ae544b1a6"
+  },
+  "review": "independent PNG and GLB approvals"
+}

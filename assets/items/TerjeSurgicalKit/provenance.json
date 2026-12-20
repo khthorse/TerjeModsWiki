@@ -1,0 +1,141 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeSurgicalKit",
+    "aliases": [
+      "TerjeSurgicalKit"
+    ],
+    "display_name": "TerjeSurgicalKit",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/surgical_kit/surgical_kit.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Tools\\surgical_kit\\data\\surgical_kit_co.paa",
+        "material": null,
+        "faces": 1176
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\surgical_kit\\data\\surgical_kit_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_kit/data/surgical_kit_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1598606,
+        "sha256": "490267b1c8854425efce4b83f8bb8d6ffbaedb57152f9359e0f85cb8b6498dab",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_kit\\data\\surgical_kit_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_kit/data/surgical_kit_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 3385565,
+        "sha256": "0e344cfb9546ff6ef15deb825c48fe9b83c6b5b1f1c4e51f62290e46f6a2ca8e",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_kit\\data\\surgical_kit_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_kit/data/surgical_kit_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 234868,
+        "sha256": "bdfb9926246d666063a499230880817608cce0cc3ca1bef930ca8932cfe7547d",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\surgical_kit\\data\\surgical_kit_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/surgical_kit/data/surgical_kit_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1598606,
+        "sha256": "490267b1c8854425efce4b83f8bb8d6ffbaedb57152f9359e0f85cb8b6498dab",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "button": 120,
+      "zbytek": 1176
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "button"
+      ],
+      "statepart_1": [
+        "zbytek"
+      ],
+      "statepart_2": [
+        "button"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      1.2060416415498291e-16,
+      0.9848077297210693,
+      -0.1736481785774231
+    ],
+    "thumbnail_orientation": {
+      "theta": 180,
+      "phi": 100,
+      "roll": -90
+    },
+    "viewer_camera_orbit": "180.0deg 100.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.574,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeSurgicalKit/thumbnail.png": "682a73b3c82f1b404a8bdb98332e680986d6d85961a581e5c4be3c98f904d7c5",
+    "assets/items/TerjeSurgicalKit/model.glb": "3d5f3a3125fb1ec53e5e949e95db8eb08228bae1795d214f1f29f22f67cd1f46"
+  },
+  "review": "independent PNG and GLB approvals"
+}

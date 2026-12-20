@@ -256,7 +256,41 @@
         "group_id": "CharcoalTablets",
         "kind": "optional_visual_replacement",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
-        "availability": "Server loot configuration determines which variant appears."
+        "availability": "Server loot configuration determines which variant appears.",
+        "appearances": [
+          {
+            "id": "TerjePillsCharcoalTablets",
+            "label": "TerjePillsCharcoalTablets",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsCharcoalTablets/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsCharcoalTablets/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsCharcoalTablets/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsCharcoalTablets/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsCharcoalTablets"
       },
       "inheritance": [
         "TerjePills_Oval",
@@ -341,7 +375,28 @@
           "kind": "source_model_glb",
           "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
           "camera_orbit": "16.7deg 74.0deg 100%"
-        }
+        },
+        "appearances": [
+          {
+            "id": "TerjePillsPainkillerTablets",
+            "label": "TerjeMods model",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPainkillerTablets/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPainkillerTablets/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "primary_appearance": "TerjePillsPainkillerTablets"
       },
       "inheritance": [
         "TerjePills_Capsule",
@@ -410,7 +465,41 @@
         "group_id": "TetracyclineAntibiotics",
         "kind": "optional_visual_replacement",
         "evidence": "TerjeMedicine/External/Types/Types (Optional items).xml",
-        "availability": "Server loot configuration determines which variant appears."
+        "availability": "Server loot configuration determines which variant appears.",
+        "appearances": [
+          {
+            "id": "TerjePillsTetracyclineAntibiotics",
+            "label": "TerjePillsTetracyclineAntibiotics",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsTetracyclineAntibiotics/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsTetracyclineAntibiotics/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsTetracyclineAntibiotics/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsTetracyclineAntibiotics/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsTetracyclineAntibiotics"
       },
       "inheritance": [
         "TerjePills_Capsule",
@@ -484,6 +573,42 @@
           "blood_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsMagnesiumSulfate",
+            "label": "TerjePillsMagnesiumSulfate",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMagnesiumSulfate/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMagnesiumSulfate/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMagnesiumSulfate/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMagnesiumSulfate/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsMagnesiumSulfate"
       }
     },
     {
@@ -544,6 +669,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsAdepress",
+            "label": "TerjePillsAdepress",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAdepress/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAdepress/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAdepress/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAdepress/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsAdepress"
       }
     },
     {
@@ -604,6 +765,42 @@
           "anti_radiation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsB190",
+            "label": "TerjePillsB190",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsB190/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsB190/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsB190/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsB190/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsB190"
       }
     },
     {
@@ -664,6 +861,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsAnalgin",
+            "label": "TerjePillsAnalgin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAnalgin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAnalgin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAnalgin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAnalgin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsAnalgin"
       }
     },
     {
@@ -724,6 +957,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsNimesulid",
+            "label": "TerjePillsNimesulid",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNimesulid/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNimesulid/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNimesulid/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNimesulid/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsNimesulid"
       }
     },
     {
@@ -787,6 +1056,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsParacetamol",
+            "label": "TerjePillsParacetamol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsParacetamol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsParacetamol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsParacetamol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsParacetamol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsParacetamol"
       }
     },
     {
@@ -850,6 +1155,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsIbuprofen",
+            "label": "TerjePillsIbuprofen",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsIbuprofen/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsIbuprofen/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsIbuprofen/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsIbuprofen/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsIbuprofen"
       }
     },
     {
@@ -913,6 +1254,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsNurofen",
+            "label": "TerjePillsNurofen",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNurofen/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNurofen/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNurofen/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNurofen/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsNurofen"
       }
     },
     {
@@ -973,6 +1350,42 @@
           "antibiotic"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsAmoxiclav",
+            "label": "TerjePillsAmoxiclav",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAmoxiclav/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAmoxiclav/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAmoxiclav/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAmoxiclav/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsAmoxiclav"
       }
     },
     {
@@ -1033,6 +1446,42 @@
           "antibiotic"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsPiperacylin",
+            "label": "TerjePillsPiperacylin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPiperacylin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPiperacylin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPiperacylin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPiperacylin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsPiperacylin"
       }
     },
     {
@@ -1093,6 +1542,42 @@
           "antibiotic"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsAmibaktam",
+            "label": "TerjePillsAmibaktam",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAmibaktam/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAmibaktam/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAmibaktam/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAmibaktam/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsAmibaktam"
       }
     },
     {
@@ -1153,6 +1638,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsPolisorb",
+            "label": "TerjePillsPolisorb",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPolisorb/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPolisorb/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPolisorb/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPolisorb/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsPolisorb"
       }
     },
     {
@@ -1213,6 +1734,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsMesalazin",
+            "label": "TerjePillsMesalazin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMesalazin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMesalazin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMesalazin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMesalazin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsMesalazin"
       }
     },
     {
@@ -1273,6 +1830,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsFtalazol",
+            "label": "TerjePillsFtalazol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsFtalazol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsFtalazol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsFtalazol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsFtalazol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsFtalazol"
       }
     },
     {
@@ -1335,6 +1928,42 @@
           "concussion_recovery"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsNoopept",
+            "label": "TerjePillsNoopept",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNoopept/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNoopept/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNoopept/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNoopept/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsNoopept"
       }
     },
     {
@@ -1395,6 +2024,42 @@
           "hemostasis"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsVikasol",
+            "label": "TerjePillsVikasol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsVikasol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsVikasol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsVikasol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsVikasol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsVikasol"
       }
     },
     {
@@ -1455,6 +2120,42 @@
           "blood_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsIrovit",
+            "label": "TerjePillsIrovit",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsIrovit/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsIrovit/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsIrovit/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsIrovit/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsIrovit"
       }
     },
     {
@@ -1515,6 +2216,42 @@
           "anti_radiation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsPotassiumIodide",
+            "label": "TerjePillsPotassiumIodide",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPotassiumIodide/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPotassiumIodide/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPotassiumIodide/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPotassiumIodide/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsPotassiumIodide"
       }
     },
     {
@@ -1575,6 +2312,42 @@
           "anti_radiation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsHexacyanoferrate",
+            "label": "TerjePillsHexacyanoferrate",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsHexacyanoferrate/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsHexacyanoferrate/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsHexacyanoferrate/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsHexacyanoferrate/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsHexacyanoferrate"
       }
     },
     {
@@ -1635,6 +2408,42 @@
           "anti_radiation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsMexamine",
+            "label": "TerjePillsMexamine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMexamine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMexamine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMexamine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMexamine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsMexamine"
       }
     },
     {
@@ -1695,6 +2504,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsAgteminol",
+            "label": "TerjePillsAgteminol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAgteminol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsAgteminol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAgteminol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsAgteminol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsAgteminol"
       }
     },
     {
@@ -1755,6 +2600,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsVenlafaxine",
+            "label": "TerjePillsVenlafaxine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsVenlafaxine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsVenlafaxine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsVenlafaxine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsVenlafaxine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsVenlafaxine"
       }
     },
     {
@@ -1815,6 +2696,42 @@
           "anti_biohazard"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsRombiopental",
+            "label": "TerjePillsRombiopental",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsRombiopental/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsRombiopental/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsRombiopental/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsRombiopental/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsRombiopental"
       }
     },
     {
@@ -1872,6 +2789,42 @@
         "route": "oral",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsMesalazin",
+            "label": "TerjePillsMesalazin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMesalazin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsMesalazin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMesalazin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsMesalazin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsMesalazin"
       }
     },
     {
@@ -1929,6 +2882,42 @@
         "route": "oral",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsNoopept",
+            "label": "TerjePillsNoopept",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNoopept/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsNoopept/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNoopept/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsNoopept/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsNoopept"
       }
     },
     {
@@ -1986,6 +2975,42 @@
         "route": "oral",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePillsPiperacylin",
+            "label": "TerjePillsPiperacylin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPiperacylin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePillsPiperacylin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPiperacylin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePillsPiperacylin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePillsPiperacylin"
       }
     },
     {
@@ -2040,6 +3065,42 @@
         "route": "solution",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleAlcohol",
+            "label": "TerjeAmpouleAlcohol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAlcohol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAlcohol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAlcohol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAlcohol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleAlcohol"
       }
     },
     {
@@ -2098,6 +3159,42 @@
           "antibiotic"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleAmoxivan",
+            "label": "TerjeAmpouleAmoxivan",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAmoxivan/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAmoxivan/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAmoxivan/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAmoxivan/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleAmoxivan"
       }
     },
     {
@@ -2156,6 +3253,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleNovacaine",
+            "label": "TerjeAmpouleNovacaine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleNovacaine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleNovacaine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleNovacaine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleNovacaine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleNovacaine"
       }
     },
     {
@@ -2214,6 +3347,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleMetoclopramid",
+            "label": "TerjeAmpouleMetoclopramid",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleMetoclopramid/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleMetoclopramid/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleMetoclopramid/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleMetoclopramid/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleMetoclopramid"
       }
     },
     {
@@ -2271,6 +3440,42 @@
           "concussion_recovery"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleNeirox",
+            "label": "TerjeAmpouleNeirox",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleNeirox/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleNeirox/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleNeirox/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleNeirox/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleNeirox"
       }
     },
     {
@@ -2329,6 +3534,42 @@
           "blood_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleErythropoetin",
+            "label": "TerjeAmpouleErythropoetin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleErythropoetin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleErythropoetin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleErythropoetin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleErythropoetin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleErythropoetin"
       }
     },
     {
@@ -2386,6 +3627,42 @@
           "adrenaline"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleAdrenalin",
+            "label": "TerjeAmpouleAdrenalin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAdrenalin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAdrenalin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAdrenalin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAdrenalin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleAdrenalin"
       }
     },
     {
@@ -2444,6 +3721,42 @@
           "anti_radiation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpoulePentacin",
+            "label": "TerjeAmpoulePentacin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpoulePentacin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpoulePentacin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpoulePentacin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpoulePentacin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpoulePentacin"
       }
     },
     {
@@ -2502,6 +3815,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleMetralindole",
+            "label": "TerjeAmpouleMetralindole",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleMetralindole/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleMetralindole/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleMetralindole/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleMetralindole/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleMetralindole"
       }
     },
     {
@@ -2559,6 +3908,42 @@
           "influenza_vaccine"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleVaxicam",
+            "label": "TerjeAmpouleVaxicam",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleVaxicam/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleVaxicam/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleVaxicam/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleVaxicam/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleVaxicam"
       }
     },
     {
@@ -2616,6 +4001,42 @@
           "zombie_vaccine"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleZerivax",
+            "label": "TerjeAmpouleZerivax",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleZerivax/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleZerivax/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleZerivax/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleZerivax/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleZerivax"
       }
     },
     {
@@ -2673,6 +4094,42 @@
           "rabies_vaccine"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleRabivax",
+            "label": "TerjeAmpouleRabivax",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleRabivax/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleRabivax/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleRabivax/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleRabivax/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleRabivax"
       }
     },
     {
@@ -2731,6 +4188,42 @@
           "rabies_treatment"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleRabinoline",
+            "label": "TerjeAmpouleRabinoline",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleRabinoline/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleRabinoline/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleRabinoline/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleRabinoline/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleRabinoline"
       }
     },
     {
@@ -2789,6 +4282,42 @@
           "anti_biohazard"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleNeirocetal",
+            "label": "TerjeAmpouleNeirocetal",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleNeirocetal/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleNeirocetal/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleNeirocetal/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleNeirocetal/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleNeirocetal"
       }
     },
     {
@@ -2850,6 +4379,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleKetarol",
+            "label": "TerjeAmpouleKetarol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleKetarol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleKetarol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleKetarol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleKetarol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleKetarol"
       }
     },
     {
@@ -2910,6 +4475,42 @@
           "antisepsis"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleFlemoclav",
+            "label": "TerjeAmpouleFlemoclav",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleFlemoclav/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleFlemoclav/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleFlemoclav/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleFlemoclav/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleFlemoclav"
       }
     },
     {
@@ -2970,6 +4571,42 @@
           "antisepsis"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleImipenem",
+            "label": "TerjeAmpouleImipenem",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleImipenem/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleImipenem/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleImipenem/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleImipenem/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleImipenem"
       }
     },
     {
@@ -3028,6 +4665,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleMorphine",
+            "label": "TerjeAmpouleMorphine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleMorphine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleMorphine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleMorphine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleMorphine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleMorphine"
       }
     },
     {
@@ -3086,6 +4759,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleGexobarbital",
+            "label": "TerjeAmpouleGexobarbital",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleGexobarbital/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleGexobarbital/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleGexobarbital/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleGexobarbital/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleGexobarbital"
       }
     },
     {
@@ -3144,6 +4853,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleKetamin",
+            "label": "TerjeAmpouleKetamin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleKetamin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleKetamin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleKetamin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleKetamin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleKetamin"
       }
     },
     {
@@ -3202,6 +4947,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleHeptral",
+            "label": "TerjeAmpouleHeptral",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleHeptral/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleHeptral/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleHeptral/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleHeptral/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleHeptral"
       }
     },
     {
@@ -3260,6 +5041,42 @@
           "anti_radiation"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleCarboxyme",
+            "label": "TerjeAmpouleCarboxyme",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleCarboxyme/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleCarboxyme/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleCarboxyme/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleCarboxyme/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleCarboxyme"
       }
     },
     {
@@ -3318,6 +5135,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleActaparoxetine",
+            "label": "TerjeAmpouleActaparoxetine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleActaparoxetine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleActaparoxetine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleActaparoxetine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleActaparoxetine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleActaparoxetine"
       }
     },
     {
@@ -3376,6 +5229,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleAmitriptyline",
+            "label": "TerjeAmpouleAmitriptyline",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAmitriptyline/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleAmitriptyline/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAmitriptyline/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleAmitriptyline/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleAmitriptyline"
       }
     },
     {
@@ -3434,6 +5323,42 @@
           "rabies_treatment"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleRifampicyne",
+            "label": "TerjeAmpouleRifampicyne",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleRifampicyne/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleRifampicyne/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleRifampicyne/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleRifampicyne/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleRifampicyne"
       }
     },
     {
@@ -3494,6 +5419,42 @@
           "zombie_antidote"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleZivirol",
+            "label": "TerjeAmpouleZivirol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleZivirol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleZivirol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleZivirol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleZivirol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleZivirol"
       }
     },
     {
@@ -3550,6 +5511,42 @@
         "route": "solution",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpoulePotassiumCyanide",
+            "label": "TerjeAmpoulePotassiumCyanide",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpoulePotassiumCyanide/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpoulePotassiumCyanide/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpoulePotassiumCyanide/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpoulePotassiumCyanide/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpoulePotassiumCyanide"
       }
     },
     {
@@ -3605,6 +5602,42 @@
         "route": "solution",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleArsenic",
+            "label": "TerjeAmpouleArsenic",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleArsenic/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleArsenic/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleArsenic/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleArsenic/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleArsenic"
       }
     },
     {
@@ -3661,6 +5694,42 @@
         "route": "solution",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleBeladonna",
+            "label": "TerjeAmpouleBeladonna",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleBeladonna/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleBeladonna/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleBeladonna/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleBeladonna/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleBeladonna"
       }
     },
     {
@@ -3718,6 +5787,42 @@
         "route": "solution",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleStrychnine",
+            "label": "TerjeAmpouleStrychnine",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleStrychnine/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleStrychnine/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleStrychnine/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleStrychnine/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleStrychnine"
       }
     },
     {
@@ -3776,6 +5881,42 @@
           "sleep_reduction"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeAmpouleKonyin",
+            "label": "TerjeAmpouleKonyin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleKonyin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeAmpouleKonyin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.0deg 70.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleKonyin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeAmpouleKonyin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.0deg 70.0deg 100%"
+        },
+        "primary_appearance": "TerjeAmpouleKonyin"
       }
     },
     {
@@ -3957,6 +6098,42 @@
           "zombie_antidote"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorZivirol",
+            "label": "TerjeInjectorZivirol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorZivirol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorZivirol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorZivirol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorZivirol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorZivirol"
       }
     },
     {
@@ -4018,6 +6195,42 @@
           "antisepsis"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorAmoxiclav",
+            "label": "TerjeInjectorAmoxiclav",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorAmoxiclav/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorAmoxiclav/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorAmoxiclav/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorAmoxiclav/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorAmoxiclav"
       }
     },
     {
@@ -4076,6 +6289,42 @@
           "concussion_recovery"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorNeirox",
+            "label": "TerjeInjectorNeirox",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorNeirox/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorNeirox/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorNeirox/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorNeirox/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorNeirox"
       }
     },
     {
@@ -4135,6 +6384,42 @@
           "blood_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorErythropoietin",
+            "label": "TerjeInjectorErythropoietin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorErythropoietin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorErythropoietin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorErythropoietin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorErythropoietin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorErythropoietin"
       }
     },
     {
@@ -4192,6 +6477,42 @@
         "route": "injection",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorNovichek",
+            "label": "TerjeInjectorNovichek",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorNovichek/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorNovichek/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorNovichek/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorNovichek/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorNovichek"
       }
     },
     {
@@ -4251,6 +6572,42 @@
           "painkiller"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorPromidol",
+            "label": "TerjeInjectorPromidol",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorPromidol/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorPromidol/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorPromidol/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorPromidol/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorPromidol"
       }
     },
     {
@@ -4312,6 +6669,42 @@
           "antisepsis"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorTopoizomeraza",
+            "label": "TerjeInjectorTopoizomeraza",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorTopoizomeraza/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorTopoizomeraza/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorTopoizomeraza/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorTopoizomeraza/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorTopoizomeraza"
       }
     },
     {
@@ -4374,6 +6767,42 @@
           "blood_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorErytromixelin",
+            "label": "TerjeInjectorErytromixelin",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorErytromixelin/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorErytromixelin/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorErytromixelin/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorErytromixelin/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorErytromixelin"
       }
     },
     {
@@ -4433,6 +6862,42 @@
           "antipoison"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorStomaproxidal",
+            "label": "TerjeInjectorStomaproxidal",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorStomaproxidal/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorStomaproxidal/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorStomaproxidal/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorStomaproxidal/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorStomaproxidal"
       }
     },
     {
@@ -4492,6 +6957,42 @@
           "rabies_treatment"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorRabinucoline",
+            "label": "TerjeInjectorRabinucoline",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorRabinucoline/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorRabinucoline/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorRabinucoline/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorRabinucoline/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorRabinucoline"
       }
     },
     {
@@ -4551,6 +7052,42 @@
           "antidepressant"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorAmfitalicyne",
+            "label": "TerjeInjectorAmfitalicyne",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorAmfitalicyne/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorAmfitalicyne/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorAmfitalicyne/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorAmfitalicyne/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorAmfitalicyne"
       }
     },
     {
@@ -4613,6 +7150,42 @@
           "health_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorReanimatal",
+            "label": "TerjeInjectorReanimatal",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorReanimatal/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorReanimatal/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorReanimatal/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorReanimatal/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorReanimatal"
       }
     },
     {
@@ -4674,6 +7247,42 @@
           "health_regeneration"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeInjectorPropital",
+            "label": "TerjeInjectorPropital",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorPropital/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeInjectorPropital/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-160.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorPropital/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeInjectorPropital/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-160.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeInjectorPropital"
       }
     },
     {
@@ -4718,6 +7327,42 @@
           "hematoma_recovery"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSalveFinalgon",
+            "label": "TerjeSalveFinalgon",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSalveFinalgon/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSalveFinalgon/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-80.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSalveFinalgon/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSalveFinalgon/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-80.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeSalveFinalgon"
       }
     },
     {
@@ -4762,6 +7407,42 @@
           "hematoma_recovery"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSalveCapsicum",
+            "label": "TerjeSalveCapsicum",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSalveCapsicum/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSalveCapsicum/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-80.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSalveCapsicum/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSalveCapsicum/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-80.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeSalveCapsicum"
       }
     },
     {
@@ -4806,6 +7487,42 @@
           "hematoma_recovery"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSalveViprosal",
+            "label": "TerjeSalveViprosal",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSalveViprosal/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSalveViprosal/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-80.0deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSalveViprosal/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSalveViprosal/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-80.0deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeSalveViprosal"
       }
     },
     {
@@ -4846,6 +7563,42 @@
         "route": "dressing",
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjePlaster",
+            "label": "TerjePlaster",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjePlaster/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjePlaster/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjePlaster/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjePlaster/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjePlaster"
       }
     },
     {
@@ -4883,6 +7636,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestAgents",
+            "label": "TerjeExpressTestAgents",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestAgents/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestAgents/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestAgents/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestAgents/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestAgents"
       }
     },
     {
@@ -4920,6 +7709,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestVirusZ",
+            "label": "TerjeExpressTestVirusZ",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestVirusZ/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestVirusZ/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestVirusZ/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestVirusZ/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestVirusZ"
       }
     },
     {
@@ -4957,6 +7782,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestSepsis",
+            "label": "TerjeExpressTestSepsis",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestSepsis/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestSepsis/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestSepsis/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestSepsis/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestSepsis"
       }
     },
     {
@@ -4994,6 +7855,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestRabies",
+            "label": "TerjeExpressTestRabies",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestRabies/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestRabies/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestRabies/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestRabies/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestRabies"
       }
     },
     {
@@ -5031,6 +7928,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestVirusZPack",
+            "label": "TerjeExpressTestVirusZPack",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestVirusZPack/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestVirusZPack/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestVirusZPack/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestVirusZPack/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestVirusZPack"
       }
     },
     {
@@ -5068,6 +8001,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestSepsisPack",
+            "label": "TerjeExpressTestSepsisPack",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestSepsisPack/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestSepsisPack/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestSepsisPack/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestSepsisPack/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestSepsisPack"
       }
     },
     {
@@ -5105,6 +8074,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeExpressTestRabiesPack",
+            "label": "TerjeExpressTestRabiesPack",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestRabiesPack/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeExpressTestRabiesPack/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestRabiesPack/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeExpressTestRabiesPack/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeExpressTestRabiesPack"
       }
     },
     {
@@ -5142,6 +8147,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSyringeNew",
+            "label": "TerjeSyringeNew",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSyringeNew/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSyringeNew/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSyringeNew/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSyringeNew/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeSyringeNew"
       }
     },
     {
@@ -5179,6 +8220,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSyringeEmpty",
+            "label": "TerjeSyringeEmpty",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSyringeEmpty/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSyringeEmpty/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "65.0deg 25.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSyringeEmpty/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSyringeEmpty/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "65.0deg 25.0deg 100%"
+        },
+        "primary_appearance": "TerjeSyringeEmpty"
       }
     },
     {
@@ -5217,6 +8294,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeImprovisedSyringeEmpty",
+            "label": "TerjeImprovisedSyringeEmpty",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeImprovisedSyringeEmpty/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeImprovisedSyringeEmpty/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "65.0deg 25.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeImprovisedSyringeEmpty/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeImprovisedSyringeEmpty/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "65.0deg 25.0deg 100%"
+        },
+        "primary_appearance": "TerjeImprovisedSyringeEmpty"
       }
     },
     {
@@ -5254,6 +8367,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSyringeFull",
+            "label": "TerjeSyringeFull",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSyringeFull/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSyringeFull/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "65.0deg 25.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSyringeFull/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSyringeFull/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "65.0deg 25.0deg 100%"
+        },
+        "primary_appearance": "TerjeSyringeFull"
       }
     },
     {
@@ -5292,6 +8441,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeImprovisedSyringeFull",
+            "label": "TerjeImprovisedSyringeFull",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeImprovisedSyringeFull/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeImprovisedSyringeFull/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "65.0deg 25.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeImprovisedSyringeFull/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeImprovisedSyringeFull/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "65.0deg 25.0deg 100%"
+        },
+        "primary_appearance": "TerjeImprovisedSyringeFull"
       }
     },
     {
@@ -5336,6 +8521,42 @@
           "hemostasis"
         ],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeBandageHemostatic",
+            "label": "TerjeBandageHemostatic",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeBandageHemostatic/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeBandageHemostatic/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "16.7deg 74.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeBandageHemostatic/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeBandageHemostatic/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "16.7deg 74.0deg 100%"
+        },
+        "primary_appearance": "TerjeBandageHemostatic"
       }
     },
     {
@@ -5381,6 +8602,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSurgicalKit",
+            "label": "TerjeSurgicalKit",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSurgicalKit/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSurgicalKit/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "180.0deg 100.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSurgicalKit/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSurgicalKit/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "180.0deg 100.0deg 100%"
+        },
+        "primary_appearance": "TerjeSurgicalKit"
       }
     },
     {
@@ -5470,7 +8727,41 @@
         "group_id": "TerjeSurgicalTool_White",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/Tools/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeSurgicalTool_White",
+            "label": "TerjeSurgicalTool_White",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSurgicalTool_White/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSurgicalTool_White/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-140.1deg 51.4deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSurgicalTool_White/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSurgicalTool_White/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-140.1deg 51.4deg 100%"
+        },
+        "primary_appearance": "TerjeSurgicalTool_White"
       },
       "inheritance": [
         "TerjeSurgicalTool_ColorBase",
@@ -5522,7 +8813,41 @@
         "group_id": "TerjeSurgicalTool_White",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/Tools/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeSurgicalTool_Ceramic",
+            "label": "TerjeSurgicalTool_Ceramic",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSurgicalTool_Ceramic/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSurgicalTool_Ceramic/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-140.1deg 51.4deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSurgicalTool_Ceramic/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSurgicalTool_Ceramic/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-140.1deg 51.4deg 100%"
+        },
+        "primary_appearance": "TerjeSurgicalTool_Ceramic"
       },
       "inheritance": [
         "TerjeSurgicalTool_ColorBase",
@@ -5570,6 +8895,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeStethoscope",
+            "label": "TerjeStethoscope",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeStethoscope/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeStethoscope/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "140.0deg 80.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeStethoscope/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeStethoscope/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "140.0deg 80.0deg 100%"
+        },
+        "primary_appearance": "TerjeStethoscope"
       }
     },
     {
@@ -5611,6 +8972,60 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSleepingBag_Blue--state-packed",
+            "label": "packed",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Blue--state-packed/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Blue--state-packed/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-150.3deg 68.4deg 100%"
+            }
+          },
+          {
+            "id": "TerjeSleepingBag_Blue--state-unpacked",
+            "label": "unpacked",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Blue--state-unpacked/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Blue--state-unpacked/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "40.0deg 35.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSleepingBag_Blue--state-packed/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSleepingBag_Blue--state-packed/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "-150.3deg 68.4deg 100%"
+        },
+        "primary_appearance": "TerjeSleepingBag_Blue--state-packed"
       }
     },
     {
@@ -5652,6 +9067,60 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeSleepingBag_Woodland--state-deployed",
+            "label": "deployed",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Woodland--state-deployed/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Woodland--state-deployed/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "40.0deg 35.0deg 100%"
+            }
+          },
+          {
+            "id": "TerjeSleepingBag_Woodland--state-packed",
+            "label": "packed",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Woodland--state-packed/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeSleepingBag_Woodland--state-packed/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "-150.3deg 68.4deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeSleepingBag_Woodland--state-deployed/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeSleepingBag_Woodland--state-deployed/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "40.0deg 35.0deg 100%"
+        },
+        "primary_appearance": "TerjeSleepingBag_Woodland--state-deployed"
       }
     },
     {
@@ -5758,7 +9227,41 @@
         "group_id": "TerjeFirstAidKitAdvance_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitAdvance_Black",
+            "label": "TerjeFirstAidKitAdvance_Black",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Black/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Black/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "30.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Black/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Black/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "30.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitAdvance_Black"
       },
       "inheritance": [
         "TerjeFirstAidKitAdvancedBase",
@@ -5818,7 +9321,41 @@
         "group_id": "TerjeFirstAidKitAdvance_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitAdvance_Brown",
+            "label": "TerjeFirstAidKitAdvance_Brown",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Brown/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Brown/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "30.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Brown/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Brown/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "30.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitAdvance_Brown"
       },
       "inheritance": [
         "TerjeFirstAidKitAdvancedBase",
@@ -5878,7 +9415,41 @@
         "group_id": "TerjeFirstAidKitAdvance_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitAdvance_Green",
+            "label": "TerjeFirstAidKitAdvance_Green",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Green/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Green/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "30.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Green/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Green/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "30.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitAdvance_Green"
       },
       "inheritance": [
         "TerjeFirstAidKitAdvancedBase",
@@ -5938,7 +9509,41 @@
         "group_id": "TerjeFirstAidKitAdvance_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitAdvance_Camo",
+            "label": "TerjeFirstAidKitAdvance_Camo",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Camo/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitAdvance_Camo/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "30.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Camo/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitAdvance_Camo/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "30.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitAdvance_Camo"
       },
       "inheritance": [
         "TerjeFirstAidKitAdvancedBase",
@@ -6051,7 +9656,41 @@
         "group_id": "TerjeFirstAidKitIndividual_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitIndividual_Black",
+            "label": "TerjeFirstAidKitIndividual_Black",
+            "primary": true,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Black/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Black/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "120.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Black/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Black/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "120.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitIndividual_Black"
       },
       "inheritance": [
         "TerjeFirstAidKitIndividualBase",
@@ -6107,7 +9746,41 @@
         "group_id": "TerjeFirstAidKitIndividual_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitIndividual_Brown",
+            "label": "TerjeFirstAidKitIndividual_Brown",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Brown/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Brown/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "120.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Brown/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Brown/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "120.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitIndividual_Brown"
       },
       "inheritance": [
         "TerjeFirstAidKitIndividualBase",
@@ -6163,7 +9836,41 @@
         "group_id": "TerjeFirstAidKitIndividual_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitIndividual_Green",
+            "label": "TerjeFirstAidKitIndividual_Green",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Green/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Green/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "120.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Green/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Green/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "120.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitIndividual_Green"
       },
       "inheritance": [
         "TerjeFirstAidKitIndividualBase",
@@ -6219,7 +9926,41 @@
         "group_id": "TerjeFirstAidKitIndividual_Black",
         "kind": "cosmetic_variant",
         "evidence": "TerjeMedicine/FirstAidKit/config.cpp",
-        "availability": "Public class; actual server loot unverified."
+        "availability": "Public class; actual server loot unverified.",
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitIndividual_Camo",
+            "label": "TerjeFirstAidKitIndividual_Camo",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Camo/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitIndividual_Camo/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "120.0deg 15.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Camo/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitIndividual_Camo/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "120.0deg 15.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitIndividual_Camo"
       },
       "inheritance": [
         "TerjeFirstAidKitIndividualBase",
@@ -6270,6 +10011,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitMedium",
+            "label": "TerjeFirstAidKitMedium",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitMedium/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitMedium/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "160.0deg 110.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitMedium/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitMedium/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "160.0deg 110.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitMedium"
       }
     },
     {
@@ -6310,6 +10087,42 @@
         "route": null,
         "channels": [],
         "contraindications": null
+      },
+      "presentation": {
+        "appearances": [
+          {
+            "id": "TerjeFirstAidKitLarge",
+            "label": "TerjeFirstAidKitLarge",
+            "primary": false,
+            "thumbnail": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitLarge/thumbnail.png",
+              "kind": "source_model_render",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+            },
+            "model": {
+              "status": "verified",
+              "path": "assets/items/TerjeFirstAidKitLarge/model.glb",
+              "kind": "source_model_glb",
+              "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+              "camera_orbit": "150.0deg 110.0deg 100%"
+            }
+          }
+        ],
+        "thumbnail": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitLarge/thumbnail.png",
+          "kind": "source_model_render",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984"
+        },
+        "model": {
+          "status": "verified",
+          "path": "assets/items/TerjeFirstAidKitLarge/model.glb",
+          "kind": "source_model_glb",
+          "source_revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+          "camera_orbit": "150.0deg 110.0deg 100%"
+        },
+        "primary_appearance": "TerjeFirstAidKitLarge"
       }
     },
     {

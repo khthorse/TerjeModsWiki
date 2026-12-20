@@ -1,0 +1,112 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeFirstAidKitMedium",
+    "aliases": [
+      "TerjeFirstAidKitMedium"
+    ],
+    "display_name": "TerjeFirstAidKitMedium",
+    "category": "FirstAidKit",
+    "model_path": "TerjeMedicine/FirstAidKit/mfak/mfak.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\firstaidkit\\mfak\\data\\mfak_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/mfak/data/mfak_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 2224805,
+        "sha256": "652a4e2060c7ea0b39854fde13116497ed11590435ad4573c833a1310d6f7ab6",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\mfak\\data\\mfak_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/mfak/data/mfak_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 4585169,
+        "sha256": "44080206c674cbc4fee81aae58eebe787b34ba4e6672c1ab7781b5b362c87faf",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\mfak\\data\\mfak_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/mfak/data/mfak_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1728736,
+        "sha256": "2c3fcea927d3b3beeebcbbdfe0c73dee8dc94bfe4e9ccb44db5bb804470bb23e",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 2424
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.32139381766319275,
+      0.8830222487449646,
+      -0.3420201539993286
+    ],
+    "thumbnail_orientation": {
+      "theta": 160,
+      "phi": 110,
+      "roll": -90
+    },
+    "viewer_camera_orbit": "160.0deg 110.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.391,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeFirstAidKitMedium/thumbnail.png": "cb8b46bacdecf0f9ce778e84367d0f5bde1406dec63e15cc1ebe040119ff6823",
+    "assets/items/TerjeFirstAidKitMedium/model.glb": "2eacac84fc686894ae84fba36aa564154e06bee0eef3f55a87868ea1b1661af5"
+  },
+  "review": "independent PNG and GLB approvals"
+}

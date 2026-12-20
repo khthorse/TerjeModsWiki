@@ -1,0 +1,197 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjePillsVikasol",
+    "aliases": [
+      "TerjePillsVikasol"
+    ],
+    "display_name": "TerjePillsVikasol",
+    "category": "Pills",
+    "model_path": "TerjeMedicine/Pills/circle.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "tablets",
+        "texture": "TerjeMedicine\\Pills\\data\\circle_4_co.paa",
+        "material": null,
+        "faces": 2400
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\pills\\data\\circle_1_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/circle_1_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1547591,
+        "sha256": "e9eb2866f5be858f26f76c6ee6f6ea802d65940028b1a013d2f57b216d8e62a9",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Pills\\data\\circle_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/circle_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1815707,
+        "sha256": "d06113011bc023a66feaad2e5cb5ecebaab7f3d40ca9cc82b7da8311c723597e",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Pills\\data\\circle_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/circle_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1101884,
+        "sha256": "5b55120fa9ca0f6d064d2062f5c6ef8445a43780c2300136a96539c64eaf65cc",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Pills\\data\\circle_4_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Pills/data/circle_4_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1582993,
+        "sha256": "8be3f989c1aa918217a281c4ea4a77e934dfcaacad2b098485b95de56e09aba2",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "glass": 1400,
+      "zbytek": 2476,
+      "Tablets": 2400,
+      "Tablet_01": 240,
+      "Tablet_02": 240,
+      "Tablet_03": 240,
+      "Tablet_04": 240,
+      "Tablet_05": 240,
+      "Tablet_06": 240,
+      "Tablet_07": 240,
+      "Tablet_08": 240,
+      "Tablet_09": 240,
+      "Tablet_10": 240,
+      "blister": 76
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "blister",
+        "zbytek"
+      ],
+      "statepart_1": [
+        "glass"
+      ],
+      "statepart_2": [
+        "Tablet_02",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_3": [
+        "Tablet_01",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_4": [
+        "Tablet_04",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_5": [
+        "Tablet_03",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_6": [
+        "Tablet_06",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_7": [
+        "Tablet_05",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_8": [
+        "Tablet_08",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_9": [
+        "Tablet_07",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_10": [
+        "Tablet_10",
+        "Tablets",
+        "zbytek"
+      ],
+      "statepart_11": [
+        "Tablet_09",
+        "Tablets",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.736,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjePillsVikasol/thumbnail.png": "6981f91f8c5bcb80f4151c7f22029499a64b4bd9b032f4c9306856ee4c2100b5",
+    "assets/items/TerjePillsVikasol/model.glb": "a039dc1b6a7fbb9050c56dded64f5b860c45bf11c76298f8ecea8c2a59b2ab2a"
+  },
+  "review": "independent PNG and GLB approvals"
+}

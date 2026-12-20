@@ -1,0 +1,134 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeFirstAidKitAdvance_Green",
+    "aliases": [
+      "TerjeFirstAidKitAdvance_Green"
+    ],
+    "display_name": "TerjeFirstAidKitAdvance_Green",
+    "category": "FirstAidKit",
+    "model_path": "TerjeMedicine/FirstAidKit/afak/afak.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\FirstAidKit\\afak\\data\\afak_3_co.paa",
+        "material": null,
+        "faces": 6998
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\firstaidkit\\afak\\data\\afak_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/afak/data/afak_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1724967,
+        "sha256": "94bc66bb025083a18e00e8b4a687bd02e3b6e5afca31819e8f1771b26e09fbe3",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\afak\\data\\afak_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/afak/data/afak_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 4006551,
+        "sha256": "45bb59cdb42ca09f6d63b56d09dcf579fe98d98dc0ef18887c088f6b822066f5",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\afak\\data\\afak_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/afak/data/afak_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1206998,
+        "sha256": "7aa389d5839e8e25bf7b7b92c33674179b4392d83f21fe337ab4df16ef46add9",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\afak\\data\\afak_3_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/afak/data/afak_3_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1849244,
+        "sha256": "b32df99c27cf38e07eca5aee44eb1268fe422da1de56a0f0361eaba707473f82",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 6998
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.129409521818161,
+      -0.2241438627243042,
+      0.9659258127212524
+    ],
+    "thumbnail_orientation": {
+      "theta": 30,
+      "phi": 15,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "30.0deg 15.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.382,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeFirstAidKitAdvance_Green/thumbnail.png": "9fda015b60e63ab2b0148b20bf7a82e7a7c5731249c1c7881337d567863344d2",
+    "assets/items/TerjeFirstAidKitAdvance_Green/model.glb": "dacf393ae29a56c9c2bfc881e9cd5f10b80d7f06c5a8a8f2c95026e8c0860352"
+  },
+  "review": "independent PNG and GLB approvals"
+}

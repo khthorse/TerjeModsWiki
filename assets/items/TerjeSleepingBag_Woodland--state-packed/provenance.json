@@ -1,0 +1,207 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeSleepingBag_Woodland--state-packed",
+    "aliases": [
+      "TerjeSleepingBag_Woodland"
+    ],
+    "display_name": "TerjeSleepingBag_Woodland \u2014 packed",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/sleepingbag/sbag_packed.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "camo",
+        "texture": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_packed_woodland.paa",
+        "material": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_packed.rvmat",
+        "faces": 2552
+      },
+      {
+        "selection": "body",
+        "texture": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_placed_woodland.paa",
+        "material": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_placed.rvmat",
+        "faces": 1906
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\sleepingbag\\data\\sbag_packed_blue.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_packed_blue.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 378682,
+        "sha256": "838412cc2fb8de9e21236510e3c0700dbfdf33d98638ca6e58cef98c44e38f97",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_packed_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_packed_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 1206431,
+        "sha256": "2676cafc2f645ff2c4856eae9650c5287bbc557907043a6d2b19fbff24abb3bb",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_packed_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_packed_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 409618,
+        "sha256": "64259c8e66090e2772868488f52ce321190e66985220a31d7a402c4dbc731234",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "terjemedicine\\tools\\sleepingbag\\data\\sbag_placed_blue.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_placed_blue.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 370478,
+        "sha256": "a52dcc1ba63f971137eb563be1a0fd63c0975f98d06ba0d59e1baf08877a35ab",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_placed_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_placed_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 1031937,
+        "sha256": "bf159fcf56bfd7669e4815c74202dff8bb22a344509555a308d458933bdc1864",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_placed_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_placed_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 311274,
+        "sha256": "ff49238f162014499694c01ecf9e2645a907eac6bc0e4c1f3443cee9efcf6e04",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_packed_woodland.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_packed_woodland.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 489119,
+        "sha256": "714fe4c9dae27a9c9db020607abaafeb63c26f4ad19356310e211913bf67a466",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\sleepingbag\\data\\sbag_placed_woodland.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/sleepingbag/data/sbag_placed_woodland.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 456587,
+        "sha256": "6c12b1d54535b810cd28494e4a28e51c4ed5b0ef2e4cd4c656a7d25b08d1c6eb",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "Component01": 216,
+      "camo": 2552,
+      "Component03": 180,
+      "Component04": 320,
+      "Component05": 492,
+      "Component06": 508,
+      "Component07": 340,
+      "Component08": 292,
+      "bags": 4900,
+      "body": 1906
+    },
+    "geometry_partitions": {},
+    "hidden_components": [
+      "body"
+    ],
+    "camera_view_blender_z_up": [
+      -0.46090224385261536,
+      0.8077200651168823,
+      0.36763766407966614
+    ],
+    "thumbnail_orientation": {
+      "theta": -150.29,
+      "phi": 68.43,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-150.3deg 68.4deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.705,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeSleepingBag_Woodland--state-packed/thumbnail.png": "9e22c72fb0cf1e4b7c043f1b56c70e0c0c587ac26fdb5d8e954bf8fc8c2f4c26",
+    "assets/items/TerjeSleepingBag_Woodland--state-packed/model.glb": "deb4920d55731b9f43dfa19da057474becfaceb857a69496c3f8cdd72503d69b"
+  },
+  "review": "independent PNG and GLB approvals"
+}

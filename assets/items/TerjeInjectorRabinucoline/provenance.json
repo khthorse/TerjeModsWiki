@@ -1,0 +1,111 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeInjectorRabinucoline",
+    "aliases": [
+      "TerjeInjectorRabinucoline"
+    ],
+    "display_name": "TerjeInjectorRabinucoline",
+    "category": "Injectors",
+    "model_path": "dz/gear/medical/morphine.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Injectors\\data\\injector_celugreen_co.paa",
+        "material": null,
+        "faces": 172
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\morphine_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/morphine_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 70521,
+        "sha256": "8bf63a529853163dbc30468c72b368639b6fa703561f23ea92c40764eda66fac",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Injectors\\data\\injector_celugreen_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Injectors/data/injector_celugreen_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 61002,
+        "sha256": "b1be722ecd2b33b85680aa7eb6f75b259f299b101920a56ef396a35e0c6bd3ce",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 172
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.32877087593078613,
+      0.9032905101776123,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 200,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-160.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.377,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/morphine.p3d",
+      "dz\\gear\\medical\\data\\morphine.rvmat",
+      "dz\\gear\\medical\\data\\morphine_co.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ",
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeInjectorRabinucoline/thumbnail.png": "eeeac3441cbf811b9de4eaa3f07e2a19140dccd07d06f719add6f645e497850c",
+    "assets/items/TerjeInjectorRabinucoline/model.glb": "68276bfcf9c9e3261152498151ab08d7d0787f348a63f88be63843ec4f583b65"
+  },
+  "review": "independent PNG and GLB approvals"
+}

@@ -1,0 +1,134 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeSalveViprosal",
+    "aliases": [
+      "TerjeSalveViprosal"
+    ],
+    "display_name": "TerjeSalveViprosal",
+    "category": "Salves",
+    "model_path": "TerjeMedicine/Salves/cosmetic_tube.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Salves\\data\\viprosal_co.paa",
+        "material": null,
+        "faces": 2736
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\salves\\data\\finalgon_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Salves/data/finalgon_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1126151,
+        "sha256": "a8282ce22c08934b3ec5272638a020225ffc6727802422be6554de52d6ac9d6b",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Salves\\data\\cosmetic_tube_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Salves/data/cosmetic_tube_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 519870,
+        "sha256": "6a45767648136cdbc45a77075e439a2eb650d3d906cbc8a920bdd62c83c81066",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Salves\\data\\cosmetic_tube_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Salves/data/cosmetic_tube_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 151177,
+        "sha256": "01044fef75dd60ce33dd56f3f4793decf8dd9eb416668a9f5961f6d906eec24f",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Salves\\data\\viprosal_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Salves/data/viprosal_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 595326,
+        "sha256": "a2fd29d31661ba0056675349cdc6fc0032e70a3d599f2d7dab1089b825bcfe9b",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 2736
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.9466579556465149,
+      -0.16692134737968445,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": -80,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-80.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.435,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeSalveViprosal/thumbnail.png": "3e7038d08c041249180baeb92ff4a2397389095e3524e9fd9e1fef05f652442b",
+    "assets/items/TerjeSalveViprosal/model.glb": "53ed9c61baab094e0d55b56771009effe3893d1fab2671a576841097af2cf7d5"
+  },
+  "review": "independent PNG and GLB approvals"
+}

@@ -1,0 +1,143 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeAmpouleStrychnine",
+    "aliases": [
+      "TerjeAmpouleStrychnine"
+    ],
+    "display_name": "TerjeAmpouleStrychnine",
+    "category": "Ampouls",
+    "model_path": "dz/gear/medical/injectionvial.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Ampouls\\data\\ampoule_strychnine_co.paa",
+        "material": null,
+        "faces": 448
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\injectionvial_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/injectionvial_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 130565,
+        "sha256": "a8d64317da1a598cf43cbea1c83acecb1609e040d6765fea528288843b1099dd",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\injectionvial_nohq.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/injectionvial_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 168558,
+        "sha256": "72a9a5e0385d0460ccee7f5498a9a96f6640636358c323fed8d269711c523ea6",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "dz\\gear\\medical\\data\\injectionvial_smdi.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/injectionvial_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 117434,
+        "sha256": "b7d33c9179200c7d4a862466d273985032070a3a03f4c64875ceab650b3f8812",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Ampouls\\data\\ampoule_strychnine_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Ampouls/data/ampoule_strychnine_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 86943,
+        "sha256": "4814b263ccf178fc32646d3299b46d65cb3d73d40177193e217f4098f95545e7",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 448
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.25901439785957336,
+      -0.9032905101776123,
+      0.3420201539993286
+    ],
+    "thumbnail_orientation": {
+      "theta": 16,
+      "phi": 70,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "16.0deg 70.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.322,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/injectionvial.p3d",
+      "dz\\gear\\medical\\data\\injectionvial.rvmat",
+      "dz\\gear\\medical\\data\\injectionvial_co.paa",
+      "dz\\gear\\medical\\data\\injectionvial_nohq.paa",
+      "dz\\gear\\medical\\data\\injectionvial_smdi.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ",
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeAmpouleStrychnine/thumbnail.png": "36e8f53046af23fbc36d46b551da2bde5d162b128c1e12c6d7f6f33cf2721369",
+    "assets/items/TerjeAmpouleStrychnine/model.glb": "54d0e5825e60376aaa2e1eb0f531944407a3e5e67f7bf5b96217e27e7bcea288"
+  },
+  "review": "independent PNG and GLB approvals"
+}

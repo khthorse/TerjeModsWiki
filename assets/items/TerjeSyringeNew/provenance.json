@@ -1,0 +1,130 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeSyringeNew",
+    "aliases": [
+      "TerjeSyringeNew"
+    ],
+    "display_name": "TerjeSyringeNew",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/syringe/syringe_new.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Tools\\syringe\\data\\syringe_new_co.paa",
+        "material": null,
+        "faces": 3376
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\syringe\\data\\syringe_new_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_new_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 529800,
+        "sha256": "4f94ed2c033e702af99664e1e3a1b0ed2582cb83210cb2f0b91b2ecb684cba7e",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_new_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_new_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 991446,
+        "sha256": "0306faf032727f4311e46343db814fd0fe586d8c5f2baedb5a5b897567d67b1c",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_new_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_new_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 322186,
+        "sha256": "52b12441c8964911f02feac1cd13a1a34319138a7c7be836f064195b480058e2",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\syringe\\data\\syringe_new_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/syringe/data/syringe_new_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 529800,
+        "sha256": "4f94ed2c033e702af99664e1e3a1b0ed2582cb83210cb2f0b91b2ecb684cba7e",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 3376
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.213,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeSyringeNew/thumbnail.png": "0d189b1622a8aac3cb436acfa20cc0816e8a1e4e1574352f53cb5c09ba4163c9",
+    "assets/items/TerjeSyringeNew/model.glb": "6566c71ce15df5b84e72f97133396b46f8cea878f72b6740a36aab9d301931fd"
+  },
+  "review": "independent PNG and GLB approvals"
+}

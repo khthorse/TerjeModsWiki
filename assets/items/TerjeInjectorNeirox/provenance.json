@@ -1,0 +1,111 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeInjectorNeirox",
+    "aliases": [
+      "TerjeInjectorNeirox"
+    ],
+    "display_name": "TerjeInjectorNeirox",
+    "category": "Injectors",
+    "model_path": "dz/gear/medical/morphine.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Injectors\\data\\injector_agua_co.paa",
+        "material": null,
+        "faces": 172
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "dz\\gear\\medical\\data\\morphine_co.paa",
+        "resolved": "/vanilla/DZ/gear/medical/data/morphine_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 70521,
+        "sha256": "8bf63a529853163dbc30468c72b368639b6fa703561f23ea92c40764eda66fac",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Injectors\\data\\injector_agua_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Injectors/data/injector_agua_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          512,
+          512
+        ],
+        "source_bytes": 59044,
+        "sha256": "7e06301701a9efe113a0b776cb7fc7f6d2120f86babd1e5f7a158eef148081ac",
+        "first_mip_size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 172
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      -0.32877087593078613,
+      0.9032905101776123,
+      0.27563735842704773
+    ],
+    "thumbnail_orientation": {
+      "theta": 200,
+      "phi": 74,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "-160.0deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.15,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz/gear/medical/morphine.p3d",
+      "dz\\gear\\medical\\data\\morphine.rvmat",
+      "dz\\gear\\medical\\data\\morphine_co.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "dz/": "Bohemia Interactive / DayZ",
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeInjectorNeirox/thumbnail.png": "4abe6fa9da66d937c12e4658495d7eda0e61e803451d742f7d0e4ed48ecce89d",
+    "assets/items/TerjeInjectorNeirox/model.glb": "aeb308075eb45086ebb36f0fbc558065a2db44cfe27d50eab19389445c528789"
+  },
+  "review": "independent PNG and GLB approvals"
+}

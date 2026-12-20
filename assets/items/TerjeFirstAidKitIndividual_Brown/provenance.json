@@ -1,0 +1,142 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeFirstAidKitIndividual_Brown",
+    "aliases": [
+      "TerjeFirstAidKitIndividual_Brown"
+    ],
+    "display_name": "TerjeFirstAidKitIndividual_Brown",
+    "category": "FirstAidKit",
+    "model_path": "TerjeMedicine/FirstAidKit/ifak/ifak.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\FirstAidKit\\ifak\\data\\ifak_2_co.paa",
+        "material": null,
+        "faces": 1867
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\firstaidkit\\ifak\\data\\ifak_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/ifak/data/ifak_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1273659,
+        "sha256": "a5e1e8f841ac11b6b8bdf1ec9cda3ab12461d3238dc784426985abbc2c7aaa71",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\ifak\\data\\ifak_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/ifak/data/ifak_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 4468731,
+        "sha256": "1a5d6e04ff5e52328fbf716d92e7887a2666b56f8fb1386484fc69f0eced3525",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\ifak\\data\\ifak_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/ifak/data/ifak_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1201509,
+        "sha256": "162831f0c0586c47095f2c06273500087a14bbe8e3359e246e8c2dfc3136980d",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\FirstAidKit\\ifak\\data\\ifak_2_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/ifak/data/ifak_2_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1802909,
+        "sha256": "a12377772081d9303ea8d0ff9374184daae78a5080afec0f3a7500983be1416a",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "camomale": 1867,
+      "Spine3": 1867,
+      "camofamale": 1867,
+      "camoground": 1867,
+      "zbytek": 1867
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "Spine3",
+        "camofamale",
+        "camoground",
+        "camomale",
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.2241438627243042,
+      0.129409521818161,
+      0.9659258127212524
+    ],
+    "thumbnail_orientation": {
+      "theta": 120,
+      "phi": 15,
+      "roll": 0
+    },
+    "viewer_camera_orbit": "120.0deg 15.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.682,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeFirstAidKitIndividual_Brown/thumbnail.png": "811aafffef9e64128d925d7281f3ff6705f9481a089ff0b74bb858a9c6a54a37",
+    "assets/items/TerjeFirstAidKitIndividual_Brown/model.glb": "24e1d8dd2f1baec92fc0cfe82557fd46cbd2a85605b4d762ab1295c6149a0b2c"
+  },
+  "review": "independent PNG and GLB approvals"
+}

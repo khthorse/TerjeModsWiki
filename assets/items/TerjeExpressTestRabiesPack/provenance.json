@@ -1,0 +1,130 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeExpressTestRabiesPack",
+    "aliases": [
+      "TerjeExpressTestRabiesPack"
+    ],
+    "display_name": "TerjeExpressTestRabiesPack",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/expresstest/expresstestpack.p3d",
+    "hidden_selection_overrides": [
+      {
+        "selection": "zbytek",
+        "texture": "TerjeMedicine\\Tools\\expresstest\\data\\expresstest_rab_co.paa",
+        "material": null,
+        "faces": 256
+      }
+    ],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\expresstest\\data\\expresstest_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/expresstest/data/expresstest_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1040713,
+        "sha256": "27b1b8a9c9931e0d6a29a0eedea1955c875228402c516cd5f503943414e9dbec",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\expresstest\\data\\expresstest_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/expresstest/data/expresstest_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 4054651,
+        "sha256": "360911face7a9b47ec37819eebd1f9778a22e072a2277e7aefdc6c7058ad06a1",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\expresstest\\data\\expresstest_smdi.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/expresstest/data/expresstest_smdi.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 526764,
+        "sha256": "97808e58e490478c3ed6456689f72bbada37a3df7933ac22adc8705637b12be6",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\expresstest\\data\\expresstest_rab_co.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/expresstest/data/expresstest_rab_co.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          2048,
+          2048
+        ],
+        "source_bytes": 1042821,
+        "sha256": "df9aae40e9f20b5542b8ca9b93512b7f8b130ff298396edb5f3ffc83c010c6c9",
+        "first_mip_size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 256
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.276172399520874,
+      -0.9205746054649353,
+      0.276172399520874
+    ],
+    "thumbnail_orientation": null,
+    "viewer_camera_orbit": "16.7deg 74.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 4.141,
+      "denoising": true,
+      "camera": "Codeine-tested thinnest-axis 3/4 view",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": []
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeExpressTestRabiesPack/thumbnail.png": "fc479b14da5018065f452fae14f64969eff0e7331f45409bb4e9fcb9388a4493",
+    "assets/items/TerjeExpressTestRabiesPack/model.glb": "66720c758e6ab715b47868ef36b8b194e29a6a781a01aea09e5c9b595cd09a99"
+  },
+  "review": "independent PNG and GLB approvals"
+}

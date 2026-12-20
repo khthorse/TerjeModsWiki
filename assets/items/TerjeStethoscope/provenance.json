@@ -1,0 +1,294 @@
+{
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "report": {
+    "status": "rendered",
+    "item_id": "TerjeStethoscope",
+    "aliases": [
+      "TerjeStethoscope"
+    ],
+    "display_name": "TerjeStethoscope",
+    "category": "Tools",
+    "model_path": "TerjeMedicine/Tools/stethoscope/stethoscope_g.p3d",
+    "hidden_selection_overrides": [],
+    "texture_diagnostics": [
+      {
+        "requested": "terjemedicine\\tools\\stethoscope\\data\\chrome.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/stethoscope/data/chrome.paa",
+        "colorspace": "sRGB",
+        "decoded_size": [
+          64,
+          64
+        ],
+        "source_bytes": 2881,
+        "sha256": "22b6e4edca20f6a8ba850e71972a9f4636a95358a92e103df2d4ff18a58de4fa",
+        "first_mip_size": [
+          64,
+          64
+        ]
+      },
+      {
+        "requested": "TerjeMedicine\\Tools\\stethoscope\\data\\chrome_nohq.paa",
+        "resolved": "/work/inputs/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/stethoscope/data/chrome_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          1024
+        ],
+        "source_bytes": 29480,
+        "sha256": "28517075fd88b91db1d785a13147116a8c123dc1f3c177160153d513e12ae320",
+        "first_mip_size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "requested": "dz\\structures\\specific\\statues\\data\\socha_nohq.paa",
+        "resolved": "/vanilla/DZ/structures/specific/statues/data/socha_nohq.paa",
+        "colorspace": "Non-Color",
+        "decoded_size": [
+          1024,
+          2048
+        ],
+        "source_bytes": 1602555,
+        "sha256": "b2a3fc60883e8a8be50e346bfbafe125956d55fa72277f343872772e74100edf",
+        "first_mip_size": [
+          1024,
+          2048
+        ]
+      }
+    ],
+    "geometry_selections": {
+      "zbytek": 5352
+    },
+    "geometry_partitions": {
+      "statepart_0": [
+        "zbytek"
+      ],
+      "statepart_1": [
+        "zbytek"
+      ],
+      "statepart_2": [
+        "zbytek"
+      ],
+      "statepart_3": [
+        "zbytek"
+      ],
+      "statepart_4": [
+        "zbytek"
+      ],
+      "statepart_5": [
+        "zbytek"
+      ],
+      "statepart_6": [
+        "zbytek"
+      ],
+      "statepart_7": [
+        "zbytek"
+      ],
+      "statepart_8": [
+        "zbytek"
+      ],
+      "statepart_9": [
+        "zbytek"
+      ],
+      "statepart_10": [
+        "zbytek"
+      ],
+      "statepart_11": [
+        "zbytek"
+      ],
+      "statepart_12": [
+        "zbytek"
+      ],
+      "statepart_13": [
+        "zbytek"
+      ],
+      "statepart_14": [
+        "zbytek"
+      ],
+      "statepart_15": [
+        "zbytek"
+      ],
+      "statepart_16": [
+        "zbytek"
+      ],
+      "statepart_17": [
+        "zbytek"
+      ],
+      "statepart_18": [
+        "zbytek"
+      ],
+      "statepart_19": [
+        "zbytek"
+      ],
+      "statepart_20": [
+        "zbytek"
+      ],
+      "statepart_21": [
+        "zbytek"
+      ],
+      "statepart_22": [
+        "zbytek"
+      ],
+      "statepart_23": [
+        "zbytek"
+      ],
+      "statepart_24": [
+        "zbytek"
+      ],
+      "statepart_25": [
+        "zbytek"
+      ],
+      "statepart_26": [
+        "zbytek"
+      ],
+      "statepart_27": [
+        "zbytek"
+      ],
+      "statepart_28": [
+        "zbytek"
+      ],
+      "statepart_29": [
+        "zbytek"
+      ],
+      "statepart_30": [
+        "zbytek"
+      ],
+      "statepart_31": [
+        "zbytek"
+      ],
+      "statepart_32": [
+        "zbytek"
+      ],
+      "statepart_33": [
+        "zbytek"
+      ],
+      "statepart_34": [
+        "zbytek"
+      ],
+      "statepart_35": [
+        "zbytek"
+      ],
+      "statepart_36": [
+        "zbytek"
+      ],
+      "statepart_37": [
+        "zbytek"
+      ],
+      "statepart_38": [
+        "zbytek"
+      ],
+      "statepart_39": [
+        "zbytek"
+      ],
+      "statepart_40": [
+        "zbytek"
+      ],
+      "statepart_41": [
+        "zbytek"
+      ],
+      "statepart_42": [
+        "zbytek"
+      ],
+      "statepart_43": [
+        "zbytek"
+      ],
+      "statepart_44": [
+        "zbytek"
+      ],
+      "statepart_45": [
+        "zbytek"
+      ],
+      "statepart_46": [
+        "zbytek"
+      ],
+      "statepart_47": [
+        "zbytek"
+      ],
+      "statepart_48": [
+        "zbytek"
+      ],
+      "statepart_49": [
+        "zbytek"
+      ],
+      "statepart_50": [
+        "zbytek"
+      ],
+      "statepart_51": [
+        "zbytek"
+      ],
+      "statepart_52": [
+        "zbytek"
+      ],
+      "statepart_53": [
+        "zbytek"
+      ],
+      "statepart_54": [
+        "zbytek"
+      ],
+      "statepart_55": [
+        "zbytek"
+      ],
+      "statepart_56": [
+        "zbytek"
+      ],
+      "statepart_57": [
+        "zbytek"
+      ],
+      "statepart_58": [
+        "zbytek"
+      ],
+      "statepart_59": [
+        "zbytek"
+      ]
+    },
+    "hidden_components": [],
+    "camera_view_blender_z_up": [
+      0.6330222487449646,
+      0.7544065117835999,
+      0.1736481785774231
+    ],
+    "thumbnail_orientation": {
+      "theta": 140,
+      "phi": 80,
+      "roll": -45
+    },
+    "viewer_camera_orbit": "140.0deg 80.0deg 100%",
+    "quality": {
+      "resolution": "1024x1024",
+      "cycles_samples": 128,
+      "render_device": {
+        "requested": "AUTO",
+        "backend": "CUDA",
+        "devices": [
+          "NVIDIA GeForce RTX 3090"
+        ]
+      },
+      "render_seconds": 3.261,
+      "denoising": true,
+      "camera": "Manual review orientation",
+      "frame_padding": 1.16,
+      "transparent_background": true
+    },
+    "warnings": [],
+    "missing_assets": [],
+    "publication": "private; contains vanilla dependencies; not cleared for redistribution",
+    "private_vanilla_dependencies": [
+      "dz\\structures\\specific\\statues\\data\\socha_nohq.paa"
+    ]
+  },
+  "release_authorization": {
+    "project": "TerjeModsWiki",
+    "purpose": "Noncommercial DayZ companion wiki",
+    "authorization_basis": "Project maintainer confirms developer license/authorization for use of vanilla DayZ and TerjeMods assets in this companion wiki, including browser-delivered interactive previews. License document not independently inspected.",
+    "sources": {
+      "terjemedicine/": "TerjeMods / Terje Bruoygard",
+      "dz/": "Bohemia Interactive / DayZ"
+    }
+  },
+  "sha256": {
+    "assets/items/TerjeStethoscope/thumbnail.png": "f614776ef045bbf296ec8a32565e3a87cfc7f90ac03a9d9449ca54f0c83a614a",
+    "assets/items/TerjeStethoscope/model.glb": "f65fa617ebde6a98e82dc830969c253e6018ac17f3f8f10382c2b4ed8046304f"
+  },
+  "review": "independent PNG and GLB approvals"
+}
