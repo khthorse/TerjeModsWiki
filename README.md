@@ -82,3 +82,5 @@ Skillbook pages share a plain-language reading guide, with an additive XP exampl
 ### Skill encyclopedia navigation and readable training
 
 Skill and perk pages share a compact ten-skill icon navigator, an overview link, and numbered footnotes leading to a single source list at the bottom. Training activities now explain XP rewards in player-facing language; all 48 researched activity conditions and exact award references remain in the training dataset. The Training and Skillbooks catalogues reuse the same presentation and local footnotes. Skillbook detail pages also place reading evidence at the bottom. Technical skill-level calculations remain accessible separately. Other wiki sections retain their existing source layouts pending a broader presentation review.
+
+Skill encyclopedia book tables and the skillbook catalogue reuse the same verified item thumbnails and clickable book cells. Reading guidance describes only source-supported behavior and relevant configurable defaults; anecdotal server behavior is not presented as a mechanic.
