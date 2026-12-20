@@ -1,0 +1,1629 @@
+{
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "upstream": "https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/",
+  "scope": "Static skill contributions. Resolve active tiers and signed values from skills.raw.json with server overrides. C clamps to [0,1], v is active value, L current level, U RandomFloat01. Presence gates use tier, not value. F numbers are local source keys.",
+  "operations": {
+    "med:pharmac": {
+      "role": "patient",
+      "rule": "applicable positive duration increment seconds × amount × (1+v)",
+      "evidence": [
+        "F0:73"
+      ]
+    },
+    "immunity:whealing": {
+      "role": "patient",
+      "rule": "wound healing progress × (1+v), light bleed active time adds dt × v before super",
+      "evidence": [
+        "F5:11",
+        "F23:27"
+      ]
+    },
+    "immunity:impactres": {
+      "role": "patient",
+      "rule": "hematoma / contusion rolls × (1-C(v)), heavy melee can bypass hematoma roll",
+      "evidence": [
+        "F6:161",
+        "F6:774"
+      ]
+    },
+    "immunity:durleath": {
+      "role": "patient",
+      "rule": "affected bleeding and wound rolls × (1-C(v)), animal or heavy attacks can bypass stub roll",
+      "evidence": [
+        "F6:166",
+        "F6:743"
+      ]
+    },
+    "immunity:sepsisres": {
+      "role": "patient",
+      "rule": "respective injury or infection branch factor 1-C(v), conditional on exposure route",
+      "evidence": [
+        "F6:171",
+        "F6:842",
+        "F23:32",
+        "F25:103",
+        "F25:161",
+        "F35:77"
+      ]
+    },
+    "immunity:zmbvirres": {
+      "role": "patient",
+      "rule": "respective injury or infection branch factor 1-C(v), conditional on exposure route",
+      "evidence": [
+        "F6:226",
+        "F6:823"
+      ]
+    },
+    "immunity:bloodreg": {
+      "role": "patient",
+      "rule": "respective eligible health / blood regeneration × (1+v)",
+      "evidence": [
+        "F7:16"
+      ]
+    },
+    "immunity:recshock": {
+      "role": "patient",
+      "rule": "refill speed × (1+v)",
+      "evidence": [
+        "F8:9"
+      ]
+    },
+    "med:anestlog": {
+      "role": "patient",
+      "rule": "positive painkiller level below 3 gains 1 before replacement test",
+      "evidence": [
+        "F9:25"
+      ]
+    },
+    "med:expantib": {
+      "role": "patient",
+      "rule": "positive standard and rabies antibiotic level below 3 gains 1 before replacement test",
+      "evidence": [
+        "F9:43",
+        "F9:61"
+      ]
+    },
+    "immunity:resdiseasesmod": {
+      "role": "patient",
+      "rule": "radiation recovery × (1+0.01L). Disease helper normally reads internal immunity because FindPerk fails",
+      "evidence": [
+        "F10:7",
+        "F10:10",
+        "F38:88"
+      ]
+    },
+    "immunity:biohzres": {
+      "role": "patient",
+      "rule": "respective poison / biohazard decline × (1+v) including antidote path",
+      "evidence": [
+        "F11:86"
+      ]
+    },
+    "immunity:hematomrec": {
+      "role": "patient",
+      "rule": "hematoma healing modifier × (1+v)",
+      "evidence": [
+        "F13:46"
+      ]
+    },
+    "immunity:coldres": {
+      "role": "patient",
+      "rule": "influenza increase × (1-C(v))",
+      "evidence": [
+        "F15:67"
+      ]
+    },
+    "immunity:ftwarm": {
+      "role": "patient",
+      "rule": "influenza heal threshold and decline × (1+v)",
+      "evidence": [
+        "F15:123"
+      ]
+    },
+    "immunity:irnmind": {
+      "role": "patient",
+      "rule": "restore × (1+v), brain transfer and degradation tick each × (1-C(v))",
+      "evidence": [
+        "F16:80"
+      ]
+    },
+    "immunity:intoxicres": {
+      "role": "patient",
+      "rule": "overdose decline × (1+v)",
+      "evidence": [
+        "F17:24"
+      ]
+    },
+    "immunity:lowpain": {
+      "role": "patient",
+      "rule": "subtract one from positive pain level",
+      "evidence": [
+        "F18:85"
+      ]
+    },
+    "immunity:poisonres": {
+      "role": "patient",
+      "rule": "respective poison / biohazard decline × (1+v) including antidote path",
+      "evidence": [
+        "F19:56"
+      ]
+    },
+    "immunity:svdinner": {
+      "role": "patient",
+      "rule": "FOOD_POISON transfer × C(1+v)",
+      "evidence": [
+        "F19:61"
+      ]
+    },
+    "immunity:rabres": {
+      "role": "patient",
+      "rule": "rabies growth above 0.1 × (1-C(v))",
+      "evidence": [
+        "F20:63"
+      ]
+    },
+    "immunity:fsleep": {
+      "role": "patient",
+      "rule": "unconscious, comfort and common sleep increases × (1+v)",
+      "evidence": [
+        "F22:117"
+      ]
+    },
+    "immunity:thkblood": {
+      "role": "patient",
+      "rule": "wound blood loss × clamp(1+v,0.1,1) × hemostatic modifier",
+      "evidence": [
+        "F23:37"
+      ]
+    },
+    "med:mastdress": {
+      "role": "operator",
+      "rule": "repeat seconds max(1,adjusted time × (1+v) × speed setting)",
+      "evidence": [
+        "F25:11",
+        "F25:45"
+      ]
+    },
+    "med:cleanstr": {
+      "role": "operator",
+      "rule": "operator contamination factor C(1+v) × patient sepsis factor on applicable checks",
+      "evidence": [
+        "F25:129",
+        "F25:191",
+        "F35:66"
+      ]
+    },
+    "med:brnlife": {
+      "role": "operator",
+      "rule": "registered resuscitation perk gate",
+      "evidence": [
+        "F26:10",
+        "F26:12"
+      ]
+    },
+    "med:stethscp": {
+      "role": "operator",
+      "rule": "dedicated server with skills accessor passes active tier, unregistered passes 3, registered inactive leaves stats empty",
+      "evidence": [
+        "F31:164",
+        "F31:166"
+      ]
+    },
+    "med:surgint": {
+      "role": "operator",
+      "rule": "viscera effectivity (base+C(1-base)v) × viscera efficiency setting",
+      "evidence": [
+        "F33:14"
+      ]
+    },
+    "med:surgeon": {
+      "role": "operator",
+      "rule": "callback seconds max(1,base × C(1+v) × setting)",
+      "evidence": [
+        "F33:41",
+        "F33:94",
+        "F33:147"
+      ]
+    },
+    "med:surgbw": {
+      "role": "operator",
+      "rule": "bullet effectivity (base+C(1-base)v) × bullet efficiency setting",
+      "evidence": [
+        "F33:67"
+      ]
+    },
+    "med:surgsw": {
+      "role": "operator",
+      "rule": "stub effectivity (base+C(1-base)v) × stub efficiency setting",
+      "evidence": [
+        "F33:120"
+      ]
+    },
+    "med:pillrecog": {
+      "role": "viewer",
+      "rule": "category recognition enabled when unregistered or active",
+      "evidence": [
+        "F33:235"
+      ]
+    },
+    "med:amplrecog": {
+      "role": "viewer",
+      "rule": "category recognition enabled when unregistered or active",
+      "evidence": [
+        "F33:242"
+      ]
+    },
+    "med:injrecog": {
+      "role": "viewer",
+      "rule": "category recognition enabled when unregistered or active",
+      "evidence": [
+        "F33:249"
+      ]
+    },
+    "immunity:qhealing": {
+      "role": "patient",
+      "rule": "respective eligible health / blood regeneration × (1+v)",
+      "evidence": [
+        "F34:117"
+      ]
+    },
+    "immunity:radregen": {
+      "role": "patient",
+      "rule": "radiation decline rate × immunity multiplier × (1+v)",
+      "evidence": [
+        "F38:93"
+      ]
+    },
+    "immunity:radres": {
+      "role": "patient",
+      "rule": "C(p+(1-p)v)",
+      "evidence": [
+        "F39:147"
+      ]
+    },
+    "athlc:stuntman": {
+      "role": "patient",
+      "rule": "fall height × C(1+v) before damage",
+      "evidence": [
+        "F47:9"
+      ]
+    },
+    "athlc:strbones": {
+      "role": "patient",
+      "rule": "fracture prevention branch if U>C(1+v)",
+      "evidence": [
+        "F89:347"
+      ]
+    },
+    "surv:rghfeet": {
+      "role": "patient",
+      "rule": "foot / forearm bleed veto if U<=abs(v)",
+      "evidence": [
+        "F45:10"
+      ]
+    },
+    "surv:rghhands": {
+      "role": "patient",
+      "rule": "foot / forearm bleed veto if U<=abs(v)",
+      "evidence": [
+        "F45:17"
+      ]
+    },
+    "surv:survzmbmod": {
+      "role": "patient",
+      "rule": "health damage compensation term = zone health damage × C(abs(-0.01L))",
+      "evidence": [
+        "F89:379"
+      ]
+    },
+    "surv:durequip": {
+      "role": "itemOwner",
+      "rule": "owner item damage factor C(1+v), health compensation damage × C(abs(v))",
+      "evidence": [
+        "F86:14"
+      ]
+    },
+    "surv:survinst": {
+      "role": "patient",
+      "rule": "avoids extra zombie/animal targeting of unconscious player outside vehicle",
+      "evidence": [
+        "F89:227"
+      ]
+    },
+    "surv:survtempmod": {
+      "role": "patient",
+      "rule": "affected relative temperature × C(1-0.01L × temperature setting) and × C(1-v)",
+      "evidence": [
+        "F48:10"
+      ]
+    },
+    "surv:coldres": {
+      "role": "patient",
+      "rule": "affected relative temperature × C(1-0.01L × temperature setting) and × C(1-v)",
+      "evidence": [
+        "F48:20"
+      ]
+    },
+    "mtblsm:wmlover": {
+      "role": "patient",
+      "rule": "clear SALMONELLA bit on qualifying ingestion path",
+      "evidence": [
+        "F51:80"
+      ]
+    },
+    "mtblsm:reshunger": {
+      "role": "patient",
+      "rule": "respective dehydration / hunger health damage × C(1+v)",
+      "evidence": [
+        "F49:49"
+      ]
+    },
+    "mtblsm:reswater": {
+      "role": "patient",
+      "rule": "respective dehydration / hunger health damage × C(1+v)",
+      "evidence": [
+        "F50:49"
+      ]
+    },
+    "surv:expert": {
+      "role": "viewer",
+      "rule": "non-medical-pill edible client info returns 2",
+      "evidence": [
+        "F84:10"
+      ]
+    },
+    "farm:coldgrnd": {
+      "role": "patient",
+      "rule": "active forces GetInColdArea false",
+      "evidence": [
+        "F89:32"
+      ]
+    }
+  },
+  "calculators": {
+    "dose": {
+      "skills": [
+        "med:pharmac",
+        "med:expantib",
+        "med:anestlog"
+      ],
+      "inputs": [
+        "itemClass",
+        "amount",
+        "patient.activeStrength",
+        "patient.remainingSeconds",
+        "channel",
+        "durationSeconds",
+        "maxSeconds"
+      ],
+      "steps": "Boost eligible level first. Reject weaker or nonpositive timed strength. Add seconds × amount × (1+pharmac) to remaining, keep fractional seconds and cap at configured maximum or 1800. Antirad uses float. Vaccines replace directly.",
+      "evidence": [
+        "F0:10",
+        "F0:35",
+        "F9:25",
+        "F9:124",
+        "F9:196",
+        "F9:246",
+        "F202:3",
+        "F213:741"
+      ],
+      "channels": {
+        "level": [
+          "Painkiller",
+          "Antibiotic",
+          "RabiesAntibiotic",
+          "Antipoison",
+          "Antibiohazard",
+          "Antidepresant",
+          "Antirad"
+        ],
+        "value": [
+          "BloodHemostatic",
+          "BloodRegen",
+          "ImmunityGain"
+        ],
+        "timer": [
+          "Healthgain",
+          "ZAntidot",
+          "Antisepsis",
+          "ConcussionHeal",
+          "HematomaHeal",
+          "Adrenalin"
+        ],
+        "replace": [
+          "InfluenzaVacine",
+          "ZVirusVacine",
+          "RabiesVacine"
+        ],
+        "unscaled": [
+          "MindDegradation",
+          "SleepingIncrement",
+          "overdosedIncrement"
+        ]
+      }
+    },
+    "syringe": {
+      "skills": [
+        "med:cleanstr",
+        "immunity:sepsisres"
+      ],
+      "inputs": [
+        "operator.rootPresent",
+        "syringe.disinfected",
+        "solution",
+        "patient.sepsis",
+        "dedicatedServer"
+      ],
+      "steps": "Dirty only, U < dirtyChance × C(1+cleanstr) × (1-C(sepsisres)) adds 0.1 before dose(amount=1). Injector skips roll.",
+      "evidence": [
+        "F35:57",
+        "F204:11"
+      ],
+      "onSolution": "dose"
+    },
+    "bandage": {
+      "skills": [
+        "med:mastdress",
+        "med:cleanstr",
+        "immunity:sepsisres"
+      ],
+      "inputs": [
+        "operator.gloves",
+        "operator.gloveDisinfected",
+        "operator.bloodyHands",
+        "patient.wounds",
+        "patient.sepsis",
+        "item.infectionChance",
+        "item.effectivity",
+        "quantity",
+        "baseSeconds",
+        "rebandage",
+        "item.ruined",
+        "operator.rootPresent"
+      ],
+      "steps": "Divide base by positive effectivity, multiply by (1+mastdress) and setting, floor at 1 second. Apply dose on initial dressing or replace dirty dressing. Roll hand and item separately, +0.1 each.",
+      "evidence": [
+        "F25:3",
+        "F25:71",
+        "F25:92",
+        "F25:212",
+        "F206:1"
+      ],
+      "onFirstApplication": "dose",
+      "rolls": {
+        "hands": "U < handBase*C(1+cleanstr)*(1-C(sepsisres))",
+        "item": "U < infectionChance*bandagingModifier*C(1+cleanstr)*(1-C(sepsisres))"
+      },
+      "handBase": {
+        "disinfectedGloves": 0,
+        "dirtyGloves": "Medicine.BandagingSepsisChanceDG",
+        "bloodyBare": "Medicine.BandagingSepsisChanceDH",
+        "nonbloodyBare": 0
+      }
+    },
+    "surgery": {
+      "skills": [
+        "med:surgeon",
+        "med:surgint",
+        "med:surgbw",
+        "med:surgsw",
+        "med:cleanstr",
+        "immunity:sepsisres"
+      ],
+      "inputs": [
+        "procedure",
+        "operator.gloves",
+        "operator.gloveDisinfected",
+        "operator.bloodyHands",
+        "operator.handsDisinfected",
+        "patient.wounds",
+        "patient.sepsis",
+        "patient.health",
+        "patient.blood",
+        "patient.shock",
+        "tool.class",
+        "tool.quantity",
+        "tool.ruined",
+        "tool.infectionChance",
+        "tool.baseSeconds",
+        "tool.baseEfficiency",
+        "tool.consumeQuantity"
+      ],
+      "steps": "Check action and injury. Use matching procedure perk only. Time then success draw then outcome then two contamination draws (+0.25 each) then spend tool. Join medical-procedures.json.",
+      "evidence": [
+        "F33:3",
+        "F205:5",
+        "F207:5",
+        "F208:5",
+        "F25:150",
+        "F25:263",
+        "F25:333",
+        "F25:407"
+      ],
+      "rolls": {
+        "success": "U < (base+C(1-base)*procedureValue)*efficiencySetting",
+        "hands": "U < handBase*C(1+cleanstr)*(1-C(sepsisres))",
+        "tool": "U < infectionChance*surgeryModifier*C(1+cleanstr)*(1-C(sepsisres))"
+      },
+      "handBase": {
+        "disinfectedGloves": 0,
+        "dirtyGloves": "Medicine.SurgerySepsisChanceDG",
+        "bloodyBare": 1,
+        "ordinaryBare": "Medicine.SurgerySepsisChanceDH",
+        "disinfectedNonbloodyBare": 0
+      }
+    },
+    "wounds": {
+      "skills": [
+        "immunity:whealing",
+        "immunity:thkblood",
+        "immunity:sepsisres"
+      ],
+      "inputs": [
+        "patient.countsByType",
+        "patient.dirtyTimers",
+        "patient.healProgress",
+        "patient.soilingProgress",
+        "patient.hemostaticValue",
+        "patient.hemostaticSeconds",
+        "patient.sepsis",
+        "dt"
+      ],
+      "steps": "Blood rate × count × clamp(1+thkblood,0.1,1)/(1+activeHemostatic). Dirty timer strictly above timeout enables chance × count × dt × (1-C(sepsisres)). Heal clean first then dirty at its configured factor.",
+      "evidence": [
+        "F5:6",
+        "F23:21",
+        "F23:159",
+        "F23:202",
+        "F23:318",
+        "F23:432"
+      ]
+    },
+    "trauma": {
+      "skills": [
+        "immunity:impactres",
+        "immunity:durleath",
+        "immunity:sepsisres",
+        "immunity:zmbvirres",
+        "surv:rghfeet",
+        "surv:rghhands",
+        "surv:survzmbmod"
+      ],
+      "inputs": [
+        "source",
+        "ammo",
+        "zone",
+        "selection",
+        "heavyAttack",
+        "twoHanded",
+        "patient.block",
+        "patient.stamina",
+        "patient.knockout",
+        "patient.protection",
+        "patient.vaccineTimers",
+        "patient.damageAllowed",
+        "customInjuries",
+        "zoneDamage",
+        "animalRabies",
+        "patient.rabies",
+        "patient.sepsis",
+        "patient.zVirus"
+      ],
+      "steps": "Resolve damage gates and custom override. Apply resistance only to corresponding rolls. See route exceptions in research.",
+      "evidence": [
+        "F6:157",
+        "F6:226",
+        "F6:308",
+        "F6:395",
+        "F6:463",
+        "F6:736",
+        "F45:8",
+        "F89:375"
+      ]
+    },
+    "fracture": {
+      "skills": [
+        "athlc:stuntman",
+        "athlc:strbones"
+      ],
+      "inputs": [
+        "fallHeight",
+        "patient.damageAllowed",
+        "patient.brokenLegs",
+        "patient.legAndFootHP",
+        "dedicatedServer"
+      ],
+      "steps": "Scale fall before super. On eligible hit without broken legs, successful prevention sets each leg or foot at <=1 HP to 2. No splint acceleration.",
+      "evidence": [
+        "F47:3",
+        "F89:340",
+        "F30:1"
+      ]
+    },
+    "immunity": {
+      "skills": [
+        "immunity:resdiseasesmod"
+      ],
+      "inputs": [
+        "patient.internalImmunity",
+        "patient.gainForce",
+        "patient.gainSeconds",
+        "patient.immunityLevel",
+        "perkRegistered",
+        "modifierAvailable",
+        "dt"
+      ],
+      "steps": "Default I = internal immunity. Only if perk registered use C(modifier) or zero on failed lookup. Radiation reads modifier independently.",
+      "evidence": [
+        "F10:3",
+        "F14:10",
+        "F63:533",
+        "F63:566",
+        "F210:196",
+        "F212:9",
+        "F213:1152",
+        "F63:465"
+      ]
+    },
+    "sepsis": {
+      "skills": [],
+      "inputs": [
+        "patient.value",
+        "patient.I",
+        "patient.damageAllowed",
+        "dt",
+        "antisepsisSeconds"
+      ],
+      "steps": "If positive add inc × clamp(1-I,0.2,1) × dt then subtract dec × dt while antisepsis active.",
+      "evidence": [
+        "F21:14"
+      ],
+      "dependsOn": [
+        "immunity"
+      ]
+    },
+    "flu": {
+      "skills": [
+        "immunity:coldres",
+        "immunity:ftwarm"
+      ],
+      "inputs": [
+        "patient.value",
+        "patient.I",
+        "patient.damageAllowed",
+        "dt",
+        "heatBuffer",
+        "temperature",
+        "agents",
+        "vaccineSeconds",
+        "antibioticLevel",
+        "antibioticSeconds"
+      ],
+      "steps": "Growth × C(1-I) × (1-C(coldres)) × vaccine. Warm recovery or auto growth before antibiotic check.",
+      "evidence": [
+        "F15:57",
+        "F15:123"
+      ],
+      "dependsOn": [
+        "immunity"
+      ]
+    },
+    "rabies": {
+      "skills": [
+        "immunity:rabres"
+      ],
+      "inputs": [
+        "patient.value",
+        "patient.I",
+        "patient.damageAllowed",
+        "dt",
+        "vaccineSeconds",
+        "rabiesCureLevel",
+        "rabiesCureSeconds"
+      ],
+      "steps": "Above 0.1 grow × clamp(1-I,0.2,1) × (1-C(rabres)) × vaccine then test rabies cure.",
+      "evidence": [
+        "F20:53"
+      ],
+      "dependsOn": [
+        "immunity"
+      ]
+    },
+    "virus": {
+      "skills": [],
+      "inputs": [
+        "patient.value",
+        "patient.I",
+        "patient.damageAllowed",
+        "dt",
+        "vaccineSeconds",
+        "antidoteSeconds"
+      ],
+      "steps": "Vaccinated below 0.5 clears, otherwise growth × clamp(1-I,0.35,1) × vaccine then antidote.",
+      "evidence": [
+        "F24:41"
+      ],
+      "dependsOn": [
+        "immunity"
+      ]
+    },
+    "poison": {
+      "skills": [
+        "immunity:svdinner",
+        "immunity:poisonres",
+        "mtblsm:wmlover"
+      ],
+      "inputs": [
+        "patient.value",
+        "patient.I",
+        "patient.damageAllowed",
+        "dt",
+        "ingestionProfile",
+        "agents",
+        "antipoisonLevel",
+        "antipoisonSeconds"
+      ],
+      "steps": "Remove eligible salmonella on ingestion. Transfer × clamp(1-I,0.2,1), svdinner only FOOD_POISON. Multiply natural and qualifying antidote decline by 1+poisonres.",
+      "evidence": [
+        "F51:80",
+        "F19:71",
+        "F19:93"
+      ],
+      "dependsOn": [
+        "immunity"
+      ]
+    },
+    "pain": {
+      "skills": [
+        "immunity:lowpain"
+      ],
+      "inputs": [
+        "patient.value",
+        "patient.I",
+        "patient.damageAllowed",
+        "dt",
+        "painkillerLevel",
+        "painkillerSeconds",
+        "shock",
+        "contusion",
+        "brokenLegState",
+        "viscera",
+        "stabs",
+        "bullets",
+        "bandages",
+        "hematomas",
+        "sutures",
+        "painEnabled"
+      ],
+      "steps": "Truncate clamped 0..3, apply lowpain, choose decay × (1+I), store level before suppression by sufficient painkiller.",
+      "evidence": [
+        "F18:82",
+        "F18:119",
+        "F18:14"
+      ],
+      "dependsOn": [
+        "immunity"
+      ]
+    },
+    "radiation": {
+      "skills": [
+        "immunity:radres",
+        "immunity:radregen",
+        "immunity:resdiseasesmod"
+      ],
+      "inputs": [
+        "environment",
+        "bodyProtection",
+        "accumulator",
+        "diseaseValue",
+        "antiradLevel",
+        "antiradSeconds",
+        "damageAllowed",
+        "dt"
+      ],
+      "steps": "Protect before exposure. After buffer increments subtract common or medicated rate × (1+modifier) × (1+radregen) × dt.",
+      "evidence": [
+        "F39:141",
+        "F38:59",
+        "F38:83"
+      ]
+    },
+    "recovery": {
+      "skills": [
+        "immunity:qhealing",
+        "immunity:bloodreg",
+        "immunity:recshock"
+      ],
+      "inputs": [
+        "baseHealthRate",
+        "baseBloodEnergyFactor",
+        "baseShockRate",
+        "inheritedSicknessGate",
+        "hematomas",
+        "bullets",
+        "stabs",
+        "viscera",
+        "pain",
+        "sepsis",
+        "zVirus",
+        "influenza",
+        "overdose",
+        "mind",
+        "radiation"
+      ],
+      "steps": "Evaluate health gate before qhealing. Blood energy and shock refill are independent hooks.",
+      "evidence": [
+        "F34:107",
+        "F34:201",
+        "F39:156",
+        "F7:3",
+        "F8:3"
+      ]
+    },
+    "hematoma": {
+      "skills": [
+        "immunity:hematomrec"
+      ],
+      "inputs": [
+        "hematomas",
+        "salveSeconds",
+        "dt"
+      ],
+      "steps": "Choose salve or ordinary rate before multiplying by 1+v and dt.",
+      "evidence": [
+        "F13:29"
+      ]
+    },
+    "biohazard": {
+      "skills": [
+        "immunity:biohzres"
+      ],
+      "inputs": [
+        "biohazard",
+        "antibiohazardLevel",
+        "antibiohazardSeconds",
+        "dt"
+      ],
+      "steps": "Natural decline × (1+v), plus same × positive drug level × antidote multiplier.",
+      "evidence": [
+        "F11:86"
+      ]
+    },
+    "overdose": {
+      "skills": [
+        "immunity:intoxicres"
+      ],
+      "inputs": [
+        "overdose",
+        "dt"
+      ],
+      "steps": "Scale decline only.",
+      "evidence": [
+        "F17:24"
+      ]
+    },
+    "mind": {
+      "skills": [
+        "immunity:irnmind"
+      ],
+      "inputs": [
+        "mind",
+        "brainAgents",
+        "degradationForce",
+        "degradationTimer",
+        "antidepressantLevel",
+        "antidepressantSeconds",
+        "dt"
+      ],
+      "steps": "Scale transfer, restoration and ongoing degradation separately.",
+      "evidence": [
+        "F16:75"
+      ]
+    },
+    "sleep": {
+      "skills": [
+        "immunity:fsleep"
+      ],
+      "inputs": [
+        "sleep",
+        "unconscious",
+        "comfort",
+        "sleepModifiers",
+        "dt"
+      ],
+      "steps": "Scale eligible increases only.",
+      "evidence": [
+        "F22:117"
+      ]
+    },
+    "inspection": {
+      "skills": [
+        "med:stethscp"
+      ],
+      "inputs": [
+        "operator.eyewear",
+        "operator.ruined",
+        "registered",
+        "dedicatedServer",
+        "accessor",
+        "patient.alive",
+        "patient.stats",
+        "operator.emptyHands",
+        "patient.health",
+        "patient.blood",
+        "patient.viscera",
+        "patient.stabs",
+        "patient.bullets",
+        "patient.sleep",
+        "patient.mind",
+        "patient.dressings",
+        "patient.sutures",
+        "patient.hematomas",
+        "patient.zVirus",
+        "patient.sepsis",
+        "patient.rabies",
+        "patient.pain",
+        "patient.influenza",
+        "patient.overdose",
+        "patient.poison",
+        "patient.biohazard",
+        "patient.contusion",
+        "patient.radiation"
+      ],
+      "steps": "Inspect living target. Tier 1 basic, 2 graded, 3 adds selected incubation checks.",
+      "evidence": [
+        "F31:28",
+        "F31:157",
+        "F203:21",
+        "F200:71",
+        "F201:12",
+        "F31:186"
+      ]
+    },
+    "recognition": {
+      "skills": [
+        "med:pillrecog",
+        "med:amplrecog",
+        "med:injrecog",
+        "surv:expert"
+      ],
+      "inputs": [
+        "client",
+        "viewer.accessor",
+        "registered",
+        "item.category"
+      ],
+      "steps": "First applicable category pills, ampoules, injectors. Return 1 on recognition or delegate.",
+      "evidence": [
+        "F33:226",
+        "F84:10"
+      ]
+    },
+    "CPR": {
+      "skills": [
+        "med:brnlife"
+      ],
+      "inputs": [
+        "vanillaEligible",
+        "registered",
+        "operator.accessor",
+        "patient.knockout",
+        "reviveSetting"
+      ],
+      "steps": "Base condition first, registered gate next, revive setting on finish.",
+      "evidence": [
+        "F26:3"
+      ]
+    },
+    "adjacent": {
+      "skills": [
+        "surv:durequip",
+        "surv:survinst",
+        "surv:survtempmod",
+        "surv:coldres",
+        "mtblsm:reshunger",
+        "mtblsm:reswater",
+        "farm:coldgrnd"
+      ],
+      "inputs": [
+        "owner",
+        "itemDamage",
+        "unconscious",
+        "vehicle",
+        "relativeTemperature",
+        "hungerDamage",
+        "thirstDamage"
+      ],
+      "steps": "Separate upstream inputs. No extra multiplier on treatment.",
+      "evidence": [
+        "F86:14",
+        "F89:227",
+        "F48:10",
+        "F49:49",
+        "F50:49",
+        "F89:32"
+      ]
+    }
+  },
+  "sources": {
+    "F0": {
+      "path": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c"
+    },
+    "F5": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSource.c",
+      "fileSettings": [
+        "Medicine.LightBleedModifier"
+      ]
+    },
+    "F6": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+      "fileSettings": [
+        "Medicine.FirearmArmorModifier",
+        "Medicine.FirearmBalliscticCalculatorSpeedMod",
+        "Medicine.FirearmBalliscticCalculatorCaliberMod",
+        "Medicine.FirearmBalliscticCalculatorWeightMod",
+        "Medicine.FirearmBalliscticCalculatorAPMod",
+        "Medicine.KnockoutFinisherMode",
+        "Medicine.ZombieDammageNoStamina",
+        "Medicine.ZombieDammagePlayerInBlock",
+        "Medicine.ZombieDammageHematomaChance",
+        "Medicine.ZombieDammageBleedChance",
+        "Medicine.ZombieDammageContusionChance",
+        "Medicine.ZombieDammageStubWoundChance",
+        "Medicine.ZombieDammageHematomaVirusChance",
+        "Medicine.ZombieDammageBleedVirusChance",
+        "Medicine.ZombieDammageStubWoundVirusChance",
+        "Medicine.ZombieAttackMindDegradationValue",
+        "Medicine.ZombieAttackMindDegradationTime",
+        "Medicine.BearTrapSepsisChance",
+        "Medicine.BarbedWireSepsisChance",
+        "Medicine.MeleeDammageNoStamina",
+        "Medicine.MeleeDammagePlayerInBlock",
+        "Medicine.MeleeDammageContusionChance",
+        "Medicine.MeleeDammageStubWoundChance",
+        "Medicine.MeleeDammageVisceraChance",
+        "Medicine.MeleeDammageSepsisChance",
+        "Medicine.MeleeDammageHematomaChance",
+        "Medicine.FirearmDammageVisceraChance",
+        "Medicine.FirearmDammageContusionChance",
+        "Medicine.FirearmBulletThroughChance",
+        "Medicine.FirearmDammageSepsisChance",
+        "Medicine.FlashbangHeavyContusionChance",
+        "Medicine.FlashbangLightContusionChance",
+        "Medicine.ExplosionDammageContusionChance",
+        "Medicine.ExplosionDammageStubMax",
+        "Medicine.ExplosionDammageStubChance",
+        "Medicine.ExplosionDammageScratchMax",
+        "Medicine.ExplosionDammageScratchChance"
+      ]
+    },
+    "F7": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/BloodRegenMdfr.c",
+      "fileSettings": [
+        "Medicine.BloodRegenCommonModifier"
+      ]
+    },
+    "F8": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/ShockMdfr.c"
+    },
+    "F9": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c"
+    },
+    "F10": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBase.c"
+    },
+    "F11": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+      "fileSettings": [
+        "Medicine.BiohazardEnabled",
+        "Medicine.BiohazardTransferAgentsModifier",
+        "Medicine.BiohazardDecPerSec",
+        "Medicine.BiohazardAntidoteHealMultiplier",
+        "Medicine.BiohazardLightSymptomIntervalMin",
+        "Medicine.BiohazardLightSymptomIntervalMax",
+        "Medicine.BiohazardHeavySymptomIntervalMin",
+        "Medicine.BiohazardHeavySymptomIntervalMax",
+        "Medicine.BiohazardVomitForceModifier",
+        "Medicine.BiohazardCriticalDmgMultiplier",
+        "Medicine.ImmunityBiohazardExpGain"
+      ]
+    },
+    "F13": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+      "fileSettings": [
+        "Medicine.HematomasEnabled",
+        "Medicine.HematomasHealMedsModifier",
+        "Medicine.HematomasHealCommonModifier",
+        "Medicine.HematomasCriticalCount",
+        "Medicine.HematomasCriticalDamage",
+        "Medicine.ImmunityHematomaExpGain"
+      ]
+    },
+    "F14": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierImmunity.c",
+      "fileSettings": [
+        "Medicine.MedicineInternalImmunityGainMod",
+        "Medicine.ImmunityVitaminsExpGain",
+        "Medicine.MedicineInternalImmunityLoseMod"
+      ]
+    },
+    "F15": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+      "fileSettings": [
+        "Medicine.InfluenzaEnabled",
+        "Medicine.InfluenzaIncPerSec",
+        "Medicine.InfluenzaTemperatureEmptyModifier",
+        "Medicine.InfluenzaTemperatureCritModifier",
+        "Medicine.InfluenzaTemperatureWarnModifier",
+        "Medicine.InfluenzaTransferAgentsModifier",
+        "Medicine.InfluenzaDecPerSec",
+        "Medicine.InfluenzaImmunityHealThreshold",
+        "Medicine.InfluenzaDefaultImmunityStrength",
+        "Medicine.InfluenzaLightSymptomChance",
+        "Medicine.InfluenzaHeavySymptomChance",
+        "Medicine.InfluenzaCriticalDmgMultiplier",
+        "Medicine.InfluenzaCriticalSymptomChance",
+        "Medicine.ImmunityInfluenzaExpGain"
+      ]
+    },
+    "F16": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+      "fileSettings": [
+        "Medicine.MindEnabled",
+        "Medicine.MindRestoreMedsPerSec",
+        "Medicine.MindRestoreCommonPerSec",
+        "Medicine.MindTransferAgentsModifier",
+        "Medicine.MindDegradationModifier",
+        "Medicine.MindCriticalDamage"
+      ]
+    },
+    "F17": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+      "fileSettings": [
+        "Medicine.OverdoseEnabled",
+        "Medicine.OverdoseDecPerSec",
+        "Medicine.OverdoseUnconsciousChance",
+        "Medicine.OverdoseCriticalDmgMultiplier"
+      ]
+    },
+    "F18": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+      "fileSettings": [
+        "Medicine.PainEnabled",
+        "Medicine.PainDecLevel0",
+        "Medicine.PainDecLevel1",
+        "Medicine.PainDecLevel2",
+        "Medicine.PainDecLevel3",
+        "Medicine.PainLightSymptomChance",
+        "Medicine.PainHeavySymptomChance",
+        "Medicine.PainLevel3MaxShock",
+        "Medicine.PainLevel3UncouncionChance",
+        "Medicine.PainLevel2MaxShock",
+        "Medicine.ImmunityPainExpGain"
+      ]
+    },
+    "F19": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+      "fileSettings": [
+        "Medicine.PosionEnabled",
+        "Medicine.PoisonTransferFoodPosionAgentsModifier",
+        "Medicine.PoisonTransferSalmonellaAgentsModifier",
+        "Medicine.PoisonTransferCholeraAgentsModifier",
+        "Medicine.PoisonTransferHeavyMetalAgentsModifier",
+        "Medicine.PoisonDecPerSec",
+        "Medicine.PoisonAntidoteHealMultiplier",
+        "Medicine.PoisonLightSymptomChance",
+        "Medicine.PoisonVomitForceModifier",
+        "Medicine.PoisonHeavySymptomChance",
+        "Medicine.PoisonCriticalDmgMultiplier",
+        "Medicine.PoisonCriticalSymptomChance",
+        "Medicine.ImmunityPoisonExpGain"
+      ]
+    },
+    "F20": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+      "fileSettings": [
+        "Medicine.RabiesEnabled",
+        "Medicine.RabiesIncPerSec",
+        "Medicine.RabiesDecPerSec",
+        "Medicine.RabiesLightSymptomChance",
+        "Medicine.RabiesHeavySymptomChance",
+        "Medicine.RabiesCriticalDmgMultiplier",
+        "Medicine.RabiesCriticalSymptomChance",
+        "Medicine.ImmunityRabiesExpGain"
+      ]
+    },
+    "F21": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+      "fileSettings": [
+        "Medicine.SepsisEnabled",
+        "Medicine.SepsisIncPerSec",
+        "Medicine.SepsisDecPerSec",
+        "Medicine.SepsisLightSymptomChance",
+        "Medicine.SepsisHeavySymptomChance",
+        "Medicine.SepsisCriticalDmgMultiplier",
+        "Medicine.SepsisCriticalSymptomChance",
+        "Medicine.ImmunitySepsisExpGain"
+      ]
+    },
+    "F22": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+      "fileSettings": [
+        "Medicine.SleepingEnabled",
+        "Medicine.SleepingBlockOnFull",
+        "Medicine.SleepingAwakeOnFull",
+        "Medicine.SleepingDecPerSecCommon",
+        "Medicine.SleepingIncUnconscin",
+        "Medicine.SleepingBlockWithWounds",
+        "Medicine.SleepingIncComfort",
+        "Medicine.SleepingIncCommon",
+        "Medicine.SleepingUseSnore",
+        "Medicine.SleepingHealthInc",
+        "Medicine.SleepingBloodInc",
+        "Medicine.SleepingMindInc",
+        "Medicine.SleepingHealthDec",
+        "Medicine.SleepingBloodDec",
+        "Medicine.SleepingMindDec"
+      ]
+    },
+    "F23": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+      "fileSettings": [
+        "Medicine.VisceraEnabled",
+        "Medicine.VisceraHealthLose",
+        "Medicine.VisceraBloodLose",
+        "Medicine.VisceraSymptonPeriod",
+        "Medicine.StubsEnabled",
+        "Medicine.StubsHealthLose",
+        "Medicine.StubsBloodLose",
+        "Medicine.BulletsEnabled",
+        "Medicine.BulletsHealthLose",
+        "Medicine.BulletsBloodLose",
+        "Medicine.CleanToDirtyBandageTime",
+        "Medicine.CleanBandagedWoundsHealthLose",
+        "Medicine.CleanBandagedWoundsBloodLose",
+        "Medicine.DirtyBandagedWoundsHealthLose",
+        "Medicine.DirtyBandagedWoundsBloodLose",
+        "Medicine.DirtyBandageInfectionChance",
+        "Medicine.DirtyBandageInfectionTimeout",
+        "Medicine.BandagedWoundsHealTime",
+        "Medicine.DirtyBandageWoundsHealModifier",
+        "Medicine.SuturesEnabled",
+        "Medicine.CleanToDirtySutureTime",
+        "Medicine.CleanSutureWoundsHealthLose",
+        "Medicine.CleanSutureWoundsBloodLose",
+        "Medicine.DirtySutureWoundsHealthLose",
+        "Medicine.DirtySutureWoundsBloodLose",
+        "Medicine.DirtySutureInfectionChance",
+        "Medicine.DirtySutureInfectionTimeout",
+        "Medicine.SutureWoundsHealTime",
+        "Medicine.DirtySutureWoundsHealModifier",
+        "Medicine.CleanToDirtySutureBandagedTime",
+        "Medicine.CleanSutureBandagedWoundsHealthLose",
+        "Medicine.CleanSutureBandagedWoundsBloodLose",
+        "Medicine.DirtySutureBandagedWoundsHealthLose",
+        "Medicine.DirtySutureBandagedWoundsBloodLose",
+        "Medicine.DirtySutureBandagedInfectionChance",
+        "Medicine.DirtySutureBandagedInfectionTimeout",
+        "Medicine.SutureBandagedWoundsHealTime",
+        "Medicine.DirtySutureBandagedWoundsHealModifier",
+        "Medicine.ImmunityFixLegsExpGain"
+      ]
+    },
+    "F24": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+      "fileSettings": [
+        "Medicine.ZVirusEnabled",
+        "Medicine.ZVirusIncPerSec",
+        "Medicine.ZVirusDecPerSec",
+        "Medicine.ZVirusLightSymptomChance",
+        "Medicine.ZVirusVomitForceModifier",
+        "Medicine.ZVirusHeavySymptomChance",
+        "Medicine.ZVirusCriticalDmgMultiplier",
+        "Medicine.ZVirusCriticalSymptomChance",
+        "Medicine.ImmunityZombieExpGain"
+      ]
+    },
+    "F25": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+      "fileSettings": [
+        "Medicine.MedicineBandagingTimeMod",
+        "Medicine.MedicineBandageExpGain",
+        "Medicine.BandagingSepsisChanceDG",
+        "Medicine.BandagingSepsisChanceDH",
+        "Medicine.BandagingSepsisModifier",
+        "Medicine.SurgerySepsisChanceDG",
+        "Medicine.SurgerySepsisChanceDH",
+        "Medicine.SurgerySepsisModifier",
+        "Medicine.VisceraSuturesMin",
+        "Medicine.VisceraSuturesMax",
+        "Medicine.MedicineVisceraSurgeryExpGain",
+        "Medicine.VisceraSurgFailedHealthLose",
+        "Medicine.VisceraSurgFailedBloodLose",
+        "Medicine.VisceraSurgFailedShockLose",
+        "Medicine.BulletsSuturesMin",
+        "Medicine.BulletsSuturesMax",
+        "Medicine.MedicineBulletSurgeryExpGain",
+        "Medicine.BulletsSurgFailedHealthLose",
+        "Medicine.BulletsSurgFailedBloodLose",
+        "Medicine.BulletsSurgFailedShockLose",
+        "Medicine.StubsSuturesMin",
+        "Medicine.StubsSuturesMax",
+        "Medicine.MedicineStubSurgeryExpGain",
+        "Medicine.StubsSurgFailedHealthLose",
+        "Medicine.StubsSurgFailedBloodLose",
+        "Medicine.StubsSurgFailedShockLose"
+      ]
+    },
+    "F26": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+      "fileSettings": [
+        "Medicine.KnockoutReviveByCPR"
+      ]
+    },
+    "F30": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c",
+      "fileSettings": [
+        "Medicine.MedicineSplintExpGain"
+      ]
+    },
+    "F31": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionStethoscopeInspect.c"
+    },
+    "F33": {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c",
+      "fileSettings": [
+        "Medicine.MedicineVisceraSurgeryEffMod",
+        "Medicine.MedicineVisceraSurgeryTimeMod",
+        "Medicine.MedicineBulletSurgeryEffMod",
+        "Medicine.MedicineBulletSurgeryTimeMod",
+        "Medicine.MedicineStubSurgeryEffMod",
+        "Medicine.MedicineStubSurgeryTimeMod"
+      ]
+    },
+    "F34": {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+      "fileSettings": [
+        "Medicine.HealthRegenCommonModifier",
+        "Medicine.PoisonVomitAgentsLose",
+        "Medicine.PlayerKillingMindDegradationSafeDist",
+        "Medicine.PlayerKillingMindDegradationValue",
+        "Medicine.PlayerKillingMindDegradationTime",
+        "Medicine.BotKillingMindDegradationSafeDist",
+        "Medicine.BotKillingMindDegradationValue",
+        "Medicine.BotKillingMindDegradationTime",
+        "Medicine.PoisonDirtyHandsConsumeChance",
+        "Medicine.PoisonDirtyHandsConsumeAmount"
+      ]
+    },
+    "F35": {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSyringeFull.c",
+      "fileSettings": [
+        "Medicine.DirtySyringeSepsisChance"
+      ]
+    },
+    "F38": {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+      "fileSettings": [
+        "RADIATION_BUFFER_MEDS_DEC_PER_SEC",
+        "RADIATION_BUFFER_COMMON_DEC_PER_SEC",
+        "RADIATION_BUFFER_CRITICAL_DISEASE_THRESHOLD",
+        "RADIATION_BUFFER_CRITICAL_DISEASE_INCREMENT",
+        "RADIATION_BUFFER_HEAVY_DISEASE_THRESHOLD",
+        "RADIATION_BUFFER_HEAVY_DISEASE_INCREMENT",
+        "RADIATION_BUFFER_LIGHT_DISEASE_THRESHOLD",
+        "RADIATION_BUFFER_LIGHT_DISEASE_INCREMENT",
+        "RADIATION_MEDS_DEC_PER_SEC",
+        "RADIATION_COMMON_DEC_PER_SEC",
+        "RADIATION_LIGHT_SYMPTOM_CHANCE",
+        "RADIATION_VOMIT_FORCE_MODIFIER",
+        "RADIATION_HEAVY_SYMPTOM_CHANCE",
+        "RADIATION_CRITICAL_DMG_MULTIPLIER",
+        "RADIATION_IMMUNITY_EXP_GAIN"
+      ]
+    },
+    "F39": {
+      "path": "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c"
+    },
+    "F45": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/BleedingSourcesManagerBase.c"
+    },
+    "F47": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/DayZPlayerImplementFallDamage.c"
+    },
+    "F48": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Environment/Environment.c",
+      "fileSettings": [
+        "SKILLS_SURV_TEMPERATURE_MODIFIER"
+      ]
+    },
+    "F49": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c"
+    },
+    "F50": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c"
+    },
+    "F51": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c",
+      "fileSettings": [
+        "SKILLS_METABOLISM_CONSUME_FOOD_EXP_MOD",
+        "SKILLS_METABOLISM_CONSUME_WATER_EXP_MOD"
+      ]
+    },
+    "F63": {
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+      "fileSettings": [
+        "SKILLS_EXPERIENCE_GAIN_MODIFIER",
+        "SKILLS_EXPERIENCE_LOSE_MODIFIER",
+        "SKILLS_EXPERIENCE_LOSE_ON_RESET_PERKS"
+      ]
+    },
+    "F84": {
+      "path": "TerjeSkills/Scripts/4_World/Entities/EdibleBase.c"
+    },
+    "F86": {
+      "path": "TerjeSkills/Scripts/4_World/Entities/ItemBase.c"
+    },
+    "F89": {
+      "path": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+      "fileSettings": [
+        "SKILLS_RESET_ALL_ON_DEATH",
+        "SKILLS_INITIAL_EXP",
+        "SKILLS_EXPERIENCE_LOSE_PERCENTAGE",
+        "SKILLS_SURV_LIFETIME_OFFSET",
+        "SKILLS_SURV_LIFETIME_GAIN_EXP"
+      ]
+    },
+    "F200": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerInspectableStats.c"
+    },
+    "F201": {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjePlayerInspectableStats.c"
+    },
+    "F202": {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeConsumableEffects.c"
+    },
+    "F203": {
+      "path": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjePlayerInspectableStats.c"
+    },
+    "F204": {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/TerjeInjectorBase.c"
+    },
+    "F205": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryStub.c",
+      "fileSettings": [
+        "Medicine.StubsForceSurgeryPain"
+      ]
+    },
+    "F206": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionRebandageBase.c"
+    },
+    "F207": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryBullet.c",
+      "fileSettings": [
+        "Medicine.BulletsForceSurgeryPain"
+      ]
+    },
+    "F208": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryViscera.c",
+      "fileSettings": [
+        "Medicine.VisceraForceSurgeryPain"
+      ]
+    },
+    "F210": {
+      "path": "TerjeCore/Scripts/4_World/Classes/Skills/TerjeSkillsRegistry.c"
+    },
+    "F212": {
+      "path": "TerjeMedicine/immunity.hpp"
+    },
+    "F213": {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+      "fileSettings": [
+        "Medicine.HematomasMaxCount",
+        "Medicine.HematomasEnabled",
+        "Medicine.BulletsEnabled",
+        "Medicine.StubsEnabled",
+        "Medicine.ContusionEnabled",
+        "Medicine.ZVirusEnabled",
+        "Medicine.VisceraEnabled",
+        "Medicine.PainEnabled",
+        "Medicine.InfluenzaEnabled",
+        "Medicine.SepsisEnabled",
+        "Medicine.OverdoseEnabled",
+        "Medicine.PosionEnabled",
+        "Medicine.BiohazardEnabled",
+        "Medicine.MindEnabled",
+        "Medicine.SleepingEnabled",
+        "Medicine.SuturesEnabled",
+        "Medicine.RabiesEnabled"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "calculator": "syringe",
+      "inputs": {
+        "dirty": true,
+        "base": 0.2,
+        "cleanstrTier": 5,
+        "sepsisresTier": 3
+      },
+      "expected": 0.05
+    },
+    {
+      "calculator": "surgery",
+      "inputs": {
+        "base": 0.4,
+        "surgbwTier": 4,
+        "seconds": 30,
+        "surgeonTier": 5,
+        "settings": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        0.7,
+        15
+      ]
+    },
+    {
+      "calculator": "dose",
+      "inputs": {
+        "channel": "Antibiotic",
+        "level": 2,
+        "expantibTier": 1,
+        "active": 3,
+        "remaining": 20,
+        "duration": 120,
+        "amount": 0.5,
+        "pharmacTier": 4,
+        "max": 100
+      },
+      "expected": [
+        3,
+        100
+      ]
+    },
+    {
+      "calculator": "sepsis",
+      "inputs": {
+        "value": 1,
+        "I": 0.25,
+        "inc": 0.001,
+        "dec": 0.01,
+        "antisepsisSeconds": 10,
+        "dt": 0.5
+      },
+      "expected": 0.995375
+    },
+    {
+      "calculator": "radiation",
+      "inputs": {
+        "immunityLevel": 20,
+        "radregenTier": 3
+      },
+      "expected": 1.8
+    },
+    {
+      "calculator": "wounds",
+      "inputs": {
+        "baseRate": 4,
+        "count": 2,
+        "thkbloodTier": 5,
+        "hemostatic": 1
+      },
+      "expected": 2
+    },
+    {
+      "calculator": "bandage",
+      "inputs": {
+        "baseSeconds": 4,
+        "effectivity": 2,
+        "mastdressTier": 6,
+        "setting": 1
+      },
+      "expected": 1
+    }
+  ]
+}
