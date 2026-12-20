@@ -109,6 +109,15 @@ def validate(root):
         links = (entry.get("treatment") or {}).get("matching_item_ids", [])
         links += (entry.get("medicine_links") or {}).get("item_ids", [])
         require(set(links) <= set(items), f"{entry['id']}: missing item link")
+        require(set(entry.get("related_item_ids", [])) <= set(items), f"{entry['id']}: missing related item")
+        if entry.get("wiki_icon"):
+            require(entry["wiki_icon"]["kind"] == "editorial" and entry["wiki_icon"]["symbol"] == "condition" and not entry.get("icon_id"), f"{entry['id']}: editorial symbol must not claim a native HUD icon")
+        if entry.get("related_perk"):
+            ref = entry["related_perk"]
+            require(any(s["id"] == ref["skill"] and any(p["id"] == ref["perk"] for p in s["perks"]) for s in skill_data["skills"]), f"{entry['id']}: missing related perk")
+        for row in entry.get("settings_defaults", []):
+            require(row["id"] in docs["medicine-settings.raw.json"] and row["value"] == docs["medicine-settings.raw.json"][row["id"]]["default"], f"{entry['id']}: setting default mismatch")
+
 
     for tool_id, tool in docs["surgery-tools.raw.json"].items():
         require(tool_id in items, f"{tool_id}: equipment missing from catalog")
