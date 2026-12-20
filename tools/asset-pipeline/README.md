@@ -154,3 +154,28 @@ The TerjeBandageHemostatic mixed-source test resolved fad.rvmat, fad_co.paa and 
 Isolated render-all --item tests are stored under work/output/tests/<revision>/<item-slug>/, separate from the canonical work/output/models/<revision>/ gallery. These test directories can be removed after verifying or reproducing their results in the main gallery, provided no unique test outputs are needed. Do not remove the canonical gallery or its thumbnail-review.json when clearing tests.
 
 Named geometry face inventories and optional geometry exclusion are implemented in the renderer but the interactive state editor and alternate-state job management remain unfinished.
+
+## Skill and perk sprites (W12)
+
+Run on the host from tools/asset-pipeline with the existing pinned Git cache in work/upstream:
+
+    python skill_visuals.py --extract
+
+Open work/output/skill-icons/<revision>/index.html and inspect the original 128px skill and 80px perk sprites, enabled and disabled states, borders and tier overlays. The extraction re-audits the pinned source and compares exact RGBA hashes to W12; it excludes ambiguous/unreferenced atlas entries. If the cache is missing, use the existing Docker icons command to populate it. After visual approval:
+
+    python skill_visuals.py --approve
+
+This stages only exact reviewed PNGs under assets/icons/skills and updates data/skill-visuals.json with a separate revision/hash publication registry. The audit can be rerun without losing valid approvals. No automatic commit/push. Wiki cards and character tools use published sprites only; unknown character states remain labeled unknown.
+
+## Skillbook thumbnails and models
+
+All 45 books are in the shared catalog from W09 and W12. Run python scripts/sync_skillbooks.py from the wiki root to refresh book records after reviewed research updates; approved appearances are preserved. CI runs the check mode. The model is inherited from vanilla ItemBook and book covers come from the original TerjeSkills or TerjeMedicine config. Requires the existing host vanilla config index and extracted DZ directory; do not publish raw game files.
+
+Windows PowerShell from tools/asset-pipeline (VANILLA_SOURCE must point to the real extracted game-data directory containing DZ):
+
+    docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml build
+    docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml run --rm assets render-all --include-vanilla --category Skillbooks --dry-run
+    docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml run --rm assets render-all --include-vanilla --category Skillbooks
+
+Expected discovery: 45 book jobs; stop and inspect if missing. Category selection preserves unrelated batch manifest results. Review and approve PNG and GLB independently in the existing Asset Studio (python review_thumbnails.py), then Release approved. Skillbook catalogue and linked item pages consume the same approved asset references. Actual rendering and visual approval remain pending.
+
