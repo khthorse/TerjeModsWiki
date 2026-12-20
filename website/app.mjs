@@ -701,6 +701,9 @@ function showCondition(c,level=1){
   const ids=c.treatment?.matching_item_ids||c.medicine_links?.item_ids||[];
   if(ids.length)root.append(el("h2","Related treatment candidates"),el("p","Property-based links; check strength, duration, contraindications and source control. Not a guaranteed cure.","muted"),listCards(records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>ids.includes(v.id)))));
  }
+ if(c.recovery_guide){const guide=c.recovery_guide;root.append(el("h2",guide.title),add(el("ul"),...guide.steps.map(step=>el("li",step))));}
+ const supportive=records.filter(r=>r.kind==="item"&&variantsFor(r.data).some(v=>v.gameplay?.related_conditions?.includes(c.id)));
+ if(supportive.length)root.append(el("h2","Supportive equipment"),el("p","These items can help create conditions for recovery; they are not direct medicines.","muted"),listCards(supportive));
  root.append(el("h2","Possible symptoms / progression"));
  if(c.stages)root.append(add(el("ul"),...c.stages.map(x=>el("li",x))));
  else root.append(el("p","Detailed symptom mapping pending."));
