@@ -209,7 +209,7 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
     config_paths = [
         p for p in all_paths
         if p.lower().startswith("terjemedicine/") and p.lower().endswith("/config.cpp")
-        or p.lower() == "terjemedicine/config.cpp"
+        or p.lower() in {"terjemedicine/config.cpp", "terjecore/config.cpp", "terjeskills/books/config.cpp"}
     ]
     definitions = []
     vanilla_definitions = {}
@@ -464,7 +464,7 @@ h1{margin:0 0 8px}.intro{color:#aeb6b1;margin:0 0 22px}.grid{display:grid;grid-t
     (output_root / "index.html").write_text(document, encoding="utf-8")
 
 
-def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None, include_vanilla=False, selected=None):
+def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, samples=128, resolution=1024, item=None, include_vanilla=False, selected=None, category=None):
     upstream, wiki, work = Path(upstream), Path(wiki), Path(work)
     output_root = work / "output" / "models" / revision
     review_path = output_root / "thumbnail-review.json"
@@ -483,6 +483,10 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                          "base_id": base["id"], "state_label": state["label"],
                          "hidden_components": state["hidden_components"],
                          "state_orientation": state.get("orientation")})
+    if category:
+        jobs = [j for j in jobs if j["category"].casefold() == category.casefold()]
+        if not jobs:
+            raise ValueError("No render jobs in category " + category)
     if item:
         wanted = item.casefold()
         jobs = [j for j in jobs if j["id"].casefold() == wanted or any(
