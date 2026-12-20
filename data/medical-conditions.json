@@ -401,13 +401,207 @@
       "status": "verified_runtime_partial",
       "source_paths": [
         "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
-        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c"
+        "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+        "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierAdrenalin.c",
+        "TerjeMedicine/Scripts/4_World/Entities/Defibrillator.c",
+        "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+        "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+        "TerjeMedicine/Scripts/5_Mission/MissionGameplay.c",
+        "TerjeMedicine/Textures/icon_medicine.imageset",
+        "TerjeMedicine/stringtable.csv"
       ],
       "stages": [
-        "Critical state can force zero shock",
-        "Knockout timer and finisher checks can kill"
+        "Medical coma: health <15 or blood <3000; the modifier forces shock to zero subject to the selected coma/knockout settings.",
+        "Knockout: when cooldown is negative and critical state is detected, the timer starts at deltaTime and clears adrenaline and extra health regeneration. The client indicator is true when the timer is positive.",
+        "Active knockout: critical state forces shock to zero and advances the timer. When a positive configured maximum is exceeded (strict >), the modifier sets health to zero. Finisher count is checked after the configured safe period.",
+        "Recovery: once neither health nor blood is critical and the timer has not expired, the modifier clears the knockout state, disables its indestructible flag if active, resets finishers and starts the cooldown."
       ],
-      "summary": "Check medical coma and knockout switches. Address critical state. Active adrenaline bypasses the final critical shock check in the non-knockout path. Knockout entry can clear adrenaline."
+      "summary": "Critically low health or blood can force unconsciousness. With knockout enabled, a recoverable knockout state can start instead of immediate death. Restore health and blood, then recover shock; other players can assist using the enabled revival methods.",
+      "notes": "This is not the same as ordinary shock-induced unconsciousness. The wiki uses its own heartbeat symbol; no dedicated coma or knockout HUD sprite was found in the pinned TerjeMedicine HUD registration or atlas. Knockout has an optional message on the unconscious screen.",
+      "wiki_icon": {
+        "kind": "editorial",
+        "symbol": "condition",
+        "label": "Wiki symbol — not an in-game HUD icon"
+      },
+      "hud_presentation": {
+        "kind": "unconscious_screen_text",
+        "setting": "Medicine.KnockoutShowInfo",
+        "localization_key": "STR_TERJEMED_KNOCKOUT_INFO",
+        "text": "You are knocked out and can be revived by other player",
+        "source": {
+          "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+          "line": 249
+        },
+        "conditions": [
+          "Unconscious",
+          "Alive",
+          "Knockout indicator true",
+          "KnockoutShowInfo enabled"
+        ]
+      },
+      "thresholds": {
+        "critical_health_below": 15,
+        "critical_blood_below": 3000,
+        "revival_health_target": 30,
+        "revival_blood_target": 3500,
+        "dependency": {
+          "repository": "https://github.com/BohemiaInteractive/DayZ-Script-Diff",
+          "commit": "e3dda95b2b9730bdc0dba931abb35304b484bbfc",
+          "path": "scripts/3_game/playerconstants.c",
+          "lines": [
+            26,
+            27,
+            36,
+            37
+          ]
+        }
+      },
+      "recovery_guide": {
+        "title": "How to help a knocked-out player",
+        "steps": [
+          "Treat the cause of critical health or blood first: control blood loss and address ongoing damage. Ordinary unconsciousness can have other causes.",
+          "Adrenaline: when the modded effect and knockout revival are enabled, its activation branch raises low health and blood to the LOW thresholds (30 health, 3500 blood) and gives 100 shock. This branch requires that the epinephrine stamina depletion modifier is not already active.",
+          "CPR: each completed action adds 1 health if below 30 and 10 blood if below 3500. The vanilla CPR completion is skipped when either was below the target at the beginning of that completion. If the Medicine perk Bring to Life is registered, the operator needs an active tier.",
+          "Defibrillator: when knockout revival by defibrillator is enabled, discharge sets health and blood to at least 30 and 3500, gives 100 shock and returns without vanilla discharge. Vanilla equipment/action requirements still apply.",
+          "Restore and monitor the underlying health and blood deficits. Revival does not remove ongoing injuries, bleeding or disease."
+        ]
+      },
+      "related_item_ids": [
+        "TerjeAmpouleAdrenalin",
+        "Epinephrine",
+        "BloodBagFull",
+        "BloodBagIV",
+        "SalineBagIV"
+      ],
+      "related_perk": {
+        "skill": "med",
+        "perk": "brnlife"
+      },
+      "settings_defaults": [
+        {
+          "id": "Medicine.AdrenalinEnabled",
+          "value": true,
+          "line": 549
+        },
+        {
+          "id": "Medicine.EnableMedicalComa",
+          "value": true,
+          "line": 653
+        },
+        {
+          "id": "Medicine.EnableKnockoutToComa",
+          "value": true,
+          "line": 654
+        },
+        {
+          "id": "Medicine.KnockoutTimeMax",
+          "value": 900,
+          "line": 655
+        },
+        {
+          "id": "Medicine.KnockoutTimeSafe",
+          "value": 3,
+          "line": 656
+        },
+        {
+          "id": "Medicine.KnockoutTimeCooldown",
+          "value": 3600,
+          "line": 657
+        },
+        {
+          "id": "Medicine.KnockoutFinisherMode",
+          "value": 0,
+          "line": 658
+        },
+        {
+          "id": "Medicine.KnockoutFinisherCount",
+          "value": 3,
+          "line": 659
+        },
+        {
+          "id": "Medicine.KnockoutReviveByCPR",
+          "value": true,
+          "line": 660
+        },
+        {
+          "id": "Medicine.KnockoutReviveByAdrnl",
+          "value": true,
+          "line": 661
+        },
+        {
+          "id": "Medicine.KnockoutReviveByDefib",
+          "value": true,
+          "line": 662
+        },
+        {
+          "id": "Medicine.KnockoutShowInfo",
+          "value": true,
+          "line": 663
+        }
+      ],
+      "evidence_refs": [
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+          "line": 8,
+          "label": "Modifier guards and one-second scheduling"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+          "line": 32,
+          "label": "Knockout entry, cooldown and timer"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+          "line": 66,
+          "label": "Timeout and finisher checks"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+          "line": 101,
+          "label": "Recovery and adrenaline exception"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+          "line": 132,
+          "label": "Critical health/blood test"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+          "line": 3,
+          "label": "CPR perk and recovery"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierAdrenalin.c",
+          "line": 18,
+          "label": "Adrenaline activation and revival"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Entities/Defibrillator.c",
+          "line": 17,
+          "label": "Defibrillator revival"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/4_World/Classes/TerjePlayerStats.c",
+          "line": 1163,
+          "label": "Knockout client indicator"
+        },
+        {
+          "path": "TerjeMedicine/Scripts/5_Mission/IngameHud.c",
+          "line": 249,
+          "label": "Actual unconscious-screen presentation"
+        },
+        {
+          "path": "TerjeMedicine/stringtable.csv",
+          "line": 317,
+          "label": "English message"
+        }
+      ],
+      "limitations": [
+        "Threshold values are from the pinned vanilla script reference; other DayZ builds and mods may differ.",
+        "Exact damage interception, finisher hit attribution, inherited vanilla action requirements and in-game tick ordering are not fully audited here.",
+        "The maximum timer check is strict and executed on a fixed tick; the default 15 minutes is not a guaranteed wall-clock rescue window."
+      ]
     }
   ],
   "injury_source": "medical-injuries.json",
