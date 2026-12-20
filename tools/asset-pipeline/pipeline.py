@@ -38,7 +38,7 @@ def blender(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor"])
+    parser.add_argument("command", choices=["doctor", "scan", "probe", "render", "vanilla-scan", "icons", "render-all", "gpu-doctor", "vanilla-probe"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--limit", type=int)
@@ -55,6 +55,10 @@ def main():
     if args.command == "gpu-doctor":
         run("blender", "-b", "--factory-startup", "--python-exit-code", "1",
             "--python", "/opt/pipeline/gpu_support.py")
+        return
+    if args.command == "vanilla-probe":
+        run("blender", "-b", "--factory-startup", "--python-exit-code", "1",
+            "--python", "/opt/pipeline/vanilla_probe.py")
         return
     if args.command == "vanilla-scan":
         from vanilla_inventory import inspect

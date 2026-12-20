@@ -96,3 +96,9 @@ When DayZ Tools finishes extraction, run `subst` in PowerShell to check whether 
     docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-scan
 
 The mount is read-only; the scan writes only a local inventory under work/. It reports the P3D header (MLOD or ODOL when recognized). The GPU and vanilla overrides can be combined, but this is not yet a vanilla renderer. Do not copy the entire extracted tree to GitHub; do not publish derived vanilla assets without appropriate permission. Future work: dependency manifest, selective private sync to iMac, vanilla importer compatibility, cross-revision content hashing, review and publication gates.
+
+## Private vanilla import compatibility probe
+
+    docker compose -f compose.yaml -f compose.vanilla.yaml run --rm assets vanilla-probe
+
+Tests the actual extracted Codeine ODOL model and PAA decoding with the pinned DayZ Object Builder. Its importer source at v5.1.2 supports lossy ODOL import (DZObjectBuilder/io/import_p3d.py, read_file). The probe collects first-LOD material references and recursively follows quoted asset paths in text RVMATs with case-insensitive path resolution. Output is a local work/vanilla-probe.json with file hashes, missing references and geometry statistics. This is not a complete dependency collector (proxy recursion and configuration overrides remain outstanding), does not export or publish assets, and never writes to the vanilla source.
