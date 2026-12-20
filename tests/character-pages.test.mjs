@@ -88,3 +88,22 @@ test("planner keeps purchased tiers separate from active tiers after a level dec
  change(input(sections[0],"Skill level"),"");
  assert.equal(input(sections[0],"Skill level").value,"0");
 });
+
+test("large skill steppers respect level bounds and preserve manual input",()=>{
+ const root=setup();
+ showActiveCharacter(root,data,mechanics);
+ const section=cls(root,"character-skill")[0];
+ section.open=true;
+ const level=()=>input(section,"Current skill level"),minus=()=>input(section,"Decrease current skill level"),plus=()=>input(section,"Increase current skill level");
+ assert.equal(level().value,"");
+ plus().onclick();assert.equal(level().value,"1");
+ minus().onclick();assert.equal(level().value,"0");assert.equal(minus().disabled,true);
+ change(level(),49);plus().onclick();assert.equal(level().value,"50");assert.equal(plus().disabled,true);
+ change(level(),"");assert.equal(get(activeKey).skills.immunity.level,null);
+ assert(section.open);
+ const planner=setup();showCharacter(planner,data,mechanics);
+ const first=cls(planner,"character-skill")[0];
+ input(first,"Increase skill level").onclick();
+ assert.equal(input(first,"Skill level").value,"1");
+ assert.equal(get(planKey).skills.immunity.level,1);
+});
