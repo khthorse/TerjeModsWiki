@@ -228,6 +228,7 @@ function treatmentPanel(c,initial=1){
     return {available:true,reason:"Strength "+romans[value]+" · "+Number(estimate.gain.toFixed(2))+" points restoration",projection:"After effect: "+mindRange(estimate)};
    }
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
+   if(c.id==="radiation")return {available:true,reason:"Strength "+value+(value<selectedSeverity?" · may stall or worsen disease; still clears buffer":" · reduces radiation buffer")};
    if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · recovery only; level "+selectedSeverity+" suppresses symptoms"};
    if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
    return {available:true,reason:"Strength "+value+(requiresMatching?" · meets level "+selectedSeverity:" · active treatment")};
@@ -268,7 +269,7 @@ function treatmentPanel(c,initial=1){
    results.append(grid,el("p",coverage),el("p","Estimates use one configured application, no existing antidepressant, no Pharmacology or Iron Mind bonus, no sleep recovery and no ongoing degradation. Restoration caps at 100. Time to full assumes continuous effect at the same rate.","muted"));
   }else if(c.recovery_calculator&&seconds>0){
    const model=c.recovery_calculator;
-   const count=Math.max(1,Math.min(model.max,Number(bruiseCount.value)||1));
+   const count=Math.max(1,Math.min(model.max,Math.trunc(Number(bruiseCount.value))||1));
    const range=c.id==="hematoma"?{min:count-1+1e-7,max:count,max_inclusive:true}:c.id==="concussion"?{min:1+1e-7,max:model.max,max_inclusive:true}:{min:selectedSeverity,max:selectedSeverity===3?model.max:selectedSeverity+1,max_inclusive:selectedSeverity===3};
    const est=treatmentCoverage(model,range,strength,seconds);
    const timeText=est.minSeconds===null?"Not achieved":est.maxSeconds===null?"From "+duration(est.minSeconds)+"; upper range not cleared":est.minSeconds===est.maxSeconds?duration(est.minSeconds):duration(est.minSeconds)+" – "+duration(est.maxSeconds);
@@ -276,7 +277,10 @@ function treatmentPanel(c,initial=1){
    grid.append(metric("Estimated time to zero",timeText),metric("Applications for continuous coverage",countText));
    results.append(grid,el("p","Starting internal value: "+(c.id==="hematoma"?"More than "+(count-1)+" to "+count: c.id==="concussion"?"Above 1 to 3":range.min+" to "+(range.max_inclusive?"":"below ")+range.max)+". The HUD does not reveal the exact value.","muted"),el("p",model.assumptions,"muted"));
    if(est.maxSeconds===null)results.append(el("p","Some or all of the selected range does not clear with this medicine under these assumptions. Recheck the condition and its hidden severity; no finite application count is calculated for those values.","character-warning"));
-   if(model.naturalDecay)results.append(el("p","Recovery continues without medicine at "+model.naturalDecay+" internal points per second. The count estimates continuous accelerated recovery, not the minimum medicine required."));
+   if(model.naturalDecay||["poison","biohazard"].includes(model.kind)){
+    const natural=model.naturalDecay||model.decay;
+    results.append(el("p","Without medicine, and under the stated assumptions, natural recovery is "+natural+" internal points per second. Continuous medicine coverage is not the minimum number of applications needed if you allow natural recovery."));
+   }
    results.append(el("p","These estimates use nominal game update intervals. Applications are full configured effect units needed to maintain uninterrupted coverage, not instructions to consume them together. Health loss and survival during treatment are not simulated.","muted"));
   }else if(c.id==="sepsis"&&seconds>0){
    const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
@@ -292,6 +296,9 @@ function treatmentPanel(c,initial=1){
   }else{
    results.append(grid,el("p",c.id==="hemostasis"?`Configured strength is ${raw[prop]}. The game caps it at 1, which halves wound bleeding while active. Duration shown is the configured time.`:c.id==="pain"?"Painkillers suppress symptoms; treat the underlying injury as well.":"This shows the configured effect duration and strength. Total doses and estimated time to clear the condition will be added when the recovery model is complete.","muted"));
   }
+  const usage=itemUseGuide(item);if(usage)results.append(el("p",usage.text,"muted"));
+  const risks=itemRisks(raw).filter(r=>r.id!=="overdose"),direct=itemDirectEffects(raw).filter(d=>d.value<0);
+  if(risks.length||direct.length)results.append(el("h4","Other effects to account for"),add(el("ul"),...risks.map(r=>el("li",r.name+" · "+r.display)),...direct.map(d=>el("li",d.name+" · "+d.display))));
   results.append(el("p","Treatment strength is the configured medicine tier (where applicable). Effect duration is active time for one full configured application, before perks or existing effects. Overdose load is a game stat, not a percentage; it accumulates and decays independently of treatment. A coverage count does not establish a safe repeat-treatment interval.","muted"));
  }
 
