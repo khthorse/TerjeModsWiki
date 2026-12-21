@@ -32,6 +32,8 @@
 - [ ] Automate licensed thumbnail rendering, HUD sprite extraction and interactive GLB previews; review generated assets before publication.
 
 ## Phase 5 — Server profiles and maintenance
+- [x] Inventory pinned TerjeSettings and provide [local profile validation and calculator resolution](research/server-profiles.md) (W15).
+- [ ] Test engine conversions and reload behavior, review remaining consumer paths and connect the server selector.
 - [ ] Verify IntenZ-specific configuration where available.
 - [ ] Compare upstream revisions and flag affected entries.
 - [ ] Automate schema validation and publishing checks.

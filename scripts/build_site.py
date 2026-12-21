@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = (
+    "server-settings.raw.json",
     "item-catalog.raw.json",
     "medical-items.raw.json",
     "medical-conditions.json",
@@ -16,6 +17,8 @@ DATASETS = (
     "medicine-settings.raw.json",
 )
 PUBLIC_DATA = (
+    "medicine-settings.raw.json",
+    "server-settings.raw.json",
     "beginner-guides.json",
     "skill-training.json",
     "skill-formulas.json",
@@ -38,6 +41,7 @@ PUBLIC_FILES = (
     "website/styles.css",
     "website/app.mjs",
     "website/model.mjs",
+    "website/server-settings.mjs",
     "website/skills.mjs",
     "website/skill-pages.mjs",
     "LICENSE.md",
@@ -71,6 +75,7 @@ def validate(root):
         docs[name] = {row["id"]: row for row in rows}
         print(f"{name}: {len(ids)} entries")
 
+    require(docs["medicine-settings.raw.json"].keys().isdisjoint(docs["server-settings.raw.json"]), "Duplicate setting")
     skill_data = load(root / "data/skills.raw.json")
     mechanics = load(root / "data/skill-mechanics.json")
     routes = load(root / "data/skill-sources.json")
