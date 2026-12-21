@@ -42,3 +42,9 @@ See the [W08 quality audit](quality-audit.md) for the reviewed baseline, correct
 ## Definition of done
 
 Every mechanic change must preserve written research with pinned source evidence, structured values and units, reusable extraction code where practical (or an explicit reason it needs manual analysis), player-facing explanation, and regression validation. Update the roadmap and README. Distinguish extracted declarations from runtime-verified semantics. Review upstream changes before publication. See [HUD notifier research](hud-notifiers.md).
+
+## W23 · Character lifecycle
+
+[Player guide](character-guide.md) · [C02–03 and T01–06 evidence](character-lifecycle.md) · [Rules](../data/character-lifecycle.json) · [Generated module index](../data/start-screen.raw.json)
+
+Rebuild from the pinned Git objects with `python scripts/index_character.py /path/to/TerjeMods`. The browser planner remains independent.

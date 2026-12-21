@@ -179,3 +179,8 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 
 - [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
 - [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
+
+## Character lifecycle
+
+- [x] [W23 source audit and player guide](research/character-lifecycle.md) for creation, respawn, progression, souls and passports.
+- [ ] Verify engine rounding, interrupted setup, restart saves and optional mod combinations on a test server before publishing server-specific forecasts.

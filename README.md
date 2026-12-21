@@ -92,3 +92,7 @@ The mind depletion selector keeps all valid antidepressant strengths selectable 
 The existing treatment selector now estimates continuous medicine coverage and recovery time for influenza, food poisoning, biohazard, rabies, zombie virus, bruises, concussion and radiation after its buffer is removed. Mind and sepsis retain their specialized calculations. Surgical injury pages embed the appropriate existing surgery calculator. Symptoms appear before treatment; duration, strength, overdose and adverse effects are explained in context. See [recovery calculator research](research/medical-recovery-calculators.md) for assumptions, hidden severity ranges, exact source paths and remaining models.
 
 Sleep deprivation now links all five energy drinks and compares volume-dependent fatigue recovery with normal and heat-buffer sleep. The calculator uses source-configured rates per second and duration per ml, subtracts baseline awake depletion, and explains stronger/equal/weaker effect stacking. Full-can capacities and exact live tick timing remain unverified; see research/hud-notifiers.md.
+
+## Character creation and respawning
+
+[Player guide](research/character-guide.md) · [Server settings, persistence and source evidence](research/character-lifecycle.md)
