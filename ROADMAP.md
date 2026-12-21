@@ -1,5 +1,10 @@
 # Development roadmap
 
+## Treatment verification
+
+- [x] [W20](research/treatment-audit.md) shared recovery ticks, scheduled versus untreated comparisons, overdose clearance, radiation buffer, wound, blood and revival primitives.
+- [ ] Verify timer boundaries and can routing in game, connect character and server inputs to the UI and validate combined damage, infection and revival timelines.
+
 ## Phase 1 — Research foundation
 - [x] Establish project name, motivation and scope.
 - [x] Locate upstream source and review licensing.

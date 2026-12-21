@@ -2,7 +2,7 @@ export const effects = [
 ["antibiotic","Antibiotic","medAntibioticLevel","medAntibioticTimeSec","Strength","Supports recovery from the mod's cold / influenza / pneumonia condition.","The medicine level must meet or exceed the current disease level. When it qualifies, the recovery rate scales with the difference between medicine level and disease level. Warmth, immunity and perks can also affect the net result."],
 ["painkiller","Pain relief","medPainkillerLevel","medPainkillerTimeSec","Strength","Suppresses pain symptoms and pain-related shock effects.","The active painkiller level must meet or exceed the current pain level. Pain relief does not repair the injury, remove a wound or replace surgery."],
 ["antipoison","Antipoison","medAntipoisonLevel","medAntipoisonTimeSec","Strength","Speeds recovery from the shared poison condition.","The poison value can include food poisoning, salmonella, cholera and heavy-metal agents. The antipoison level must meet or exceed the current poison level; natural recovery continues as well."],
-["anti_biohazard","Anti-biohazard","medAntibiohazardLevel","medAntibiohazardTimeSec","Strength","Speeds clearance of chemical contamination / biohazard.","Any positive level increases clearance. Matching or exceeding the current disease level also suppresses scheduled symptoms while the effect remains active."],
+["anti_biohazard","Anti-biohazard","medAntibiohazardLevel","medAntibiohazardTimeSec","Strength","Speeds clearance of chemical contamination / biohazard.","Any positive level increases clearance. Matching the internal level doubles the scheduled symptom intervals. Symptoms and damage can still occur."],
 ["antisepsis","Antisepsis",null,"medAntisepsisTimeSec","Duration","Reduces the sepsis value while active.","Antisepsis is a separate treatment channel from ordinary antibiotics. Sepsis can continue to grow, and dirty wounds, sutures or syringes can keep adding infection; source control and cleanliness still matter."],
 ["rabies_treatment","Rabies treatment","medRabiesAntibioticLevel","medRabiesAntibioticTimeSec","Strength","Provides treatment specifically for rabies.","The rabies-treatment level must meet or exceed the current rabies level. Ordinary antibiotic strength does not count as rabies treatment."],
 ["concussion_recovery","Concussion recovery",null,"medConcussionHealTimeSec","Duration","Activates a temporary window of faster concussion recovery.","The recovery multiplier is controlled by a server setting. This effect reduces the concussion value over time; it does not undo the original impact or other injuries."],
@@ -16,7 +16,7 @@ export const effects = [
 ["influenza_vaccine","Influenza vaccine",null,"medInfluenzaVacineTimeSec","Protection time","Temporarily reduces influenza progression.","While active, the vaccine halves progression. The runtime can clear a low influenza value while protection remains active; it is preventive support, not a substitute for matching treatment at higher stages."],
 ["rabies_vaccine","Rabies vaccine",null,"medRabiesVacineTimeSec","Protection time","Temporarily reduces rabies progression.","While active, the vaccine halves progression and can clear a low rabies value. It is distinct from rabies-treatment medicine, which actively reduces the disease value."],
 ["zombie_vaccine","Zombie-virus vaccine",null,"medZVirusVacineTimeSec","Protection time","Temporarily reduces zombie-virus progression.","While active, the vaccine halves progression and can clear a very low infection value. It is preventive support, not the same as the active zombie-virus antidote."],
-["anti_radiation","Anti-radiation","medAntiradLevel","medAntiradTimeSec","Strength","Treats radiation sickness and accelerates clearance of radiation accumulated in the body.","The active level improves radiation-buffer clearance and changes the sickness recovery rate. Exact rates depend on radiation level and server settings; it does not remove radioactive sources in the environment."],
+["anti_radiation","Anti-radiation","medAntiradLevel","medAntiradTimeSec","Strength","Treats radiation sickness and accelerates clearance of radiation accumulated in the body.","Antirad clears the buffer faster. If the internal disease level exceeds strength by one, disease clearance stalls. A larger gap worsens sickness. Exact rates depend on radiation level and server settings; it does not remove radioactive sources in the environment."],
 ["internal_immunity","Internal immunity gain","medImmunityGainValue","medImmunityGainTimeSec","Value","Temporarily increases the character's internal immunity.","The gain rate is proportional to the configured value and a server setting. This is separate from the named disease-resistance perks."],
 ["sleep_reduction","Fatigue increase","medSleepDamageValue","medSleepDamageTimeSec","Value","Drains the sleep meter while active. Low values increase fatigue.","This changes the sleep meter over time. It is not the same as restoring stamina or sleeping to recover."],
 ["sleep_accumulation","Fatigue relief","medSleepingIncrementValue","medSleepingIncrementTimeSec","Value","Raises the sleep meter while active.","Adds sleep reserve points per second while active; duration is configured seconds per ml for energy drinks. Baseline awake depletion continues. Equal strength extends the timer; stronger replaces it; weaker has no effect on the active boost."]
@@ -158,7 +158,7 @@ export function sepsisCoverage(level,seconds,immunity=0){
   if(![1,2,3].includes(level)||!Number.isFinite(seconds)||seconds<=0||!Number.isFinite(immunity)||immunity<0||immunity>1)throw Error("Invalid sepsis inputs");
   const low=level,high=level===3?5:level+1;
   const rate=.01-.001*Math.max(.2,1-immunity);
-  const minSeconds=low/rate,maxSeconds=high/rate;
+  const minSeconds=Math.ceil(2*low/rate)/2,maxSeconds=Math.ceil(2*high/rate)/2;
   return {minSeconds,maxSeconds,minApplications:Math.ceil(minSeconds/seconds),maxApplications:Math.ceil(maxSeconds/seconds),rate};
 }
 
@@ -209,35 +209,14 @@ export function mindRecovery(range,strength,seconds,defaults){
 // fixed tick, including changing integer disease levels and concurrent growth.
 // This excludes further exposure, existing timers, perks and real tick jitter.
 export function recoveryTime(model,start,strength){
- const {kind,max,tick,decay,growth=0,growthThreshold=0,warmThreshold,warmFactor,medicineMultiplier=1}=model;
+ const {kind,max,tick,decay}=model;
  if(![start,max,tick,decay].every(Number.isFinite)||start<0||start>max||tick<=0||decay<=0)throw Error("Invalid recovery inputs");
  if(["influenza","rabies","poison","biohazard","radiation"].includes(kind)&&(!Number.isInteger(strength)||strength<1||strength>3))throw Error("Invalid medicine strength");
  let value=start,elapsed=0;
  for(let n=0;value>1e-9&&n<100000;n++){
   const before=value;
-  switch(kind){
-   case "influenza":
-    if(value<warmThreshold)value-=warmFactor*decay*tick;
-    else if(value>growthThreshold)value+=growth*tick;
-    if(strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
-    break;
-   case "rabies":
-    if(value>growthThreshold)value+=growth*tick;
-    if(strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
-    break;
-   case "poison": {
-    const level=Math.trunc(value);
-    value-=decay*tick;
-    if(strength>=level)value-=(strength-level+1)*decay*medicineMultiplier*tick;
-    break;
-   }
-   case "biohazard":value-=decay*(1+strength*medicineMultiplier)*tick;break;
-   case "zvirus":value+=(growth-decay)*tick;break;
-   case "radiation":value-=(strength-Math.trunc(value)+1)*decay*tick;break;
-   case "hematoma":case "concussion":value-=decay*tick;break;
-   default:throw Error("Unknown recovery model");
-  }
-  value=Math.max(0,Math.min(max,value));elapsed+=tick;
+  value=recoveryStep(model,value,strength??1);
+  elapsed+=tick;
   // For these models, a stationary/increasing value cannot cross downwards
   // under unchanged assumptions. Report no clearance rather than a huge time.
   if(value>=before&&value>0)return null;
@@ -278,3 +257,59 @@ export function sharedEffectItems(item,entries){
     other.pharmacology?.channels.some(id=>channels.includes(id)));
 }
 
+
+// One nominal update. Zero strength means no medicine, including the
+// unusual poison comparison at integer level zero. See W20 audit.
+export function recoveryStep(model,value,strength,warm=true){
+ const {kind,max,tick,decay,growth=0,growthThreshold=0,warmThreshold,warmFactor,medicineMultiplier=1}=model;
+ if(value<=0)return 0;
+  switch(kind){
+   case "influenza":
+    if(warm&&value<warmThreshold)value-=warmFactor*decay*tick;
+    else if(value>growthThreshold)value+=growth*tick;
+    if(strength>0&&strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
+    break;
+   case "rabies":
+    if(value>growthThreshold)value+=growth*tick;
+    if(strength>0&&strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
+    break;
+   case "poison": {
+    const level=Math.trunc(value);
+    value-=decay*tick;
+    if(strength>=level)value-=(strength-level+1)*decay*medicineMultiplier*tick;
+    break;
+   }
+   case "biohazard":value-=decay*(1+strength*medicineMultiplier)*tick;break;
+   case "sepsis":case "zvirus":value+=(growth-(strength?decay:0))*tick;break;
+   case "radiation":value-=(strength?(strength-Math.trunc(value)+1)*decay:model.naturalDecay)*tick;break;
+   case "hematoma":case "concussion":value-=(strength?decay:model.naturalDecay)*tick;break;
+   default:throw Error("Unknown recovery model");
+  }
+  return value<1e-10?0:Math.min(max,value);
+}
+
+// Apply a single accepted consumption event to one catalogue timer.
+// Missing inputs and channels with unresolved conversions fail closed.
+export function previewTimer(rules,item,id,state){
+ const rule=rules.channels[id],raw=item.raw_config,route=rules.routes[item.pharmacology.route];
+ const {amount,seconds,strength,pharmac,perks,modules}=state;
+ if(!rule?.timer_preview||!route||!modules?.includes(rule.module)||!Array.isArray(perks)||
+    ![amount,seconds,strength,pharmac].every(Number.isFinite)||amount<=0||seconds<0||
+    strength<0||pharmac<0||(route.amount!=null&&amount!==route.amount)||!(raw[rule.time]>0))return null;
+ let level=rule.strength?raw[rule.strength]:1;
+ if(!(level>0))return null;
+ if(rule.level_perk&&perks.includes(rule.level_perk)&&level<3)level++;
+ if(rule.strength&&level<strength)return {seconds,strength};
+ const added=raw[rule.time]*amount*(1+pharmac);
+ if(rule.mode==="replace")return {seconds:added,strength:level};
+ const cap=Math.trunc(raw[rule.cap_key]);
+ return {seconds:Math.min(cap>0?cap:1800,seconds+added),strength:id==="hemostasis"?Math.min(1,level):level};
+}
+
+export function overdoseClearance(load,decay=.0015,intoxicres=0){
+ if(![load,decay,intoxicres].every(Number.isFinite)||load<0||load>5||decay<0||intoxicres<0)throw Error("Invalid overdose inputs");
+ const rate=decay*(1+intoxicres);
+ const ticks=points=>Math.ceil(points/(rate*.5)-1e-10);
+ return {hiddenAt:load<1?0:rate?Math.floor((load-1)/(rate*.5)+1e-10)*.5+.5:null,
+  clearedAt:load===0?0:rate?ticks(load)*.5:null};
+}

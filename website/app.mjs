@@ -1,5 +1,5 @@
 import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
-import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {overdoseClearance,sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -227,10 +227,13 @@ function treatmentPanel(c,initial=1){
     const estimate=mindEstimate(effect);
     return {available:true,reason:"Strength "+romans[value]+" · "+Number(estimate.gain.toFixed(2))+" points restoration",projection:"After effect: "+mindRange(estimate)};
    }
+   if(c.id==="food_poisoning"&&selectedSeverity===3&&value===3)return {available:true,reason:"Strength III · natural recovery first if the hidden load is 4 or more"};
+   if(c.id==="food_poisoning"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · natural recovery first, then faster clearance once the load drops into range"};
+   if((c.id==="influenza"||c.id==="rabies")&&selectedSeverity===3&&value===3)return {available:true,reason:"Strength III · cannot clear hidden levels IV–V"};
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
-   if(c.id==="radiation")return {available:true,reason:"Strength "+value+(value<selectedSeverity?" · may stall or worsen disease; still clears buffer":" · reduces radiation buffer")};
-   if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · recovery only; level "+selectedSeverity+" suppresses symptoms"};
-   if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
+   if(c.id==="radiation")return {available:true,reason:"Strength "+value+(value<selectedSeverity||selectedSeverity===3?" · clears the buffer but can stall or worsen sickness at high hidden loads":" · reduces radiation buffer")};
+   if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · faster clearance even below the current level"};
+   if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · slows symptom timers when matched"};
    return {available:true,reason:"Strength "+value+(requiresMatching?" · meets level "+selectedSeverity:" · active treatment")};
   }
   const prefix=value==null?"":"Strength "+value+" · ";
@@ -257,14 +260,14 @@ function treatmentPanel(c,initial=1){
   const metric=(label,value)=>add(el("div",undefined,"result"),el("small",label),el("div",value,"metric"));
   if(strength!=null)grid.append(metric(c.id==="hemostasis"?"Effective strength":"Treatment strength",String(strength)));
   grid.append(
-   metric("Effect duration per application",duration(seconds)),
-   metric("Overdose load added per application",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
+   metric("Configured duration per unit",duration(seconds)),
+   metric("Overdose change per unit",Number.isFinite(raw.overdosedIncrement)?((raw.overdosedIncrement>0?"+":"")+raw.overdosedIncrement):"Not configured")
   );
   if(c.id==="mind"&&seconds>0&&strength>0&&c.recovery_defaults){
    const est=mindEstimate({level:strength,seconds});
    grid.append(metric("Restoration per second",est.rate.toFixed(3)+" points"),metric("Restoration during effect",est.gain.toFixed(2)+" points"),metric("Estimated mind after effect",mindRange(est)));
    if(est.rate>0)grid.append(metric("Time to full with continuous effect",duration(Math.ceil(est.minSeconds))+"–"+duration(Math.ceil(est.maxSeconds))));
-   if(est.rate>0){const lo=Math.ceil(est.minSeconds/seconds),hi=Math.ceil(est.maxSeconds/seconds);grid.append(metric("Applications for continuous coverage",lo===hi?String(lo):lo+"–"+hi));}
+   if(est.rate>0){const lo=Math.ceil(est.minSeconds/seconds),hi=Math.ceil(est.maxSeconds/seconds);grid.append(metric("Units for continuous coverage",lo===hi?String(lo):lo+"–"+hi));}
    const coverage=est.fullRecovery==="all"?"One configured effect can reach full mind from this entire range.":est.fullRecovery==="some"?"One configured effect can reach full mind from part of this range.":"One configured effect cannot reach full mind from this range, but still restores mental health.";
    results.append(grid,el("p",coverage),el("p","Estimates use one configured application, no existing antidepressant, no Pharmacology or Iron Mind bonus, no sleep recovery and no ongoing degradation. Restoration caps at 100. Time to full assumes continuous effect at the same rate.","muted"));
   }else if(c.recovery_calculator&&seconds>0){
@@ -274,19 +277,19 @@ function treatmentPanel(c,initial=1){
    const est=treatmentCoverage(model,range,strength,seconds);
    const timeText=est.minSeconds===null?"Not achieved":est.maxSeconds===null?"From "+duration(est.minSeconds)+"; upper range not cleared":est.minSeconds===est.maxSeconds?duration(est.minSeconds):duration(est.minSeconds)+" – "+duration(est.maxSeconds);
    const countText=est.minApplications===null?"Not achieved":est.maxApplications===null?"From "+est.minApplications+"; upper range not cleared":est.minApplications===est.maxApplications?String(est.minApplications):est.minApplications+"–"+est.maxApplications;
-   grid.append(metric("Estimated time to zero",timeText),metric("Applications for continuous coverage",countText));
+   grid.append(metric("Time to zero with continuous coverage",timeText),metric("Units for continuous coverage",countText));
    results.append(grid,el("p","Starting internal value: "+(c.id==="hematoma"?"More than "+(count-1)+" to "+count: c.id==="concussion"?"Above 1 to 3":range.min+" to "+(range.max_inclusive?"":"below ")+range.max)+". The HUD does not reveal the exact value.","muted"),el("p",model.assumptions,"muted"));
    if(est.maxSeconds===null)results.append(el("p","Some or all of the selected range does not clear with this medicine under these assumptions. Recheck the condition and its hidden severity; no finite application count is calculated for those values.","character-warning"));
    if(model.naturalDecay||["poison","biohazard"].includes(model.kind)){
     const natural=model.naturalDecay||model.decay;
-    results.append(el("p","Without medicine, and under the stated assumptions, natural recovery is "+natural+" internal points per second. Continuous medicine coverage is not the minimum number of applications needed if you allow natural recovery."));
+    results.append(el("p","Without medicine, and under the stated assumptions, natural recovery is "+natural+" internal points per second"+(model.kind==="poison"?" (0.006 below 1 even without medicine)":"")+". Continuous medicine coverage is not the minimum number of applications needed if you allow natural recovery."));
    }
    results.append(el("p","These estimates use nominal game update intervals. Applications are full configured effect units needed to maintain uninterrupted coverage, not instructions to consume them together. Health loss and survival during treatment are not simulated.","muted"));
   }else if(c.id==="sepsis"&&seconds>0){
    const coverage=sepsisCoverage(selectedSeverity,seconds,Number(immunity.value)/100);
    grid.append(
     metric("Continuous effect needed",Math.ceil(coverage.minSeconds/60)+"–"+Math.ceil(coverage.maxSeconds/60)+" min"),
-    metric("Full-duration applications",coverage.minApplications===coverage.maxApplications?String(coverage.minApplications):coverage.minApplications+"–"+coverage.maxApplications)
+    metric("Units for continuous coverage",coverage.minApplications===coverage.maxApplications?String(coverage.minApplications):coverage.minApplications+"–"+coverage.maxApplications)
    );
    results.append(
     grid,
@@ -299,7 +302,7 @@ function treatmentPanel(c,initial=1){
   const usage=itemUseGuide(item);if(usage)results.append(el("p",usage.text,"muted"));
   const risks=itemRisks(raw).filter(r=>r.id!=="overdose"),direct=itemDirectEffects(raw).filter(d=>d.value<0);
   if(risks.length||direct.length)results.append(el("h4","Other effects to account for"),add(el("ul"),...risks.map(r=>el("li",r.name+" · "+r.display)),...direct.map(d=>el("li",d.name+" · "+d.display))));
-  results.append(el("p","Treatment strength is the configured medicine tier (where applicable). Effect duration is active time for one full configured application, before perks or existing effects. Overdose load is a game stat, not a percentage; it accumulates and decays independently of treatment. A coverage count does not establish a safe repeat-treatment interval.","muted"));
+  results.append(el("p","Treatment strength is the configured medicine tier (where applicable). Duration assumes one configured unit before perk bonuses or existing timers. Partial consumption changes the result. Overdose load is a game stat, not a percentage; it accumulates and decays independently of treatment. A coverage count does not establish a safe repeat-treatment interval.","muted"));
  }
 
  function selectItem(id){
@@ -766,11 +769,11 @@ function sleepRecoveryPanel(c,initial=1){
   const range=levels.find(x=>x.level===selected),amount=Number(ml.value);
   const deficitLow=settings.max_reserve-range.max,deficitHigh=settings.max_reserve-range.min;
   function sleepTime(gross){const rate=gross-settings.awake_loss_per_second;return rate>0?duration(Math.ceil(deficitLow/rate))+" – "+duration(Math.ceil(deficitHigh/rate)):"No net recovery";}
-  rest.replaceChildren(el("h4","Time to fully rested"),dl([["Ordinary sleep",sleepTime(settings.normal_sleep_gross_per_second)],["Sleep with heat buffer",sleepTime(settings.heat_buffer_sleep_gross_per_second)]]),el("p","Assumes uninterrupted permitted sleep, no Fast Sleep bonus or other effects. Actual sleep also restores health, blood and mental health.","muted"));
+  rest.replaceChildren(el("h4","Time to fully rested"),dl([["Ordinary sleep",sleepTime(settings.normal_sleep_gross_per_second)],["Sleep with heat buffer",sleepTime(settings.heat_buffer_sleep_gross_per_second)]]),el("p","Assumes uninterrupted permitted sleep, no Fast Sleep bonus or other effects. At level I, the default settings can block starting sleep. Actual sleep also restores health, blood and mental health.","muted"));
   tableWrap.replaceChildren();
   if(!ml.checkValidity()||!Number.isFinite(amount)||amount<=0){tableWrap.append(el("p","Enter a positive amount in ml."));return;}
   const t=el("table",undefined,"severity-table"),head=el("thead"),body=el("tbody");
-  head.append(add(el("tr"),...["Energy drink","Boost rate","Effect time added","Net reserve gained","Reserve after effect","Approx. ml to full"].map(x=>el("th",x))));
+  head.append(add(el("tr"),...["Energy drink","Boost rate","Configured boost time","Potential net gain","Reserve after effect","Approx. ml to full"].map(x=>el("th",x))));
   for(const item of drinks){
    const e=sleepDrinkEstimate(item.raw_config,amount,range,settings),cell=el("td"),label=itemLink(item),thumb=thumbnailImage(item);
    cell.append(add(el("div",undefined,"skillbook-cell"),...(thumb?[thumb]:[]),label));
@@ -780,13 +783,27 @@ function sleepRecoveryPanel(c,initial=1){
  }
  ml.addEventListener("input",draw);
  controls.append(add(el("label","Amount consumed (ml)"),ml));
- panel.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Sleep & energy drink calculator")),el("p","Select your in-game sleep indicator and enter how much you drink. The reserve ranges from 0 to 14,000; awake depletion is 1 point per second under default settings."),tiles,rest,el("h4","Energy drink comparison"),controls,tableWrap,el("p","Boost rate is the gross gain per second. Effect time scales with the ml consumed. Net gain subtracts normal awake depletion during the boost; actual reserve cannot exceed 14,000. The volume to full is a continuous-rate estimate, not a count of cans."),el("p",settings.energy_drink.assumption,"muted"),el("p","A stronger drink replaces the current strength and remaining timer. Equal strength extends the timer. Weaker drinks do not add to an active stronger boost. Neither Pharmacology nor Fast Sleep multiplies this drink effect. Normal sleep is blocked while energized."));
+ panel.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Sleep & energy drink calculator")),el("p","Select your in-game sleep indicator and enter how much you drink. The reserve ranges from 0 to 14,000; awake depletion is 1 point per second under default settings."),tiles,rest,el("h4","Energy drink comparison"),controls,tableWrap,el("p","Boost rate is the gross gain per second. Effect time scales with the ml consumed. Net gain subtracts normal awake depletion during the boost; actual reserve cannot exceed 14,000. The volume to full is a continuous-rate estimate, not a count of cans."),el("p","A full can holds 330 ml in the checked DayZ configuration. Server overrides can differ. These estimates assume successful consumption while awake with no other effects. The boost ends before the final update adds points, so short sips can yield less than shown.","muted"),el("p","A stronger drink replaces the current strength and remaining timer. Equal strength extends the timer. Weaker drinks do not add to an active stronger boost. Neither Pharmacology nor Fast Sleep multiplies this drink effect. Normal sleep is blocked while energized."));
  draw();return panel;
 }
 function showCondition(c,level=1){
  root.append(add(el("div",undefined,"icon-heading"),conditionIcon(c),title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
  const symptoms=c.player_symptoms||c.stages;
  if(symptoms?.length)root.append(el("h2",c.wiki_icon?"State progression":"Symptoms & progression"),add(el("ul"),...symptoms.map(x=>el("li",x))));
+ if(c.id==="overdose"){
+  const panel=el("section",undefined,"calculator"),choice=el("select"),result=el("p");
+  choice.setAttribute("aria-label","Overdose badge");
+  for(const n of [1,2,3]){const option=el("option","Level "+romans[n]);option.value=String(n);choice.append(option);}
+  choice.value=String([1,2,3].includes(level)?level:1);
+  function draw(){
+   const lo=Number(choice.value),hi=lo===3?5:lo+1-1e-8;
+   const a=overdoseClearance(lo),b=overdoseClearance(hi);
+   result.textContent="Badge disappears after "+a.hiddenAt+"–"+b.hiddenAt+" s. Full clearance takes "+a.clearedAt+"–"+b.clearedAt+" s. The badge hides loads below 1.";
+  }
+  choice.addEventListener("change",draw);draw();
+  panel.append(el("h3","Overdose clearance"),choice,result,el("p","Assumes no more intake, default decay, no Intoxication Resistance and half-second updates. Blackouts and health damage can occur before clearance. This does not predict survival.","muted"));
+  root.append(panel);
+ }
  const treatment=c.sleep_recovery?sleepRecoveryPanel(c,level):treatmentPanel(c,level);
  if(treatment)root.append(treatment);
  else{

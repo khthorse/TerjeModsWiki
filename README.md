@@ -2,6 +2,8 @@
 
 An unofficial, source-code-driven player guide to TerjeMods for DayZ.
 
+See the [treatment simulation audit](research/treatment-audit.md) for nominal recovery, overdose clearance and the limits of dose estimates.
+
 ## Motivation
 
 TerjeMods adds a rich survival experience, with extensive medical systems, character progression, skills, diseases and gameplay mechanics. Several valuable community wikis already exist, but many feel incomplete, lack detailed explanations or make specific information difficult to find during gameplay.

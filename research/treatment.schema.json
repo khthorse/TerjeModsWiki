@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TerjeMods nominal single-target simulation",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/input"
+    },
+    {
+      "$ref": "#/$defs/result"
+    }
+  ],
+  "$defs": {
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "start",
+        "seconds"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "influenza",
+            "food_poisoning",
+            "biohazard",
+            "sepsis",
+            "rabies",
+            "z_virus",
+            "hematoma",
+            "concussion",
+            "radiation",
+            "mind",
+            "sleep",
+            "overdose",
+            "pain"
+          ]
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "initialEffect": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "strength",
+                "seconds"
+              ],
+              "properties": {
+                "strength": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "doses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "itemId",
+              "amount"
+            ],
+            "properties": {
+              "at": {
+                "type": "number",
+                "minimum": 0,
+                "multipleOf": 0.1
+              },
+              "itemId": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0
+        },
+        "buffer": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "overdose": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "shock": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "warm": {
+          "type": "boolean"
+        },
+        "rest": {
+          "enum": [
+            "awake",
+            "normal",
+            "comfortable",
+            "unconscious"
+          ]
+        },
+        "injury": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "patient": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "assumptions"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "influenza",
+            "food_poisoning",
+            "biohazard",
+            "sepsis",
+            "rabies",
+            "z_virus",
+            "hematoma",
+            "concussion",
+            "radiation",
+            "mind",
+            "sleep",
+            "overdose",
+            "pain"
+          ]
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "disabled",
+            "incomplete",
+            "recovered"
+          ]
+        },
+        "unknown": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hud": {
+          "type": "integer"
+        },
+        "firstHidden": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fullAt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "buffer": {
+          "type": "number",
+          "minimum": 0
+        },
+        "active": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "strength",
+                "seconds"
+              ],
+              "properties": {
+                "strength": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applications": {
+          "type": "integer"
+        },
+        "consumed": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mode": {
+          "type": "string"
+        },
+        "suppressed": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "direct": {
+          "type": "object",
+          "required": [
+            "Health",
+            "Blood",
+            "Shock",
+            "Water",
+            "Energy"
+          ]
+        },
+        "overdose": {
+          "type": "object",
+          "required": [
+            "value",
+            "peak",
+            "damage",
+            "possibleRolls",
+            "rollChance"
+          ]
+        },
+        "natural": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/result"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "recovered",
+              "incomplete"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "seconds",
+          "value",
+          "hud",
+          "firstHidden",
+          "fullAt",
+          "applications",
+          "consumed",
+          "overdose",
+          "direct",
+          "reason",
+          "warnings",
+          "mode"
+        ]
+      }
+    }
+  }
+}

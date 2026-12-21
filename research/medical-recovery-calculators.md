@@ -2,6 +2,8 @@
 
 Source lock: e924a028ac68bd433786c4394ee5ec4759998984. Runtime code takes precedence over medicine descriptions. The structured recovery_calculator objects in medical-conditions.json and medical-injuries.json drive the shared recoveryTime/treatmentCoverage functions in website/model.mjs.
 
+The [independent audit and simulation API](treatment-audit.md) updates the timing, eligibility, overdose, drink and remaining-work notes below. The continuous coverage panels and the scheduled simulation have different scopes.
+
 ## Model scope
 
 All estimates are for uninterrupted active medicine coverage, full configured effect units, upstream defaults, no existing timers or new exposure, no active perk bonuses and nominal modifier update intervals. The model uses a hidden starting-value interval rather than treating the displayed HUD badge as an exact number. It does not predict survival, exact live-server timing, dose spacing, stacking safety, or the minimum medicine required when natural recovery can finish the job. A medicine that does not clear the upper end of the range is reported as having no finite coverage estimate for that end. The live game has timer ordering and floating point differences; application counts are coverage estimates rounded upward, not an optimized dosing schedule.
