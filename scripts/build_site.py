@@ -38,6 +38,7 @@ PUBLIC_FILES = (
     "website/styles.css",
     "website/app.mjs",
     "website/model.mjs",
+    "website/treatment.mjs",
     "website/skills.mjs",
     "website/skill-pages.mjs",
     "LICENSE.md",

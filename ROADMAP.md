@@ -179,3 +179,7 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 
 - [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
 - [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
+
+## Medical calculator follow-up
+
+The [W20 audit](research/treatment-simulation.md) covers the first timed scenarios. Next connect effective server settings and character inputs with provenance, verify liquid routing, and integrate wound actions, infection rolls, transfusions and knockout transitions before estimating coupled outcomes.
