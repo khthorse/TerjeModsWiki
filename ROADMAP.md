@@ -136,7 +136,7 @@ Keep TerjeMods as the active project; build reusable components incrementally, n
 - W13: crafting inventory, registration, ingredients, results, consumption, tool wear, duration, XP, skill gates and custom recipes.
 - W14: systematic vanilla-vs-TerjeMods differences, including removed/modified/added recipes and survival mechanics; player guide Coming from Vanilla DayZ.
 - W15: registered settings extraction and exact .cfg loader/import semantics.
-- W16: reusable config parser, inheritance and dependency resolution; extend existing tools.
+- W16 [configuration resolution](research/config-resolution.md) supports text extraction, provenance and semantic diffs. Matching vanilla inheritance and runtime drink verification remain open.
 - W17: item lifetime and persistence runtime evidence, including wheels and backpacks left on ground.
 - W18: Central Economy XML extraction, map overlays and effective server configuration.
 - W19: upstream change detection, dependency invalidation and review workflow.

@@ -1,0 +1,285 @@
+{
+  "examples": [
+    {
+      "chain": [
+        "CfgVehicles/TerjeDrinkMadBull",
+        "CfgVehicles/TerjeEnergyDrink",
+        "CfgVehicles/SodaCan_ColorBase"
+      ],
+      "complete": false,
+      "id": "TerjeDrinkMadBull",
+      "properties": {
+        "medSleepingIncrementTimeSec": {
+          "declaring": "CfgVehicles/TerjeDrinkMadBull",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:58",
+          "status": "explicit",
+          "value": 1.0
+        },
+        "medSleepingIncrementValue": {
+          "declaring": "CfgVehicles/TerjeDrinkMadBull",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:57",
+          "status": "explicit",
+          "value": 8
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjeDrinkMadBull",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:56",
+          "status": "overridden",
+          "value": 2
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjeDrinkGang",
+        "CfgVehicles/TerjeEnergyDrink",
+        "CfgVehicles/SodaCan_ColorBase"
+      ],
+      "complete": false,
+      "id": "TerjeDrinkGang",
+      "properties": {
+        "medSleepingIncrementTimeSec": {
+          "declaring": "CfgVehicles/TerjeDrinkGang",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:67",
+          "status": "explicit",
+          "value": 1.0
+        },
+        "medSleepingIncrementValue": {
+          "declaring": "CfgVehicles/TerjeDrinkGang",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:66",
+          "status": "explicit",
+          "value": 6
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjeDrinkGang",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:65",
+          "status": "overridden",
+          "value": 2
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjeDrinkYaguar",
+        "CfgVehicles/TerjeEnergyDrink",
+        "CfgVehicles/SodaCan_ColorBase"
+      ],
+      "complete": false,
+      "id": "TerjeDrinkYaguar",
+      "properties": {
+        "medSleepingIncrementTimeSec": {
+          "declaring": "CfgVehicles/TerjeDrinkYaguar",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:76",
+          "status": "explicit",
+          "value": 1.0
+        },
+        "medSleepingIncrementValue": {
+          "declaring": "CfgVehicles/TerjeDrinkYaguar",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:75",
+          "status": "explicit",
+          "value": 10
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjeDrinkYaguar",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:74",
+          "status": "overridden",
+          "value": 2
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjeDrinkPrayboy",
+        "CfgVehicles/TerjeEnergyDrink",
+        "CfgVehicles/SodaCan_ColorBase"
+      ],
+      "complete": false,
+      "id": "TerjeDrinkPrayboy",
+      "properties": {
+        "medSleepingIncrementTimeSec": {
+          "declaring": "CfgVehicles/TerjeDrinkPrayboy",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:85",
+          "status": "explicit",
+          "value": 1.0
+        },
+        "medSleepingIncrementValue": {
+          "declaring": "CfgVehicles/TerjeDrinkPrayboy",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:84",
+          "status": "explicit",
+          "value": 4
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjeDrinkPrayboy",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:83",
+          "status": "overridden",
+          "value": 2
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjeDrink6Energy",
+        "CfgVehicles/TerjeEnergyDrink",
+        "CfgVehicles/SodaCan_ColorBase"
+      ],
+      "complete": false,
+      "id": "TerjeDrink6Energy",
+      "properties": {
+        "medSleepingIncrementTimeSec": {
+          "declaring": "CfgVehicles/TerjeDrink6Energy",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:94",
+          "status": "explicit",
+          "value": 0.8
+        },
+        "medSleepingIncrementValue": {
+          "declaring": "CfgVehicles/TerjeDrink6Energy",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:93",
+          "status": "explicit",
+          "value": 8
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjeDrink6Energy",
+          "source": "mod/TerjeMedicine/Drinks/config.cpp:92",
+          "status": "overridden",
+          "value": 2
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjePillsPainkillerTablets",
+        "CfgVehicles/TerjePills_Capsule",
+        "CfgVehicles/TerjePillsBase",
+        "CfgVehicles/Edible_Base"
+      ],
+      "complete": false,
+      "id": "TerjePillsPainkillerTablets",
+      "properties": {
+        "medPainkillerLevel": {
+          "declaring": "CfgVehicles/TerjePillsPainkillerTablets",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:273",
+          "status": "explicit",
+          "value": 1
+        },
+        "medPainkillerMaxTimeSec": {
+          "declaring": "CfgVehicles/TerjePillsBase",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:42",
+          "status": "explicit",
+          "value": 1800
+        },
+        "medPainkillerTimeSec": {
+          "declaring": "CfgVehicles/TerjePillsPainkillerTablets",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:274",
+          "status": "explicit",
+          "value": 300
+        },
+        "overdosedIncrement": {
+          "declaring": "CfgVehicles/TerjePillsPainkillerTablets",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:275",
+          "status": "explicit",
+          "value": 0.2
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjePillsPainkillerTablets",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:271",
+          "status": "explicit",
+          "value": 2
+        },
+        "varQuantityInit": {
+          "declaring": "CfgVehicles/TerjePillsBase",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:26",
+          "status": "explicit",
+          "value": 10
+        },
+        "varQuantityMax": {
+          "declaring": "CfgVehicles/TerjePillsBase",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:28",
+          "status": "explicit",
+          "value": 10
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjePlaster",
+        "CfgVehicles/BandageDressing",
+        "CfgVehicles/Inventory_Base"
+      ],
+      "complete": false,
+      "id": "TerjePlaster",
+      "properties": {
+        "medBloodStop": {
+          "declaring": "CfgVehicles/TerjePlaster",
+          "source": "mod/TerjeMedicine/Tools/config.cpp:37",
+          "status": "overridden",
+          "value": 1
+        },
+        "scope": {
+          "declaring": "CfgVehicles/TerjePlaster",
+          "source": "mod/TerjeMedicine/Tools/config.cpp:26",
+          "status": "explicit",
+          "value": 2
+        },
+        "varQuantityInit": {
+          "declaring": "CfgVehicles/TerjePlaster",
+          "source": "mod/TerjeMedicine/Tools/config.cpp:39",
+          "status": "explicit",
+          "value": 10
+        },
+        "varQuantityMax": {
+          "declaring": "CfgVehicles/TerjePlaster",
+          "source": "mod/TerjeMedicine/Tools/config.cpp:41",
+          "status": "explicit",
+          "value": 10
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/TerjeBookAthletic1",
+        "CfgVehicles/TerjeBookBase",
+        "CfgVehicles/ItemBook"
+      ],
+      "complete": false,
+      "id": "TerjeBookAthletic1",
+      "properties": {
+        "scope": {
+          "declaring": "CfgVehicles/TerjeBookAthletic1",
+          "source": "mod/TerjeSkills/Books/config.cpp:21",
+          "status": "explicit",
+          "value": 2
+        },
+        "terjeSkillId": {
+          "declaring": "CfgVehicles/TerjeBookAthletic1",
+          "source": "mod/TerjeSkills/Books/config.cpp:25",
+          "status": "explicit",
+          "value": "athlc"
+        }
+      }
+    },
+    {
+      "chain": [
+        "CfgVehicles/CharcoalTablets",
+        "CfgVehicles/Edible_Base"
+      ],
+      "complete": false,
+      "id": "CharcoalTablets",
+      "properties": {
+        "medAntipoisonLevel": {
+          "declaring": "CfgVehicles/CharcoalTablets",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:221",
+          "status": "explicit",
+          "value": 1
+        },
+        "overdosedIncrement": {
+          "declaring": "CfgVehicles/CharcoalTablets",
+          "source": "mod/TerjeMedicine/Pills/config.cpp:223",
+          "status": "explicit",
+          "value": 0.01
+        }
+      }
+    }
+  ],
+  "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "schema": 1
+}
