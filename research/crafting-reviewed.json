@@ -1,0 +1,560 @@
+{
+  "TerjeSyringeFill": {
+    "category": "medicine",
+    "label": "Fill syringe",
+    "outputs": [
+      "TerjeSyringeFull",
+      "TerjeImprovisedSyringeFull"
+    ],
+    "effect": "Replace slot 0 with matching full variant, copying health and cleanness. On success record solution and consume one unit or delete non-quantity ampoule.",
+    "seconds": 0,
+    "consumes": [
+      0,
+      1
+    ]
+  },
+  "TerjeRefillSurgicalKit": {
+    "category": "medicine",
+    "label": "Refill surgical kit",
+    "selectors": {
+      "1": [
+        "TerjeSurgicalKit",
+        "TerjeSurgicalTool_ColorBase",
+        "TerjeFirstAidKitAdvancedBase",
+        "TerjeFirstAidKitIndividualBase"
+      ]
+    },
+    "predicate": "terjeSurgeryKitRefill && !IsFullQuantity()",
+    "mutates": 1,
+    "effect": "Add one unit to slot 1. Zero cleanness on the donor sets recipient cleanness to zero.",
+    "seconds": 4
+  },
+  "TerjeCraftSyringeFromInjector": {
+    "category": "medicine",
+    "selectors": {
+      "1": [
+        "TerjeInjectorBase",
+        "TerjeAntiradInjector",
+        "Epinephrine",
+        "Morphine",
+        "AntiChemInjector"
+      ]
+    },
+    "predicate": "medicalInjectorsCategory",
+    "seconds": 4,
+    "effect": "Empty syringe inherits injector health, no solution recovered."
+  },
+  "TerjeCraftRadTent": {
+    "category": "radiation",
+    "predicate": "CarTent.CanBeManipulated()",
+    "seconds": 4,
+    "effect": "Health source 1 precedes property and inventory transfer from 0. Final health unresolved."
+  },
+  "TerjeCraftSoapWater": {
+    "category": "radiation",
+    "label": "Make soapy water",
+    "mutates": 1,
+    "liquid": "SoapyWater",
+    "predicate": "quantity > 0 && (liquidType & LIQUID_GROUP_WATER)",
+    "seconds": 4
+  },
+  "TerjeCutRottenMeat": {
+    "category": "food",
+    "mutates": 0,
+    "perks": [
+      "hunt:remvrot",
+      "fish:remrotf",
+      "farm:remrotv"
+    ],
+    "formulas": [
+      "hunt_remvrot",
+      "fish_remrotf",
+      "remrotv"
+    ],
+    "seconds": 12,
+    "predicate": "Rotten quantified food, tool with OpenItemSpillRange, corresponding perk level > 0",
+    "effect": "Restore last decay stage or RAW, set decay timer 3600, clear FOOD_POISON and apply spill."
+  },
+  "DisinfectItem": {
+    "category": "medicine",
+    "effect": "Add TerjeAmpouleAlcohol to slot 0 after super.Init."
+  },
+  "FillGasMask_Filter": {
+    "category": "equipment",
+    "effect": "Insert TerjePillsCharcoalTablets before super.Init."
+  },
+  "TerjeCustomRecipe": {
+    "category": "custom",
+    "settings": [
+      "CORE_USE_CUSTOM_CRAFT_CONFIGS"
+    ]
+  },
+  "PrepareLizard": {
+    "activeRefs": [
+      "hunt:quickcut"
+    ],
+    "effect": "Base time modifier only. No chicken, fox or rabbit Do wrapper."
+  },
+  "CraftFishingRod": {
+    "gate": "fish:craftsman",
+    "tier": 1,
+    "formulas": [
+      "craftsmanAccess",
+      "craftsmanHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftFishNetTrap": {
+    "gate": "fish:craftsman",
+    "tier": 1,
+    "formulas": [
+      "craftsmanAccess",
+      "craftsmanHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftBoneHook": {
+    "gate": "fish:craftsman",
+    "tier": 1,
+    "formulas": [
+      "craftsmanAccess",
+      "craftsmanHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftWoodenHook": {
+    "gate": "fish:craftsman",
+    "tier": 1,
+    "formulas": [
+      "craftsmanAccess",
+      "craftsmanHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftHandDrillKit": {
+    "gate": "surv:anctech",
+    "tier": 1,
+    "formulas": [
+      "surv_anctechAccess",
+      "surv_anctechHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftArrow": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftArrowBone": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftBaseBallBatBarbed": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftBaseBallBatNailed": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftBoneKnife": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing",
+    "tools": [
+      "Stone",
+      "SmallStone"
+    ]
+  },
+  "CraftStoneKnife": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftSpearStone": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftGhillieAttachment": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftGhillieBushrag": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftGhillieHood": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftGhillieSuit": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftGhillieTop": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftImprovisedLeatherBag": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftLeatherCourierBag": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftLeatherSack": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "CraftSpearBone": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing"
+  },
+  "ActionCraftStoneKnifeEnv": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing",
+    "action": true,
+    "inputs": [
+      "SmallStone"
+    ],
+    "seconds": 5,
+    "predicate": "Rock surface, erect, non-ruined item, no broken legs"
+  },
+  "ActionCraftBoneKnifeEnv": {
+    "gate": "surv:bushcraft",
+    "tier": 1,
+    "formulas": [
+      "surv_bushcraftAccess",
+      "surv_bushcraftHealth"
+    ],
+    "settings": [
+      "SKILLS_ALLOW_CRAFTING_WITHOUT_PERKS",
+      "SKILLS_CRAFTING_EXPERIENCE_GAIN"
+    ],
+    "xp": "positive Skills.CraftingExpGain before global processing",
+    "action": true,
+    "inputs": [
+      "Bone"
+    ],
+    "seconds": 5,
+    "predicate": "Rock surface, erect, non-ruined item, no broken legs"
+  },
+  "ActionEmptySyringe": {
+    "action": true,
+    "category": "medicine",
+    "inputs": [
+      "TerjeSyringeFull",
+      "TerjeImprovisedSyringeFull"
+    ],
+    "outputs": [
+      "TerjeSyringeEmpty",
+      "TerjeImprovisedSyringeEmpty"
+    ],
+    "effect": "Replace with corresponding empty variant."
+  },
+  "ActionInjectSyringeSelf": {
+    "action": true,
+    "category": "medicine",
+    "inputs": [
+      "TerjeSyringeFull",
+      "TerjeImprovisedSyringeFull"
+    ],
+    "outputs": [
+      "TerjeSyringeEmpty",
+      "TerjeImprovisedSyringeEmpty"
+    ],
+    "effect": "Replace with corresponding empty variant."
+  },
+  "ActionInjectSyringeTarget": {
+    "action": true,
+    "category": "medicine",
+    "inputs": [
+      "TerjeSyringeFull",
+      "TerjeImprovisedSyringeFull"
+    ],
+    "outputs": [
+      "TerjeSyringeEmpty",
+      "TerjeImprovisedSyringeEmpty"
+    ],
+    "effect": "Replace with corresponding empty variant."
+  },
+  "CutOutPepperSeeds": {
+    "formulas": [
+      "seeds"
+    ],
+    "category": "farm"
+  },
+  "CutOutPumpkinSeeds": {
+    "formulas": [
+      "seeds"
+    ],
+    "category": "farm"
+  },
+  "CutOutTomatoSeeds": {
+    "formulas": [
+      "seeds"
+    ],
+    "category": "farm"
+  },
+  "CutOutZucchiniSeeds": {
+    "formulas": [
+      "seeds"
+    ],
+    "category": "farm"
+  },
+  "PrepareCarp": {
+    "formulas": [
+      "fishTime",
+      "fishKnife",
+      "fillet"
+    ],
+    "category": "fish",
+    "skipLayers": [
+      "PrepareAnimal"
+    ]
+  },
+  "PrepareCatfish": {
+    "formulas": [
+      "fishTime",
+      "fishKnife",
+      "fillet"
+    ],
+    "category": "fish",
+    "skipLayers": [
+      "PrepareAnimal"
+    ]
+  },
+  "PrepareChicken": {
+    "formulas": [
+      "prepareWear",
+      "meat"
+    ],
+    "category": "hunt"
+  },
+  "PrepareFox": {
+    "formulas": [
+      "prepareWear",
+      "meat"
+    ],
+    "category": "hunt"
+  },
+  "PrepareMackerel": {
+    "formulas": [
+      "fishTime",
+      "fishKnife",
+      "fillet"
+    ],
+    "category": "fish",
+    "skipLayers": [
+      "PrepareAnimal"
+    ]
+  },
+  "PrepareRabbit": {
+    "formulas": [
+      "prepareWear",
+      "meat"
+    ],
+    "category": "hunt"
+  },
+  "PrepareSteelheadTrout": {
+    "formulas": [
+      "fishTime",
+      "fishKnife",
+      "fillet"
+    ],
+    "category": "fish",
+    "skipLayers": [
+      "PrepareAnimal"
+    ]
+  },
+  "PrepareWalleyePollock": {
+    "formulas": [
+      "fishTime",
+      "fishKnife",
+      "fillet"
+    ],
+    "category": "fish",
+    "skipLayers": [
+      "PrepareAnimal"
+    ]
+  },
+  "ActionCraftBoneKnife": {
+    "action": true,
+    "category": "survival",
+    "inputs": [
+      "Bone"
+    ],
+    "effect": "Two bones from one stack, no target, crouch or erect. Separate vanilla action."
+  }
+}

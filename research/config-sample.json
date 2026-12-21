@@ -1,0 +1,92 @@
+{
+  "sources": [
+    {
+      "id": "engine",
+      "revision": "local-Dec20",
+      "root": "../DayZ",
+      "files": [
+        "bin/config.cpp"
+      ],
+      "priority": -1,
+      "sha256": {
+        "bin/config.cpp": "65c980ea90392f0453ba6ed39df5d63c80788b0b50147e9cd2d7f8acfdcd1cd9"
+      }
+    },
+    {
+      "id": "dayz",
+      "revision": "local-Dec20",
+      "root": "../DayZ",
+      "files": [
+        "DZ/data/config.cpp",
+        "DZ/gear/drinks/config.cpp",
+        "DZ/gear/medical/config.cpp",
+        "DZ/gear/books/config.cpp",
+        "DZ/gear/containers/config.cpp",
+        "scripts/config.cpp",
+        "DZ/gear/camping/config.cpp"
+      ],
+      "sha256": {
+        "DZ/data/config.cpp": "2d0f031197df094caa4dae036d32a5826670d431998ed761642dae236a891f5a",
+        "DZ/gear/drinks/config.cpp": "e5cc7f9dd4667433017ee4a29389e50023ab11fa7c2fa4838c6404afea0e586a",
+        "DZ/gear/medical/config.cpp": "ddd9b6d692ec2009f4d66e00fa521ffd1d637136a42c6449647a82503c3eb5b7",
+        "DZ/gear/books/config.cpp": "2eca779df953a4270d97e08fe3c9e7b6b1083987aa53934b84a36b9657b9be57",
+        "DZ/gear/containers/config.cpp": "d7fece9fedca3def0fd918b44cd094b5bf78eb8d576500eefc2657095625c100",
+        "scripts/config.cpp": "6512cfbe37d1b243e26be83524a0ed4a9162cc78f91de843a6eea58a4ffe0634",
+        "DZ/gear/camping/config.cpp": "5009074bb3b7fae1f5ad4031587f5185d020e42ea05bf2ce6fd0aed469c1d296"
+      }
+    },
+    {
+      "id": "terje",
+      "root": "../TerjeMods",
+      "revision": "e924a028ac68bd433786c4394ee5ec4759998984",
+      "priority": 1,
+      "files": [
+        "TerjeCore/config.cpp",
+        "TerjeMedicine/config.cpp",
+        "TerjeMedicine/Drinks/config.cpp",
+        "TerjeMedicine/FirstAidKit/config.cpp",
+        "TerjeMedicine/Pills/config.cpp",
+        "TerjeMedicine/Tools/config.cpp",
+        "TerjeSkills/config.cpp",
+        "TerjeSkills/Books/config.cpp"
+      ],
+      "sha256": {
+        "TerjeCore/config.cpp": "2bddeaddc82834a59c2fa803a11b65bd3d3466f71d73071a33cd696ed637e076",
+        "TerjeMedicine/config.cpp": "0fab11210937a5b3390fec29ba6a2f9760624cc619766ca720c012a5c7047497",
+        "TerjeMedicine/Drinks/config.cpp": "fd2377d0947d7dcbdcbafaf14803fd21b328025a5982698798ef5ea152582c73",
+        "TerjeMedicine/FirstAidKit/config.cpp": "74134a5a039795971062dcf8ddcfa1f97f044d97098eed4061ab460768bc118f",
+        "TerjeMedicine/Pills/config.cpp": "9e4597591feb20ffb542f498f262d15691aec5808701f1c0e25d762eb8c3d7ad",
+        "TerjeMedicine/Tools/config.cpp": "0be4c770701cebd1fca4c1196ab896a4f39fbbb1ef695838ef7fa90196e023f5",
+        "TerjeSkills/config.cpp": "321bed24f0830459ec7f9c2fe95fd2bdc1f2daa551d8aad986d1adb2ba5c9477",
+        "TerjeSkills/Books/config.cpp": "319591120f1bf2e8958737a295e72c4c6e18bde19a36b418ac3fb824257d4d92",
+        "TerjeMedicine/immunity.hpp": "644d8e2bd7e71b6eb100fe78ed9e5620fc5408437fef1eb0e40333ce252769e3",
+        "TerjeMedicine/medicine.hpp": "4019a4285ac3e3bffde3d58a7734e38f5aa2aff51574a65d7c8f0d4d24f6c7ed",
+        "TerjeSkills/athletic.hpp": "d26a9aaaa9e429d15721c7c6e5ba4a1ba363f74729e6195eb2a25b81e0f1d4e2",
+        "TerjeSkills/farming.hpp": "463c4c477be2ab8cef73a6d0a010edfac4e2c6af840d2058ade05dcacefa87b3",
+        "TerjeSkills/fishing.hpp": "3a92ca3632382eda2f7e2059dfeacc95ec8fb3f309566feec8f2fde805ccbbfb",
+        "TerjeSkills/hunting.hpp": "e220843001c3d9b641a4b0497b93a669730ce20dddae12f889e4b196ec7b06e4",
+        "TerjeSkills/metabolism.hpp": "d2575c5abd5e97fa7b4934efda8efcabdbf669b4cf545909ada0df074515a4db",
+        "TerjeSkills/stealth.hpp": "5137c0c4a175562d5a2bbad40eebfc376524d2c409ded00cc005f472272ede6e",
+        "TerjeSkills/strength.hpp": "4925f9180fa284d2efe244be7f3fdc79249675bb6fc504ffd5db2526207e6459",
+        "TerjeSkills/survival.hpp": "2a3faa12ca364eecb7c9157973b508eac48562cae45ed31e5ba50c8eafb6461d"
+      }
+    }
+  ],
+  "runtime": {
+    "TerjeDrinkGang": {
+      "currentQuantity": "scripts/4_world/entities/itembase/edible_base.c:95-100 Consume subtracts amount"
+    },
+    "TerjeDrinkMadBull": {
+      "currentQuantity": "scripts/4_world/entities/itembase/edible_base.c:95-100 Consume subtracts amount"
+    },
+    "TerjeDrink6Energy": {
+      "currentQuantity": "scripts/4_world/entities/itembase/edible_base.c:95-100 Consume subtracts amount"
+    },
+    "TerjeDrinkPrayboy": {
+      "currentQuantity": "scripts/4_world/entities/itembase/edible_base.c:95-100 Consume subtracts amount"
+    },
+    "TerjeDrinkYaguar": {
+      "currentQuantity": "scripts/4_world/entities/itembase/edible_base.c:95-100 Consume subtracts amount"
+    }
+  }
+}

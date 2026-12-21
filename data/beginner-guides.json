@@ -108,6 +108,244 @@
           "sources": []
         }
       ]
+    },
+    {
+      "id": "coming-from-vanilla-dayz",
+      "title": "Coming from Vanilla DayZ",
+      "sections": [
+        {
+          "title": "Rules vary by server",
+          "text": "This guide uses the default TerjeMods settings. Server owners can change perk requirements, starting XP, action times and medical effects. Check your server’s rules before spending perk points.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              107
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              197
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              158
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              399
+            ]
+          ],
+          "differences": [
+            "craft-wooden-hook",
+            "spawn",
+            "skin-time",
+            "blood"
+          ]
+        },
+        {
+          "title": "Quick reference for a fresh spawn",
+          "text": "Check your perks before using your last stick. By default, Fishing Craftsman covers the rod and hooks. Survival Bushcrafter covers stone and bone knives. Ancestral Technologies covers the oak hand drill. Each first tier costs one point at skill level 1 under upstream defaults. Starting XP, character selection and enabled perks can vary.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+              40
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+              73
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+              145
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+              1
+            ]
+          ],
+          "differences": [
+            "spawn",
+            "craft-wooden-hook",
+            "craft-stone-knife",
+            "craft-hand-drill-kit"
+          ]
+        },
+        {
+          "title": "Do wooden hooks require Craftsman?",
+          "text": "In vanilla, one short stick and a listed tool such as a screwdriver make two hooks. By default, TerjeSkills requires Craftsman tier 1, which gives both hooks 35% condition. If your server allows crafting without perks while Craftsman is enabled, you can make them at rank zero with 10% condition. If the server disables Craftsman entirely, its requirement and quality adjustment both disappear.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+              73
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+              49
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+              1
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c",
+              1
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              107
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              197
+            ]
+          ],
+          "differences": [
+            "craft-wooden-hook",
+            "craft-bone-hook",
+            "craft-fishing-rod"
+          ]
+        },
+        {
+          "title": "Train with a rod you find",
+          "text": "Vanilla spawns the catch through the fishing context. TerjeSkills can discard that result on a second roll. At zero catch modifier the default retention chance is 25%. A retained result gives 50 base XP with a standard rod or 25 with an improvised one. Prefer the standard rod while learning.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+              1
+            ]
+          ],
+          "differences": [
+            "catch-retention"
+          ]
+        },
+        {
+          "title": "A rock does not bypass Bushcrafter",
+          "text": "Vanilla lets you work stone or bone against a rock. TerjeSkills normally checks Bushcrafter for those actions too. Keep a cutting tool until you unlock it. Oak, birch and palm drills have separate recipes. Only the oak class has the Ancestral Technologies check traced here.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c",
+              1
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c",
+              17
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+              1
+            ]
+          ],
+          "differences": [
+            "action-craft-stone-knife-env",
+            "action-craft-bone-knife-env",
+            "craft-hand-drill-kit"
+          ]
+        },
+        {
+          "title": "Treat the wound after stopping the bleed",
+          "text": "A vanilla dressing removes a bleed. TerjeMedicine can leave a covered stab wound. Dirty gloves and the dressing can each expose the patient to sepsis. Disinfect gloves or wash bloody bare hands and check the dressing separately. Sewing kit wound actions become surgery options. Check the injury before choosing one.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+              69
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c",
+              182
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+              22
+            ]
+          ],
+          "differences": [
+            "bandaging",
+            "sewing",
+            "sepsis"
+          ]
+        },
+        {
+          "title": "A splint can still leave you in pain",
+          "text": "The vanilla splint action still runs. TerjeMedicine tracks pain from a splinted leg. Check painkiller strength and duration before repeating a dose. A weaker dose may fail to extend relief while overdose burden can still rise.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c",
+              1
+            ],
+            [
+              "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+              10
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+              22
+            ]
+          ],
+          "differences": [
+            "splint",
+            "analgesia",
+            "overdose"
+          ]
+        },
+        {
+          "title": "Reviving another player",
+          "text": "Vanilla CPR gives shock back. With TerjeMedicine, check the rescuer’s Cardiopulmonary Resuscitation perk. During knockout, CPR can raise health or blood instead of shock. Enabled defibrillator revival handles knockout differently from ordinary unconsciousness. Check the patient’s reserves and server rules before acting.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+              1
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/Defibrillator.c",
+              1
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+              22
+            ]
+          ],
+          "differences": [
+            "cpr",
+            "defib",
+            "coma"
+          ]
+        },
+        {
+          "title": "Plan for a longer recovery",
+          "text": "Food and water still matter for blood recovery. The default Medicine setting scales ordinary regeneration to one tenth before the blood regeneration perk. Keep supplies nearby. If sleep is enabled, a positive heat buffer can speed comfortable rest. Overheating can interrupt it.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/BloodRegenMdfr.c",
+              1
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+              22
+            ]
+          ],
+          "differences": [
+            "blood",
+            "sleep"
+          ]
+        },
+        {
+          "title": "Before skinning or cleaning fish",
+          "text": "Vanilla uses the skinning timer and recipe animation length. Default skill overrides start at 60 seconds for animal skinning and 30 for fish preparation before applicable modifiers. Choose cover and compare tools. Hunting and Fishing have separate speed perks.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+              1
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+              1
+            ]
+          ],
+          "differences": [
+            "skin-time",
+            "fish-time"
+          ]
+        }
+      ]
     }
   ]
 }
