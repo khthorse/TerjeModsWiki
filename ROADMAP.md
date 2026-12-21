@@ -178,4 +178,5 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [ ] Integrate current character, server settings and timing/overdose models without presenting unverified safe dose schedules.
 
 - [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
-- [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
+- [x] W16 [configuration snapshots and revision comparisons](research/config-resolution.md) with a fingerprinted local sample. All five cans inherit 330 ml initial and maximum quantity. The mask field is absent.
+- [ ] W20 verify runtime mask, final consumption increment and critical/unconscious interactions on the target build, then integrate character/server profile settings.
