@@ -1,0 +1,687 @@
+{
+  "schema": 1,
+  "sources": {
+    "terje": {
+      "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+      "branch": "master",
+      "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+      "scope": "Upstream source reference; not a verified IntenZ server build"
+    },
+    "dayz": {
+      "repository": "https://github.com/BohemiaInteractive/DayZ-Script-Diff",
+      "commit": "806f1085c4f350b96ea2adfb314d16738f634659"
+    }
+  },
+  "context": {
+    "map": null,
+    "season": null,
+    "localTime": null,
+    "weather": null,
+    "rain": null,
+    "snow": null,
+    "wind": null,
+    "altitude": null,
+    "indoors": null,
+    "underRoof": null,
+    "waterLevel": null,
+    "ambientC": null,
+    "heatComfort": null,
+    "bufferStage": null,
+    "modules": null,
+    "settingsProfile": null,
+    "mapBuild": null,
+    "localDate": null,
+    "fog": null,
+    "overcast": null,
+    "waterTemperatureC": null,
+    "sourceDistanceMetres": null,
+    "provenance": null
+  },
+  "mechanics": {
+    "nutrition.entry": {
+      "status": "script-traced",
+      "rule": "Scale one shared amount on positive profile components before vanilla digestion.",
+      "evidence": [
+        [
+          "dayz",
+          "scripts/4_world/entities/manbase/playerbase.c",
+          7694
+        ],
+        [
+          "dayz",
+          "scripts/4_world/entities/itembase/edible_base.c",
+          513
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c",
+          27
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playerstomach.c",
+          81
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playerstomach.c",
+          294
+        ],
+        [
+          "dayz",
+          "scripts/3_game/playerconstants.c",
+          226
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/foodstage/foodstage.c",
+          279
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/stomach.c",
+          30
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/conditions/stuffedstomach.c",
+          19
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/conditions/vomitstuffed.c",
+          13
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/useractionscomponent/actioncomponents/cacontinuousquantityedible.c",
+          1
+        ]
+      ],
+      "skills": [
+        "mtblsm:incalorie",
+        "mtblsm:incrhydr",
+        "mtblsm:wmlover"
+      ],
+      "pointsPerSecond": 1.7,
+      "vomitVolume": 2000
+    },
+    "nutrition.direct": {
+      "status": "script-traced",
+      "rule": "Custom profile per 100 plus separate configured effects per unit.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Entities/PlayerBase.c",
+          740
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Entities/ItemBase.c",
+          302
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+          109
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Classes/TerjeCustomLiquids.c",
+          60
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Classes/TerjeCustomLiquids.c",
+          175
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Entities/EdibleBase.c",
+          18
+        ]
+      ],
+      "skills": []
+    },
+    "nutrition.hazards": {
+      "status": "script-traced",
+      "rule": "Agent transfer is separate from nutrient gain.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+          392
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          72
+        ],
+        [
+          "terje",
+          "TerjeRadiation/Scripts/4_World/Entities/EdibleBase.c",
+          3
+        ],
+        [
+          "dayz",
+          "scripts/4_world/entities/manbase/playerbase.c",
+          10088
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playerstomach.c",
+          333
+        ]
+      ],
+      "skills": [
+        "immunity:svdinner"
+      ],
+      "conditions": [
+        "food_poisoning",
+        "radiation"
+      ]
+    },
+    "metabolism.energy": {
+      "status": "script-traced",
+      "rule": "Movement rate × (1 + stat/5000) × speed setting × skill × movement perk. Last perk scales damage only.",
+      "evidence": [
+        [
+          "dayz",
+          "scripts/4_world/static/miscgameplayfunctions.c",
+          809
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/hunger.c",
+          7
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/HungerMdfr.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+          1
+        ]
+      ],
+      "skills": [
+        "mtblsm:energconsmod",
+        "mtblsm:enrgsave",
+        "mtblsm:enrgcontr",
+        "mtblsm:enrgconta",
+        "mtblsm:reshunger"
+      ],
+      "medicineDefaults": {
+        "Medicine.MetabolicSpeedEnergyModifier": 0.5,
+        "Medicine.EnergyLowDamageModifier": 0.2
+      },
+      "activeSeconds": 1
+    },
+    "metabolism.water": {
+      "status": "script-traced",
+      "rule": "Movement rate × (1 + stat/5000) × speed setting × skill × movement perk. Last perk scales damage only.",
+      "evidence": [
+        [
+          "dayz",
+          "scripts/4_world/static/miscgameplayfunctions.c",
+          809
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/thirst.c",
+          7
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/ThirstMdfr.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+          1
+        ]
+      ],
+      "skills": [
+        "mtblsm:energconsmod",
+        "mtblsm:watrsave",
+        "mtblsm:hydrcontr",
+        "mtblsm:watrconta",
+        "mtblsm:reswater"
+      ],
+      "medicineDefaults": {
+        "Medicine.MetabolicSpeedWaterModifier": 0.5,
+        "Medicine.WaterLowDamageModifier": 0.2
+      },
+      "activeSeconds": 1
+    },
+    "environment.comfort": {
+      "status": "script-traced",
+      "rule": "Adjust ambient deviation from 24, then cold only. Disease heat enters separately.",
+      "evidence": [
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          844
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1336
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Classes/Environment.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/Environment/Environment.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Classes/Environment/Environment.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          76
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1308
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1538
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/conditions/heatbuffer.c",
+          63
+        ]
+      ],
+      "skills": [
+        "surv:survtempmod",
+        "surv:coldres",
+        "immunity:coldres"
+      ],
+      "conditions": [
+        "influenza",
+        "rabies"
+      ],
+      "defaults": {
+        "Skills.SurvTemperatureModifier": 0.5,
+        "Medicine.InfluenzaBodyTemperatureModifier": 20,
+        "Medicine.RabiesBodyTemperatureModifier": 25
+      },
+      "bufferStageLowerBounds": [
+        0,
+        0.6,
+        0.85
+      ],
+      "firstStageExclusive": true
+    },
+    "environment.loss": {
+      "status": "script-traced",
+      "rule": "Separate heat comfort tick drains water above warning or energy below warning.",
+      "evidence": [
+        [
+          "dayz",
+          "scripts/4_world/classes/playermodifiers/modifiers/heatcomfortmdfr.c",
+          39
+        ],
+        [
+          "dayz",
+          "scripts/3_game/playerconstants.c",
+          1
+        ]
+      ],
+      "skills": [],
+      "activeSeconds": 3
+    },
+    "clothing.isolation": {
+      "status": "script-traced",
+      "rule": "Health and wetness multiply insulation until drenched returns a constant.",
+      "evidence": [
+        [
+          "dayz",
+          "scripts/4_world/static/miscgameplayfunctions.c",
+          1363
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1047
+        ],
+        [
+          "dayz",
+          "scripts/3_game/entities/entityai.c",
+          3567
+        ],
+        [
+          "dayz",
+          "scripts/3_game/constants.c",
+          1
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          459
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1205
+        ]
+      ],
+      "skills": [],
+      "inputs": [
+        "itemId",
+        "slot",
+        "heatIsolation",
+        "healthLevel",
+        "wet",
+        "varWetMax",
+        "weight",
+        "wetnessWeightModifiers",
+        "dryingIncrement",
+        "parentWet",
+        "parentContainsLiquid",
+        "sourceDistanceMetres"
+      ]
+    },
+    "heat.fire": {
+      "status": "script-traced",
+      "rule": "Roll plus ignition checks. Maintenance divides burn rate above divisor one.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",
+          44
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/FireplaceBase.c",
+          10
+        ],
+        [
+          "dayz",
+          "scripts/4_world/entities/itembase/fireplacebase/fireplace.c",
+          629
+        ],
+        [
+          "dayz",
+          "scripts/4_world/entities/itembase/fireplacebase.c",
+          1
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+          1
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+          1
+        ]
+      ],
+      "skills": [
+        "surv:startfire",
+        "surv:maintngfire",
+        "surv:survfiremod",
+        "surv:anctech"
+      ],
+      "recipes": [
+        "CraftFireplace",
+        "CraftHandDrillKit"
+      ],
+      "fullMetres": 2,
+      "maxMetres": 4,
+      "transferCap": 20,
+      "defaults": {
+        "Skills.SurvIgniteFireBaseChance": 0.2,
+        "Skills.SurvOverrideStartFireTime": 15
+      }
+    },
+    "heat.bag": {
+      "status": "script-traced",
+      "rule": "Pitch activates a local source on dedicated server. Pack disables it.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+          72
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1463
+        ]
+      ],
+      "skills": [],
+      "items": [
+        "TerjeSleepingBag_Blue"
+      ],
+      "fullMetres": 0.5,
+      "maxMetres": 1,
+      "transferCap": 5,
+      "intervalSeconds": 2.5
+    },
+    "rest.eligibility": {
+      "status": "script-traced",
+      "rule": "First matching branch after enabled and full checks.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          111
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Entities/PlayerBase.c",
+          208
+        ],
+        [
+          "terje",
+          "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+          201
+        ],
+        [
+          "terje",
+          "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c",
+          156
+        ]
+      ],
+      "skills": [
+        "immunity:fsleep"
+      ],
+      "conditions": [
+        "sleep"
+      ],
+      "order": [
+        "unconscious-positive-rate",
+        "sick",
+        "energized",
+        "cold",
+        "hot",
+        "perfect",
+        "common"
+      ],
+      "defaults": {
+        "Medicine.SleepingBlockWithWounds": true,
+        "Medicine.SleepingIncUnconscin": 2.5,
+        "Medicine.SleepingIncCommon": 10,
+        "Medicine.SleepingIncComfort": 25
+      }
+    },
+    "movement.load": {
+      "status": "script-traced",
+      "rule": "Divide base load before armor adjustment. Use final runtime grams for stamina cap.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+          237
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+          322
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+          101
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/staminahandler.c",
+          659
+        ]
+      ],
+      "skills": [
+        "strng:maxweightmod",
+        "strng:hvweight",
+        "strng:ltarmor",
+        "athlc:maxstaminamod",
+        "athlc:enduring",
+        "athlc:quickf",
+        "athlc:swimmer"
+      ]
+    },
+    "gather.harvest": {
+      "status": "script-traced",
+      "rule": "Cold area query, crop yield and decay timer are separate operations.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+          25
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/PlantBase.c",
+          90
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/MushroomBase.c",
+          33
+        ],
+        [
+          "dayz",
+          "scripts/4_world/classes/environment/environment.c",
+          1004
+        ]
+      ],
+      "skills": [
+        "farm:coldgrnd",
+        "farm:richhrv",
+        "farm:freshhrv",
+        "surv:mushprem"
+      ]
+    },
+    "gather.animal": {
+      "status": "script-traced",
+      "rule": "Separate catch gate, fillet fraction and organ generation.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Entities/TrapSpawnBase.c",
+          5
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+          118
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+          68
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+          126
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+          3
+        ]
+      ],
+      "skills": [
+        "hunt:trapexp",
+        "fish:mastrap",
+        "fish:masterf",
+        "hunt:meathunt"
+      ],
+      "recipes": [
+        "PrepareFish"
+      ],
+      "registrationNote": "PrepareFish has no direct registration in W13. Verify concrete recipe dispatch."
+    },
+    "food.processing": {
+      "status": "script-traced",
+      "rule": "Stick cook XP and rotten ingredient salvage are distinct.",
+      "evidence": [
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/Cooking.c",
+          3
+        ],
+        [
+          "terje",
+          "TerjeSkills/Scripts/4_World/Classes/Recipes/TerjeCutRottenMeat.c",
+          48
+        ],
+        [
+          "terje",
+          "TerjeCore/Scripts/4_World/Entities/EdibleBase.c",
+          3
+        ]
+      ],
+      "skills": [
+        "hunt:remvrot",
+        "fish:remrotf",
+        "farm:remrotv"
+      ],
+      "recipes": [
+        "TerjeCutRottenMeat"
+      ]
+    }
+  }
+}

@@ -179,3 +179,8 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 
 - [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
 - [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
+
+## Survival follow-up
+
+- [x] Trace [survival mechanics](research/survival.md), publish food and camp guides and test local calculations.
+- [ ] Join W15 profiles and W16 inherited configs. Verify weather, fuel, clothing and rest traces on a matching server before W26 publishes comparisons. Keep recovery and radiation in W20 and W21.
