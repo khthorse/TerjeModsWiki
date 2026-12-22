@@ -1,9 +1,10 @@
+import {storageKey} from "./site-edition.mjs";
 import {skillPlan,canPurchase,skillLevel,activePerkInput} from "./skills.mjs";
 const h=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const link=(text,href)=>{let e=h("a",text);e.href=href;return e};
 const button=(text,fn)=>{let e=h("button",text,"action");e.type="button";e.onclick=fn;return e};
 const source=(commit,path,line)=>link(path+(line?":"+line:""),"https://github.com/TerjeBruoygard/TerjeMods/blob/"+commit+"/"+path+(line?"#L"+line:""));
-const key="terje-character-profile-v1";
+const key=storageKey("terje-character-profile-v1");
 const defaultModules=["TerjeMedicine","TerjeSkills","TerjeRadiation"];
 let visualData;
 export function setSkillVisuals(data){visualData=data;}
@@ -276,7 +277,7 @@ export function showGuides(root,guides,id){
  }
  root.append(link("Skill encyclopedia","#skills"));
 }
-const activeKey="terje-active-character-v1";
+const activeKey=storageKey("terje-active-character-v1");
 export function loadActiveCharacter(data){
  try{let p=JSON.parse(localStorage.getItem(activeKey));if(p?.schema===1&&p.revision===data.commit&&p.skills&&Array.isArray(p.modules))return p}catch{}
  return {schema:1,revision:data.commit,name:"My character",modules:[...defaultModules],settings:"upstream defaults",skills:{}};

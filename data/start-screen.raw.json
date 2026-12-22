@@ -1,0 +1,1918 @@
+{
+  "conditionRegistry": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditions.c",
+  "conditions": {
+    "Set": {
+      "symbol": "TerjePlayerConditionSet",
+      "line": 27,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionSet.c"
+    },
+    "Sum": {
+      "symbol": "TerjePlayerConditionSum",
+      "line": 28,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionSum.c"
+    },
+    "Subtract": {
+      "symbol": "TerjePlayerConditionSubtract",
+      "line": 29,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionSubtract.c"
+    },
+    "Multiply": {
+      "symbol": "TerjePlayerConditionMultiply",
+      "line": 30,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionMultiply.c"
+    },
+    "Divide": {
+      "symbol": "TerjePlayerConditionDivide",
+      "line": 31,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionDivide.c"
+    },
+    "Equal": {
+      "symbol": "TerjePlayerConditionEqual",
+      "line": 33,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionEqual.c"
+    },
+    "NotEqual": {
+      "symbol": "TerjePlayerConditionNotEqual",
+      "line": 34,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionNotEqual.c"
+    },
+    "LessThen": {
+      "symbol": "TerjePlayerConditionLessThen",
+      "line": 35,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionLessThen.c"
+    },
+    "GreaterThen": {
+      "symbol": "TerjePlayerConditionGreaterThen",
+      "line": 36,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionGreaterThen.c"
+    },
+    "LessOrEqual": {
+      "symbol": "TerjePlayerConditionLessOrEqual",
+      "line": 37,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionLessOrEqual.c"
+    },
+    "GreaterOrEqual": {
+      "symbol": "TerjePlayerConditionGreaterOrEqual",
+      "line": 38,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionGreaterOrEqual.c"
+    },
+    "All": {
+      "symbol": "TerjePlayerConditionAll",
+      "line": 40,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionAll.c"
+    },
+    "Any": {
+      "symbol": "TerjePlayerConditionAny",
+      "line": 41,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionAny.c"
+    },
+    "One": {
+      "symbol": "TerjePlayerConditionOne",
+      "line": 42,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionOne.c"
+    },
+    "Fail": {
+      "symbol": "TerjePlayerConditionFail",
+      "line": 43,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionFail.c"
+    },
+    "SpecificPlayers": {
+      "symbol": "TerjePlayerConditionGuids",
+      "line": 45,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionGuids.c"
+    },
+    "Timeout": {
+      "symbol": "TerjePlayerConditionTimeout",
+      "line": 46,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionTimeout.c"
+    },
+    "CustomCondition": {
+      "symbol": "TerjePlayerConditionCustom",
+      "line": 47,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionCustom.c"
+    },
+    "SkillLevel": {
+      "symbol": "TerjePlayerConditionSkill",
+      "line": 48,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionSkill.c"
+    },
+    "SkillPerk": {
+      "symbol": "TerjePlayerConditionPerk",
+      "line": 49,
+      "path": "TerjeCore/Scripts/4_World/Classes/TerjeConditions/TerjePlayerConditionPerk.c"
+    }
+  },
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "status": "verified source inventory",
+  "scripts": {
+    "TerjeStartScreen/Scripts/3_Game/DayZGame.c": {
+      "SetSelectedTerjeCharacterClassname": [
+        5
+      ],
+      "CreateRandomPlayer": [
+        10
+      ]
+    },
+    "TerjeStartScreen/Scripts/3_Game/TerjeWidgetLoadoutItemPoints.c": {
+      "GetNativeLayout": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/3_Game/TerjeWidgetLoadoutPoints.c": {
+      "OnInit": [
+        6
+      ],
+      "SetPointsData": [
+        13
+      ],
+      "SetPointsDataImmediately": [
+        18
+      ],
+      "GetNativeLayout": [
+        36
+      ],
+      "OnCommand": [
+        41
+      ],
+      "TerjeWidgetCommand_SetLoadoutItemPoints": [
+        59
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_Compatibility/TerjeToA6Compatibility.c": {
+      "TerjeComp_GetOwner": [
+        4
+      ],
+      "RetrieveSecureContainer": [
+        11
+      ],
+      "OnServerDone": [
+        24
+      ],
+      "DeletePlayerProfile": [
+        35
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c": {
+      "DeleteLoadoutItemEquip": [
+        5
+      ],
+      "OnServerDone": [
+        18
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_Compatibility/TerjeToSaveLootOnDeathCompatibility.c": {
+      "OnServerDone": [
+        4
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/PlayerSpawnHandler.c": {
+      "IsInitialized": [
+        3
+      ],
+      "GetRandomCharacterPreset": [
+        8
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjePlayerProfile.c": {
+      "OnInit": [
+        22
+      ],
+      "OnNewProfileCreated": [
+        46
+      ],
+      "OnExistProfileLoaded": [
+        66
+      ],
+      "SetFirstName": [
+        79
+      ],
+      "GetFirstName": [
+        84
+      ],
+      "SetLastName": [
+        89
+      ],
+      "GetLastName": [
+        94
+      ],
+      "SetCharacterClassname": [
+        99
+      ],
+      "GetCharacterClassname": [
+        104
+      ],
+      "SetPersistentBeardLevelSelected": [
+        109
+      ],
+      "GetPersistentBeardLevelSelected": [
+        114
+      ],
+      "SetPersistentBeardLevelDeath": [
+        119
+      ],
+      "GetPersistentBeardLevelDeath": [
+        124
+      ],
+      "SetSoulsCount": [
+        129
+      ],
+      "GetSoulsCount": [
+        140
+      ],
+      "SetLastLoadout": [
+        151
+      ],
+      "GetLastLoadout": [
+        157
+      ],
+      "SetSkillsSelectedFlag": [
+        163
+      ],
+      "GetSkillsSelectedFlag": [
+        168
+      ],
+      "SetLastRespawnId": [
+        173
+      ],
+      "GetLastRespawnId": [
+        178
+      ],
+      "HasRespawnObjectData": [
+        183
+      ],
+      "SetRespawnObjectData": [
+        188
+      ],
+      "FindRespawnObjectData": [
+        197
+      ],
+      "DeleteRespawnObjectData": [
+        223
+      ],
+      "SetRespawnLastDeathPoint": [
+        232
+      ],
+      "GetRespawnLastDeathPoint": [
+        237
+      ],
+      "SetServerRulesAccepted": [
+        249
+      ],
+      "GetServerRulesAccepted": [
+        254
+      ],
+      "SetPassportSpawnOnceMarker": [
+        259
+      ],
+      "GetPassportSpawnOnceMarker": [
+        264
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjePlayerSoulsAccessor.c": {
+      "IsEnabled": [
+        6
+      ],
+      "GetCount": [
+        11
+      ],
+      "SetCount": [
+        22
+      ],
+      "AddCount": [
+        61
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjePlayerStats.c": {
+      "OnInit": [
+        6
+      ],
+      "IsStartScreenInProgress": [
+        14
+      ],
+      "SetStartScreenInProgress": [
+        18
+      ],
+      "GetSurvSoulsCounter": [
+        23
+      ],
+      "IncrementSurvSoulsCounter": [
+        27
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeRespawnObjectData.c": {
+      "ValidateOwner": [
+        6
+      ],
+      "ValidatePosition": [
+        16
+      ],
+      "OnTerjeStoreSave": [
+        21
+      ],
+      "OnTerjeStoreLoad": [
+        27
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextFace.c": {
+      "GetPageName": [
+        6
+      ],
+      "Serialize": [
+        11
+      ],
+      "Deserialize": [
+        25
+      ],
+      "Build": [
+        39
+      ],
+      "Apply": [
+        46
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextLoadout.c": {
+      "GetPageName": [
+        6
+      ],
+      "Serialize": [
+        11
+      ],
+      "Deserialize": [
+        25
+      ],
+      "Build": [
+        39
+      ],
+      "Apply": [
+        45
+      ],
+      "ApplyLoadoutSelectorHandler": [
+        118
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextMap.c": {
+      "GetPageName": [
+        6
+      ],
+      "Serialize": [
+        11
+      ],
+      "Deserialize": [
+        25
+      ],
+      "Build": [
+        39
+      ],
+      "Apply": [
+        45
+      ],
+      "SelectRespawnPoint": [
+        119
+      ],
+      "ValidateRespawnPoint": [
+        159
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextName.c": {
+      "GetPageName": [
+        11
+      ],
+      "Serialize": [
+        16
+      ],
+      "Deserialize": [
+        42
+      ],
+      "Build": [
+        68
+      ],
+      "Apply": [
+        78
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextOverview.c": {
+      "GetPageName": [
+        8
+      ],
+      "Serialize": [
+        13
+      ],
+      "Deserialize": [
+        33
+      ],
+      "Build": [
+        53
+      ],
+      "Apply": [
+        67
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextRules.c": {
+      "GetPageName": [
+        7
+      ],
+      "Serialize": [
+        12
+      ],
+      "Deserialize": [
+        29
+      ],
+      "Build": [
+        47
+      ],
+      "Apply": [
+        56
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextSkills.c": {
+      "GetPageName": [
+        7
+      ],
+      "Serialize": [
+        12
+      ],
+      "Deserialize": [
+        36
+      ],
+      "Build": [
+        65
+      ],
+      "Apply": [
+        72
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenParams.c": {
+      "Serialize": [
+        18
+      ],
+      "Deserialize": [
+        29
+      ],
+      "Build": [
+        40
+      ],
+      "OnServerTick": [
+        108
+      ],
+      "SetPlayerStats": [
+        129
+      ],
+      "OnServerDone": [
+        170
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/UserActionsComponent/ActionConstructor.c": {
+      "RegisterActions": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjePassportOpen.c": {
+      "ActionTerjePassportOpen": [
+        3
+      ],
+      "CreateConditionComponents": [
+        10
+      ],
+      "HasTarget": [
+        16
+      ],
+      "ActionCondition": [
+        21
+      ],
+      "OnExecuteServer": [
+        26
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTerjeSetRespawnPoint.c": {
+      "ActionTerjeSetRespawnPoint": [
+        3
+      ],
+      "CreateConditionComponents": [
+        10
+      ],
+      "IsLockTargetOnUse": [
+        16
+      ],
+      "ActionCondition": [
+        21
+      ],
+      "OnExecuteClient": [
+        39
+      ],
+      "OnExecuteServer": [
+        48
+      ],
+      "SendNotificationOnSuccess": [
+        71
+      ],
+      "SendNotificationOnFail": [
+        79
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Compatibility/TerjeAdmintoolSupport.c": {
+      "OnInit": [
+        3
+      ],
+      "GetValue": [
+        22
+      ],
+      "SetValue": [
+        34
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Entities/AnimalBase.c": {
+      "EEKilled": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Entities/DayZPlayer/ModItemRegisterCallbacks.c": {
+      "RegisterOneHanded": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Entities/ItemBase.c": {
+      "HasTerjeRespawnOwner": [
+        5
+      ],
+      "ValidateTerjeRespawnOwner": [
+        10
+      ],
+      "CheckTerjeRespawnOwner": [
+        20
+      ],
+      "SetTerjeRespawnOwner": [
+        30
+      ],
+      "ResetTerjeRespawnOwner": [
+        44
+      ],
+      "OnTerjeStoreSave": [
+        52
+      ],
+      "OnTerjeStoreLoad": [
+        63
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Entities/PlayerBase.c": {
+      "EEInit": [
+        8
+      ],
+      "OnTerjePlayerRespawned": [
+        18
+      ],
+      "OnTerjePlayerLoaded": [
+        51
+      ],
+      "OnTerjeUpdateServerTick": [
+        64
+      ],
+      "OnTerjeCharacterLifetimeUpdated": [
+        74
+      ],
+      "HasActiveTerjeStartScreen": [
+        99
+      ],
+      "GetTerjeCharacterName": [
+        104
+      ],
+      "OnTerjePlayerKilledEvent": [
+        128
+      ],
+      "OnTerjeRPC": [
+        164
+      ],
+      "EEKilled": [
+        196
+      ],
+      "SetActions": [
+        236
+      ],
+      "SetTerjeServerStartScreenImmunity": [
+        242
+      ],
+      "CreateTerjePassportInInventory": [
+        293
+      ],
+      "SyncTerjePersistentBeardVisual": [
+        298
+      ],
+      "CanApplyTerjePersistentBeardVisualNow": [
+        307
+      ],
+      "ApplyTerjePersistentBeardVisualDeferred": [
+        320
+      ],
+      "ApplyTerjePersistentBeardOnSpawn": [
+        335
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Entities/TerjePassport.c": {
+      "HasTerjePassportData": [
+        5
+      ],
+      "GetTerjePassportData": [
+        10
+      ],
+      "InitializeTerjePassportData": [
+        15
+      ],
+      "OpenTerjePassportServer": [
+        27
+      ],
+      "OnItemLocationChanged": [
+        35
+      ],
+      "SetActions": [
+        57
+      ],
+      "OnTerjeStoreSave": [
+        64,
+        159
+      ],
+      "OnTerjeStoreLoad": [
+        74,
+        168
+      ],
+      "Init": [
+        95
+      ],
+      "GetNotificationTitle": [
+        108
+      ],
+      "GetNotificationText": [
+        113
+      ],
+      "GetNotificationIcon": [
+        149
+      ],
+      "GetNotificationTime": [
+        154
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Entities/ZombieBase.c": {
+      "EEKilled": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Plugins/PluginLifespan.c": {
+      "GetTerjePersistentBeardMaxLevel": [
+        3
+      ],
+      "FindTerjePersistentBeardVisualLevel": [
+        12
+      ],
+      "SetPersistentBeardLevel": [
+        30
+      ],
+      "ApplyTerjePersistentBeardVisual": [
+        50
+      ],
+      "GetTerjePersistentBeardThresholdSeconds": [
+        61
+      ],
+      "SetPersistentBeardState": [
+        78
+      ],
+      "UpdateLifespan": [
+        98
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Plugins/PluginManager.c": {
+      "Init": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Plugins/PluginTerjeDatabase.c": {
+      "DeletePlayerProfile": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Plugins/PluginTerjeRespawnObjects.c": {
+      "OnInit": [
+        10
+      ],
+      "OnTerjeStartScreenRespawnObjectsSynch": [
+        18
+      ],
+      "RegisterRespawnObjects": [
+        33
+      ],
+      "SendToClient": [
+        106
+      ],
+      "ResetRespawnObjectsOwner": [
+        118
+      ],
+      "ResetRespawnObjectOwner": [
+        129
+      ],
+      "FindAndValidateRespawnObject": [
+        151
+      ],
+      "ValidateRespawnObject": [
+        185
+      ],
+      "CanSetObjectAsRespawn": [
+        209
+      ],
+      "SetObjectAsRespawn": [
+        242
+      ],
+      "GetObjectRespawnMetadata": [
+        306
+      ],
+      "SetLastLocalObject": [
+        311
+      ],
+      "GetLastLocalObject": [
+        319
+      ],
+      "FindTerjeXmlObjectServer": [
+        329
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Plugins/PluginTerjeStartScreen.c": {
+      "OnInit": [
+        19
+      ],
+      "GetGeneralXmlValue": [
+        37
+      ],
+      "GetRulesMarkdownContent": [
+        53
+      ],
+      "DeleteCharacterNameIndex": [
+        62,
+        120
+      ],
+      "HasCharacterWithName": [
+        76
+      ],
+      "FindCharacterByName": [
+        81
+      ],
+      "CreateCharacterNameIndex": [
+        101
+      ],
+      "FindCharacterIconByClassname": [
+        130
+      ],
+      "BuildFacesForPlayer": [
+        136
+      ],
+      "FindFirstAllowedBeardLevel": [
+        192
+      ],
+      "FindLastAllowedBeardLevel": [
+        202
+      ],
+      "BuildFaceBeardMask": [
+        212
+      ],
+      "BuildLoadoutsForPlayer": [
+        232
+      ],
+      "BuildRespawnsForPlayer": [
+        314
+      ],
+      "GetLoadoutById": [
+        466
+      ],
+      "GetRespawnById": [
+        477
+      ],
+      "CheckRespawnDeadBodyExist": [
+        488
+      ],
+      "ProcessLoadoutSelections": [
+        508
+      ],
+      "ProcessLoadoutSelection": [
+        541
+      ],
+      "ProcessLoadoutSelectionPoints": [
+        621
+      ],
+      "ProcessLoadoutSelectionItem": [
+        663
+      ],
+      "ValidateLoadoutNode": [
+        710
+      ],
+      "ValidateRespawnNode": [
+        742
+      ],
+      "ProcessConditions": [
+        809
+      ],
+      "OnTerjeStartScreenNameVerify": [
+        844
+      ],
+      "OnTerjeStartScreenOverviewDel": [
+        857
+      ],
+      "OnTerjeStartScreenLoadoutEquip": [
+        873
+      ],
+      "CompareClientAndServerLoadoutObjects": [
+        920
+      ],
+      "CompareClientAndServerXmlAttribute": [
+        963
+      ],
+      "OnTerjeStartScreenContextApply": [
+        983
+      ],
+      "OnTerjeStartScreenContextDone": [
+        1019
+      ],
+      "WriteTerjeStartScreenContextDone": [
+        1044
+      ],
+      "FindPlayerByIdentity": [
+        1050
+      ],
+      "LoadRulesMarkdown": [
+        1065
+      ],
+      "LoadGeneralXml": [
+        1087
+      ],
+      "LoadFacesList": [
+        1108
+      ],
+      "LoadLoadoutsList": [
+        1137
+      ],
+      "LoadRespawnsList": [
+        1186
+      ],
+      "StartLoadoutItemsEquip": [
+        1249
+      ],
+      "ClearLoadoutItemsEquip": [
+        1265
+      ],
+      "DeleteLoadoutItemEquip": [
+        1288
+      ],
+      "EndLoadoutItemsEquip": [
+        1293
+      ],
+      "ProcessLoadoutItemEquip": [
+        1312
+      ],
+      "ProcessLoadoutSelectorEquip": [
+        1345
+      ]
+    },
+    "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c": {
+      "OnInit": [
+        60
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Compatibility/TerjeToDogTagsCompatibility.c": {
+      "InvokeOnConnect": [
+        5
+      ],
+      "TerjeToDogtagCompatibilityUpdateName": [
+        11
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Compatibility/TerjeToExpansionCompatibility.c": {
+      "StartSpawnSelection": [
+        4
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Compatibility/TerjeToSaveLootOnDeathCompatibility.c": {
+      "SL_EquipCharacter": [
+        4
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/ActionTargetsCursor.c": {
+      "GetItemDesc": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/InGameMenu.c": {
+      "TerjeGameRespawn": [
+        3
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/IngameHud.c": {
+      "InitBadgesAndNotifiers": [
+        5
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/MissionGameplay.c": {
+      "OnInit": [
+        3
+      ],
+      "OnUpdateTerjeCustomBadges": [
+        11
+      ],
+      "OnUpdate": [
+        28
+      ],
+      "GetRespawnModeClient": [
+        63
+      ],
+      "OnTerjeStartScreenParamsReceived": [
+        68
+      ],
+      "OnTerjeStartScreenReadyReceived": [
+        82
+      ],
+      "OnTerjeStartScreenCloseReceived": [
+        98
+      ],
+      "OnTerjeStartScreenCloseApply": [
+        118
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/MissionServer.c": {
+      "InvokeOnConnect": [
+        3
+      ],
+      "InvokeOnDisconnect": [
+        20
+      ],
+      "OnGameplayDataHandlerLoad": [
+        34
+      ],
+      "OnClientNewEvent": [
+        40
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenItemFace.c": {
+      "OnInit": [
+        13
+      ],
+      "GetNativeLayout": [
+        24
+      ],
+      "OnCommand": [
+        29
+      ],
+      "OnClick": [
+        77
+      ],
+      "SetSelected": [
+        88
+      ],
+      "SetIcon": [
+        93
+      ],
+      "SetBackground": [
+        98
+      ],
+      "SetValid": [
+        103
+      ],
+      "TerjeWidgetCommand_FaceSelect": [
+        116
+      ],
+      "TerjeWidgetCommand_FaceValid": [
+        126
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenItemSkill.c": {
+      "OnInit": [
+        16
+      ],
+      "GetNativeLayout": [
+        27
+      ],
+      "OnCommand": [
+        32
+      ],
+      "OnClick": [
+        50
+      ],
+      "SetSkillCfg": [
+        66
+      ],
+      "SetSkillCfgImmediately": [
+        71
+      ],
+      "SetSkillLvl": [
+        82
+      ],
+      "SetSkillLvlImmediately": [
+        87
+      ],
+      "OnItemSkillChanged": [
+        93
+      ],
+      "GetSkillId": [
+        98
+      ],
+      "GetCurrentLevel": [
+        103
+      ],
+      "GetMaxLevel": [
+        108
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenItemSkillSet": [
+        118
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenItemSkillUdp": [
+        128
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenItemSkillLvl": [
+        138
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenLoadoutInventoryPanel.c": {
+      "TerjeStartScreenLoadoutInventoryPanel": [
+        6
+      ],
+      "OnInit": [
+        23
+      ],
+      "OnUpdate": [
+        29
+      ],
+      "InventoryLayoutMarkDirty": [
+        42
+      ],
+      "BuildLayout": [
+        50
+      ],
+      "IsDisplayableAttachment": [
+        78
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenLoadoutSelectionsPanel.c": {
+      "SetLoadoutData": [
+        7
+      ],
+      "BuildLayout": [
+        15
+      ],
+      "BuildSelectorLayout": [
+        44
+      ],
+      "BuildSelectorItem": [
+        96
+      ],
+      "BuildSelectorItemRow": [
+        129
+      ],
+      "BuildSelectorItemHandler": [
+        149
+      ],
+      "BuildSelectorItemCost": [
+        178
+      ],
+      "OnSelectorItemChanged": [
+        184
+      ],
+      "ValidateSelectors": [
+        252
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenMenu.c": {
+      "HasTerjeParams": [
+        8
+      ],
+      "SetTerjeParams": [
+        13
+      ],
+      "OnInit": [
+        40
+      ],
+      "OnShow": [
+        51
+      ],
+      "OnCommand": [
+        65
+      ],
+      "OnClose": [
+        111
+      ],
+      "OnTerjeStartScreenApplyCallback": [
+        116
+      ],
+      "CommandNextPage": [
+        132
+      ],
+      "CreateRootBackgroundWidget": [
+        137
+      ],
+      "CreateRootMultitabWidget": [
+        148
+      ],
+      "CreateRootLoadingWidget": [
+        161
+      ],
+      "CanBeClosed": [
+        172
+      ],
+      "IsHudVisible": [
+        177
+      ],
+      "IsCursorVisible": [
+        182
+      ],
+      "IsInputControllerDisabled": [
+        187
+      ],
+      "IsSoundMuted": [
+        192
+      ],
+      "GetBackgroundColor": [
+        197
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageFace.c": {
+      "OnInit": [
+        16
+      ],
+      "GetNativeLayout": [
+        31
+      ],
+      "InitInputContext": [
+        36
+      ],
+      "InitOutputContext": [
+        53
+      ],
+      "OnCommand": [
+        66
+      ],
+      "OnClickNextButton": [
+        90
+      ],
+      "CreateFaceItemWidget": [
+        98
+      ],
+      "OnFaceItemClick": [
+        123
+      ],
+      "BuildBeardButtons": [
+        147
+      ],
+      "ApplyFaceBeardSelectionData": [
+        167
+      ],
+      "FindFirstAllowedBeardLevel": [
+        206
+      ],
+      "FindLastAllowedBeardLevel": [
+        216
+      ],
+      "OnClickBeardButton": [
+        226
+      ],
+      "UpdateBeardButtonsState": [
+        241
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenFacesRefresh": [
+        278
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageLoadout.c": {
+      "OnInit": [
+        22
+      ],
+      "GetNativeLayout": [
+        40
+      ],
+      "InitInputContext": [
+        45
+      ],
+      "InitOutputContext": [
+        60
+      ],
+      "OnCommand": [
+        76
+      ],
+      "OnUpdate": [
+        97
+      ],
+      "OnClick": [
+        135
+      ],
+      "OnCommandLoadoutsRefresh": [
+        146
+      ],
+      "OnCommandDetailsRefresh": [
+        176
+      ],
+      "CreateLoadoutItemsView": [
+        185
+      ],
+      "CreatePlayerPreview": [
+        198
+      ],
+      "CreateDetailsView": [
+        204
+      ],
+      "CreateLoadoutItemWidget": [
+        209
+      ],
+      "OnLoadoutItemWidgetSelected": [
+        260
+      ],
+      "OnLoadoutSelected": [
+        272
+      ],
+      "OnLoadoutSelectionChanged": [
+        289
+      ],
+      "OnTerjeStartScreenEquipCallback": [
+        297
+      ],
+      "SynchLoadoutWithServer": [
+        307
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenLoadoutsRefresh": [
+        322
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenDetailsRefresh": [
+        332
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageMap.c": {
+      "OnInit": [
+        20
+      ],
+      "GetNativeLayout": [
+        32
+      ],
+      "InitInputContext": [
+        37
+      ],
+      "InitOutputContext": [
+        49
+      ],
+      "OnCommand": [
+        62
+      ],
+      "OnClick": [
+        86
+      ],
+      "OnMouseButtonDown": [
+        97
+      ],
+      "OnMouseButtonUp": [
+        107
+      ],
+      "OnMapClickEvent": [
+        122
+      ],
+      "OnCommandRespawnsRefresh": [
+        152
+      ],
+      "CreateRespawnItemsView": [
+        180
+      ],
+      "CreateRespawnItemWidget": [
+        193
+      ],
+      "OnRespawnItemWidgetSelected": [
+        244
+      ],
+      "OnCommandMapView": [
+        265
+      ],
+      "SetMapImageImmediately": [
+        301
+      ],
+      "SetMapRenderImmediately": [
+        308
+      ],
+      "SetMapMarksImmediately": [
+        361
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenMapRefresh": [
+        493
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenMapView": [
+        504
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenMapRender": [
+        516
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageName.c": {
+      "OnInit": [
+        17
+      ],
+      "GetNativeLayout": [
+        29
+      ],
+      "InitInputContext": [
+        34
+      ],
+      "InitOutputContext": [
+        54
+      ],
+      "OnCommand": [
+        66
+      ],
+      "OnClick": [
+        120
+      ],
+      "SetInfoMessage": [
+        131
+      ],
+      "VerifyNameString": [
+        136
+      ],
+      "OnTerjeStartScreenNameVerifyCallback": [
+        175
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageOverview.c": {
+      "GetNativeLayout": [
+        5
+      ],
+      "InitInputContext": [
+        10
+      ],
+      "OnCommand": [
+        22
+      ],
+      "OnCommandOverviewRefresh": [
+        33
+      ],
+      "OnDeleteProfileClicked": [
+        67
+      ],
+      "OnNextPageClicked": [
+        76
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenOverviewRefresh": [
+        90
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageRules.c": {
+      "OnInit": [
+        11
+      ],
+      "GetNativeLayout": [
+        18
+      ],
+      "InitInputContext": [
+        23
+      ],
+      "InitOutputContext": [
+        46
+      ],
+      "OnUpdate": [
+        57
+      ],
+      "OnClickNextButton": [
+        78
+      ],
+      "SetRulesContent": [
+        83
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPageSkills.c": {
+      "OnInit": [
+        10
+      ],
+      "GetNativeLayout": [
+        18
+      ],
+      "InitInputContext": [
+        23
+      ],
+      "InitOutputContext": [
+        36
+      ],
+      "OnCommand": [
+        47
+      ],
+      "OnClick": [
+        72
+      ],
+      "CreateSkillItemWidget": [
+        83
+      ],
+      "OnSkillItemChanged": [
+        90
+      ],
+      "TerjeWidgetCommand_TerjeStartScreenSkillsRefresh": [
+        109
+      ]
+    },
+    "TerjeStartScreen/Scripts/5_Mission/TerjeStartScreenPagesFactory.c": {
+      "CreateTerjeStartScreenPages": [
+        3
+      ]
+    }
+  },
+  "settingsPath": "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+  "settings": {
+    "StartScreen.OnActiveGodMode": {
+      "default": false,
+      "symbol": "STARTSCREEN_ONACTIVE_GOD_MODE",
+      "line": 65
+    },
+    "StartScreen.OnActiveIndestructible": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_INDESTRUCTIBLE",
+      "line": 66
+    },
+    "StartScreen.OnActiveIgnoreDamage": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_IGNORE_DAMAGE",
+      "line": 67
+    },
+    "StartScreen.OnActiveInvisible": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_INVISIBLE",
+      "line": 68
+    },
+    "StartScreen.OnActiveNoClip": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_NOCLIP",
+      "line": 69
+    },
+    "StartScreen.OnActiveNoTargeting": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_NOTARGETING",
+      "line": 70
+    },
+    "StartScreen.OnActiveFreezePos": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_FREEZE",
+      "line": 71
+    },
+    "StartScreen.OnActiveDisableSimulation": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_NOSIM",
+      "line": 72
+    },
+    "StartScreen.OnActiveDisableTemperature": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_NOHEATCOMF",
+      "line": 73
+    },
+    "StartScreen.OnActiveSafePos": {
+      "default": true,
+      "symbol": "STARTSCREEN_ONACTIVE_SAFEPOS",
+      "line": 74
+    },
+    "StartScreen.TeleportSafePos": {
+      "default": "0 1000 0",
+      "symbol": "STARTSCREEN_TELEPORT_SAFEPOS",
+      "line": 75
+    },
+    "StartScreen.RulesPageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_RULES_PAGE_ENABLED",
+      "line": 78
+    },
+    "StartScreen.RulesPageShowAlways": {
+      "default": false,
+      "symbol": "STARTSCREEN_RULES_SHOW_ALWAYS",
+      "line": 79
+    },
+    "StartScreen.RulesPageScrollToEnd": {
+      "default": true,
+      "symbol": "STARTSCREEN_RULES_SCROLL",
+      "line": 80
+    },
+    "StartScreen.RulesPageTimeout": {
+      "default": 5,
+      "symbol": "STARTSCREEN_RULES_TIMEOUT",
+      "line": 81
+    },
+    "StartScreen.NamePageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_NAME_PAGE_ENABLED",
+      "line": 84
+    },
+    "StartScreen.DisplayPlayerNamesMode": {
+      "default": 0,
+      "symbol": "STARTSCREEN_DISPLAY_PLAYER_NAMES_MODE",
+      "line": 85
+    },
+    "StartScreen.NamePageLengthMin": {
+      "default": 3,
+      "symbol": "STARTSCREEN_NAME_PAGE_LENGTH_MIN",
+      "line": 86
+    },
+    "StartScreen.NamePageLengthMax": {
+      "default": 16,
+      "symbol": "STARTSCREEN_NAME_PAGE_LENGTH_MAX",
+      "line": 87
+    },
+    "StartScreen.LastNameEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_LAST_NAME_ENABLED",
+      "line": 88
+    },
+    "StartScreen.UniqNameChecks": {
+      "default": true,
+      "symbol": "STARTSCREEN_UNIQ_NAME_CHECKS",
+      "line": 89
+    },
+    "StartScreen.FacePageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_FACE_PAGE_ENABLED",
+      "line": 92
+    },
+    "StartScreen.PersistentBeardEnabled": {
+      "default": false,
+      "symbol": "STARTSCREEN_PBEARD_ENABLED",
+      "line": 93
+    },
+    "StartScreen.PersistentBeardAllowShave": {
+      "default": true,
+      "symbol": "STARTSCREEN_PBEARD_ALLOWSHAVE",
+      "line": 94
+    },
+    "StartScreen.PersistentBeardFaceSelect": {
+      "default": true,
+      "symbol": "STARTSCREEN_PBEARD_FACESELECT",
+      "line": 95
+    },
+    "StartScreen.SkillsPageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_SKILLS_PAGE_ENABLED",
+      "line": 98
+    },
+    "StartScreen.SkillsPagePoints": {
+      "default": 10,
+      "symbol": "STARTSCREEN_SKILLS_PAGE_POINTS",
+      "line": 99
+    },
+    "StartScreen.LoadoutPageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_LOADOUT_PAGE_ENABLED",
+      "line": 102
+    },
+    "StartScreen.MapPageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_MAP_PAGE_ENABLED",
+      "line": 105
+    },
+    "StartScreen.MapPageAttempts": {
+      "default": 8,
+      "symbol": "STARTSCREEN_MAP_PAGE_ATTEMPTS",
+      "line": 106
+    },
+    "StartScreen.OverviewPageEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_OVERVIEW_PAGE_ENABLED",
+      "line": 109
+    },
+    "StartScreen.OverviewPageAllowDeletion": {
+      "default": true,
+      "symbol": "STARTSCREEN_OVERVIEW_PAGE_DEL",
+      "line": 110
+    },
+    "StartScreen.SoulsEnabled": {
+      "default": true,
+      "symbol": "STARTSCREEN_SOULS_ENABLED",
+      "line": 111
+    },
+    "StartScreen.SoulsMaxCount": {
+      "default": 7,
+      "symbol": "STARTSCREEN_SOULS_MAXCOUNT",
+      "line": 112
+    },
+    "StartScreen.SoulsAutoDelete": {
+      "default": true,
+      "symbol": "STARTSCREEN_SOULS_AUTODEL",
+      "line": 113
+    },
+    "StartScreen.SoulsNotifications": {
+      "default": true,
+      "symbol": "STARTSCREEN_SOULS_NOTIFY",
+      "line": 114
+    },
+    "StartScreen.SoulsDisplayBadge": {
+      "default": false,
+      "symbol": "STARTSCREEN_SOULS_BADGE",
+      "line": 115
+    },
+    "StartScreen.SoulsInitCount": {
+      "default": 3,
+      "symbol": "STARTSCREEN_SOULS_INIT_COUNT",
+      "line": 116
+    },
+    "StartScreen.SoulsOnKillPlayerCount": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_KILLPLAYER_COUNT",
+      "line": 117
+    },
+    "StartScreen.SoulsOnKillPlayerChance": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_KILLPLAYER_CHANCE",
+      "line": 118
+    },
+    "StartScreen.SoulsOnKillAiCount": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_KILLAI_COUNT",
+      "line": 119
+    },
+    "StartScreen.SoulsOnKillAiChance": {
+      "default": 0.25,
+      "symbol": "STARTSCREEN_SOULS_KILLAI_CHANCE",
+      "line": 120
+    },
+    "StartScreen.SoulsOnKillZombieCount": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_KILLZMB_COUNT",
+      "line": 121
+    },
+    "StartScreen.SoulsOnKillZombieChance": {
+      "default": 0.01,
+      "symbol": "STARTSCREEN_SOULS_KILLZMB_CHANCE",
+      "line": 122
+    },
+    "StartScreen.SoulsOnKillAnimalCount": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_KILLANI_COUNT",
+      "line": 123
+    },
+    "StartScreen.SoulsOnKillAnimalChance": {
+      "default": 0.05,
+      "symbol": "STARTSCREEN_SOULS_KILLANI_CHANCE",
+      "line": 124
+    },
+    "StartScreen.SoulsLongSurviveTime": {
+      "default": 14400,
+      "symbol": "STARTSCREEN_SOULS_SURVT_TIME",
+      "line": 125
+    },
+    "StartScreen.SoulsLongSurvivePow": {
+      "default": 1.5,
+      "symbol": "STARTSCREEN_SOULS_SURVT_POW",
+      "line": 126
+    },
+    "StartScreen.SoulsLongSurviveCount": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_SURVT_COUNT",
+      "line": 127
+    },
+    "StartScreen.SoulsLongSurviveChance": {
+      "default": 1,
+      "symbol": "STARTSCREEN_SOULS_SURVT_CHANCE",
+      "line": 128
+    },
+    "StartScreen.SoulsGainTimeout": {
+      "default": -1,
+      "symbol": "STARTSCREEN_SOULS_GAIN_TIMEOUT",
+      "line": 129
+    },
+    "StartScreen.PassportSpawn": {
+      "default": false,
+      "symbol": "STARTSCREEN_PASSPORT_SPAWN",
+      "line": 132
+    },
+    "StartScreen.PassportSpawnOnce": {
+      "default": false,
+      "symbol": "STARTSCREEN_PASSPORT_SPAWN_ONCE",
+      "line": 133
+    },
+    "StartScreen.PassportUniqNumber": {
+      "default": false,
+      "symbol": "STARTSCREEN_PASSPORT_UNIQ_NUMBER",
+      "line": 134
+    },
+    "StartScreen.PassportShowNumber": {
+      "default": true,
+      "symbol": "STARTSCREEN_PASSPORT_SHOW_NUMBER",
+      "line": 135
+    },
+    "StartScreen.PassportShowGender": {
+      "default": true,
+      "symbol": "STARTSCREEN_PASSPORT_SHOW_GENDER",
+      "line": 136
+    }
+  },
+  "templateExamples": {
+    "TerjeStartScreen/Templates/Faces.xml": [
+      "SurvivorM_Mirek",
+      "SurvivorF_Eva",
+      "SurvivorM_Boris",
+      "SurvivorF_Frida",
+      "SurvivorM_Cyril",
+      "SurvivorF_Gabi",
+      "SurvivorM_Denis",
+      "SurvivorF_Helga",
+      "SurvivorM_Elias",
+      "SurvivorF_Irena",
+      "SurvivorM_Francis",
+      "SurvivorF_Judy",
+      "SurvivorM_Guo",
+      "SurvivorF_Keiko",
+      "SurvivorM_Hassan",
+      "SurvivorF_Linda",
+      "SurvivorM_Indar",
+      "SurvivorF_Maria",
+      "SurvivorM_Jose",
+      "SurvivorF_Naomi",
+      "SurvivorM_Kaito",
+      "SurvivorF_Baty",
+      "SurvivorM_Lewis",
+      "SurvivorM_Manua",
+      "SurvivorM_Niki",
+      "SurvivorM_Oliver",
+      "SurvivorM_Peter",
+      "SurvivorM_Quinn",
+      "SurvivorM_Rolf",
+      "SurvivorM_Seth",
+      "SurvivorM_Taiki"
+    ],
+    "TerjeStartScreen/Templates/Loadouts.xml": [
+      "survivor",
+      "multiselect",
+      "hunter",
+      "admin"
+    ],
+    "TerjeStartScreen/Templates/Respawns_banov.xml": [
+      "banov",
+      "dvorec",
+      "rhubarbs",
+      "biskupice",
+      "banovce",
+      "meizgovce",
+      "latkovce",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_chernarusplus.xml": [
+      "chernarus",
+      "electro",
+      "cherno",
+      "berezino",
+      "solnechny",
+      "kamenka",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_chiemsee.xml": [
+      "chiemsee",
+      "aishing",
+      "mine",
+      "nevihof",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_deerisle.xml": [
+      "deerisle",
+      "stonington",
+      "hazelands",
+      "kushville",
+      "prison",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_enoch.xml": [
+      "enoch",
+      "topolin",
+      "beilawa",
+      "sitnik",
+      "grabin",
+      "brena",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_namalsk.xml": [
+      "namalsk",
+      "nemsk",
+      "lubjansk",
+      "vorkuta",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_pripyat.xml": [
+      "pripyat",
+      "chernobyl",
+      "romanivka",
+      "limansk",
+      "svechenkove",
+      "potoky",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ],
+    "TerjeStartScreen/Templates/Respawns_sakhal.xml": [
+      "sakhal",
+      "jasnomorsk",
+      "severomorsk",
+      "podgornoe",
+      "rudnogorsk",
+      "aniva",
+      "hunting",
+      "admin",
+      "sleepingbag",
+      "deathpoint"
+    ]
+  },
+  "resources": [
+    "TerjeStartScreen/$PREFIX$",
+    "TerjeStartScreen/External/LICENSE.md",
+    "TerjeStartScreen/External/README.md",
+    "TerjeStartScreen/External/Types/Types.xml",
+    "TerjeStartScreen/External/mod.cpp",
+    "TerjeStartScreen/Faces/Background.paa",
+    "TerjeStartScreen/Faces/Foreground.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Baty.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Eva.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Frida.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Gabi.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Helga.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Irena.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Judy.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Keiko.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Linda.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Maria.paa",
+    "TerjeStartScreen/Faces/SurvivorF_Naomi.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Boris.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Cyril.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Denis.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Elias.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Francis.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Guo.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Hassan.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Indar.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Jose.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Kaito.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Lewis.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Manua.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Mirek.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Niki.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Oliver.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Peter.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Quinn.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Rolf.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Ruslan.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Seth.paa",
+    "TerjeStartScreen/Faces/SurvivorM_Taiki.paa",
+    "TerjeStartScreen/Faces/Unknown.paa",
+    "TerjeStartScreen/Layouts/ItemFace.layout",
+    "TerjeStartScreen/Layouts/ItemLoadout.layout",
+    "TerjeStartScreen/Layouts/ItemLoadoutPoints.layout",
+    "TerjeStartScreen/Layouts/ItemSkill.layout",
+    "TerjeStartScreen/Layouts/PageFace.layout",
+    "TerjeStartScreen/Layouts/PageLoadout.layout",
+    "TerjeStartScreen/Layouts/PageMap.layout",
+    "TerjeStartScreen/Layouts/PageName.layout",
+    "TerjeStartScreen/Layouts/PageOverview.layout",
+    "TerjeStartScreen/Layouts/PageRules.layout",
+    "TerjeStartScreen/Layouts/PageSkills.layout",
+    "TerjeStartScreen/Layouts/TerjeLoadoutItemPoints.layout",
+    "TerjeStartScreen/Passport/Data/passport_as.paa",
+    "TerjeStartScreen/Passport/Data/passport_co.paa",
+    "TerjeStartScreen/Passport/Data/passport_damage.rvmat",
+    "TerjeStartScreen/Passport/Data/passport_destruct.rvmat",
+    "TerjeStartScreen/Passport/Data/passport_mat.rvmat",
+    "TerjeStartScreen/Passport/Data/passport_nohq.paa",
+    "TerjeStartScreen/Passport/Data/passport_smdi.paa",
+    "TerjeStartScreen/Passport/config.cpp",
+    "TerjeStartScreen/Passport/model.cfg",
+    "TerjeStartScreen/Passport/passport.p3d",
+    "TerjeStartScreen/Templates/Faces.xml",
+    "TerjeStartScreen/Templates/General.xml",
+    "TerjeStartScreen/Templates/Loadouts.xml",
+    "TerjeStartScreen/Templates/Respawns_banov.xml",
+    "TerjeStartScreen/Templates/Respawns_chernarusplus.xml",
+    "TerjeStartScreen/Templates/Respawns_chiemsee.xml",
+    "TerjeStartScreen/Templates/Respawns_deerisle.xml",
+    "TerjeStartScreen/Templates/Respawns_enoch.xml",
+    "TerjeStartScreen/Templates/Respawns_namalsk.xml",
+    "TerjeStartScreen/Templates/Respawns_pripyat.xml",
+    "TerjeStartScreen/Templates/Respawns_sakhal.xml",
+    "TerjeStartScreen/Templates/ServerRules.md",
+    "TerjeStartScreen/Textures/banov.paa",
+    "TerjeStartScreen/Textures/chernarusplus.paa",
+    "TerjeStartScreen/Textures/chiemsee.paa",
+    "TerjeStartScreen/Textures/deerisle.paa",
+    "TerjeStartScreen/Textures/dot.paa",
+    "TerjeStartScreen/Textures/enoch.paa",
+    "TerjeStartScreen/Textures/marker.paa",
+    "TerjeStartScreen/Textures/mod_icon.edds",
+    "TerjeStartScreen/Textures/mod_icon.edds.meta",
+    "TerjeStartScreen/Textures/namalsk.paa",
+    "TerjeStartScreen/Textures/pripyat.paa",
+    "TerjeStartScreen/Textures/sakhal.paa",
+    "TerjeStartScreen/Textures/startscreen_icons.edds",
+    "TerjeStartScreen/Textures/startscreen_icons.edds.meta",
+    "TerjeStartScreen/Textures/startscreen_icons.imageset",
+    "TerjeStartScreen/config.cpp",
+    "TerjeStartScreen/stringtable.csv"
+  ]
+}

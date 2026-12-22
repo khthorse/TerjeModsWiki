@@ -1,0 +1,28 @@
+# W16 · DayZ configuration snapshots and drink verification
+Historical [input manifest](config-sample.json) from PR #15. Use [the shared parser](config-resolution.md) for new work. This extraction was not rerun in W26.
+
+## Evidence and W20 handoff
+
+TerjeMods [e924a028ac68bd433786c4394ee5ec4759998984](https://github.com/TerjeBruoygard/TerjeMods/tree/e924a028ac68bd433786c4394ee5ec4759998984) and the maintainer's local DayZ Tools extraction dated 20 December 2026. The manifest fingerprints the config inputs. The extraction's exact game build and parity with any running server remain unknown. Preserve volume input for other builds, partially used items and server overrides.
+
+**Verified configuration.** All five scope-2 items inherit TerjeEnergyDrink (scope 0) → SodaCan_ColorBase → Edible_Base → Inventory_Base → Static → All. Exclude the separate StaticObj classes. See [Drinks/config.cpp lines 18–98](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Drinks/config.cpp#L18-L98), local bin/config.cpp:1340,1784, DZ/data/config.cpp:3035,3087,3162,3349 and DZ/gear/drinks/config.cpp:788–868.
+
+The soda can overrides the edible base. Configured initial and maximum quantities are both **330 ml**, minimum 0. Size is 1 × 2, raw weight 15 and GlobalHealth.Health.hitpoints 30. Raw Nutrition values are energy 50, water 90, fullnessIndex 1, nutritionalIndex 1 and toxicity 0. These are input values. Actual stomach transfer and resulting stat gains require separate analysis.
+
+| Runtime ID | Sleep points/s | s/ml | Timer contribution at 330 ml |
+| --- | ---: | ---: | ---: |
+| TerjeDrinkMadBull | 8 | 1 | 330 s |
+| TerjeDrinkGang | 6 | 1 | 330 s |
+| TerjeDrinkYaguar | 10 | 1 | 330 s |
+| TerjeDrinkPrayboy | 4 | 1 | 330 s |
+| TerjeDrink6Energy | 8 | 0.8 | 264 s |
+
+Timer column is calculated for exactly 330 ml accepted at the same strength. The config comments specify time per ml. [Existing modifier trace](hud-notifiers.md) covers duration × consumed amount, strength replacement, stacking, simultaneous awake loss and tick timing. These figures do not guarantee time remaining when drinking finishes.
+
+**Mask and routing.** No declaration of liquidContainerType occurs on the resolved chain. Preserve the field as absent. In local scripts/4_world/entities/itembasetype.c:80 the mask comes from ConfigGetInt("liquidContainerType"). itembase.c:825–828 tests for nonzero. The expected missing-key result is zero, implying **item-class effects**. This is an inference pending an engine observation. [TerjeCore EdibleBase.Consume](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeCore/Scripts/4_World/Entities/EdibleBase.c#L18-L27) forwards successful consumption. [ItemBase.ApplyTerjeConsumableEffects](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeCore/Scripts/4_World/Entities/ItemBase.c#L302-L325) uses CfgVehicles + item type on the dedicated server for a false container check. A nonzero mask routes to CfgTerjeCustomLiquids or CfgLiquidDefinitions instead. A name containing “Drink” does not determine the route.
+
+**Consumption.** Local paths below start at scripts/4_world. Under entities/itembase/gear/drinks, sodacan_colorbase.c:8 adds ActionDrinkCan. Under classes/useractionscomponent:
+
+- actions/continuous/actiondrinkcan.c inherits ActionDrink. actiondrink.c:5 selects CAContinuousQuantityEdible. actions/actionconstants.c:14,29,178 sets 65 quantity units/s, a 1 s repeat interval and a hot slowdown divisor of 5.
+- actioncomponents/cacontinuousquantityedible.c:16–59 divides the rate to 13 ml/s above the heat threshold and passes spent quantity through PlayerConsumeData. cacontinuousquantityrepeat.c:35–71 accumulates rate × player delta time and dispatches on repeats or completion. No fixed 65 ml dose is guaranteed. The last increment can cross the remaining quantity.
+- entities/manbase/playerbase.c:7718–7748 checks consumability and forwards m_Amount. entities/itembase/edible_base.c:95–100 subtracts the amount. Verify actual final amount, timer increments, current quantity and IsLiquidContainer on a matching dedicated server before asserting exact full-can behavior. Record build, loaded addons and overrides. No additional game files were needed for this local result.

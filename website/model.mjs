@@ -1,3 +1,4 @@
+export {previewTimer} from "./treatment.mjs";
 export const effects = [
 ["antibiotic","Antibiotic","medAntibioticLevel","medAntibioticTimeSec","Strength","Supports recovery from the mod's cold / influenza / pneumonia condition.","The medicine level must meet or exceed the current disease level. When it qualifies, the recovery rate scales with the difference between medicine level and disease level. Warmth, immunity and perks can also affect the net result."],
 ["painkiller","Pain relief","medPainkillerLevel","medPainkillerTimeSec","Strength","Suppresses pain symptoms and pain-related shock effects.","The active painkiller level must meet or exceed the current pain level. Pain relief does not repair the injury, remove a wound or replace surgery."],

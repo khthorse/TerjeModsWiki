@@ -1,3 +1,5 @@
+import {storageKey} from "./site-edition.mjs";
+import {simulateTreatment} from "./treatment.mjs";
 import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
 import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
@@ -16,10 +18,10 @@ const itemName=i=>i.presentation?.family_name||i.name||i.id;
 const cats={Pills:"Tablets",Ampouls:"Ampoules",Injectors:"Injectors",Salves:"Salves",Tools:"Medical tools",FirstAidKit:"First aid kits",Drinks:"Drinks",FixVanilla:"Vanilla overrides"};
 const pct=x=>(x*100).toFixed(1).replace(/\.0$/,"")+"%";
 const duration=s=>s==null?"Unknown":s+" s"+(s>=60?" ("+(s/60).toFixed(1).replace(/\.0$/,"")+" min)":"");
-let items,conditions,medicalConditions,medicalInjuries,tools,icons,source,records,groups,skillData,skillMechanics,skillSources,skillTraining,medicalSkills,skillVisuals,beginnerGuides;
+let pharmacology,items,conditions,medicalConditions,medicalInjuries,tools,icons,source,records,groups,skillData,skillMechanics,skillSources,skillTraining,medicalSkills,skillVisuals,beginnerGuides;
 
 function getCatalogView(key){
- try{return localStorage.getItem("terje-view-v2-"+key)==="list"?"list":"grid";}
+ try{return localStorage.getItem(storageKey("terje-view-v2-"+key))==="list"?"list":"grid";}
  catch{return "grid";}
 }
 function viewToggle(key,current,onChange){
@@ -34,7 +36,7 @@ function viewToggle(key,current,onChange){
   button.setAttribute("aria-pressed",String(current===value));
   button.addEventListener("click",()=>{
    if(value===current)return;
-   try{localStorage.setItem("terje-view-v2-"+key,value)}catch{}
+   try{localStorage.setItem(storageKey("terje-view-v2-"+key),value)}catch{}
    onChange(value);
   });
   group.append(button);
@@ -227,9 +229,12 @@ function treatmentPanel(c,initial=1){
     const estimate=mindEstimate(effect);
     return {available:true,reason:"Strength "+romans[value]+" · "+Number(estimate.gain.toFixed(2))+" points restoration",projection:"After effect: "+mindRange(estimate)};
    }
+   if(c.id==="food_poisoning")return {available:true,reason:"Strength "+value+(value<selectedSeverity?" · can help later if still active":" · works below "+(value+1)+" internal points")};
    if(requiresMatching&&value<selectedSeverity)return {available:false,reason:"Strength "+value+" · needs level "+selectedSeverity};
+   if(["influenza","rabies"].includes(c.id)&&selectedSeverity===3)return {available:true,reason:"Strength 3 · only helps below 4 internal points"};
    if(c.id==="radiation")return {available:true,reason:"Strength "+value+(value<selectedSeverity?" · may stall or worsen disease; still clears buffer":" · reduces radiation buffer")};
    if(c.id==="biohazard"&&value<selectedSeverity)return {available:true,reason:"Strength "+value+" · recovery only; level "+selectedSeverity+" suppresses symptoms"};
+   if(c.id==="biohazard"&&selectedSeverity===3)return {available:true,reason:"Strength 3 · faster recovery, symptoms may persist at 4 or more points"};
    if(c.id==="biohazard")return {available:true,reason:"Strength "+value+" · suppresses symptoms at this level"};
    return {available:true,reason:"Strength "+value+(requiresMatching?" · meets level "+selectedSeverity:" · active treatment")};
   }
@@ -274,10 +279,22 @@ function treatmentPanel(c,initial=1){
    const est=treatmentCoverage(model,range,strength,seconds);
    const timeText=est.minSeconds===null?"Not achieved":est.maxSeconds===null?"From "+duration(est.minSeconds)+"; upper range not cleared":est.minSeconds===est.maxSeconds?duration(est.minSeconds):duration(est.minSeconds)+" – "+duration(est.maxSeconds);
    const countText=est.minApplications===null?"Not achieved":est.maxApplications===null?"From "+est.minApplications+"; upper range not cleared":est.minApplications===est.maxApplications?String(est.minApplications):est.minApplications+"–"+est.maxApplications;
-   grid.append(metric("Estimated time to zero",timeText),metric("Applications for continuous coverage",countText));
+   grid.append(metric("Time to zero with continuous effect",timeText),metric("Applications for continuous coverage",countText));
    results.append(grid,el("p","Starting internal value: "+(c.id==="hematoma"?"More than "+(count-1)+" to "+count: c.id==="concussion"?"Above 1 to 3":range.min+" to "+(range.max_inclusive?"":"below ")+range.max)+". The HUD does not reveal the exact value.","muted"),el("p",model.assumptions,"muted"));
    if(est.maxSeconds===null)results.append(el("p","Some or all of the selected range does not clear with this medicine under these assumptions. Recheck the condition and its hidden severity; no finite application count is calculated for those values.","character-warning"));
-   if(model.naturalDecay||["poison","biohazard"].includes(model.kind)){
+   if(model.kind==="poison"){
+    const starts=[range.min,range.max_inclusive?range.max:range.max-1e-7];
+    const compare=events=>starts.map(poison=>{
+     const {history}=simulateTreatment(pharmacology,{poison,duration:1800,events});
+     return {hidden:history.find(row=>!row.poisonHud)?.at,clear:history.find(row=>!row.poison)?.at};
+    });
+    const one=compare([{at:0,item,amount:1}]),natural=compare([]);
+    const times=(rows,key)=>rows.map(row=>duration(row[key])).join(" – ");
+    grid.append(metric("Badge disappears after one application",times(one,"hidden")),
+      metric("Zero after one application",times(one,"clear")),metric("Zero without treatment",times(natural,"clear")));
+    results.append(el("p","Level III can hide 3 to 5 points. Strength III starts helping below 4 points. Weaker medicine can start helping as the load falls, or expire first. After the badge disappears, some poison can remain."),
+      details("Timing assumptions",el("p","Upstream defaults, no perks or new exposure. Each nominal one-second update uses the level read before the timer changes. Below one point even an untreated character clears 0.006 points per second. Live timing varies.")));
+   }else if(model.naturalDecay||model.kind==="biohazard"){
     const natural=model.naturalDecay||model.decay;
     results.append(el("p","Without medicine, and under the stated assumptions, natural recovery is "+natural+" internal points per second. Continuous medicine coverage is not the minimum number of applications needed if you allow natural recovery."));
    }
@@ -780,7 +797,7 @@ function sleepRecoveryPanel(c,initial=1){
  }
  ml.addEventListener("input",draw);
  controls.append(add(el("label","Amount consumed (ml)"),ml));
- panel.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Sleep & energy drink calculator")),el("p","Select your in-game sleep indicator and enter how much you drink. The reserve ranges from 0 to 14,000; awake depletion is 1 point per second under default settings."),tiles,rest,el("h4","Energy drink comparison"),controls,tableWrap,el("p","Boost rate is the gross gain per second. Effect time scales with the ml consumed. Net gain subtracts normal awake depletion during the boost; actual reserve cannot exceed 14,000. The volume to full is a continuous-rate estimate, not a count of cans."),el("p",settings.energy_drink.assumption,"muted"),el("p","A stronger drink replaces the current strength and remaining timer. Equal strength extends the timer. Weaker drinks do not add to an active stronger boost. Neither Pharmacology nor Fast Sleep multiplies this drink effect. Normal sleep is blocked while energized."));
+ panel.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Sleep & energy drink calculator")),el("p","Select your in-game sleep indicator and enter how much you drink. The reserve ranges from 0 to 14,000; awake depletion is 1 point per second under default settings."),tiles,rest,el("h4","Energy drink comparison"),controls,tableWrap,el("p","Boost rate is the gross gain per second. Effect time scales with the ml consumed. Net gain is a continuous estimate after awake depletion. The game subtracts elapsed time first and skips the boost on the update when it expires. Reserve caps at 14,000. The volume to full is a continuous-rate estimate, not a count of cans."),el("p",settings.energy_drink.assumption,"muted"),el("p","A stronger drink replaces the current strength and remaining timer. Equal strength extends the timer. Weaker drinks do not add to an active stronger boost. Neither Pharmacology nor Fast Sleep multiplies this drink effect. Normal sleep is blocked while energized."));
  draw();return panel;
 }
 function showCondition(c,level=1){
@@ -837,6 +854,6 @@ function route(){search.value="";root.replaceChildren();let [view,id,level]=loca
  if(view==="research"){root.append(title("Sources","Pinned upstream source revision: "+source.commit),a("Original source at pinned revision",source.repository+"/tree/"+source.commit),add(el("p"),a("Project research notes","https://github.com/khthorse/TerjeModsWiki/tree/main/research")));return}
  showHome();
 }
-async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>(d.source?.commit??d.commit)!==source.commit))throw Error("Dataset revisions do not match");[skillData,skillMechanics,skillSources,skillTraining,medicalSkills,skillVisuals,beginnerGuides]=docs.slice(6);setSkillVisuals(skillVisuals);items=docs[0].entries;const families=docs[5].groups;for(const family of families){for(const item of items){const member=family.members.find(m=>m.id===item.id)||(family.vanilla_family&&item.presentation?.vanilla_family===family.vanilla_family?{variant:item.presentation.label}:null);if(!member)continue;item.presentation={...item.presentation,group_id:family.id,family_name:family.name,variant:member.variant,state:member.state,state_labels:family.states, label:member.variant||member.state||item.presentation?.label};}}medicalConditions=docs[1].entries;medicalInjuries=docs[2].entries;conditions=[...medicalConditions,...medicalInjuries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,itemCategory(v),v.description,v.gameplay?.summary,...(v.gameplay?.facts||[]),v.raw_config?.terjeSkillId,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")})),...skillRecords(skillData,skillMechanics)];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
+async function start(){try{const docs=await Promise.all(paths.map(async p=>{const r=await fetch(new URL("../data/"+p, import.meta.url));if(!r.ok)throw Error(p+" failed: "+r.status);return r.json()}));source=docs[0].source;if(docs.some(d=>(d.source?.commit??d.commit)!==source.commit))throw Error("Dataset revisions do not match");[skillData,skillMechanics,skillSources,skillTraining,medicalSkills,skillVisuals,beginnerGuides]=docs.slice(6);setSkillVisuals(skillVisuals);pharmacology=docs[0].pharmacology;items=docs[0].entries;const families=docs[5].groups;for(const family of families){for(const item of items){const member=family.members.find(m=>m.id===item.id)||(family.vanilla_family&&item.presentation?.vanilla_family===family.vanilla_family?{variant:item.presentation.label}:null);if(!member)continue;item.presentation={...item.presentation,group_id:family.id,family_name:family.name,variant:member.variant,state:member.state,state_labels:family.states, label:member.variant||member.state||item.presentation?.label};}}medicalConditions=docs[1].entries;medicalInjuries=docs[2].entries;conditions=[...medicalConditions,...medicalInjuries];tools=docs[3].entries;icons=docs[4].entries;groups=groupCatalog(items);records=[...groups.map(({item:i,variants})=>({kind:"item",data:i,searchText:variants.flatMap(v=>[itemName(v),v.id,v.parent,itemCategory(v),v.description,v.gameplay?.summary,...(v.gameplay?.facts||[]),v.raw_config?.terjeSkillId,...(v.aliases||[]),...itemEffects(v.raw_config).flatMap(e=>[e.name,e.description,e.mechanics]),...itemRisks(v.raw_config).flatMap(e=>[e.name,e.description]),...associated(v).map(c=>c.name)]).join(" ")})),...conditions.map(c=>({kind:"condition",data:c,searchText:[c.name,c.id,c.summary,c.notes,...(c.stages||[])].join(" ")})),...icons.map(i=>({kind:"icon",data:i,searchText:[i.id,i.asset,i.widget].join(" ")})),...skillRecords(skillData,skillMechanics)];search.addEventListener("input",()=>search.value.trim()?showSearch():route());document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"&&document.activeElement===search){search.value="";route();search.blur();}});window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});route()}catch(e){root.replaceChildren(el("h1","Catalog unavailable"),el("p",e.message),el("p","Serve the repository root over HTTP; see website/README.md."));}}
 setupNavigation();
 start();

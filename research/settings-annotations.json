@@ -1,0 +1,1373 @@
+{
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "symbols": {
+    "CORE_SAT_BINARY_TREE_GRID_SIZE": {
+      "consumerRange": {
+        "min": 100
+      },
+      "effect": "Grid size floored at use"
+    },
+    "SKILLS_FISHING_OVERRIDE_BASE_CATCH_CHANCE": {
+      "unit": "fraction",
+      "consumerRange": {
+        "min": 0,
+        "max": 1
+      },
+      "effect": "Base catch chance clamped before modifiers"
+    },
+    "SKILLS_INITIAL_EXP": {
+      "unit": "XP",
+      "dependencies": [
+        "Skills.ResetAllOnDeath"
+      ],
+      "existingCharacters": "On reset respawn only",
+      "effect": "Positive values on profile creation and reset respawn"
+    },
+    "SKILLS_ACTIVE_SKILLS": {
+      "effect": "False removes skill during registry refresh"
+    },
+    "SKILLS_ACTIVE_PERKS": {
+      "effect": "False removes perk from retained skill during registry refresh"
+    },
+    "SKILLS_HIDDEN_SKILLS": {
+      "effect": "UI visibility in RightArea and TerjeSkillsContainer"
+    },
+    "STARTSCREEN_TELEPORT_SAFEPOS": {
+      "dependencies": [
+        "StartScreen.OnActiveSafePos"
+      ],
+      "effect": "Parsed as vector for start screen"
+    },
+    "CORE_USE_CUSTOM_CRAFT_CONFIGS": {
+      "effect": "Gates dedicated server Recipes.xml loading"
+    },
+    "MEDICINE_SEPSIS_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_SEPSIS_INC_PER_SEC": {
+      "unit": "sepsis units/s",
+      "existingCharacters": "Next eligible tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "effect": "Positive sepsis grows with immunity factor clamped to [0.2,1]",
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          41
+        ]
+      ]
+    },
+    "MEDICINE_SEPSIS_DEC_PER_SEC": {
+      "unit": "sepsis units/s",
+      "existingCharacters": "Next eligible tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "effect": "Concurrent reduction while antisepsis time is positive",
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          47
+        ]
+      ]
+    },
+    "MEDICINE_STUB_SURGERY_EFF_MOD": {
+      "unit": "multiplier",
+      "existingCharacters": "Next procedure calculation",
+      "effect": "Applied after perk adjustment in ItemBase"
+    },
+    "MEDICINE_STUB_SURGERY_TIME_MOD": {
+      "unit": "multiplier",
+      "existingCharacters": "Next procedure calculation",
+      "effect": "Applied after perk adjustment in ItemBase"
+    },
+    "MEDICINE_VISCERA_SURGERY_EFF_MOD": {
+      "unit": "multiplier",
+      "existingCharacters": "Next procedure calculation",
+      "effect": "Applied after perk adjustment in ItemBase"
+    },
+    "MEDICINE_VISCERA_SURGERY_TIME_MOD": {
+      "unit": "multiplier",
+      "existingCharacters": "Next procedure calculation",
+      "effect": "Applied after perk adjustment in ItemBase"
+    },
+    "MEDICINE_BULLET_SURGERY_EFF_MOD": {
+      "unit": "multiplier",
+      "existingCharacters": "Next procedure calculation",
+      "effect": "Applied after perk adjustment in ItemBase"
+    },
+    "MEDICINE_BULLET_SURGERY_TIME_MOD": {
+      "unit": "multiplier",
+      "existingCharacters": "Next procedure calculation",
+      "effect": "Applied after perk adjustment in ItemBase"
+    },
+    "MEDICINE_ADRENALIN_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_KNOCKOUT_REVIVE_BY_ADR": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.AdrenalinEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.AdrenalinEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierAdrenalin.c",
+          12,
+          24
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_BIOHAZARD_ANTIDOTE_HEAL_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          98
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          167
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          93
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_HEAVY_SYMPTOM_INTERVAL_MAX": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          140
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_HEAVY_SYMPTOM_INTERVAL_MIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          139
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_LIGHT_SYMPTOM_INTERVAL_MAX": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          111
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_LIGHT_SYMPTOM_INTERVAL_MIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          110
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_TRANSFER_AGENTS_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          64
+        ]
+      ]
+    },
+    "MEDICINE_BIOHAZARD_VOMIT_FORCE_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          158
+        ]
+      ]
+    },
+    "MEDICINE_IMMUNITY_BIOHAZARD_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.BiohazardEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.BiohazardEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBiohazard.c",
+          37,
+          180
+        ]
+      ]
+    },
+    "MEDICINE_CONTUSION_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_CONTUSION_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ContusionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ContusionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+          18,
+          35
+        ]
+      ]
+    },
+    "MEDICINE_CONTUSION_HEAL_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ContusionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ContusionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+          18,
+          39
+        ]
+      ]
+    },
+    "MEDICINE_CONTUSION_UNCONSCIOUS_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ContusionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ContusionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+          18,
+          56
+        ]
+      ]
+    },
+    "MEDICINE_IMMUNITY_CONTUSION_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ContusionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ContusionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierContusion.c",
+          18,
+          66
+        ]
+      ]
+    },
+    "MEDICINE_HEMATOMAS_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_HEMATOMAS_CRITICAL_COUNT": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.HematomasEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.HematomasEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+          18,
+          56
+        ]
+      ]
+    },
+    "MEDICINE_HEMATOMAS_CRITICAL_DAMAGE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.HematomasEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.HematomasEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+          18,
+          60
+        ]
+      ]
+    },
+    "MEDICINE_HEMATOMAS_HEAL_COMMON_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.HematomasEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.HematomasEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+          18,
+          40
+        ]
+      ]
+    },
+    "MEDICINE_HEMATOMAS_HEAL_MEDS_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.HematomasEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.HematomasEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+          18,
+          36
+        ]
+      ]
+    },
+    "MEDICINE_IMMUNITY_HEMATOMA_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.HematomasEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.HematomasEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierHematomas.c",
+          18,
+          73
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_IMMUNITY_INFLUENZA_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          199
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          179
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_CRITICAL_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          189
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          117
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_DEFAULT_IMMUNITY_STRENGTH": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          133
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_HEAVY_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          170
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_IMMUNITY_HEAL_THRESHOLD": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          118
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_INC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          51
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_LIGHT_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          161
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_TEMPERATURE_CRIT_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          86
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_TEMPERATURE_EMPTY_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          79
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_TEMPERATURE_WARN_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          93
+        ]
+      ]
+    },
+    "MEDICINE_INFLUENZA_TRANSFER_AGENTS_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.InfluenzaEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.InfluenzaEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+          34,
+          106
+        ]
+      ]
+    },
+    "MEDICINE_MIND_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False exits this modifier without clearing the stat here"
+    },
+    "MEDICINE_MIND_CRITICAL_DAMAGE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.MindEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.MindEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          9,
+          132
+        ]
+      ]
+    },
+    "MEDICINE_MIND_DEGRADATION_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.MindEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.MindEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          9,
+          107
+        ]
+      ]
+    },
+    "MEDICINE_MIND_RESTORE_COMMON_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.MindEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.MindEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          9,
+          72
+        ]
+      ]
+    },
+    "MEDICINE_MIND_RESTORE_MEDS_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.MindEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.MindEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          9,
+          67
+        ]
+      ]
+    },
+    "MEDICINE_MIND_TRANSFER_AGENTS_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.MindEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.MindEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+          9,
+          91
+        ]
+      ]
+    },
+    "MEDICINE_OVERDOSE_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False exits this modifier without clearing the stat here"
+    },
+    "MEDICINE_OVERDOSE_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.OverdoseEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.OverdoseEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+          12,
+          54
+        ]
+      ]
+    },
+    "MEDICINE_OVERDOSE_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.OverdoseEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.OverdoseEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+          12,
+          31
+        ]
+      ]
+    },
+    "MEDICINE_OVERDOSE_UNCONSCIOUS_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.OverdoseEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.OverdoseEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+          12,
+          45
+        ]
+      ]
+    },
+    "MEDICINE_POSION_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_IMMUNITY_POISON_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          157
+        ]
+      ]
+    },
+    "MEDICINE_POISON_ANTIDOTE_HEAL_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          102
+        ]
+      ]
+    },
+    "MEDICINE_POISON_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          135
+        ]
+      ]
+    },
+    "MEDICINE_POISON_CRITICAL_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          145
+        ]
+      ]
+    },
+    "MEDICINE_POISON_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          96
+        ]
+      ]
+    },
+    "MEDICINE_POISON_HEAVY_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          124
+        ]
+      ]
+    },
+    "MEDICINE_POISON_LIGHT_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          113
+        ]
+      ]
+    },
+    "MEDICINE_POISON_TRANSFER_CHOLERA_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          80
+        ]
+      ]
+    },
+    "MEDICINE_POISON_TRANSFER_FOOD_POISON_AGENTS_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          74
+        ]
+      ]
+    },
+    "MEDICINE_POISON_TRANSFER_HEAVYMETAL_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          81
+        ]
+      ]
+    },
+    "MEDICINE_POISON_TRANSFER_SALMONELLA_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          79
+        ]
+      ]
+    },
+    "MEDICINE_POISON_VOMIT_FORCE_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.PosionEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.PosionEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+          30,
+          116
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_IMMUNITY_RABIES_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          137
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          117
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_CRITICAL_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          127
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          82
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_HEAVY_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          107
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_INC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          73
+        ]
+      ]
+    },
+    "MEDICINE_RABIES_LIGHT_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.RabiesEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.RabiesEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRabies.c",
+          34,
+          97
+        ]
+      ]
+    },
+    "MEDICINE_IMMUNITY_SEPSIS_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          96
+        ]
+      ]
+    },
+    "MEDICINE_SEPSIS_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          76
+        ]
+      ]
+    },
+    "MEDICINE_SEPSIS_CRITICAL_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          86
+        ]
+      ]
+    },
+    "MEDICINE_SEPSIS_HEAVY_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          66
+        ]
+      ]
+    },
+    "MEDICINE_SEPSIS_LIGHT_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SepsisEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SepsisEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+          20,
+          56
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False exits this modifier without clearing the stat here"
+    },
+    "MEDICINE_SLEEPING_AWAKE_ON_FULL": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          53
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_BLOCK_ON_FULL": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          48
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_BLOCK_WITH_WOUNDS": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          130
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_BLOOD_DEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          245
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_BLOOD_INC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          207
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_DEC_PER_SEC_COMMON": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          103
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_HEALTH_DEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          239
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_HEALTH_INC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          201
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_INC_COMFORT": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          165
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_INC_COMMON": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          172
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_INC_UNCONSCION": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          124
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_MIND_DEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          256
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_MIND_INC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          213
+        ]
+      ]
+    },
+    "MEDICINE_SLEEPING_USE_SNORE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.SleepingEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.SleepingEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+          11,
+          188
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_ENABLED": {
+      "existingCharacters": "Next eligible modifier tick",
+      "effect": "False clears the corresponding stat and exits the modifier"
+    },
+    "MEDICINE_IMMUNITY_ZOMBIE_EXP_GAIN": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          126
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_CRITICAL_DMG_MULTIPLIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          99
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_CRITICAL_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          112
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_DEC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          62
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_HEAVY_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          88
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_INC_PER_SEC": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          55
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_LIGHT_SYMPTOM_CHANCE": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          76
+        ]
+      ]
+    },
+    "MEDICINE_Z_VIRUS_VOMIT_FORCE_MODIFIER": {
+      "existingCharacters": "Next eligible modifier tick",
+      "dependencies": [
+        "Medicine.ZVirusEnabled"
+      ],
+      "gatedReads": [
+        [
+          "Medicine.ZVirusEnabled",
+          "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierZVirus.c",
+          27,
+          80
+        ]
+      ]
+    }
+  }
+}

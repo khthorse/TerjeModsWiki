@@ -1,0 +1,79 @@
+{
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "status": "verified by static trace, server overrides unknown",
+  "index": "start-screen.raw.json",
+  "skills": "skills.raw.json",
+  "creation": {
+    "pages": ["Rules", "Name", "Face", "Skills", "Overview", "Loadout", "Map"],
+    "gate": "profile present, page setting enabled, page-specific profile flags",
+    "nameFilter": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "stats": ["health","blood","shock","energy","water","heatComfort","heatBuffer"],
+    "TerjeMedicine": ["sleep","mind"],
+    "source": "TerjeStartScreenParams.Build"
+  },
+  "allocation": {
+    "requires": ["TerjeSkills","StartScreen.SkillsPageEnabled","tp.ssf=1"],
+    "budget": "StartScreen.SkillsPagePoints",
+    "ui": "sum(levels) <= budget",
+    "xp": "level == 0 ? 0 : levels[level-1]",
+    "complete": "tp.ssf=2",
+    "source": "TerjeStartScreenContextSkills.Apply"
+  },
+  "equipment": {
+    "examples": ["BandageDressing","Apple","M4A1"],
+    "hunter": {"skillId":"hunt","requiredLevel":25,"perkId":"exphunter","requiredStage":1},
+    "selectors": ["SINGLE","MULTIPLE","RANDOM"],
+    "multiple": "subtract nonnegative selected costs in order, equip while remaining >= 0 when budget exists",
+    "source": "PluginTerjeStartScreen.ProcessLoadoutSelectorEquip"
+  },
+  "persistence": {
+    "body": ["sleep","mind","radiation","survivalCounter","screenProgress","gainTimestamp"],
+    "profile": ["name","face","beard","rules","souls","skillsSelected","loadoutChoices","respawnObjects","deathPoint","passportMarker","timeout"],
+    "resetAllOrDeletion": ["xp","perkPoints","highLevel","purchases","knownBooks"],
+    "item": ["passportSnapshot"],
+    "source": "TerjePlayerProfile.OnNewProfileCreated"
+  },
+  "death": {
+    "priority": ["Skills.ResetAllOnDeath","Skills.ExperienceLosePercentage > 0","expLoseOnDeath"],
+    "percentage": "max(0, xp + int(-xp * min(1, percentage)))",
+    "fixedLoss": "max(0, xp + int(expLoseOnDeath * Skills.ExperienceLoseModifier))",
+    "active": "highest purchased stage meeting current level, else 0",
+    "source": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c#L180-L209 OnTerjePlayerKilledEvent"
+  },
+  "souls": {
+    "balance": "clamp(old + delta, 0, max(1, SoulsMaxCount))",
+    "deathDelta": -1,
+    "onZeroAtDeath": "delete profile if SoulsAutoDelete",
+    "killSettings": ["Player","Ai","Zombie","Animal"],
+    "survivalSeconds": "slice + int((slice * counter) ** power)",
+    "positiveGainEligible": "timeout <= 0 or missing stamp or now >= storedStamp + timeout",
+    "storedStamp": "now + timeout",
+    "source": "PlayerBase.OnTerjeCharacterLifetimeUpdated",
+    "deduction": "PlayerBase.OnTerjePlayerKilledEvent",
+    "timer": "TerjePlayerSoulsAccessor.AddCount"
+  },
+  "respawn": {
+    "priority": ["Points","DeathPoint","Objects"],
+    "attempts": "StartScreen.MapPageAttempts",
+    "lastAttempt": "accept Point even if unsafe",
+    "fallback": "captured position if no point applied",
+    "source": "TerjeStartScreenContextMap.SelectRespawnPoint"
+  },
+  "passport": {
+    "class": "TerjePassport",
+    "gate": "PassportSpawn and (not PassportSpawnOnce or tp.psom)",
+    "fields": ["name","portrait","optional number","optional gender"],
+    "source": "TerjeStartScreenParams.OnServerDone"
+  },
+  "guards": {
+    "EXPANSIONMODSPAWNSELECTION": "suppress Expansion selection",
+    "A6_SecureContainers": "defer retrieval and release ownership on deletion",
+    "WRDG_DOGTAGS": "SERVER only, preserve and rename tag",
+    "SATORU_SAVE_LOOT_ON_DEATH_MOD": "defer saved loot until completion"
+  },
+  "vanilla": {
+    "commit":"806f1085c4f350b96ea2adfb314d16738f634659",
+    "source":"scripts/5_mission/mission/missionserver.c#L569-L605 OnClientNewEvent",
+    "scope":"script comparison only"
+  }
+}

@@ -27,3 +27,7 @@ Medicine durations and adverse effects are from the existing shared item catalog
 ## UI and remaining work
 
 Symptoms and progression precede treatment controls. The selected medicine displays duration, overdose load, source-supported other harmful effects, administration details, coverage estimates and assumptions. Wound surgery pages reuse the existing probability/supply calculator with the appropriate procedure selected. Pain relief and hemostasis are symptom/effect coverage, not cures. Remaining research/implementation: accumulated radiation input and decontamination, exact dose-spacing/overdose dynamics and surviving adverse effects, character/server profile inputs, blood regeneration and bleeding balance, sleep, bandage/suture healing schedules, coma revival planning and standalone overdose clearance. Do not infer full treatment requirements without the relevant state.
+
+## Timed scenarios
+
+See the [W20 audit](treatment-simulation.md) for finite supplies, natural poison clearance below the HUD threshold, radiation buffer updates and channel-specific expiration order.

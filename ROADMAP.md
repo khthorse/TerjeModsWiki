@@ -162,7 +162,7 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Publish reviewed original skill/perk sprites (267) and all 45 skillbook PNG/GLB pairs; deployment succeeded for both asset commits.
 - [x] Resolve coma/knockout wiki symbol separately from genuine HUD sprites; document actual screen text, thresholds, revival methods and setting defaults.
 - [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
-- [ ] Next: W13 crafting and W14 vanilla-vs-mod changes, with reusable extraction and source evidence.
+- [x] Initial W13 inventory and W14 comparisons joined by runtime class and checked against pinned scripts. See [integration review](research/integration-w26.md).
 
 ### Character UI refinement
 
@@ -179,3 +179,31 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 
 - [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
 - [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
+
+## Integration follow-up
+
+- [x] First configuration resolver, split settings inventory, profile reader and limited treatment timeline. Run all Node tests during deployment.
+- [ ] Reproduce private vanilla inheritance on the target build and verify loader conversions, timer ordering and exposure in game.
+- [ ] Port remaining alternative regression cases listed in the [review](research/integration-w26.md). Extend catalogue provenance and treatment channel coverage.
+- [ ] Connect opt-in server and character inputs with per-value uncertainty, then expose recipe availability and comparisons in the UI.
+
+## Radiation research
+
+- [x] W21 R01–R06 source audit, player guide and tested exposure functions. See [radiation research](research/radiation.md).
+- [ ] Check engine timing, stored cargo, shower coverage and optional compatibility on a live server. Connect recovery through W20 and website controls through W26.
+
+## Character lifecycle
+
+- [x] [W23 source audit and player guide](research/character-lifecycle.md) for creation, respawn, progression, souls and passports.
+- [ ] Verify engine rounding, interrupted setup, restart saves and optional mod combinations on a test server before publishing server-specific forecasts.
+
+## Survival follow-up
+
+- [x] Trace [survival mechanics](research/survival.md), publish food and camp guides and test local calculations.
+- [ ] Join W15 profiles and W16 inherited configs. Verify weather, fuel, clothing and rest traces on a matching server before W26 publishes comparisons. Keep recovery and radiation in W20 and W21.
+
+## Publication architecture
+
+- [x] Separate release-only public deployment from main preview artifact generation; add preview labeling and storage namespaces.
+- [ ] Verify release-only Pages environment policy and actual deployment; configure iMac private artifact sync, Caddy, DNS and timer.
+- [ ] Define publication manifests, release metadata, rollback and offline packages. Keep TerjeMods calculators in the wiki; reuse data for future separate vanilla products.

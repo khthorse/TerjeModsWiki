@@ -1,0 +1,4211 @@
+{
+  "schema": 1,
+  "sources": {
+    "vanilla": {
+      "repository": "BohemiaInteractive/DayZ-Script-Diff",
+      "commit": "806f1085c4f350b96ea2adfb314d16738f634659"
+    },
+    "terje": {
+      "repository": "TerjeBruoygard/TerjeMods",
+      "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+    }
+  },
+  "scope": "Static script paths under upstream defaults. See research/vanilla-differences.md for load order, reachability and version limits.",
+  "evidence": {
+    "vpluginrecipesmanager-660-663": {
+      "source": "vanilla",
+      "path": "scripts/4_world/plugins/pluginbase/pluginrecipesmanager.c",
+      "lines": [
+        660,
+        663
+      ]
+    },
+    "vpluginrecipesmanagerbase-14-167": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/pluginrecipesmanagerbase.c",
+      "lines": [
+        14,
+        167
+      ]
+    },
+    "tPluginRecipesManagerBase-1-8": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+      "lines": [
+        1,
+        8
+      ]
+    },
+    "tPluginRecipesManagerBase-1-10": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+      "lines": [
+        1,
+        10
+      ]
+    },
+    "tPluginRecipesManagerBase-1-9": {
+      "source": "terje",
+      "path": "TerjeRadiation/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    "vrecipebase-479-566": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipebase.c",
+      "lines": [
+        479,
+        566
+      ]
+    },
+    "tTerjeSkillsCraftingHelper-1-24": {
+      "source": "terje",
+      "path": "TerjeCore/Scripts/4_World/Classes/Skills/TerjeSkillsCraftingHelper.c",
+      "lines": [
+        1,
+        24
+      ]
+    },
+    "tTerjeSkillsCraftingHelper-1-53": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c",
+      "lines": [
+        1,
+        53
+      ]
+    },
+    "tTerjePlayerSkillsAccessor-372-473": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+      "lines": [
+        372,
+        473
+      ]
+    },
+    "tTerjePlayerSkillsAccessor-566-581": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+      "lines": [
+        566,
+        581
+      ]
+    },
+    "tTerjeSettingsCollection-107-108": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        107,
+        108
+      ]
+    },
+    "vcraftfishingrod-1-73": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftfishingrod.c",
+      "lines": [
+        1,
+        73
+      ]
+    },
+    "tCraftFishingSkill-1-23": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+      "lines": [
+        1,
+        23
+      ]
+    },
+    "tfishing-124-138": {
+      "source": "terje",
+      "path": "TerjeSkills/fishing.hpp",
+      "lines": [
+        124,
+        138
+      ]
+    },
+    "vcraftfishnettrap-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftfishnettrap.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftFishingSkill-25-47": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+      "lines": [
+        25,
+        47
+      ]
+    },
+    "vcraftbonehook-1-99": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftbonehook.c",
+      "lines": [
+        1,
+        99
+      ]
+    },
+    "tCraftFishingSkill-49-71": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+      "lines": [
+        49,
+        71
+      ]
+    },
+    "vcraftwoodenhook-1-99": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftwoodenhook.c",
+      "lines": [
+        1,
+        99
+      ]
+    },
+    "tCraftFishingSkill-73-95": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+      "lines": [
+        73,
+        95
+      ]
+    },
+    "vcrafthanddrillkit-1-63": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/crafthanddrillkit.c",
+      "lines": [
+        1,
+        63
+      ]
+    },
+    "tCraftSurvivalSkill-1-23": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        1,
+        23
+      ]
+    },
+    "tsurvival-86-100": {
+      "source": "terje",
+      "path": "TerjeSkills/survival.hpp",
+      "lines": [
+        86,
+        100
+      ]
+    },
+    "vcraftarrow-1-61": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftarrow.c",
+      "lines": [
+        1,
+        61
+      ]
+    },
+    "tCraftSurvivalSkill-25-47": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        25,
+        47
+      ]
+    },
+    "tsurvival-125-139": {
+      "source": "terje",
+      "path": "TerjeSkills/survival.hpp",
+      "lines": [
+        125,
+        139
+      ]
+    },
+    "vcraftarrowbone-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftarrowbone.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftSurvivalSkill-49-71": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        49,
+        71
+      ]
+    },
+    "vcraftbaseballbatbarbed-1-76": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftbaseballbatbarbed.c",
+      "lines": [
+        1,
+        76
+      ]
+    },
+    "tCraftSurvivalSkill-73-95": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        73,
+        95
+      ]
+    },
+    "vcraftbaseballbatnailed-1-59": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftbaseballbatnailed.c",
+      "lines": [
+        1,
+        59
+      ]
+    },
+    "tCraftSurvivalSkill-97-119": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        97,
+        119
+      ]
+    },
+    "vcraftboneknife-1-73": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftboneknife.c",
+      "lines": [
+        1,
+        73
+      ]
+    },
+    "tCraftSurvivalSkill-121-143": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        121,
+        143
+      ]
+    },
+    "vcraftstoneknife-1-70": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftstoneknife.c",
+      "lines": [
+        1,
+        70
+      ]
+    },
+    "tCraftSurvivalSkill-145-167": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        145,
+        167
+      ]
+    },
+    "vcraftspearstone-1-69": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftspearstone.c",
+      "lines": [
+        1,
+        69
+      ]
+    },
+    "tCraftSurvivalSkill-169-191": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        169,
+        191
+      ]
+    },
+    "vcraftghillieattachment-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftghillieattachment.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftSurvivalSkill-193-215": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        193,
+        215
+      ]
+    },
+    "vcraftghilliebushrag-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftghilliebushrag.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftSurvivalSkill-217-239": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        217,
+        239
+      ]
+    },
+    "vcraftghilliehood-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftghilliehood.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftSurvivalSkill-241-263": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        241,
+        263
+      ]
+    },
+    "vcraftghilliesuit-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftghilliesuit.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftSurvivalSkill-265-287": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        265,
+        287
+      ]
+    },
+    "vcraftghillietop-1-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftghillietop.c",
+      "lines": [
+        1,
+        62
+      ]
+    },
+    "tCraftSurvivalSkill-289-311": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        289,
+        311
+      ]
+    },
+    "vcraftimprovisedleatherbag-1-66": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftimprovisedleatherbag.c",
+      "lines": [
+        1,
+        66
+      ]
+    },
+    "tCraftSurvivalSkill-313-335": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        313,
+        335
+      ]
+    },
+    "vcraftleathercourierbag-1-63": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftleathercourierbag.c",
+      "lines": [
+        1,
+        63
+      ]
+    },
+    "tCraftSurvivalSkill-337-359": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        337,
+        359
+      ]
+    },
+    "vcraftleathersack-1-60": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftleathersack.c",
+      "lines": [
+        1,
+        60
+      ]
+    },
+    "tCraftSurvivalSkill-361-383": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        361,
+        383
+      ]
+    },
+    "vcraftspearbone-1-69": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftspearbone.c",
+      "lines": [
+        1,
+        69
+      ]
+    },
+    "tCraftSurvivalSkill-385-407": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        385,
+        407
+      ]
+    },
+    "vactioncraftstoneknifeenv-1-54": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actioncraftstoneknifeenv.c",
+      "lines": [
+        1,
+        54
+      ]
+    },
+    "tActionCraftKnifeEnv-1-15": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c",
+      "lines": [
+        1,
+        15
+      ]
+    },
+    "vactioncraftboneknifeenv-1-59": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actioncraftboneknifeenv.c",
+      "lines": [
+        1,
+        59
+      ]
+    },
+    "tActionCraftKnifeEnv-17-31": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c",
+      "lines": [
+        17,
+        31
+      ]
+    },
+    "vpluginrecipesmanager-53-57": {
+      "source": "vanilla",
+      "path": "scripts/4_world/plugins/pluginbase/pluginrecipesmanager.c",
+      "lines": [
+        53,
+        57
+      ]
+    },
+    "vcraftsplint-1-110": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftsplint.c",
+      "lines": [
+        1,
+        110
+      ]
+    },
+    "tCraftFishingSkill-1-95": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+      "lines": [
+        1,
+        95
+      ]
+    },
+    "tCraftSurvivalSkill-1-407": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "lines": [
+        1,
+        407
+      ]
+    },
+    "vcraftrag-1-126": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/craftrag.c",
+      "lines": [
+        1,
+        126
+      ]
+    },
+    "vrepairwithleathersewingkit-1-85": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/repairwithleathersewingkit.c",
+      "lines": [
+        1,
+        85
+      ]
+    },
+    "vcrafthanddrillkitbirch-1-63": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/crafthanddrillkitbirch.c",
+      "lines": [
+        1,
+        63
+      ]
+    },
+    "vcrafthanddrillkitpalm-1-63": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/crafthanddrillkitpalm.c",
+      "lines": [
+        1,
+        63
+      ]
+    },
+    "vfishingconsumables-1-44": {
+      "source": "vanilla",
+      "path": "scripts/4_world/entities/itembase/gear/consumables/fishingconsumables.c",
+      "lines": [
+        1,
+        44
+      ]
+    },
+    "vpluginrecipesmanagerbase-35-38": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/pluginrecipesmanagerbase.c",
+      "lines": [
+        35,
+        38
+      ]
+    },
+    "tActionFishingNew-86-115": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+      "lines": [
+        86,
+        115
+      ]
+    },
+    "vpluginrecipesmanagerbase-1-237": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/pluginrecipesmanagerbase.c",
+      "lines": [
+        1,
+        237
+      ]
+    },
+    "tTerjeRefillSurgicalKit-1-55": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+      "lines": [
+        1,
+        55
+      ]
+    },
+    "tTerjeSyringeFill-1-98": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeSyringeFill.c",
+      "lines": [
+        1,
+        98
+      ]
+    },
+    "tTerjeCraftSyringeFromInjector-1-93": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeCraftSyringeFromInjector.c",
+      "lines": [
+        1,
+        93
+      ]
+    },
+    "vactionfishingnew-484-492": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actionfishingnew.c",
+      "lines": [
+        484,
+        492
+      ]
+    },
+    "tActionFishingNew-1-84": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+      "lines": [
+        1,
+        84
+      ]
+    },
+    "tTerjeSettingsCollection-166-175": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        166,
+        175
+      ]
+    },
+    "tconfig-1-29": {
+      "source": "terje",
+      "path": "TerjeSkills/Fishing/config.cpp",
+      "lines": [
+        1,
+        29
+      ]
+    },
+    "vpluginrecipesmanagerbase-85-89": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/pluginrecipesmanagerbase.c",
+      "lines": [
+        85,
+        89
+      ]
+    },
+    "vpreparecarp-1-9": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/preparecarp.c",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    "vpreparefish-1-9": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/preparefish.c",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    "vprepareanimal-1-9": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipes/prepareanimal.c",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    "vrecipebase-95-98": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/recipes/recipebase.c",
+      "lines": [
+        95,
+        98
+      ]
+    },
+    "vcacontinuouscraft-1-80": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actioncomponents/cacontinuouscraft.c",
+      "lines": [
+        1,
+        80
+      ]
+    },
+    "tPrepareFish-1-14": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+      "lines": [
+        1,
+        14
+      ]
+    },
+    "tPrepareFish-90-107": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+      "lines": [
+        90,
+        107
+      ]
+    },
+    "tCAContinuousCraft-1-15": {
+      "source": "terje",
+      "path": "TerjeCore/Scripts/4_World/Classes/UserActionComponent/CAContinuousCraft.c",
+      "lines": [
+        1,
+        15
+      ]
+    },
+    "tTerjeSettingsCollection-174-174": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        174,
+        174
+      ]
+    },
+    "vactionskinning-21-28": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actionskinning.c",
+      "lines": [
+        21,
+        28
+      ]
+    },
+    "tActionSkinning-1-63": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+      "lines": [
+        1,
+        63
+      ]
+    },
+    "tTerjeSettingsCollection-158-158": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        158,
+        158
+      ]
+    },
+    "tconfig-17-39": {
+      "source": "terje",
+      "path": "TerjeSkills/Knifes/config.cpp",
+      "lines": [
+        17,
+        39
+      ]
+    },
+    "vcooking-283-337": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/cooking/cooking.c",
+      "lines": [
+        283,
+        337
+      ]
+    },
+    "tCooking-1-24": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Cooking.c",
+      "lines": [
+        1,
+        24
+      ]
+    },
+    "tTerjeSettingsCollection-151-151": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        151,
+        151
+      ]
+    },
+    "vactionplantseed-45-79": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/singleuse/actionplantseed.c",
+      "lines": [
+        45,
+        79
+      ]
+    },
+    "tActionPlantSeed-1-28": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionPlantSeed.c",
+      "lines": [
+        1,
+        28
+      ]
+    },
+    "tTerjeSettingsCollection-179-179": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        179,
+        179
+      ]
+    },
+    "tHungerMdfr-1-44": {
+      "source": "terje",
+      "path": "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+      "lines": [
+        1,
+        44
+      ]
+    },
+    "tHungerMdfr-1-57": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+      "lines": [
+        1,
+        57
+      ]
+    },
+    "vthirst-30-52": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/thirst.c",
+      "lines": [
+        30,
+        52
+      ]
+    },
+    "tThirstMdfr-1-44": {
+      "source": "terje",
+      "path": "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+      "lines": [
+        1,
+        44
+      ]
+    },
+    "tThirstMdfr-1-57": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+      "lines": [
+        1,
+        57
+      ]
+    },
+    "vstaminahandler-65-133": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/staminahandler.c",
+      "lines": [
+        65,
+        133
+      ]
+    },
+    "tStaminaHandler-1-32": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+      "lines": [
+        1,
+        32
+      ]
+    },
+    "tStaminaHandler-101-170": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+      "lines": [
+        101,
+        170
+      ]
+    },
+    "venvironment-844-890": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/environment/environment.c",
+      "lines": [
+        844,
+        890
+      ]
+    },
+    "tEnvironment-1-33": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/Environment/Environment.c",
+      "lines": [
+        1,
+        33
+      ]
+    },
+    "tTerjeSettingsCollection-143-143": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        143,
+        143
+      ]
+    },
+    "vsewingkit-1-37": {
+      "source": "vanilla",
+      "path": "scripts/4_world/entities/itembase/gear/tools/sewingkit.c",
+      "lines": [
+        1,
+        37
+      ]
+    },
+    "vactionsewself-40-55": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/medical/actionsewself.c",
+      "lines": [
+        40,
+        55
+      ]
+    },
+    "tItemBase-182-222": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c",
+      "lines": [
+        182,
+        222
+      ]
+    },
+    "tActionSurgeryBullet-1-46": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryBullet.c",
+      "lines": [
+        1,
+        46
+      ]
+    },
+    "vactionbandagebase-1-16": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/medical/actionbandagebase.c",
+      "lines": [
+        1,
+        16
+      ]
+    },
+    "vbleedingsourcesmanagerserver-79-94": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/bleedingsources/bleedingsourcesmanagerserver.c",
+      "lines": [
+        79,
+        94
+      ]
+    },
+    "tActionBandageBase-69-149": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+      "lines": [
+        69,
+        149
+      ]
+    },
+    "tBleedingSourcesManagerServer-15-43": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+      "lines": [
+        15,
+        43
+      ]
+    },
+    "tTerjeSettingsCollection-388-390": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        388,
+        390
+      ]
+    },
+    "tTerjeSettingsCollection-634-634": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        634,
+        634
+      ]
+    },
+    "vactionsplintself-32-43": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/medical/actionsplintself.c",
+      "lines": [
+        32,
+        43
+      ]
+    },
+    "vactionsplinttarget-26-41": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/medical/actionsplinttarget.c",
+      "lines": [
+        26,
+        41
+      ]
+    },
+    "tActionSplint-1-35": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c",
+      "lines": [
+        1,
+        35
+      ]
+    },
+    "tTerjePlayerModifierPain-1-37": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+      "lines": [
+        1,
+        37
+      ]
+    },
+    "tTerjeSettingsCollection-448-448": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        448,
+        448
+      ]
+    },
+    "tTerjeSettingsCollection-642-642": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        642,
+        642
+      ]
+    },
+    "vbloodregen-42-92": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/bloodregen.c",
+      "lines": [
+        42,
+        92
+      ]
+    },
+    "tBloodRegenMdfr-1-24": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/BloodRegenMdfr.c",
+      "lines": [
+        1,
+        24
+      ]
+    },
+    "tTerjeSettingsCollection-399-399": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        399,
+        399
+      ]
+    },
+    "vshock-33-77": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/shock.c",
+      "lines": [
+        33,
+        77
+      ]
+    },
+    "tShockMdfr-1-16": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/ShockMdfr.c",
+      "lines": [
+        1,
+        16
+      ]
+    },
+    "vactioncpr-46-62": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/medical/actioncpr.c",
+      "lines": [
+        46,
+        62
+      ]
+    },
+    "tActionCPR-1-59": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+      "lines": [
+        1,
+        59
+      ]
+    },
+    "tmedicine-101-112": {
+      "source": "terje",
+      "path": "TerjeMedicine/medicine.hpp",
+      "lines": [
+        101,
+        112
+      ]
+    },
+    "tTerjeSettingsCollection-660-660": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        660,
+        660
+      ]
+    },
+    "vdefibrillator-116-141": {
+      "source": "vanilla",
+      "path": "scripts/4_world/entities/itembase/defibrillator.c",
+      "lines": [
+        116,
+        141
+      ]
+    },
+    "tDefibrillator-1-37": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Entities/Defibrillator.c",
+      "lines": [
+        1,
+        37
+      ]
+    },
+    "tTerjeSettingsCollection-662-662": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        662,
+        662
+      ]
+    },
+    "vshock-61-78": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/shock.c",
+      "lines": [
+        61,
+        78
+      ]
+    },
+    "tTerjeSettingsCollection-653-662": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        653,
+        662
+      ]
+    },
+    "vmodifiersmanager-90-146": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiersmanager.c",
+      "lines": [
+        90,
+        146
+      ]
+    },
+    "tPlayerBase-22-48": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+      "lines": [
+        22,
+        48
+      ]
+    },
+    "tTerjePlayerModifierComa-1-138": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+      "lines": [
+        1,
+        138
+      ]
+    },
+    "vheatbuffer-41-76": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/conditions/heatbuffer.c",
+      "lines": [
+        41,
+        76
+      ]
+    },
+    "tTerjeSettingsCollection-412-419": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        412,
+        419
+      ]
+    },
+    "tTerjePlayerModifierSleeping-1-263": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+      "lines": [
+        1,
+        263
+      ]
+    },
+    "tTerjeSettingsCollection-429-447": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        429,
+        447
+      ]
+    },
+    "tTerjePlayerModifierMind-1-150": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+      "lines": [
+        1,
+        150
+      ]
+    },
+    "tTerjeSettingsCollection-461-469": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        461,
+        469
+      ]
+    },
+    "tTerjePlayerModifierSepsis-1-105": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+      "lines": [
+        1,
+        105
+      ]
+    },
+    "vheatbuffer-1-76": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/conditions/heatbuffer.c",
+      "lines": [
+        1,
+        76
+      ]
+    },
+    "tTerjeSettingsCollection-526-536": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        526,
+        536
+      ]
+    },
+    "tTerjePlayerModifierInfluenza-1-213": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+      "lines": [
+        1,
+        213
+      ]
+    },
+    "vplayeragentpool-49-76": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/transmissionagents/playeragentpool/playeragentpool.c",
+      "lines": [
+        49,
+        76
+      ]
+    },
+    "tTerjeSettingsCollection-483-499": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        483,
+        499
+      ]
+    },
+    "tTerjePlayerModifierPoison-1-182": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+      "lines": [
+        1,
+        182
+      ]
+    },
+    "tTerjeConsumableEffects-267-349": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+      "lines": [
+        267,
+        349
+      ]
+    },
+    "tTerjeSettingsCollection-542-546": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        542,
+        546
+      ]
+    },
+    "tTerjePlayerModifierOverdose-1-60": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+      "lines": [
+        1,
+        60
+      ]
+    },
+    "vmodifiersmanager-114-134": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiersmanager.c",
+      "lines": [
+        114,
+        134
+      ]
+    },
+    "tTerjeConsumableEffects-10-82": {
+      "source": "terje",
+      "path": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+      "lines": [
+        10,
+        82
+      ]
+    },
+    "tTerjeConsumableEffects-1-38": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+      "lines": [
+        1,
+        38
+      ]
+    },
+    "tTerjeConsumableEffects-260-265": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+      "lines": [
+        260,
+        265
+      ]
+    },
+    "tTerjePlayerModifierPain-37-128": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+      "lines": [
+        37,
+        128
+      ]
+    },
+    "tTerjeSkillsRegistry-117-128": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "lines": [
+        117,
+        128
+      ]
+    },
+    "tTerjeSettingsCollection-197-215": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        197,
+        215
+      ]
+    },
+    "tPlayerBase-92-107": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+      "lines": [
+        92,
+        107
+      ]
+    },
+    "vactiondigworms-1-15": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actiondigworms.c",
+      "lines": [
+        1,
+        15
+      ]
+    },
+    "vactiondiggardenplot-24-40": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actiondiggardenplot.c",
+      "lines": [
+        24,
+        40
+      ]
+    },
+    "tPlayerBase-25-38": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+      "lines": [
+        25,
+        38
+      ]
+    },
+    "vmissionserver-531-617": {
+      "source": "vanilla",
+      "path": "scripts/5_mission/mission/missionserver.c",
+      "lines": [
+        531,
+        617
+      ]
+    },
+    "tPlayerBase-40-82": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+      "lines": [
+        40,
+        82
+      ]
+    },
+    "tTerjeSettingsCollection-100-100": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        100,
+        100
+      ]
+    },
+    "tTerjeSettingsCollection-197-197": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        197,
+        197
+      ]
+    },
+    "tTerjeStartScreenContextSkills-72-94": {
+      "source": "terje",
+      "path": "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextSkills.c",
+      "lines": [
+        72,
+        94
+      ]
+    },
+    "venvironment-500-505": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/environment/environment.c",
+      "lines": [
+        500,
+        505
+      ]
+    },
+    "tEnvironment-1-32": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Environment/Environment.c",
+      "lines": [
+        1,
+        32
+      ]
+    },
+    "tTerjeSettingsCollection-523-533": {
+      "source": "terje",
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        523,
+        533
+      ]
+    },
+    "vcontaminatedarea-33-64": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/contaminatedarea/contaminatedarea.c",
+      "lines": [
+        33,
+        64
+      ]
+    },
+    "tTerjePlayerModifierRadioactiveScriptableAreas-1-58": {
+      "source": "terje",
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadioactiveScriptableAreas.c",
+      "lines": [
+        1,
+        58
+      ]
+    },
+    "tTerjePlayerModifierRadiation-1-75": {
+      "source": "terje",
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+      "lines": [
+        1,
+        75
+      ]
+    },
+    "tTerjeSettingsCollection-54-78": {
+      "source": "terje",
+      "path": "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "lines": [
+        54,
+        78
+      ]
+    },
+    "venvironment-1011-1070": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/environment/environment.c",
+      "lines": [
+        1011,
+        1070
+      ]
+    },
+    "vactionbuildpart-150-172": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/useractionscomponent/actions/continuous/actionbuildpart.c",
+      "lines": [
+        150,
+        172
+      ]
+    },
+    "tconfig-65-75": {
+      "source": "terje",
+      "path": "TerjeMedicine/FixVanilla/config.cpp",
+      "lines": [
+        65,
+        75
+      ]
+    },
+    "vundergroundstash-1-20": {
+      "source": "vanilla",
+      "path": "scripts/4_world/entities/undergroundstash.c",
+      "lines": [
+        1,
+        20
+      ]
+    },
+    "vmissionserver-531-558": {
+      "source": "vanilla",
+      "path": "scripts/5_mission/mission/missionserver.c",
+      "lines": [
+        531,
+        558
+      ]
+    },
+    "tconfig-1-36": {
+      "source": "terje",
+      "path": "TerjeSkills/UndergroundStash/config.cpp",
+      "lines": [
+        1,
+        36
+      ]
+    },
+    "tTerjeToSaveLootOnDeathCompatibility-1-9": {
+      "source": "terje",
+      "path": "TerjeStartScreen/Scripts/5_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+      "lines": [
+        1,
+        9
+      ]
+    },
+    "tTerjeToSaveLootOnDeathCompatibility-1-13": {
+      "source": "terje",
+      "path": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+      "lines": [
+        1,
+        13
+      ]
+    },
+    "tPluginRecipesManager-112-120": {
+      "source": "terje",
+      "path": "TerjeCore/Scripts/4_World/Plugins/PluginRecipesManager.c",
+      "lines": [
+        112,
+        120
+      ]
+    },
+    "vhunger-31-52": {
+      "source": "vanilla",
+      "path": "scripts/4_world/classes/playermodifiers/modifiers/hunger.c",
+      "lines": [
+        31,
+        52
+      ]
+    },
+    "tTerjeSkillsRegistry-29-43": {
+      "source": "terje",
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "lines": [
+        29,
+        43
+      ]
+    },
+    "tPlayerBase-12-17": {
+      "source": "terje",
+      "path": "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c",
+      "lines": [
+        12,
+        17
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "craft-fishing-rod",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "CraftFishingRod.Init / CanDo / Do",
+      "vanilla": "Rope plus an empty LongWoodenStick or SharpWoodenStick yields an improvised rod.",
+      "terje": "With a registered perk and skills accessor, require active fish.craftsman tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base fish XP once per helper call. Craftsman tiers set 35/45/55/65/75/100%.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "fish.craftsman"
+      ],
+      "conditions": [],
+      "items": [
+        "ImprovisedFishingRod"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftFishingRod"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_fish",
+        "Skills.EnablePerk_fish_craftsman"
+      ],
+      "evidence": [
+        "vcraftfishingrod-1-73",
+        "tCraftFishingSkill-1-23",
+        "tfishing-124-138",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-fish-net-trap",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftFishNetTrap.Init / CanDo / Do",
+      "vanilla": "Registered CraftFishNetTrap checks its vanilla inputs and produces FishNetTrap.",
+      "terje": "With a registered perk and skills accessor, require active fish.craftsman tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base fish XP once per helper call. Craftsman tiers set 35/45/55/65/75/100%.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "fish.craftsman"
+      ],
+      "conditions": [],
+      "items": [
+        "FishNetTrap"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftFishNetTrap"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_fish",
+        "Skills.EnablePerk_fish_craftsman"
+      ],
+      "evidence": [
+        "vcraftfishnettrap-1-62",
+        "tCraftFishingSkill-25-47",
+        "tfishing-124-138",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-bone-hook",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "CraftBoneHook.Init / CanDo / Do",
+      "vanilla": "A Bone unit and a listed cutting tool make a bone hook.",
+      "terje": "With a registered perk and skills accessor, require active fish.craftsman tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base fish XP once per helper call. Craftsman tiers set 35/45/55/65/75/100%.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "fish.craftsman"
+      ],
+      "conditions": [],
+      "items": [
+        "BoneHook"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftBoneHook"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_fish",
+        "Skills.EnablePerk_fish_craftsman"
+      ],
+      "evidence": [
+        "vcraftbonehook-1-99",
+        "tCraftFishingSkill-49-71",
+        "tfishing-124-138",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-wooden-hook",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "CraftWoodenHook.Init / CanDo / Do",
+      "vanilla": "One WoodenStick unit plus a listed tool such as StoneKnife or Screwdriver produces two WoodenHook results. Both inputs allow damage levels through 3.",
+      "terje": "With a registered perk and skills accessor, require active fish.craftsman tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base fish XP once per helper call. Craftsman tiers set 35/45/55/65/75/100%.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "fish.craftsman"
+      ],
+      "conditions": [],
+      "items": [
+        "WoodenHook",
+        "WoodenStick",
+        "StoneKnife",
+        "Screwdriver"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftWoodenHook"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_fish",
+        "Skills.EnablePerk_fish_craftsman"
+      ],
+      "evidence": [
+        "vcraftwoodenhook-1-99",
+        "tCraftFishingSkill-73-95",
+        "tfishing-124-138",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-hand-drill-kit",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "CraftHandDrillKit.Init / CanDo / Do",
+      "vanilla": "Oak bark with WoodenStick or Ammo_SharpStick makes a hand drill.",
+      "terje": "With a registered perk and skills accessor, require active surv.anctech tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.anctech"
+      ],
+      "conditions": [],
+      "items": [
+        "HandDrillKit"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftHandDrillKit"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_anctech"
+      ],
+      "evidence": [
+        "vcrafthanddrillkit-1-63",
+        "tCraftSurvivalSkill-1-23",
+        "tsurvival-86-100",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-arrow",
+      "category": "crafting",
+      "classification": "unresolved",
+      "status": "unresolved",
+      "importance": "low",
+      "symbol": "CraftArrow.Init / CanDo / Do",
+      "vanilla": "Definition present but registration commented out.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Do not plan around a class definition alone.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "Ammo_ArrowPrimitive"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftArrow"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftarrow-1-61",
+        "tCraftSurvivalSkill-25-47",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Other registration paths and actual availability unresolved."
+    },
+    {
+      "id": "craft-arrow-bone",
+      "category": "crafting",
+      "classification": "unresolved",
+      "status": "unresolved",
+      "importance": "low",
+      "symbol": "CraftArrowBone.Init / CanDo / Do",
+      "vanilla": "Definition present but registration commented out.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Do not plan around a class definition alone.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "Ammo_ArrowBoned"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftArrowBone"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftarrowbone-1-62",
+        "tCraftSurvivalSkill-49-71",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Other registration paths and actual availability unresolved."
+    },
+    {
+      "id": "craft-base-ball-bat-barbed",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftBaseBallBatBarbed.Init / CanDo / Do",
+      "vanilla": "Registered CraftBaseBallBatBarbed checks its vanilla inputs and produces BarbedBaseballBat.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "BarbedBaseballBat"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftBaseBallBatBarbed"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftbaseballbatbarbed-1-76",
+        "tCraftSurvivalSkill-73-95",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-base-ball-bat-nailed",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftBaseBallBatNailed.Init / CanDo / Do",
+      "vanilla": "Registered CraftBaseBallBatNailed checks its vanilla inputs and produces NailedBaseballBat.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "NailedBaseballBat"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftBaseBallBatNailed"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftbaseballbatnailed-1-59",
+        "tCraftSurvivalSkill-97-119",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-bone-knife",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "CraftBoneKnife.Init / CanDo / Do",
+      "vanilla": "Combine Bone with Stone or SmallStone.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "BoneKnife"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftBoneKnife"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftboneknife-1-73",
+        "tCraftSurvivalSkill-121-143",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-stone-knife",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "CraftStoneKnife.Init / CanDo / Do",
+      "vanilla": "Combine SmallStone with SmallStone or Stone.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "StoneKnife"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftStoneKnife"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftstoneknife-1-70",
+        "tCraftSurvivalSkill-145-167",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-spear-stone",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftSpearStone.Init / CanDo / Do",
+      "vanilla": "Registered CraftSpearStone checks its vanilla inputs and produces SpearStone.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "SpearStone"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftSpearStone"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftspearstone-1-69",
+        "tCraftSurvivalSkill-169-191",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-ghillie-attachment",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftGhillieAttachment.Init / CanDo / Do",
+      "vanilla": "Registered CraftGhillieAttachment checks its vanilla inputs and produces GhillieAtt_Tan.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "GhillieAtt_Tan"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftGhillieAttachment"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftghillieattachment-1-62",
+        "tCraftSurvivalSkill-193-215",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-ghillie-bushrag",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftGhillieBushrag.Init / CanDo / Do",
+      "vanilla": "Registered CraftGhillieBushrag checks its vanilla inputs and produces GhillieBushrag_Tan.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "GhillieBushrag_Tan"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftGhillieBushrag"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftghilliebushrag-1-62",
+        "tCraftSurvivalSkill-217-239",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-ghillie-hood",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftGhillieHood.Init / CanDo / Do",
+      "vanilla": "Registered CraftGhillieHood checks its vanilla inputs and produces GhillieHood_Tan.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "GhillieHood_Tan"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftGhillieHood"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftghilliehood-1-62",
+        "tCraftSurvivalSkill-241-263",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-ghillie-suit",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftGhillieSuit.Init / CanDo / Do",
+      "vanilla": "Registered CraftGhillieSuit checks its vanilla inputs and produces GhillieSuit_Tan.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "GhillieSuit_Tan"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftGhillieSuit"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftghilliesuit-1-62",
+        "tCraftSurvivalSkill-265-287",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-ghillie-top",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftGhillieTop.Init / CanDo / Do",
+      "vanilla": "Registered CraftGhillieTop checks its vanilla inputs and produces GhillieTop_Tan.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "GhillieTop_Tan"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftGhillieTop"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftghillietop-1-62",
+        "tCraftSurvivalSkill-289-311",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-improvised-leather-bag",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftImprovisedLeatherBag.Init / CanDo / Do",
+      "vanilla": "Registered CraftImprovisedLeatherBag checks its vanilla inputs and produces FurImprovisedBag.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "FurImprovisedBag"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftImprovisedLeatherBag"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftimprovisedleatherbag-1-66",
+        "tCraftSurvivalSkill-313-335",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-leather-courier-bag",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftLeatherCourierBag.Init / CanDo / Do",
+      "vanilla": "Registered CraftLeatherCourierBag checks its vanilla inputs and produces FurCourierBag.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "FurCourierBag"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftLeatherCourierBag"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftleathercourierbag-1-63",
+        "tCraftSurvivalSkill-337-359",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-leather-sack",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftLeatherSack.Init / CanDo / Do",
+      "vanilla": "Registered CraftLeatherSack checks its vanilla inputs and produces LeatherSack_Brown.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "LeatherSack_Brown"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftLeatherSack"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftleathersack-1-60",
+        "tCraftSurvivalSkill-361-383",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "craft-spear-bone",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftSpearBone.Init / CanDo / Do",
+      "vanilla": "Registered CraftSpearBone checks its vanilla inputs and produces SpearBone.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each result to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "SpearBone"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftSpearBone"
+      ],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vcraftspearbone-1-69",
+        "tCraftSurvivalSkill-385-407",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "vpluginrecipesmanager-53-57",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215"
+      ],
+      "limitations": "Unregistered perk or missing accessor passes through without quality or XP helper effects."
+    },
+    {
+      "id": "action-craft-stone-knife-env",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionCraftStoneKnifeEnv.ActionCondition / OnFinishProgressServer",
+      "vanilla": "Rock target and no unsplinted broken leg in ActionCondition. Completion spawns StoneKnife.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each cached spawn to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "StoneKnife"
+      ],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vactioncraftstoneknifeenv-1-54",
+        "tActionCraftKnifeEnv-1-15",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215",
+        "tPlayerBase-92-107"
+      ],
+      "limitations": "Quality depends on cached spawns."
+    },
+    {
+      "id": "action-craft-bone-knife-env",
+      "category": "crafting",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionCraftBoneKnifeEnv.ActionCondition / OnFinishProgressServer",
+      "vanilla": "Rock target and no unsplinted broken leg in ActionCondition. Completion spawns BoneKnife.",
+      "terje": "With a registered perk and skills accessor, require active surv.bushcraft tier 1 unless Skills.AllowCraftingWithoutPerks (default false). Completion sets each cached spawn to clamp(perk value, 0.1, 1) health, fallback 10%, and requests 10 base surv XP once per helper call.",
+      "superCall": "Original check first via &&. Original completion before helper.",
+      "impact": "Spend a point at skill level 1 before relying on this craft. Keep the vanilla inputs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.bushcraft"
+      ],
+      "conditions": [],
+      "items": [
+        "BoneKnife"
+      ],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.AllowCraftingWithoutPerks",
+        "Skills.CraftingExpGain",
+        "Skills.EnableSkill_surv",
+        "Skills.EnablePerk_surv_bushcraft"
+      ],
+      "evidence": [
+        "vactioncraftboneknifeenv-1-59",
+        "tActionCraftKnifeEnv-17-31",
+        "tsurvival-125-139",
+        "vpluginrecipesmanager-660-663",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "vrecipebase-479-566",
+        "tTerjeSkillsCraftingHelper-1-24",
+        "tTerjeSkillsCraftingHelper-1-53",
+        "tTerjePlayerSkillsAccessor-372-473",
+        "tTerjePlayerSkillsAccessor-566-581",
+        "tTerjeSettingsCollection-107-108",
+        "tTerjeSkillsRegistry-29-43",
+        "tTerjeSkillsRegistry-117-128",
+        "tTerjeSettingsCollection-197-215",
+        "tPlayerBase-92-107"
+      ],
+      "limitations": "Quality depends on cached spawns."
+    },
+    {
+      "id": "craftsplint",
+      "category": "crafting",
+      "classification": "unchanged",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftSplint.Init / CanDo",
+      "vanilla": "Rag branch requires at least four, BandageDressing full, duct tape at least half. See separate shemagh branch.",
+      "terje": "Registration retained. Neither skill recipe file declares this class. Separate drill classes do not inherit the oak gate.",
+      "superCall": "Managers delegate first.",
+      "impact": "Check inputs before assuming a perk requirement.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "Splint",
+        "Rag",
+        "BandageDressing"
+      ],
+      "catalog": [
+        "Rag",
+        "BandageDressing"
+      ],
+      "recipes": [
+        "CraftSplint"
+      ],
+      "settings": [],
+      "evidence": [
+        "vcraftsplint-1-110",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "tCraftFishingSkill-1-95",
+        "tCraftSurvivalSkill-1-407"
+      ],
+      "limitations": "Registration and named gate only. Map availability, config and other plugins untested."
+    },
+    {
+      "id": "craftrag",
+      "category": "crafting",
+      "classification": "unchanged",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftRag.Init / CanDo",
+      "vanilla": "Positive ragQuantity plus player-root or non-attachment test.",
+      "terje": "Registration retained. Neither skill recipe file declares this class. Separate drill classes do not inherit the oak gate.",
+      "superCall": "Managers delegate first.",
+      "impact": "Check inputs before assuming a perk requirement.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "Rag"
+      ],
+      "catalog": [
+        "Rag"
+      ],
+      "recipes": [
+        "CraftRag"
+      ],
+      "settings": [],
+      "evidence": [
+        "vcraftrag-1-126",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "tCraftFishingSkill-1-95",
+        "tCraftSurvivalSkill-1-407"
+      ],
+      "limitations": "Registration and named gate only. Map availability, config and other plugins untested."
+    },
+    {
+      "id": "repairwithleathersewingkit",
+      "category": "crafting",
+      "classification": "unchanged",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "RepairWithLeatherSewingKit.Init / CanDo",
+      "vanilla": "PluginRepairing.CanRepair and CanBeRepairedByCrafting.",
+      "terje": "Registration retained. Neither skill recipe file declares this class. Separate drill classes do not inherit the oak gate.",
+      "superCall": "Managers delegate first.",
+      "impact": "Check inputs before assuming a perk requirement.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "LeatherSewingKit"
+      ],
+      "catalog": [],
+      "recipes": [
+        "RepairWithLeatherSewingKit"
+      ],
+      "settings": [],
+      "evidence": [
+        "vrepairwithleathersewingkit-1-85",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "tCraftFishingSkill-1-95",
+        "tCraftSurvivalSkill-1-407"
+      ],
+      "limitations": "Registration and named gate only. Map availability, config and other plugins untested."
+    },
+    {
+      "id": "crafthanddrillkitbirch",
+      "category": "crafting",
+      "classification": "unchanged",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftHandDrillKitBirch.Init / CanDo",
+      "vanilla": "Direct RecipeBase subclass for birch.",
+      "terje": "Registration retained. Neither skill recipe file declares this class. Separate drill classes do not inherit the oak gate.",
+      "superCall": "Managers delegate first.",
+      "impact": "Check inputs before assuming a perk requirement.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "HandDrillKitBirch"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftHandDrillKitBirch"
+      ],
+      "settings": [],
+      "evidence": [
+        "vcrafthanddrillkitbirch-1-63",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "tCraftFishingSkill-1-95",
+        "tCraftSurvivalSkill-1-407"
+      ],
+      "limitations": "Registration and named gate only. Map availability, config and other plugins untested."
+    },
+    {
+      "id": "crafthanddrillkitpalm",
+      "category": "crafting",
+      "classification": "unchanged",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "CraftHandDrillKitPalm.Init / CanDo",
+      "vanilla": "Direct RecipeBase subclass for palm.",
+      "terje": "Registration retained. Neither skill recipe file declares this class. Separate drill classes do not inherit the oak gate.",
+      "superCall": "Managers delegate first.",
+      "impact": "Check inputs before assuming a perk requirement.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "HandDrillKitPalm"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftHandDrillKitPalm"
+      ],
+      "settings": [],
+      "evidence": [
+        "vcrafthanddrillkitpalm-1-63",
+        "vpluginrecipesmanagerbase-14-167",
+        "tPluginRecipesManagerBase-1-8",
+        "tPluginRecipesManagerBase-1-10",
+        "tPluginRecipesManagerBase-1-9",
+        "tCraftFishingSkill-1-95",
+        "tCraftSurvivalSkill-1-407"
+      ],
+      "limitations": "Registration and named gate only. Map availability, config and other plugins untested."
+    },
+    {
+      "id": "bait-conversion",
+      "category": "crafting",
+      "classification": "unresolved",
+      "status": "unresolved",
+      "importance": "high",
+      "symbol": "BaitBase.EEItemLocationChanged",
+      "vanilla": "CraftBait and CraftBoneBait already commented out. On dedicated server a configured legacy bait converts to hookType with attached Worm.",
+      "terje": "Tackle gates do not settle ordinary worm attachment.",
+      "superCall": "Vanilla calls super. Mod unresolved.",
+      "impact": "Do not attribute commented lines to Terje.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "Worm",
+        "Bait",
+        "BoneBait"
+      ],
+      "catalog": [],
+      "recipes": [
+        "CraftBait",
+        "CraftBoneBait"
+      ],
+      "settings": [],
+      "evidence": [
+        "vfishingconsumables-1-44",
+        "vpluginrecipesmanagerbase-35-38",
+        "tCraftFishingSkill-1-95",
+        "tActionFishingNew-86-115"
+      ],
+      "limitations": "Need matching slot configs."
+    },
+    {
+      "id": "medical-refillsurgicalkit",
+      "category": "crafting",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "TerjeRefillSurgicalKit.Init / CanDo / Do",
+      "vanilla": "PluginRecipesManagerBase.RegisterRecipies lacks this recipe.",
+      "terje": "Non-full terjeSurgeryKitRefill target plus surgical tool. Zero tool cleanness sets kit cleanness to zero.",
+      "superCall": "Manager delegates then adds recipe. New recipe methods implement their own logic.",
+      "impact": "Check cleanliness before refilling.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "TerjeSurgicalKit",
+        "TerjeSurgicalTool_ColorBase"
+      ],
+      "catalog": [
+        "TerjeSurgicalKit",
+        "TerjeSurgicalTool_ColorBase"
+      ],
+      "recipes": [
+        "TerjeRefillSurgicalKit"
+      ],
+      "settings": [],
+      "evidence": [
+        "vpluginrecipesmanagerbase-1-237",
+        "tPluginRecipesManagerBase-1-10",
+        "tTerjeRefillSurgicalKit-1-55"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "medical-syringefill",
+      "category": "crafting",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "TerjeSyringeFill.Init / CanDo / Do",
+      "vanilla": "PluginRecipesManagerBase.RegisterRecipies lacks this recipe.",
+      "terje": "Empty syringe and ampoule trigger replacement with the configured full syringe class.",
+      "superCall": "Manager delegates then adds recipe. New recipe methods implement their own logic.",
+      "impact": "Select the medicine before filling.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "TerjeSyringeEmpty",
+        "TerjeAmpouleBase"
+      ],
+      "catalog": [
+        "TerjeSyringeEmpty"
+      ],
+      "recipes": [
+        "TerjeSyringeFill"
+      ],
+      "settings": [],
+      "evidence": [
+        "vpluginrecipesmanagerbase-1-237",
+        "tPluginRecipesManagerBase-1-10",
+        "tTerjeSyringeFill-1-98"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "medical-craftsyringefrominjector",
+      "category": "crafting",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "TerjeCraftSyringeFromInjector.Init / CanDo",
+      "vanilla": "PluginRecipesManagerBase.RegisterRecipies lacks this recipe.",
+      "terje": "Listed tool plus medicalInjectorsCategory item consumes the injector to produce an empty improvised syringe.",
+      "superCall": "Manager delegates then adds recipe. New recipe methods implement their own logic.",
+      "impact": "Do not count on retaining the dose.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [
+        "TerjeImprovisedSyringeEmpty"
+      ],
+      "catalog": [
+        "TerjeImprovisedSyringeEmpty"
+      ],
+      "recipes": [
+        "TerjeCraftSyringeFromInjector"
+      ],
+      "settings": [],
+      "evidence": [
+        "vpluginrecipesmanagerbase-1-237",
+        "tPluginRecipesManagerBase-1-10",
+        "tTerjeCraftSyringeFromInjector-1-93"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "catch-retention",
+      "category": "fishing",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionFishingNew.TrySpawnCatch",
+      "vanilla": "Returns SpawnAndSetupCatch result.",
+      "terje": "With skills retain spawned result when U <= b + (1-b) × clamp(fish.catchmod,0,1), b defaults to 0.25. Delete rejects. Dedicated server requests 50 base XP per retained result, 25 on improvised rod.",
+      "superCall": "Spawns via super before roll.",
+      "impact": "Find a standard rod to train faster.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "fish",
+        "fish.fishmluck"
+      ],
+      "conditions": [],
+      "items": [
+        "FishingRod",
+        "ImprovisedFishingRod"
+      ],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.FishingOverrideBaseCatchChance",
+        "Skills.FishingSuccessCatchGainExp"
+      ],
+      "evidence": [
+        "vactionfishingnew-484-492",
+        "tActionFishingNew-1-84",
+        "tTerjeSettingsCollection-166-175",
+        "tconfig-1-29"
+      ],
+      "limitations": "Conditional retention only. Whole fish bonus and global XP modifiers separate."
+    },
+    {
+      "id": "fish-time",
+      "category": "cooking",
+      "classification": "configuration-dependent",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "PrepareFish.GetLengthInSecs / CAContinuousCraft.Setup",
+      "vanilla": "PrepareCarp inherits PrepareFish and PrepareAnimal's 1.5 animation units converted by RecipeBase.",
+      "terje": "Positive override supplies 30 seconds by default before crafting multiplier. Active quickclean scales by clamp(1+value,0,1).",
+      "superCall": "Length delegates for nonpositive override. Setup delegates first.",
+      "impact": "Allow time to clean fish in cover.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "fish.quickclean"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [
+        "PrepareCarp"
+      ],
+      "settings": [
+        "Skills.FishingOverrideSkinningTime"
+      ],
+      "evidence": [
+        "vpluginrecipesmanagerbase-85-89",
+        "vpreparecarp-1-9",
+        "vpreparefish-1-9",
+        "vprepareanimal-1-9",
+        "vrecipebase-95-98",
+        "vcacontinuouscraft-1-80",
+        "tPrepareFish-1-14",
+        "tPrepareFish-90-107",
+        "tCAContinuousCraft-1-15",
+        "tPluginRecipesManager-112-120",
+        "tTerjeSettingsCollection-174-174"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "skin-time",
+      "category": "hunting",
+      "classification": "configuration-dependent",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionSkinningCB.CreateActionComponent",
+      "vanilla": "Uses UATimeSpent.SKIN.",
+      "terje": "Positive override starts at 60 s. Apply eligible clamp(1+quickcut,0,1), tool multiplier, absolute tool override if present, then animal multiplier.",
+      "superCall": "Builds original component before conditional replacement.",
+      "impact": "Compare knives against the same animal.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "hunt.quickcut"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.HuntingOverrideSkinningTime"
+      ],
+      "evidence": [
+        "vactionskinning-21-28",
+        "tActionSkinning-1-63",
+        "tTerjeSettingsCollection-158-158",
+        "tconfig-17-39"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "stick-cooking",
+      "category": "cooking",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "Cooking.UpdateCookingStateOnStick",
+      "vanilla": "Returns 1 at cooking completion.",
+      "terje": "Dedicated server gives root player 5 base Survival XP on result 1 with non-burned item.",
+      "superCall": "Returns original result.",
+      "impact": "Avoid burning food to train Survival.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.SurvCookingOnStickExpGain"
+      ],
+      "evidence": [
+        "vcooking-283-337",
+        "tCooking-1-24",
+        "tTerjeSettingsCollection-151-151"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "planting",
+      "category": "farming",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "ActionPlantSeed.OnExecuteServer",
+      "vanilla": "Calls Process to resolve garden slot.",
+      "terje": "Records planter on garden and requests 10 base Farming XP after execution for player with skills without rechecking success.",
+      "superCall": "Delegates before XP.",
+      "impact": "Plant seeds for practice.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "farm"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.FarmingSeedPlantedExpGain"
+      ],
+      "evidence": [
+        "vactionplantseed-45-79",
+        "tActionPlantSeed-1-28",
+        "tTerjeSettingsCollection-179-179"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "hunger",
+      "category": "survival",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "HungerMdfr.OnTick",
+      "vanilla": "Movement rate × (reserve / maximum + base). Low reserve damage checks digestion.",
+      "terje": "Core retains drain formula and routes damage through Terje health. Skills multiplies drain by clamp(1+energconsmod,0,1) and similarly clamped idle, sprint or other movement perk. Separate perk scales damage.",
+      "superCall": "Core replaces tick. Skills delegates modifier hooks first.",
+      "impact": "Movement changes which perk applies.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "mtblsm.enrgsave",
+        "mtblsm.enrgcontr",
+        "mtblsm.enrgconta",
+        "mtblsm.reshunger"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vhunger-31-52",
+        "tHungerMdfr-1-44",
+        "tHungerMdfr-1-57"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "thirst",
+      "category": "survival",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ThirstMdfr.OnTick",
+      "vanilla": "Movement rate × (reserve / maximum + base). Low reserve damage checks digestion.",
+      "terje": "Core retains drain formula and routes damage through Terje health. Skills multiplies drain by clamp(1+energconsmod,0,1) and similarly clamped idle, sprint or other movement perk. Separate perk scales damage.",
+      "superCall": "Core replaces tick. Skills delegates modifier hooks first.",
+      "impact": "Movement changes which perk applies.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "mtblsm.watrsave",
+        "mtblsm.hydrcontr",
+        "mtblsm.watrconta",
+        "mtblsm.reswater"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vthirst-30-52",
+        "tThirstMdfr-1-44",
+        "tThirstMdfr-1-57"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "stamina",
+      "category": "survival",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "StaminaHandler.Update / StaminaConsumers.HasEnoughStaminaFor and HasEnoughStaminaToStart",
+      "vanilla": "Tests stamina, depletion and cap.",
+      "terje": "Current and cap scaled by max(1,1+athlc.maxstaminamod+3×enduring).",
+      "superCall": "Update and checks delegate.",
+      "impact": "Raw stamina alone does not establish eligibility.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "athlc.enduring"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vstaminahandler-65-133",
+        "tStaminaHandler-1-32",
+        "tStaminaHandler-101-170"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "temperature",
+      "category": "survival",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "Environment.GetEnvironmentTemperature",
+      "vanilla": "Local temperature includes water contact and shelter.",
+      "terje": "For living skilled players multiply departure from comfort by clamp(1+survtempmod×0.5,0,1), then negative deviations by clamp(1-coldres,0,1).",
+      "superCall": "Starts with super.",
+      "impact": "Cold resistance helps below comfort.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "surv.coldres"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.SurvTemperatureModifier"
+      ],
+      "evidence": [
+        "venvironment-844-890",
+        "tEnvironment-1-33",
+        "tTerjeSettingsCollection-143-143"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "sewing",
+      "category": "medicine",
+      "classification": "removed",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "SewingKit.SetActions / ActionSewSelf.OnFinishProgressServer → ItemBase.AddAction",
+      "vanilla": "Registers ActionSewSelf and ActionSewTarget. Self removes a bleeding source.",
+      "terje": "Intercepts each sewing request and adds matching viscera, bullet and stab procedures instead. Self bullet check requires eligible wound and usable quantity.",
+      "superCall": "Calls super for substitutes, returns before original. Other requests pass through.",
+      "impact": "Check wound type and tool. Tent and shelter requests still pass through.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [
+        "bullet_wound",
+        "stab_wound",
+        "internal_injury"
+      ],
+      "items": [
+        "SewingKit"
+      ],
+      "catalog": [
+        "SewingKit"
+      ],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vsewingkit-1-37",
+        "vactionsewself-40-55",
+        "tItemBase-182-222",
+        "tActionSurgeryBullet-1-46"
+      ],
+      "limitations": "Removal scoped to this registration route. See W04 for procedure-specific gates and outcomes."
+    },
+    {
+      "id": "bandaging",
+      "category": "medicine",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionBandageBase.ApplyBandage / BleedingSourcesManagerServer.RemoveMostSignificantBleedingSource",
+      "vanilla": "Removes most significant bleed through Ex, transmits agents and uses dressing.",
+      "terje": "Applies effects, tests non-disinfected gloves (15%) or bloody bare hands (25%) separately from item risk, each successful roll adds 0.1 sepsis. Operator cleanstr and patient sepsisres reduce risk. 50 base operator XP. Removal prioritizes stab then clean then dirty sutures, creating covered states.",
+      "superCall": "Apply delegates after checks. Removal delegates only without special state.",
+      "impact": "Clean hands or disinfect gloves and check dressing. Recheck covered wounds.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "med.cleanstr",
+        "immunity.sepsisres"
+      ],
+      "conditions": [
+        "sepsis",
+        "stab_wound",
+        "bandaged_wound",
+        "sutured_wound"
+      ],
+      "items": [
+        "Rag",
+        "BandageDressing"
+      ],
+      "catalog": [
+        "Rag",
+        "BandageDressing"
+      ],
+      "recipes": [],
+      "settings": [
+        "Medicine.BandagingSepsisChanceDH",
+        "Medicine.BandagingSepsisChanceDG",
+        "Medicine.BandagingSepsisModifier",
+        "Medicine.MedicineBandageExpGain"
+      ],
+      "evidence": [
+        "vactionbandagebase-1-16",
+        "vbleedingsourcesmanagerserver-79-94",
+        "tActionBandageBase-69-149",
+        "tBleedingSourcesManagerServer-15-43",
+        "tTerjeSettingsCollection-388-390",
+        "tTerjeSettingsCollection-634-634"
+      ],
+      "limitations": "Base chances for known operator. See W01 for separate exposure paths."
+    },
+    {
+      "id": "splint",
+      "category": "medicine",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionSplintSelf / ActionSplintTarget.OnFinishProgressServer + TerjePlayerModifierPain.OnServerFixedTick",
+      "vanilla": "ApplySplint runs on wearer.",
+      "terje": "Operator gains 100 base Medicine XP. Pain tick sets 2.2 if below 2.1 with broken legs, 1.2 if below 1.1 with splinted legs after higher-priority branches.",
+      "superCall": "Both actions delegate before XP. Added pain tick calls base.",
+      "impact": "Splinting can leave pain.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "med"
+      ],
+      "conditions": [
+        "pain"
+      ],
+      "items": [
+        "Splint"
+      ],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.MedicineSplintExpGain",
+        "Medicine.PainEnabled"
+      ],
+      "evidence": [
+        "vactionsplintself-32-43",
+        "vactionsplinttarget-26-41",
+        "tActionSplint-1-35",
+        "tTerjePlayerModifierPain-1-37",
+        "tTerjeSettingsCollection-448-448",
+        "tTerjeSettingsCollection-642-642"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "blood",
+      "category": "medicine",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "BloodRegenMdfr.GetRegenModifierEnergy",
+      "vanilla": "OnTick combines energy and water contributions to regeneration.",
+      "terje": "Multiply vanilla energy factor by 0.1 default and by 1+bloodreg when active.",
+      "superCall": "Scales super result.",
+      "impact": "Expect slower ordinary recovery even when fed.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.bloodreg"
+      ],
+      "conditions": [
+        "blood_regeneration"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.BloodRegenCommonModifier"
+      ],
+      "evidence": [
+        "vbloodregen-42-92",
+        "tBloodRegenMdfr-1-24",
+        "tTerjeSettingsCollection-399-399"
+      ],
+      "limitations": "Separate timed regeneration and transfusions excluded."
+    },
+    {
+      "id": "shock",
+      "category": "medicine",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "medium",
+      "symbol": "ShockMdfr.GetRefillSpeed",
+      "vanilla": "OnTick uses refill speed × elapsed time.",
+      "terje": "Multiply refill speed by 1+recshock.",
+      "superCall": "Scales super result.",
+      "impact": "Recovery rate varies by patient.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.recshock"
+      ],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vshock-33-77",
+        "tShockMdfr-1-16"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "cpr",
+      "category": "medicine",
+      "classification": "restricted",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionCPR.ActionCondition / OnFinishProgressServer",
+      "vanilla": "Unconscious target and no heavy held item. Finish gives 5 shock.",
+      "terje": "Registered med.brnlife requires active rescuer tier 1. In knockout with revival enabled add 1 health and/or 10 blood below corresponding LOW thresholds. Any correction skips normal finish that cycle. Disabled revival skips knockout finish.",
+      "superCall": "Eligibility delegates first. Finish delegates outside knockout or when stable and enabled.",
+      "impact": "Check rescuer perk and patient reserves. A cycle may give no shock.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "med.brnlife"
+      ],
+      "conditions": [
+        "coma"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.KnockoutReviveByCPR"
+      ],
+      "evidence": [
+        "vactioncpr-46-62",
+        "tActionCPR-1-59",
+        "tmedicine-101-112",
+        "tTerjeSettingsCollection-660-660"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "defib",
+      "category": "medicine",
+      "classification": "configuration-dependent",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "Defibrillator.DischargeServer",
+      "vanilla": "Toggles pulse, zeros shock and switches off.",
+      "terje": "Enabled knockout handler raises deficient health and blood to LOW thresholds and gives 100 shock.",
+      "superCall": "Early return on handled knockout. Otherwise vanilla discharge.",
+      "impact": "Distinguish knockout from ordinary unconsciousness before using it.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [
+        "coma"
+      ],
+      "items": [
+        "Defibrillator"
+      ],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.KnockoutReviveByDefib"
+      ],
+      "evidence": [
+        "vdefibrillator-116-141",
+        "tDefibrillator-1-37",
+        "tTerjeSettingsCollection-662-662"
+      ],
+      "limitations": "Discharge only. Does not establish action eligibility or guarantee recovery."
+    },
+    {
+      "id": "coma",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierComa.OnServerFixedTick",
+      "vanilla": "Vanilla shock refill uses ShockMdfr.",
+      "terje": "With damage allowed and start screen closed, critical health OR blood below CRITICAL can force shock zero. Knockout option adds a timed state with a positive maximum exceeded after 900 s by default setting health to zero. Finisher checks can end it earlier.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Address blood and health promptly. Do not rely on shock alone.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [
+        "coma"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.EnableMedicalComa",
+        "Medicine.EnableKnockoutToComa",
+        "Medicine.KnockoutTimeMax"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierComa-1-138",
+        "vshock-61-78",
+        "tTerjeSettingsCollection-653-662"
+      ],
+      "limitations": "See modifier for cooldown, adrenaline and finisher branches."
+    },
+    {
+      "id": "sleep",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierSleeping.OnServerFixedTick",
+      "vanilla": "HeatBufferMdfr tracks heat stage.",
+      "terje": "Eligible sleep uses 25 units/s with a positive heat buffer versus 10 ordinary before fsleep. Excess cold or heat takes precedence.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Warm up within comfort limits before resting.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.fsleep"
+      ],
+      "conditions": [
+        "sleep"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.SleepingEnabled",
+        "Medicine.SleepingIncCommon",
+        "Medicine.SleepingIncComfort"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierSleeping-1-263",
+        "vheatbuffer-41-76",
+        "tTerjeSettingsCollection-412-419"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "mind",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierMind.OnServerFixedTick",
+      "vanilla": "Manager registers BrainDiseaseMdfr.",
+      "terje": "Separate mental state uses common restoration or medication rate × (antidepressant level + 1), with irnmind modifiers. Brain agents also feed this system.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Monitor mental state separately from fatigue.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.irnmind"
+      ],
+      "conditions": [
+        "mind"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.MindEnabled"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierMind-1-150",
+        "tTerjeSettingsCollection-429-447"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "sepsis",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierSepsis.OnServerFixedTick",
+      "vanilla": "Manager registers two wound infection stages.",
+      "terje": "Positive sepsis grows by 0.001 × clamp(1-immunity,0.2,1) per second and active antisepsis subtracts 0.01 concurrently.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Check for an antisepsis effect before treating.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [
+        "sepsis"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.SepsisEnabled",
+        "Medicine.SepsisIncPerSec",
+        "Medicine.SepsisDecPerSec"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierSepsis-1-105",
+        "tTerjeSettingsCollection-461-469"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "influenza",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierInfluenza.OnServerFixedTick",
+      "vanilla": "Manager registers common cold and influenza.",
+      "terje": "Transfers vanilla influenza agents then removes them. Positive heat buffer can reduce illness strictly below 1.25 before ftwarm adjustment.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Get warm early. Do not assume warmth cures advanced illness.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.ftwarm",
+        "immunity.coldres"
+      ],
+      "conditions": [
+        "influenza"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.InfluenzaEnabled",
+        "Medicine.InfluenzaImmunityHealThreshold"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierInfluenza-1-213",
+        "vheatbuffer-1-76",
+        "tTerjeSettingsCollection-526-536"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "poison",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierPoison.OnServerFixedTick",
+      "vanilla": "PlayerAgentPool operates on agents and immunity.",
+      "terje": "Below 2.5 poison checks food poison. Below 3.5 checks salmonella, cholera and heavy metal. Transfer removes positive agent counts and caps contribution at three times the configured factor before immunity.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Check poisoning even when the original exposure differs.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.poisonres",
+        "immunity.svdinner"
+      ],
+      "conditions": [
+        "food_poisoning"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.PosionEnabled"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierPoison-1-182",
+        "vplayeragentpool-49-76",
+        "tTerjeSettingsCollection-483-499"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "overdose",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init → PlayerBase.OnTerjeRegisterModifiers / TerjePlayerModifierOverdose.OnServerFixedTick",
+      "vanilla": "Manager registers poisoning and painkiller modifiers.",
+      "terje": "Positive overdosedIncrement × amount adds burden. With damage enabled above 2 and shock above 50 a timed roll can zero shock. Above 3 lose 2.5 × excess health/s.",
+      "superCall": "Registration and added tick delegate to their respective bases.",
+      "impact": "Check accumulated burden before redosing.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "immunity.intoxicres"
+      ],
+      "conditions": [
+        "overdose"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.OverdoseEnabled",
+        "Medicine.OverdoseCriticalDmgMultiplier"
+      ],
+      "evidence": [
+        "vmodifiersmanager-90-146",
+        "tPlayerBase-22-48",
+        "tTerjePlayerModifierOverdose-1-60",
+        "tTerjeConsumableEffects-267-349",
+        "tTerjeSettingsCollection-542-546"
+      ],
+      "limitations": ""
+    },
+    {
+      "id": "analgesia",
+      "category": "medicine",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ModifiersManager.Init / TerjeConsumableEffects.Apply and TerjeApplyPositiveEffects / TerjePlayerModifierPain.OnServerFixedTick",
+      "vanilla": "Manager registers PainKillersMdfr.",
+      "terje": "Recipient anestlog adds one to positive levels below 3. Equal or stronger positive-time dose sets min(item cap or 1800 s, remaining + duration × amount × (1+pharmac)). Pain tick compares strength with pain level and drives vanilla modifiers.",
+      "superCall": "Medicine positive effects delegate after custom handling. Pain tick delegates first.",
+      "impact": "Compare strength before repeating a dose.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [
+        "med.anestlog",
+        "med.pharmac"
+      ],
+      "conditions": [
+        "pain"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.PainEnabled"
+      ],
+      "evidence": [
+        "vmodifiersmanager-114-134",
+        "tTerjeConsumableEffects-10-82",
+        "tTerjeConsumableEffects-1-38",
+        "tTerjeConsumableEffects-260-265",
+        "tTerjePlayerModifierPain-37-128",
+        "tTerjeSettingsCollection-448-448"
+      ],
+      "limitations": "Only items entering the Terje positive channel. No claim about every pill."
+    },
+    {
+      "id": "cold-ground",
+      "category": "farming",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ActionDigWormsCB.CreateActionComponent / ActionDigGardenPlot.ActionCondition → PlayerBase.GetInColdArea",
+      "vanilla": "Cold multiplies worm digging time after the knife ×1.2 check and blocks client garden placement when the check is enabled.",
+      "terje": "Active farm.coldgrnd makes the cold query false for both callers.",
+      "superCall": "Delegates first, masks true.",
+      "impact": "The Farming perk also affects obtaining bait.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [
+        "farm.coldgrnd"
+      ],
+      "conditions": [],
+      "items": [
+        "Worm"
+      ],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vactiondigworms-1-15",
+        "vactiondiggardenplot-24-40",
+        "tPlayerBase-25-38"
+      ],
+      "limitations": "Independent vanilla disableColdAreaPlacementCheck and other placement checks remain."
+    },
+    {
+      "id": "spawn",
+      "category": "progression",
+      "classification": "configuration-dependent",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "MissionServer.OnClientNewEvent / PlayerBase.OnTerjeProfileFirstCreation and OnTerjePlayerRespawned",
+      "vanilla": "New character path includes equipment setup.",
+      "terje": "Dedicated first profile grants positive configured XP per skill (default 0). ResetAllOnDeath defaults false. If true, reset then reapply initial grants. Optional StartScreen Apply sets selected levels separately.",
+      "superCall": "Added callbacks call their bases.",
+      "impact": "Check active perks even on a new spawn.",
+      "modules": [
+        "TerjeCore",
+        "TerjeSkills"
+      ],
+      "skills": [],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Skills.InitialExpSkill_ID",
+        "Skills.ResetAllOnDeath"
+      ],
+      "evidence": [
+        "vmissionserver-531-617",
+        "tPlayerBase-40-82",
+        "tTerjeSettingsCollection-100-100",
+        "tTerjeSettingsCollection-197-197",
+        "tTerjeStartScreenContextSkills-72-94"
+      ],
+      "limitations": "StartScreen only when installed and selection applied. No ordering guarantee for other profile mods."
+    },
+    {
+      "id": "fever",
+      "category": "medicine",
+      "classification": "modified",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "Environment.GetPlayerHeat",
+      "vanilla": "Speed × default entity heat.",
+      "terje": "For living players with stats, add 20 per positive influenza level and 25 per positive rabies level by default.",
+      "superCall": "Starts with super.",
+      "impact": "Illness changes heat even at the same pace.",
+      "modules": [
+        "TerjeCore",
+        "TerjeMedicine"
+      ],
+      "skills": [],
+      "conditions": [
+        "influenza",
+        "rabies"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Medicine.InfluenzaBodyTemperatureModifier",
+        "Medicine.RabiesBodyTemperatureModifier"
+      ],
+      "evidence": [
+        "venvironment-500-505",
+        "tEnvironment-1-32",
+        "tTerjeSettingsCollection-523-533"
+      ],
+      "limitations": "Internal heat units, not degrees."
+    },
+    {
+      "id": "radiation",
+      "category": "exposure",
+      "classification": "added",
+      "status": "verified-source",
+      "importance": "high",
+      "symbol": "ContaminatedArea_Static.InitZoneServer / PlayerBase.OnTerjeRegisterModifiers and radiation OnServerFixedTick",
+      "vanilla": "Vanilla static contaminated area can create a trigger.",
+      "terje": "Separate rad area calculation considers stronger rain outdoors and nearby entities. After decay, accumulator >1500 adds 0.05 sickness/s on the critical branch.",
+      "superCall": "Registration and both ticks delegate. Separate from vanilla zone.",
+      "impact": "Roof cover can block the rain contribution but cannot establish safety.",
+      "modules": [
+        "TerjeCore",
+        "TerjeRadiation"
+      ],
+      "skills": [],
+      "conditions": [
+        "radiation"
+      ],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [
+        "Radiation.BufferCriticalDiseaseThrshld",
+        "Radiation.BufferCriticalDiseaseIncrement",
+        "Radiation.AreasPowerMod",
+        "Radiation.ZonePowerRadLimit",
+        "Radiation.NearestObjectsTransferRadius",
+        "Radiation.NearestObjectsTransferThreshold"
+      ],
+      "evidence": [
+        "vcontaminatedarea-33-64",
+        "tPlayerBase-12-17",
+        "tTerjePlayerModifierRadioactiveScriptableAreas-1-58",
+        "tTerjePlayerModifierRadiation-1-75",
+        "tTerjeSettingsCollection-54-78"
+      ],
+      "limitations": "Map and server exposure configuration required."
+    },
+    {
+      "id": "wetness",
+      "category": "wetness",
+      "classification": "unresolved",
+      "status": "unresolved",
+      "importance": "medium",
+      "symbol": "Environment.ProcessItemsWetness",
+      "vanilla": "Processes worn items.",
+      "terje": "Temperature and body heat changes do not establish a change to moisture transfer.",
+      "superCall": "No direct override verified.",
+      "impact": "Check server configuration before assuming a difference.",
+      "modules": [],
+      "skills": [],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "venvironment-1011-1070",
+        "tEnvironment-1-33",
+        "tEnvironment-1-32"
+      ],
+      "limitations": "Requires complete load order and matching configs."
+    },
+    {
+      "id": "construction",
+      "category": "construction",
+      "classification": "unresolved",
+      "status": "unresolved",
+      "importance": "medium",
+      "symbol": "ActionBuildPart.OnFinishProgressServer",
+      "vanilla": "Checks CanBuildPart with tool.",
+      "terje": "ConstructionHelmet is an armor config match only.",
+      "superCall": "No direct override verified.",
+      "impact": "Check server configuration before assuming a difference.",
+      "modules": [],
+      "skills": [],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vactionbuildpart-150-172",
+        "tconfig-65-75"
+      ],
+      "limitations": "Requires complete load order and matching configs."
+    },
+    {
+      "id": "loot",
+      "category": "loot",
+      "classification": "unresolved",
+      "status": "unresolved",
+      "importance": "medium",
+      "symbol": "UndergroundStash.GetStashedItem / MissionServer.EquipCharacter",
+      "vanilla": "Stash reads cargo. New character path equips gear.",
+      "terje": "Stash model config and conditional SATORU_SAVE_LOOT_ON_DEATH_MOD compatibility (empty SL_EquipCharacter, load at OnServerDone) do not establish loot spawn changes.",
+      "superCall": "No direct override verified.",
+      "impact": "Check server configuration before assuming a difference.",
+      "modules": [],
+      "skills": [],
+      "conditions": [],
+      "items": [],
+      "catalog": [],
+      "recipes": [],
+      "settings": [],
+      "evidence": [
+        "vundergroundstash-1-20",
+        "vmissionserver-531-558",
+        "tconfig-1-36",
+        "tTerjeToSaveLootOnDeathCompatibility-1-9",
+        "tTerjeToSaveLootOnDeathCompatibility-1-13"
+      ],
+      "limitations": "Requires complete load order and matching configs."
+    }
+  ]
+}

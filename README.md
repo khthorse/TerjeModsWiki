@@ -92,3 +92,27 @@ The mind depletion selector keeps all valid antidepressant strengths selectable 
 The existing treatment selector now estimates continuous medicine coverage and recovery time for influenza, food poisoning, biohazard, rabies, zombie virus, bruises, concussion and radiation after its buffer is removed. Mind and sepsis retain their specialized calculations. Surgical injury pages embed the appropriate existing surgery calculator. Symptoms appear before treatment; duration, strength, overdose and adverse effects are explained in context. See [recovery calculator research](research/medical-recovery-calculators.md) for assumptions, hidden severity ranges, exact source paths and remaining models.
 
 Sleep deprivation now links all five energy drinks and compares volume-dependent fatigue recovery with normal and heat-buffer sleep. The calculator uses source-configured rates per second and duration per ml, subtracts baseline awake depletion, and explains stronger/equal/weaker effect stacking. Full-can capacities and exact live tick timing remain unverified; see research/hud-notifiers.md.
+
+## Research integration
+
+See the [integration review](research/integration-w26.md) for evidence, tests and remaining limits.
+Explore [crafting](research/crafting.md) and [changes from vanilla](research/vanilla-differences.md).
+The [configuration resolver](research/config-resolution.md), [server profiles](research/server-profiles.md)
+and [timed treatment model](research/treatment-simulation.md) are development interfaces.
+The poisoning calculator includes a single-application estimate. Site calculators still assume upstream defaults.
+
+## Radiation
+
+See the [player guide](research/radiation-guide.md) and [equipment, exposure and source reference](research/radiation.md).
+
+## Character creation and respawning
+
+[Player guide](research/character-guide.md) · [Server settings, persistence and source evidence](research/character-lifecycle.md)
+
+## Survival research
+
+[Food, weather, camp and carrying weight](research/survival.md) documents the pinned scripts and limits. Open Guides in the wiki for **Food, drinks and travel** and **Cold weather, camp and carrying weight**. Run `node --test tests/survival.test.mjs` for the calculation checks.
+
+## Development and publication
+
+See [deployment architecture](research/deployment.md). Worker PRs target main; successful main builds provide the private iMac preview artifact. The release branch automatically publishes the stable wiki after validation.

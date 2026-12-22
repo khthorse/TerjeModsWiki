@@ -1,0 +1,1325 @@
+{
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "scope": "Selected files only. Unverified lexical candidates. No baseline index in this snapshot.",
+  "columns": [
+    "line",
+    "kind",
+    "symbol",
+    "base / super hint / call / value",
+    "optional target"
+  ],
+  "files": [
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/Crafting/RecipeBase.c",
+      "candidates": [
+        [1,"modded","RecipeBase",""]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/Medicine/TerjeConsumableEffects.c",
+      "candidates": [
+        [1,"class","TerjeConsumableEffects",""]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+      "candidates": [
+        [1,"modded","HungerMdfr",""],
+        [3,"override","HungerMdfr.OnTick","none seen"]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+      "candidates": [
+        [1,"modded","ThirstMdfr",""],
+        [3,"override","ThirstMdfr.OnTick","none seen"]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/Skills/TerjeSkillsCraftingHelper.c",
+      "candidates": [
+        [1,"class","TerjeSkillsCraftingHelper",""]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/Skills/TerjeSkillsRegistry.c",
+      "candidates": [
+        [13,"class","TerjeSkillsRegistry",""],
+        [74,"class","TerjeSkillCfg",""],
+        [241,"class","TerjePerkCfg",""],
+        [334,"class","TerjeSkillModifierCfg",""]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Classes/UserActionComponent/CAContinuousCraft.c",
+      "candidates": [
+        [1,"modded","CAContinuousCraft",""],
+        [3,"override","CAContinuousCraft.Setup","seen"]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Entities/DayZPlayerImplement.c",
+      "candidates": [
+        [1,"modded","DayZPlayerImplement",""],
+        [15,"override","DayZPlayerImplement.PlaySound","seen"]
+      ]
+    },
+    {
+      "path": "TerjeCore/Scripts/4_World/Plugins/PluginRecipesManager.c",
+      "candidates": [
+        [1,"modded","PluginRecipesManager",""],
+        [7,"override","PluginRecipesManager.OnInit","seen"],
+        [102,"registration","PluginRecipesManager","RegisterRecipe","terjeCustomRecipe"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Ampouls/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeMedicine_Ampouls",""],
+        [15,"config","CfgVehicles",""],
+        [18,"config","CfgVehicles.TerjeAmpouleBase","Inventory_Base"],
+        [50,"config","CfgVehicles.TerjeAmpouleBase.DamageSystem",""],
+        [52,"config","CfgVehicles.TerjeAmpouleBase.DamageSystem.GlobalHealth",""],
+        [54,"config","CfgVehicles.TerjeAmpouleBase.DamageSystem.GlobalHealth.Health",""],
+        [71,"config","CfgVehicles.TerjeAmpouleAlcohol","TerjeAmpouleBase"],
+        [84,"config","CfgVehicles.TerjeAmpouleAmoxivan","TerjeAmpouleBase"],
+        [94,"config","CfgVehicles.TerjeAmpouleNovacaine","TerjeAmpouleBase"],
+        [104,"config","CfgVehicles.TerjeAmpouleMetoclopramid","TerjeAmpouleBase"],
+        [114,"config","CfgVehicles.TerjeAmpouleNeirox","TerjeAmpouleBase"],
+        [123,"config","CfgVehicles.TerjeAmpouleErythropoetin","TerjeAmpouleBase"],
+        [133,"config","CfgVehicles.TerjeAmpouleAdrenalin","TerjeAmpouleBase"],
+        [143,"config","CfgVehicles.TerjeAmpoulePentacin","TerjeAmpouleBase"],
+        [153,"config","CfgVehicles.TerjeAmpouleMetralindole","TerjeAmpouleBase"],
+        [163,"config","CfgVehicles.TerjeAmpouleVaxicam","TerjeAmpouleBase"],
+        [172,"config","CfgVehicles.TerjeAmpouleZerivax","TerjeAmpouleBase"],
+        [182,"config","CfgVehicles.TerjeAmpouleRabivax","TerjeAmpouleBase"],
+        [192,"config","CfgVehicles.TerjeAmpouleRabinoline","TerjeAmpouleBase"],
+        [202,"config","CfgVehicles.TerjeAmpouleNeirocetal","TerjeAmpouleBase"],
+        [213,"config","CfgVehicles.TerjeAmpouleKetarol","TerjeAmpouleBase"],
+        [225,"config","CfgVehicles.TerjeAmpouleFlemoclav","TerjeAmpouleBase"],
+        [236,"config","CfgVehicles.TerjeAmpouleImipenem","TerjeAmpouleBase"],
+        [247,"config","CfgVehicles.TerjeAmpouleMorphine","TerjeAmpouleBase"],
+        [257,"config","CfgVehicles.TerjeAmpouleGexobarbital","TerjeAmpouleBase"],
+        [267,"config","CfgVehicles.TerjeAmpouleKetamin","TerjeAmpouleBase"],
+        [277,"config","CfgVehicles.TerjeAmpouleHeptral","TerjeAmpouleBase"],
+        [287,"config","CfgVehicles.TerjeAmpouleCarboxyme","TerjeAmpouleBase"],
+        [297,"config","CfgVehicles.TerjeAmpouleActaparoxetine","TerjeAmpouleBase"],
+        [307,"config","CfgVehicles.TerjeAmpouleAmitriptyline","TerjeAmpouleBase"],
+        [317,"config","CfgVehicles.TerjeAmpouleRifampicyne","TerjeAmpouleBase"],
+        [327,"config","CfgVehicles.TerjeAmpouleZivirol","TerjeAmpouleBase"],
+        [340,"config","CfgVehicles.TerjeAmpoulePotassiumCyanide","TerjeAmpouleBase"],
+        [350,"config","CfgVehicles.TerjeAmpouleArsenic","TerjeAmpouleBase"],
+        [359,"config","CfgVehicles.TerjeAmpouleBeladonna","TerjeAmpouleBase"],
+        [369,"config","CfgVehicles.TerjeAmpouleStrychnine","TerjeAmpouleBase"],
+        [380,"config","CfgVehicles.TerjeAmpouleKonyin","TerjeAmpouleBase"],
+        [391,"config","CfgVehicles.StaticObj_TerjeAmpoule","HouseNoDestruct"],
+        [397,"config","CfgVehicles.StaticObj_TerjeAmpouleAlcohol","StaticObj_TerjeAmpoule"],
+        [403,"config","CfgVehicles.StaticObj_TerjeAmpouleAmoxivan","StaticObj_TerjeAmpoule"],
+        [409,"config","CfgVehicles.StaticObj_TerjeAmpouleNovacaine","StaticObj_TerjeAmpoule"],
+        [415,"config","CfgVehicles.StaticObj_TerjeAmpouleMetoclopramid","StaticObj_TerjeAmpoule"],
+        [421,"config","CfgVehicles.StaticObj_TerjeAmpouleNeirox","StaticObj_TerjeAmpoule"],
+        [427,"config","CfgVehicles.StaticObj_TerjeAmpouleErythropoetin","StaticObj_TerjeAmpoule"],
+        [433,"config","CfgVehicles.StaticObj_TerjeAmpouleAdrenalin","StaticObj_TerjeAmpoule"],
+        [439,"config","CfgVehicles.StaticObj_TerjeAmpoulePentacin","StaticObj_TerjeAmpoule"],
+        [445,"config","CfgVehicles.StaticObj_TerjeAmpouleMetralindole","StaticObj_TerjeAmpoule"],
+        [451,"config","CfgVehicles.StaticObj_TerjeAmpouleVaxicam","StaticObj_TerjeAmpoule"],
+        [457,"config","CfgVehicles.StaticObj_TerjeAmpouleZerivax","StaticObj_TerjeAmpoule"],
+        [463,"config","CfgVehicles.StaticObj_TerjeAmpouleRabivax","StaticObj_TerjeAmpoule"],
+        [469,"config","CfgVehicles.StaticObj_TerjeAmpouleRabinoline","StaticObj_TerjeAmpoule"],
+        [475,"config","CfgVehicles.StaticObj_TerjeAmpouleNeirocetal","StaticObj_TerjeAmpoule"],
+        [481,"config","CfgVehicles.StaticObj_TerjeAmpouleKetarol","StaticObj_TerjeAmpoule"],
+        [487,"config","CfgVehicles.StaticObj_TerjeAmpouleFlemoclav","StaticObj_TerjeAmpoule"],
+        [493,"config","CfgVehicles.StaticObj_TerjeAmpouleImipenem","StaticObj_TerjeAmpoule"],
+        [499,"config","CfgVehicles.StaticObj_TerjeAmpouleMorphine","StaticObj_TerjeAmpoule"],
+        [505,"config","CfgVehicles.StaticObj_TerjeAmpouleGexobarbital","StaticObj_TerjeAmpoule"],
+        [511,"config","CfgVehicles.StaticObj_TerjeAmpouleKetamin","StaticObj_TerjeAmpoule"],
+        [517,"config","CfgVehicles.StaticObj_TerjeAmpouleHeptral","StaticObj_TerjeAmpoule"],
+        [523,"config","CfgVehicles.StaticObj_TerjeAmpouleCarboxyme","StaticObj_TerjeAmpoule"],
+        [529,"config","CfgVehicles.StaticObj_TerjeAmpouleActaparoxetine","StaticObj_TerjeAmpoule"],
+        [535,"config","CfgVehicles.StaticObj_TerjeAmpouleAmitriptyline","StaticObj_TerjeAmpoule"],
+        [541,"config","CfgVehicles.StaticObj_TerjeAmpouleRifampicyne","StaticObj_TerjeAmpoule"],
+        [547,"config","CfgVehicles.StaticObj_TerjeAmpouleZivirol","StaticObj_TerjeAmpoule"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/FixVanilla/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeMedicine_FixVanilla",""],
+        [15,"config","CfgVehicles",""],
+        [21,"config","CfgVehicles.PlateCarrierVest","Clothing"],
+        [23,"config","CfgVehicles.PlateCarrierVest.Protection",""],
+        [30,"config","CfgVehicles.PressVest_ColorBase","Clothing"],
+        [32,"config","CfgVehicles.PressVest_ColorBase.Protection",""],
+        [39,"config","CfgVehicles.PoliceVest","Clothing"],
+        [41,"config","CfgVehicles.PoliceVest.Protection",""],
+        [48,"config","CfgVehicles.BallisticHelmet_ColorBase","Clothing"],
+        [50,"config","CfgVehicles.BallisticHelmet_ColorBase.Protection",""],
+        [57,"config","CfgVehicles.ZSh3PilotHelmet","Clothing"],
+        [59,"config","CfgVehicles.ZSh3PilotHelmet.Protection",""],
+        [65,"config","CfgVehicles.ConstructionHelmet_ColorBase","Clothing"],
+        [67,"config","CfgVehicles.ConstructionHelmet_ColorBase.Protection",""],
+        [73,"config","CfgVehicles.MotoHelmet_ColorBase","Clothing"],
+        [75,"config","CfgVehicles.MotoHelmet_ColorBase.Protection",""],
+        [81,"config","CfgVehicles.DarkMotoHelmet_ColorBase","Clothing"],
+        [83,"config","CfgVehicles.DarkMotoHelmet_ColorBase.Protection",""],
+        [89,"config","CfgVehicles.TankerHelmet","Clothing"],
+        [91,"config","CfgVehicles.TankerHelmet.Protection",""],
+        [97,"config","CfgVehicles.GorkaHelmet","Clothing"],
+        [99,"config","CfgVehicles.GorkaHelmet.Protection",""],
+        [105,"config","CfgVehicles.FirefightersHelmet_ColorBase","Clothing"],
+        [107,"config","CfgVehicles.FirefightersHelmet_ColorBase.Protection",""],
+        [113,"config","CfgVehicles.SkateHelmet_ColorBase","Clothing"],
+        [115,"config","CfgVehicles.SkateHelmet_ColorBase.Protection",""],
+        [121,"config","CfgVehicles.Ssh68Helmet","Clothing"],
+        [123,"config","CfgVehicles.Ssh68Helmet.Protection",""],
+        [130,"config","CfgVehicles.DirtBikeHelmet_ColorBase","Clothing"],
+        [132,"config","CfgVehicles.DirtBikeHelmet_ColorBase.Protection",""],
+        [138,"config","CfgVehicles.HockeyHelmet_ColorBase","Clothing"],
+        [140,"config","CfgVehicles.HockeyHelmet_ColorBase.Protection",""],
+        [146,"config","CfgVehicles.Mich2001Helmet","Clothing"],
+        [148,"config","CfgVehicles.Mich2001Helmet.Protection",""],
+        [155,"config","CfgVehicles.T56TankerHelmet_ColorBase","Clothing"],
+        [157,"config","CfgVehicles.T56TankerHelmet_ColorBase.Protection",""],
+        [164,"config","CfgVehicles.Chestplate","Clothing"],
+        [166,"config","CfgVehicles.Chestplate.Protection",""],
+        [173,"config","CfgVehicles.Chainmail","Clothing"],
+        [175,"config","CfgVehicles.Chainmail.Protection",""],
+        [182,"config","CfgVehicles.Chainmail_Leggings","Clothing"],
+        [184,"config","CfgVehicles.Chainmail_Leggings.Protection",""],
+        [191,"config","CfgVehicles.Chainmail_Coif","Clothing"],
+        [193,"config","CfgVehicles.Chainmail_Coif.Protection",""],
+        [200,"config","CfgVehicles.GreatHelm","Clothing"],
+        [202,"config","CfgVehicles.GreatHelm.Protection",""],
+        [209,"config","CfgVehicles.NorseHelm","Clothing"],
+        [211,"config","CfgVehicles.NorseHelm.Protection",""],
+        [218,"config","CfgVehicles.BandageDressing","Inventory_Base"],
+        [224,"config","CfgVehicles.Thermometer","Inventory_Base"],
+        [229,"config","CfgVehicles.Bandana_ColorBase","Clothing"],
+        [234,"config","CfgVehicles.Rag","Inventory_Base"],
+        [244,"config","CfgVehicles.SurgicalGloves_ColorBase","Clothing"],
+        [252,"config","CfgVehicles.VitaminBottle","Edible_Base"],
+        [261,"config","CfgVehicles.PurificationTablets","Edible_Base"],
+        [266,"config","CfgVehicles.IodineTincture","Edible_Base"],
+        [271,"config","CfgVehicles.DisinfectantAlcohol","Edible_Base"],
+        [276,"config","CfgVehicles.DisinfectantSpray","Edible_Base"],
+        [281,"config","CfgVehicles.SalineBag","Inventory_Base"],
+        [286,"config","CfgVehicles.StartKitIV","Inventory_Base"],
+        [291,"config","CfgVehicles.SalineBagIV","Inventory_Base"],
+        [296,"config","CfgVehicles.BloodBagEmpty","Inventory_Base"],
+        [301,"config","CfgVehicles.BloodBagFull","Inventory_Base"],
+        [306,"config","CfgVehicles.BloodBagIV","Inventory_Base"],
+        [311,"config","CfgVehicles.BloodTestKit","Inventory_Base"],
+        [316,"config","CfgVehicles.SewingKit","Inventory_Base"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Injectors/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeMedicine_Injectors",""],
+        [15,"config","CfgVehicles",""],
+        [18,"config","CfgVehicles.TerjeInjectorBase","Inventory_Base"],
+        [44,"config","CfgVehicles.TerjeInjectorBase.AnimEvents",""],
+        [46,"config","CfgVehicles.TerjeInjectorBase.AnimEvents.SoundWeapon",""],
+        [48,"config","CfgVehicles.TerjeInjectorBase.AnimEvents.SoundWeapon.Morphine_spear",""],
+        [53,"config","CfgVehicles.TerjeInjectorBase.AnimEvents.SoundWeapon.Morphine_out",""],
+        [63,"config","CfgVehicles.TerjeAntiradInjector","Inventory_Base"],
+        [69,"config","CfgVehicles.Epinephrine","Inventory_Base"],
+        [79,"config","CfgVehicles.Morphine","Inventory_Base"],
+        [89,"config","CfgVehicles.AntiChemInjector","Inventory_Base"],
+        [99,"config","CfgVehicles.TerjeInjectorZivirol","TerjeInjectorBase"],
+        [112,"config","CfgVehicles.TerjeInjectorAmoxiclav","TerjeInjectorBase"],
+        [123,"config","CfgVehicles.TerjeInjectorNeirox","TerjeInjectorBase"],
+        [132,"config","CfgVehicles.TerjeInjectorErythropoietin","TerjeInjectorBase"],
+        [142,"config","CfgVehicles.TerjeInjectorNovichek","TerjeInjectorBase"],
+        [154,"config","CfgVehicles.TerjeInjectorPromidol","TerjeInjectorBase"],
+        [164,"config","CfgVehicles.TerjeInjectorTopoizomeraza","TerjeInjectorBase"],
+        [175,"config","CfgVehicles.TerjeInjectorErytromixelin","TerjeInjectorBase"],
+        [187,"config","CfgVehicles.TerjeInjectorStomaproxidal","TerjeInjectorBase"],
+        [197,"config","CfgVehicles.TerjeInjectorRabinucoline","TerjeInjectorBase"],
+        [207,"config","CfgVehicles.TerjeInjectorAmfitalicyne","TerjeInjectorBase"],
+        [217,"config","CfgVehicles.TerjeInjectorReanimatal","TerjeInjectorBase"],
+        [229,"config","CfgVehicles.TerjeInjectorPropital","TerjeInjectorBase"],
+        [241,"config","CfgVehicles.StaticObj_TerjeEpinephrine","HouseNoDestruct"],
+        [246,"config","CfgVehicles.StaticObj_TerjeMorphine","HouseNoDestruct"],
+        [251,"config","CfgVehicles.StaticObj_AntiChemInjector","HouseNoDestruct"],
+        [259,"config","CfgVehicles.StaticObj_TerjeInjector","HouseNoDestruct"],
+        [264,"config","CfgVehicles.StaticObj_TerjeInjectorZivirol","StaticObj_TerjeInjector"],
+        [269,"config","CfgVehicles.StaticObj_TerjeInjectorAmoxiclav","StaticObj_TerjeInjector"],
+        [274,"config","CfgVehicles.StaticObj_TerjeInjectorNeirox","StaticObj_TerjeInjector"],
+        [279,"config","CfgVehicles.StaticObj_TerjeInjectorErythropoietin","StaticObj_TerjeInjector"],
+        [284,"config","CfgVehicles.StaticObj_TerjeInjectorNovichek","StaticObj_TerjeInjector"],
+        [289,"config","CfgVehicles.StaticObj_TerjeInjectorPromidol","StaticObj_TerjeInjector"],
+        [294,"config","CfgVehicles.StaticObj_TerjeInjectorTopoizomeraza","StaticObj_TerjeInjector"],
+        [299,"config","CfgVehicles.StaticObj_TerjeInjectorErytromixelin","StaticObj_TerjeInjector"],
+        [304,"config","CfgVehicles.StaticObj_TerjeInjectorStomaproxidal","StaticObj_TerjeInjector"],
+        [309,"config","CfgVehicles.StaticObj_TerjeInjectorRabinucoline","StaticObj_TerjeInjector"],
+        [314,"config","CfgVehicles.StaticObj_TerjeInjectorAmfitalicyne","StaticObj_TerjeInjector"],
+        [319,"config","CfgVehicles.StaticObj_TerjeInjectorReanimatal","StaticObj_TerjeInjector"],
+        [324,"config","CfgVehicles.StaticObj_TerjeInjectorPropital","StaticObj_TerjeInjector"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Pills/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeMedicine_Pills",""],
+        [15,"config","CfgVehicles",""],
+        [20,"config","CfgVehicles.TerjePillsBase","Edible_Base"],
+        [56,"config","CfgVehicles.TerjePillsBase.AnimEvents",""],
+        [58,"config","CfgVehicles.TerjePillsBase.AnimEvents.SoundWeapon",""],
+        [60,"config","CfgVehicles.TerjePillsBase.AnimEvents.SoundWeapon.Tablets_open",""],
+        [65,"config","CfgVehicles.TerjePillsBase.AnimEvents.SoundWeapon.Tablets_catch",""],
+        [70,"config","CfgVehicles.TerjePillsBase.AnimEvents.SoundWeapon.Tablets_close",""],
+        [75,"config","CfgVehicles.TerjePillsBase.AnimEvents.SoundWeapon.pickup",""],
+        [80,"config","CfgVehicles.TerjePillsBase.AnimEvents.SoundWeapon.drop",""],
+        [87,"config","CfgVehicles.TerjePillsBase.AnimationSources",""],
+        [89,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_01",""],
+        [95,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_02",""],
+        [101,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_03",""],
+        [107,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_04",""],
+        [113,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_05",""],
+        [119,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_06",""],
+        [125,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_07",""],
+        [131,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_08",""],
+        [137,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_09",""],
+        [143,"config","CfgVehicles.TerjePillsBase.AnimationSources.Tablet_10",""],
+        [151,"config","CfgVehicles.TerjePills_Capsule","TerjePillsBase"],
+        [154,"config","CfgVehicles.TerjePills_Capsule.DamageSystem",""],
+        [156,"config","CfgVehicles.TerjePills_Capsule.DamageSystem.GlobalHealth",""],
+        [158,"config","CfgVehicles.TerjePills_Capsule.DamageSystem.GlobalHealth.Health",""],
+        [173,"config","CfgVehicles.TerjePills_Oval","TerjePillsBase"],
+        [176,"config","CfgVehicles.TerjePills_Oval.DamageSystem",""],
+        [178,"config","CfgVehicles.TerjePills_Oval.DamageSystem.GlobalHealth",""],
+        [180,"config","CfgVehicles.TerjePills_Oval.DamageSystem.GlobalHealth.Health",""],
+        [195,"config","CfgVehicles.TerjePills_Circle","TerjePillsBase"],
+        [198,"config","CfgVehicles.TerjePills_Circle.DamageSystem",""],
+        [200,"config","CfgVehicles.TerjePills_Circle.DamageSystem.GlobalHealth",""],
+        [202,"config","CfgVehicles.TerjePills_Circle.DamageSystem.GlobalHealth.Health",""],
+        [218,"config","CfgVehicles.CharcoalTablets","Edible_Base"],
+        [228,"config","CfgVehicles.ChelatingTablets","Edible_Base"],
+        [239,"config","CfgVehicles.PainkillerTablets","Edible_Base"],
+        [249,"config","CfgVehicles.TetracyclineAntibiotics","Edible_Base"],
+        [260,"config","CfgVehicles.TerjePillsCharcoalTablets","TerjePills_Oval"],
+        [269,"config","CfgVehicles.TerjePillsPainkillerTablets","TerjePills_Capsule"],
+        [278,"config","CfgVehicles.TerjePillsTetracyclineAntibiotics","TerjePills_Capsule"],
+        [287,"config","CfgVehicles.TerjePillsMagnesiumSulfate","TerjePills_Capsule"],
+        [296,"config","CfgVehicles.TerjePillsAdepress","TerjePills_Capsule"],
+        [305,"config","CfgVehicles.TerjePillsB190","TerjePills_Capsule"],
+        [316,"config","CfgVehicles.TerjePillsAnalgin","TerjePills_Oval"],
+        [325,"config","CfgVehicles.TerjePillsNimesulid","TerjePills_Oval"],
+        [334,"config","CfgVehicles.TerjePillsParacetamol","TerjePills_Oval"],
+        [345,"config","CfgVehicles.TerjePillsIbuprofen","TerjePills_Capsule"],
+        [356,"config","CfgVehicles.TerjePillsNurofen","TerjePills_Oval"],
+        [367,"config","CfgVehicles.TerjePillsAmoxiclav","TerjePills_Oval"],
+        [376,"config","CfgVehicles.TerjePillsPiperacylin","TerjePills_Oval"],
+        [385,"config","CfgVehicles.TerjePillsAmibaktam","TerjePills_Oval"],
+        [394,"config","CfgVehicles.TerjePillsPolisorb","TerjePills_Oval"],
+        [403,"config","CfgVehicles.TerjePillsMesalazin","TerjePills_Circle"],
+        [412,"config","CfgVehicles.TerjePillsFtalazol","TerjePills_Circle"],
+        [421,"config","CfgVehicles.TerjePillsNoopept","TerjePills_Circle"],
+        [431,"config","CfgVehicles.TerjePillsVikasol","TerjePills_Circle"],
+        [440,"config","CfgVehicles.TerjePillsIrovit","TerjePills_Circle"],
+        [449,"config","CfgVehicles.TerjePillsPotassiumIodide","TerjePills_Circle"],
+        [458,"config","CfgVehicles.TerjePillsHexacyanoferrate","TerjePills_Circle"],
+        [467,"config","CfgVehicles.TerjePillsMexamine","TerjePills_Circle"],
+        [476,"config","CfgVehicles.TerjePillsAgteminol","TerjePills_Circle"],
+        [485,"config","CfgVehicles.TerjePillsVenlafaxine","TerjePills_Circle"],
+        [494,"config","CfgVehicles.TerjePillsRombiopental","TerjePills_Capsule"],
+        [503,"config","CfgVehicles.TerjePillsPotassiumCyanide","TerjePills_Circle"],
+        [511,"config","CfgVehicles.TerjePillsArsenic","TerjePills_Circle"],
+        [519,"config","CfgVehicles.TerjePillsIversan","TerjePills_Oval"],
+        [529,"config","CfgVehicles.StaticObj_TerjePills_capsule","HouseNoDestruct"],
+        [534,"config","CfgVehicles.StaticObj_TerjePills_oval","HouseNoDestruct"],
+        [539,"config","CfgVehicles.StaticObj_TerjePills_circle","HouseNoDestruct"],
+        [544,"config","CfgVehicles.StaticObj_TerjePillsMagnesiumSulfate","StaticObj_TerjePills_capsule"],
+        [549,"config","CfgVehicles.StaticObj_TerjePillsAdepress","StaticObj_TerjePills_capsule"],
+        [554,"config","CfgVehicles.StaticObj_TerjePillsB190","StaticObj_TerjePills_capsule"],
+        [559,"config","CfgVehicles.StaticObj_TerjePillsAnalgin","StaticObj_TerjePills_oval"],
+        [564,"config","CfgVehicles.StaticObj_TerjePillsNimesulid","StaticObj_TerjePills_oval"],
+        [569,"config","CfgVehicles.StaticObj_TerjePillsParacetamol","StaticObj_TerjePills_oval"],
+        [574,"config","CfgVehicles.StaticObj_TerjePillsIbuprofen","StaticObj_TerjePills_capsule"],
+        [579,"config","CfgVehicles.StaticObj_TerjePillsNurofen","StaticObj_TerjePills_oval"],
+        [584,"config","CfgVehicles.StaticObj_TerjePillsAmoxiclav","StaticObj_TerjePills_oval"],
+        [589,"config","CfgVehicles.StaticObj_TerjePillsPiperacylin","StaticObj_TerjePills_oval"],
+        [594,"config","CfgVehicles.StaticObj_TerjePillsAmibaktam","StaticObj_TerjePills_oval"],
+        [599,"config","CfgVehicles.StaticObj_TerjePillsPolisorb","StaticObj_TerjePills_oval"],
+        [604,"config","CfgVehicles.StaticObj_TerjePillsMesalazin","StaticObj_TerjePills_circle"],
+        [609,"config","CfgVehicles.StaticObj_TerjePillsFtalazol","StaticObj_TerjePills_circle"],
+        [614,"config","CfgVehicles.StaticObj_TerjePillsNoopept","StaticObj_TerjePills_circle"],
+        [619,"config","CfgVehicles.StaticObj_TerjePillsVikasol","StaticObj_TerjePills_circle"],
+        [624,"config","CfgVehicles.StaticObj_TerjePillsIrovit","StaticObj_TerjePills_circle"],
+        [629,"config","CfgVehicles.StaticObj_TerjePillsPotassiumIodide","StaticObj_TerjePills_circle"],
+        [634,"config","CfgVehicles.StaticObj_TerjePillsHexacyanoferrate","StaticObj_TerjePills_circle"],
+        [639,"config","CfgVehicles.StaticObj_TerjePillsMexamine","StaticObj_TerjePills_circle"],
+        [644,"config","CfgVehicles.StaticObj_TerjePillsAgteminol","StaticObj_TerjePills_circle"],
+        [649,"config","CfgVehicles.StaticObj_TerjePillsVenlafaxine","StaticObj_TerjePills_circle"],
+        [654,"config","CfgVehicles.StaticObj_TerjePillsRombiopental","StaticObj_TerjePills_capsule"],
+        [659,"config","CfgVehicles.StaticObj_TerjePillsPotassiumCyanide","StaticObj_TerjePills_circle"],
+        [664,"config","CfgVehicles.StaticObj_TerjePillsArsenic","StaticObj_TerjePills_circle"],
+        [669,"config","CfgVehicles.StaticObj_TerjePillsIversan","StaticObj_TerjePills_oval"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/3_Game/Constants.c",
+      "candidates": [
+        [1,"class","TerjeMedicineConstants",""],
+        [3,"constant","TerjeMedicineConstants.MIND_MAX_VALUE","100"],
+        [4,"constant","TerjeMedicineConstants.MIND_CRITICAL","5"],
+        [5,"constant","TerjeMedicineConstants.MIND_LEVEL5","10"],
+        [6,"constant","TerjeMedicineConstants.MIND_LEVEL4","20"],
+        [7,"constant","TerjeMedicineConstants.MIND_LEVEL3","50"],
+        [8,"constant","TerjeMedicineConstants.MIND_LEVEL2","80"],
+        [9,"constant","TerjeMedicineConstants.MIND_TENDENCY_MINUS_STAGE1","-0.5"],
+        [10,"constant","TerjeMedicineConstants.MIND_TENDENCY_MINUS_STAGE2","-1.5"],
+        [11,"constant","TerjeMedicineConstants.MIND_TENDENCY_PLUS_STAGE1","0.5"],
+        [12,"constant","TerjeMedicineConstants.MIND_TENDENCY_PLUS_STAGE2","1.5"],
+        [14,"constant","TerjeMedicineConstants.SLEEPING_MAX_VALUE","14000"],
+        [15,"constant","TerjeMedicineConstants.SLEEPING_CRITICAL","10"],
+        [16,"constant","TerjeMedicineConstants.SLEEPING_UNCONSCIOUS","50"],
+        [17,"constant","TerjeMedicineConstants.SLEEPING_LEVEL5","250"],
+        [18,"constant","TerjeMedicineConstants.SLEEPING_LEVEL4","1000"],
+        [19,"constant","TerjeMedicineConstants.SLEEPING_LEVEL3","5000"],
+        [20,"constant","TerjeMedicineConstants.SLEEPING_LEVEL2","10000"],
+        [21,"constant","TerjeMedicineConstants.SLEEPING_TENDENCY_MINUS_STAGE1","-5"],
+        [22,"constant","TerjeMedicineConstants.SLEEPING_TENDENCY_MINUS_STAGE2","-15"],
+        [23,"constant","TerjeMedicineConstants.SLEEPING_TENDENCY_PLUS_STAGE1","5"],
+        [24,"constant","TerjeMedicineConstants.SLEEPING_TENDENCY_PLUS_STAGE2","15"],
+        [26,"constant","TerjeMedicineConstants.HEMATOMAS_PAIN_COUNT","4"],
+        [27,"constant","TerjeMedicineConstants.HEMATOMAS_BAD_COUNT","8"],
+        [28,"constant","TerjeMedicineConstants.HEMATOMAS_CRITICAL_COUNT","16"],
+        [29,"constant","TerjeMedicineConstants.HEMATOMAS_MAX_VALUE","99"],
+        [30,"constant","TerjeMedicineConstants.STUBWOUND_MAX_VALUE","9"],
+        [31,"constant","TerjeMedicineConstants.BULLETWOUND_MAX_VALUE","9"],
+        [32,"constant","TerjeMedicineConstants.BANDAGES_MAX_VALUE","9"],
+        [33,"constant","TerjeMedicineConstants.SUTURES_MAX_VALUE","9"],
+        [35,"constant","TerjeMedicineConstants.ZOMBIE_VIRUS_MAX_VALUE","10"],
+        [36,"constant","TerjeMedicineConstants.SEPSIS_MAX_VALUE","5"],
+        [37,"constant","TerjeMedicineConstants.PAIN_MAX_VALUE","5"],
+        [38,"constant","TerjeMedicineConstants.INFLUENZA_MAX_VALUE","5"],
+        [39,"constant","TerjeMedicineConstants.OVERDOSE_MAX_VALUE","5"],
+        [40,"constant","TerjeMedicineConstants.POISON_MAX_VALUE","5"],
+        [41,"constant","TerjeMedicineConstants.CONTUSION_MAX_VALUE","3"],
+        [42,"constant","TerjeMedicineConstants.CONTUSION_LIGHT","1.5"],
+        [43,"constant","TerjeMedicineConstants.CONTUSION_HEAVY","3.0"],
+        [44,"constant","TerjeMedicineConstants.BIOHAZARD_MAX_VALUE","5"],
+        [45,"constant","TerjeMedicineConstants.RABIES_MAX_VALUE","5"],
+        [46,"constant","TerjeMedicineConstants.BURN_MAX_VALUE","5"],
+        [47,"constant","TerjeMedicineConstants.FROSTBITE_MAX_VALUE","5"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSource.c",
+      "candidates": [
+        [1,"modded","BleedingSource",""],
+        [3,"override","BleedingSource.CreateParticle","none seen"],
+        [4,"override","BleedingSource.RemoveParticle","none seen"],
+        [6,"override","BleedingSource.OnUpdateServer","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+      "candidates": [
+        [1,"modded","BleedingSourcesManagerServer",""],
+        [15,"override","BleedingSourcesManagerServer.RemoveMostSignificantBleedingSource","possibly conditional"],
+        [119,"override","BleedingSourcesManagerServer.ProcessHit","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Environment/Environment.c",
+      "candidates": [
+        [1,"modded","Environment",""],
+        [3,"override","Environment.GetPlayerHeat","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/BloodRegenMdfr.c",
+      "candidates": [
+        [1,"modded","BloodRegenMdfr",""],
+        [3,"override","BloodRegenMdfr.GetRegenModifierEnergy","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/PlayerModifiers/Modifiers/ShockMdfr.c",
+      "candidates": [
+        [1,"modded","ShockMdfr",""],
+        [3,"override","ShockMdfr.GetRefillSpeed","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+      "candidates": [
+        [1,"modded","PluginRecipesManagerBase",""],
+        [3,"override","PluginRecipesManagerBase.RegisterRecipies","seen"],
+        [6,"registration","PluginRecipesManagerBase","RegisterRecipe","TerjeSyringeFill"],
+        [7,"registration","PluginRecipesManagerBase","RegisterRecipe","TerjeRefillSurgicalKit"],
+        [8,"registration","PluginRecipesManagerBase","RegisterRecipe","TerjeCraftSyringeFromInjector"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeCraftSyringeFromInjector.c",
+      "candidates": [
+        [1,"class","TerjeCraftSyringeFromInjector","RecipeBase"],
+        [3,"override","TerjeCraftSyringeFromInjector.Init","none seen"],
+        [84,"override","TerjeCraftSyringeFromInjector.CanDo","none seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
+      "candidates": [
+        [1,"class","TerjeRefillSurgicalKit","RecipeBase"],
+        [3,"override","TerjeRefillSurgicalKit.Init","none seen"],
+        [43,"override","TerjeRefillSurgicalKit.CanDo","none seen"],
+        [48,"override","TerjeRefillSurgicalKit.Do","none seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeSyringeFill.c",
+      "candidates": [
+        [1,"class","TerjeSyringeFill","RecipeBase"],
+        [3,"override","TerjeSyringeFill.Init","none seen"],
+        [44,"override","TerjeSyringeFill.CanDo","none seen"],
+        [49,"override","TerjeSyringeFill.Do","none seen"],
+        [63,"class","TerjeSyringeFillLambda","TurnItemIntoItemLambda"],
+        [72,"override","TerjeSyringeFillLambda.CopyOldPropertiesToNew","seen"],
+        [79,"override","TerjeSyringeFillLambda.OnSuccess","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+      "candidates": [
+        [1,"modded","TerjeConsumableEffects",""],
+        [3,"override","TerjeConsumableEffects.TerjeApplyPositiveEffects","possibly conditional"],
+        [267,"override","TerjeConsumableEffects.TerjeApplyNegativeEffects","possibly conditional"],
+        [352,"override","TerjeConsumableEffects.DescribePositiveEffects","seen"],
+        [383,"override","TerjeConsumableEffects.DescribeNegativeEffects","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierBloodRegen.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierBloodRegen","TerjePlayerModifierBase"],
+        [3,"override","TerjePlayerModifierBloodRegen.GetTimeout","none seen"],
+        [8,"override","TerjePlayerModifierBloodRegen.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierComa.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierComa","TerjePlayerModifierBase"],
+        [3,"override","TerjePlayerModifierComa.GetTimeout","none seen"],
+        [8,"override","TerjePlayerModifierComa.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierImmunity.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierImmunity","TerjePlayerModifierBase"],
+        [5,"override","TerjePlayerModifierImmunity.GetTimeout","none seen"],
+        [10,"override","TerjePlayerModifierImmunity.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierInfluenza.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierInfluenza","TerjePlayerModifierBase"],
+        [5,"override","TerjePlayerModifierInfluenza.GetTimeout","none seen"],
+        [10,"override","TerjePlayerModifierInfluenza.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierMind.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierMind","TerjePlayerModifierBase"],
+        [5,"override","TerjePlayerModifierMind.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierOverdose.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierOverdose","TerjePlayerModifierBase"],
+        [3,"override","TerjePlayerModifierOverdose.GetTimeout","none seen"],
+        [8,"override","TerjePlayerModifierOverdose.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPain.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierPain","TerjePlayerModifierBase"],
+        [5,"override","TerjePlayerModifierPain.GetTimeout","none seen"],
+        [10,"override","TerjePlayerModifierPain.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierPoison.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierPoison","TerjePlayerModifierBase"],
+        [7,"override","TerjePlayerModifierPoison.GetTimeout","none seen"],
+        [12,"override","TerjePlayerModifierPoison.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSepsis.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierSepsis","TerjePlayerModifierBase"],
+        [5,"override","TerjePlayerModifierSepsis.GetTimeout","none seen"],
+        [10,"override","TerjePlayerModifierSepsis.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierSleeping","TerjePlayerModifierBase"],
+        [7,"override","TerjePlayerModifierSleeping.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierWounds","TerjePlayerModifierBase"],
+        [7,"override","TerjePlayerModifierWounds.GetTimeout","none seen"],
+        [12,"override","TerjePlayerModifierWounds.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+      "candidates": [
+        [1,"modded","ActionBandageSelfCB",""],
+        [3,"override","ActionBandageSelfCB.CreateActionComponent","seen"],
+        [35,"modded","ActionBandageTargetCB",""],
+        [37,"override","ActionBandageTargetCB.CreateActionComponent","seen"],
+        [69,"modded","ActionBandageBase",""],
+        [71,"override","ActionBandageBase.ApplyBandage","possibly conditional"],
+        [487,"modded","ActionBandageSelf",""],
+        [489,"override","ActionBandageSelf.ActionCondition","seen"],
+        [495,"modded","ActionBandageTarget",""],
+        [497,"override","ActionBandageTarget.ActionCondition","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCPR.c",
+      "candidates": [
+        [1,"modded","ActionCPR",""],
+        [3,"override","ActionCPR.ActionCondition","possibly conditional"],
+        [18,"override","ActionCPR.OnFinishProgressServer","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSplint.c",
+      "candidates": [
+        [1,"modded","ActionSplintSelf",""],
+        [3,"override","ActionSplintSelf.OnFinishProgressServer","seen"],
+        [19,"modded","ActionSplintTarget",""],
+        [21,"override","ActionSplintTarget.OnFinishProgressServer","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSurgeryBullet.c",
+      "candidates": [
+        [1,"class","ActionSurgeryBulletBaseCB","ActionContinuousBaseCB"],
+        [3,"override","ActionSurgeryBulletBaseCB.CreateActionComponent","none seen"],
+        [10,"class","ActionSurgeryBulletSelf","ActionBandageBase"],
+        [22,"override","ActionSurgeryBulletSelf.CreateConditionComponents","none seen"],
+        [28,"override","ActionSurgeryBulletSelf.HasTarget","none seen"],
+        [33,"override","ActionSurgeryBulletSelf.ActionCondition","none seen"],
+        [38,"override","ActionSurgeryBulletSelf.OnFinishProgressServer","none seen"],
+        [47,"override","ActionSurgeryBulletSelf.OnStartAnimationLoopServer","seen"],
+        [63,"class","ActionSurgeryBulletTarget","ActionBandageBase"],
+        [75,"override","ActionSurgeryBulletTarget.CreateConditionComponents","none seen"],
+        [81,"override","ActionSurgeryBulletTarget.GetStanceMask","none seen"],
+        [93,"override","ActionSurgeryBulletTarget.ActionCondition","none seen"],
+        [104,"override","ActionSurgeryBulletTarget.OnFinishProgressServer","none seen"],
+        [118,"override","ActionSurgeryBulletTarget.OnStartAnimationLoopServer","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/Defibrillator.c",
+      "candidates": [
+        [1,"modded","Defibrillator",""],
+        [3,"override","Defibrillator.DischargeServer","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/ItemBase.c",
+      "candidates": [
+        [1,"modded","ItemBase",""],
+        [162,"override","ItemBase.CanBeDisinfected","possibly conditional"],
+        [182,"override","ItemBase.AddAction","possibly conditional"],
+        [187,"registration","ItemBase","AddAction","ActionSurgeryVisceraSelf"],
+        [188,"registration","ItemBase","AddAction","ActionSurgeryBulletSelf"],
+        [189,"registration","ItemBase","AddAction","ActionSurgeryStubSelf"],
+        [194,"registration","ItemBase","AddAction","ActionSurgeryVisceraTarget"],
+        [195,"registration","ItemBase","AddAction","ActionSurgeryBulletTarget"],
+        [196,"registration","ItemBase","AddAction","ActionSurgeryStubTarget"],
+        [201,"registration","ItemBase","AddAction","actionName"],
+        [206,"registration","ItemBase","AddAction","ActionRebandageSelf"],
+        [210,"registration","ItemBase","AddAction","ActionRebandageTarget"],
+        [216,"registration","ItemBase","AddAction","ActionDisinfectSutureSelf"],
+        [217,"registration","ItemBase","AddAction","ActionDisinfectBandagedWoundSelf"],
+        [221,"registration","ItemBase","AddAction","ActionDisinfectSutureTarget"],
+        [222,"registration","ItemBase","AddAction","ActionDisinfectBandagedWoundTarget"],
+        [226,"override","ItemBase.TerjeOverrideDescriptionByConsumableEffects","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+      "candidates": [
+        [12,"modded","PlayerBase",""],
+        [16,"override","PlayerBase.Init","seen"],
+        [22,"override","PlayerBase.OnTerjeRegisterModifiers","seen"],
+        [50,"override","PlayerBase.HasTerjeHealings","possibly conditional"],
+        [84,"override","PlayerBase.HasTerjeDisease","possibly conditional"],
+        [102,"override","PlayerBase.IsBleeding","seen"],
+        [107,"override","PlayerBase.GetHealthRegenSpeed","possibly conditional"],
+        [201,"override","PlayerBase.HasTerjeSicknesOrInjures","possibly conditional"],
+        [336,"override","PlayerBase.OnCallTerjeVomitSymptom","seen"],
+        [351,"override","PlayerBase.EEKilled","seen"],
+        [385,"override","PlayerBase.SetActionsRemoteTarget","seen"],
+        [387,"registration","PlayerBase","AddAction","ActionStethoscopeInspect"],
+        [388,"registration","PlayerBase","AddAction","ActionTerjeBodyDrag"],
+        [392,"override","PlayerBase.Consume","possibly conditional"],
+        [410,"override","PlayerBase.OnTerjeRPC","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "candidates": [
+        [1,"modded","TerjeSettingsCollection",""],
+        [301,"override","TerjeSettingsCollection.OnInit","seen"]
+      ]
+    },
+    {
+      "path": "TerjeMedicine/medicine.hpp",
+      "candidates": [
+        [1,"config","Medicine","SkillsBase"],
+        [8,"config","Medicine.Perks",""],
+        [10,"config","Medicine.Perks.SurgeryStabWound",""],
+        [23,"config","Medicine.Perks.SurgeryBulletWound",""],
+        [36,"config","Medicine.Perks.SurgeryInternalWound",""],
+        [49,"config","Medicine.Perks.CleanlinessSterility",""],
+        [62,"config","Medicine.Perks.Pharmacologist",""],
+        [75,"config","Medicine.Perks.MasterDressing",""],
+        [88,"config","Medicine.Perks.Surgeon",""],
+        [101,"config","Medicine.Perks.BringingLife",""],
+        [114,"config","Medicine.Perks.PillRecognition",""],
+        [127,"config","Medicine.Perks.AmpouleRecognition",""],
+        [140,"config","Medicine.Perks.InjectorRecognition",""],
+        [153,"config","Medicine.Perks.Stethoscope",""],
+        [167,"config","Medicine.Perks.ExpertAntibiotics",""],
+        [180,"config","Medicine.Perks.Anesthesiolog",""]
+      ]
+    },
+    {
+      "path": "TerjeRadiation/Scripts/3_Game/Constants.c",
+      "candidates": [
+        [1,"class","TerjeRadiationConstants",""],
+        [3,"constant","TerjeRadiationConstants.RADIATION_MAX_VALUE","5"],
+        [5,"constant","TerjeRadiationConstants.RADIATION_PLAYER_ACCUMULATOR_SERVER_MAX","5000"],
+        [6,"constant","TerjeRadiationConstants.RADIATION_PLAYER_ACCUMULATOR_SYNCH_MAX","500"],
+        [7,"constant","TerjeRadiationConstants.RADIATION_PLAYER_ACCUMULATOR_SYNCH_DIVIDER","10"],
+        [9,"constant","TerjeRadiationConstants.RADIATION_ITEMS_ACCUMULATOR_SERVER_MAX","5000"],
+        [10,"constant","TerjeRadiationConstants.RADIATION_ITEMS_ACCUMULATOR_SYNCH_MAX","500"],
+        [11,"constant","TerjeRadiationConstants.RADIATION_ITEMS_ACCUMULATOR_SYNCH_DIVIDER","10"],
+        [13,"constant","TerjeRadiationConstants.RADIATION_ANIMALS_ACCUMULATOR_SERVER_MAX","5000"],
+        [14,"constant","TerjeRadiationConstants.RADIATION_ANIMALS_ACCUMULATOR_SYNCH_MAX","500"],
+        [15,"constant","TerjeRadiationConstants.RADIATION_ANIMALS_ACCUMULATOR_SYNCH_DIVIDER","10"],
+        [16,"constant","TerjeRadiationConstants.RADIATION_ANIMALS_DAMAGE_THRESHOLD","1000"],
+        [17,"constant","TerjeRadiationConstants.RADIATION_ANIMALS_DAMAGE_PER_SEC","1"],
+        [19,"constant","TerjeRadiationConstants.RADIATION_ZOMBIE_ACCUMULATOR_SERVER_MAX","5000"],
+        [20,"constant","TerjeRadiationConstants.RADIATION_ZOMBIE_ACCUMULATOR_SYNCH_MAX","500"],
+        [21,"constant","TerjeRadiationConstants.RADIATION_ZOMBIE_ACCUMULATOR_SYNCH_DIVIDER","10"],
+        [22,"constant","TerjeRadiationConstants.RADIATION_ZOMBIE_DAMAGE_THRESHOLD","1000"],
+        [23,"constant","TerjeRadiationConstants.RADIATION_ZOMBIE_DAMAGE_PER_SEC","1"],
+        [25,"constant","TerjeRadiationConstants.RADIATION_VEHICLE_ACCUMULATOR_SERVER_MAX","5000"],
+        [26,"constant","TerjeRadiationConstants.RADIATION_VEHICLE_ACCUMULATOR_SYNCH_MAX","500"],
+        [27,"constant","TerjeRadiationConstants.RADIATION_VEHICLE_ACCUMULATOR_SYNCH_DIVIDER","10"]
+      ]
+    },
+    {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+      "candidates": [
+        [1,"modded","PluginRecipesManagerBase",""],
+        [3,"override","PluginRecipesManagerBase.RegisterRecipies","seen"],
+        [6,"registration","PluginRecipesManagerBase","RegisterRecipe","TerjeCraftSoapWater"],
+        [7,"registration","PluginRecipesManagerBase","RegisterRecipe","TerjeCraftRadTent"]
+      ]
+    },
+    {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierRadiation","TerjePlayerModifierBase"],
+        [5,"override","TerjePlayerModifierRadiation.GetTimeout","none seen"],
+        [10,"override","TerjePlayerModifierRadiation.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadioactiveScriptableAreas.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierRadioactiveScriptableAreas","TerjePlayerModifierBase"],
+        [3,"override","TerjePlayerModifierRadioactiveScriptableAreas.GetTimeout","none seen"],
+        [8,"override","TerjePlayerModifierRadioactiveScriptableAreas.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c",
+      "candidates": [
+        [1,"modded","PlayerBase",""],
+        [6,"override","PlayerBase.Init","seen"],
+        [12,"override","PlayerBase.OnTerjeRegisterModifiers","seen"],
+        [20,"override","PlayerBase.HasTerjeHealings","possibly conditional"],
+        [34,"override","PlayerBase.HasTerjeDisease","possibly conditional"],
+        [48,"override","PlayerBase.AddTerjeRadiation","none seen"],
+        [53,"override","PlayerBase.AddTerjeRadiationAdvanced","possibly conditional"],
+        [91,"override","PlayerBase.GetTerjeRadiation","possibly conditional"],
+        [108,"override","PlayerBase.GetTerjeRadiationAdvanced","none seen"],
+        [141,"override","PlayerBase.GetTerjeRadiationProtection","none seen"],
+        [156,"override","PlayerBase.HasTerjeSicknesOrInjures","possibly conditional"],
+        [187,"override","PlayerBase.SetActions","seen"],
+        [190,"registration","PlayerBase","AddAction","ActionTurnOnTerjeRadTentStatic"],
+        [191,"registration","PlayerBase","AddAction","ActionTurnOffTerjeRadTentStatic"]
+      ]
+    },
+    {
+      "path": "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "candidates": [
+        [1,"modded","TerjeSettingsCollection",""],
+        [40,"override","TerjeSettingsCollection.OnInit","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Animals/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeSkills_Animals",""],
+        [36,"config","CfgVehicles",""],
+        [40,"config","CfgVehicles.Animal_UrsusArctos","AnimalBase"],
+        [50,"config","CfgVehicles.Animal_VulpesVulpes","AnimalBase"],
+        [60,"config","CfgVehicles.Animal_SusScrofa","AnimalBase"],
+        [70,"config","CfgVehicles.Animal_SusDomesticus","AnimalBase"],
+        [79,"config","CfgVehicles.Animal_RangiferTarandusF","AnimalBase"],
+        [89,"config","CfgVehicles.Animal_RangiferTarandus","AnimalBase"],
+        [99,"config","CfgVehicles.Animal_OvisAriesF","AnimalBase"],
+        [108,"config","CfgVehicles.Animal_OvisAries","AnimalBase"],
+        [117,"config","CfgVehicles.Animal_LepusEuropaeus","AnimalBase"],
+        [127,"config","CfgVehicles.Animal_GallusGallusDomesticusF","AnimalBase"],
+        [136,"config","CfgVehicles.Animal_GallusGallusDomesticus","AnimalBase"],
+        [145,"config","CfgVehicles.Animal_CervusElaphusF","AnimalBase"],
+        [155,"config","CfgVehicles.Animal_CervusElaphus","AnimalBase"],
+        [165,"config","CfgVehicles.Animal_CapreolusCapreolusF","AnimalBase"],
+        [175,"config","CfgVehicles.Animal_CapreolusCapreolus","AnimalBase"],
+        [185,"config","CfgVehicles.Animal_CapraHircusF","AnimalBase"],
+        [194,"config","CfgVehicles.Animal_CapraHircus","AnimalBase"],
+        [203,"config","CfgVehicles.Animal_CanisLupus","AnimalBase"],
+        [213,"config","CfgVehicles.Animal_BosTaurusF","AnimalBase"],
+        [222,"config","CfgVehicles.Animal_BosTaurus","AnimalBase"],
+        [232,"config","CfgVehicles.DeadChicken_ColorBase","Edible_Base"],
+        [237,"config","CfgVehicles.DeadRabbit","Edible_Base"],
+        [242,"config","CfgVehicles.DeadFox","Edible_Base"],
+        [247,"config","CfgVehicles.Carp","Edible_Base"],
+        [252,"config","CfgVehicles.Mackerel","Edible_Base"],
+        [257,"config","CfgVehicles.WalleyePollock","Edible_Base"],
+        [262,"config","CfgVehicles.SteelheadTrout","Edible_Base"],
+        [267,"config","CfgVehicles.Sardines","Edible_Base"],
+        [272,"config","CfgVehicles.Bitterlings","Edible_Base"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Fishing/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeSkills_Fishing",""],
+        [16,"config","CfgVehicles",""],
+        [20,"config","CfgVehicles.ImprovisedFishingRod","FishingRod_Base_New"],
+        [25,"config","CfgVehicles.FishingRod","FishingRod_Base_New"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/GearCrafting/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeSkills_GearCrafting",""],
+        [16,"config","CfgVehicles",""],
+        [19,"config","CfgVehicles.HandDrillKit","Inventory_Base"],
+        [21,"config","CfgVehicles.HandDrillKit.DamageSystem",""],
+        [23,"config","CfgVehicles.HandDrillKit.DamageSystem.GlobalHealth",""],
+        [25,"config","CfgVehicles.HandDrillKit.DamageSystem.GlobalHealth.Health",""]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Knifes/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeSkills_Knifes",""],
+        [17,"config","CfgVehicles",""],
+        [21,"config","CfgVehicles.BoneKnife","Inventory_Base"],
+        [30,"config","CfgVehicles.Cleaver","Inventory_Base"],
+        [36,"config","CfgVehicles.CrudeMachete","Inventory_Base"],
+        [42,"config","CfgVehicles.FangeKnife","Inventory_Base"],
+        [48,"config","CfgVehicles.FirefighterAxe","Inventory_Base"],
+        [54,"config","CfgVehicles.Crowbar","Inventory_Base"],
+        [60,"config","CfgVehicles.HandSaw","Inventory_Base"],
+        [66,"config","CfgVehicles.HayHook","Inventory_Base"],
+        [72,"config","CfgVehicles.Iceaxe","Inventory_Base"],
+        [78,"config","CfgVehicles.Hacksaw","Inventory_Base"],
+        [84,"config","CfgVehicles.Hatchet","Inventory_Base"],
+        [90,"config","CfgVehicles.HuntingKnife","Inventory_Base"],
+        [96,"config","CfgVehicles.KitchenKnife","Inventory_Base"],
+        [102,"config","CfgVehicles.KukriKnife","Inventory_Base"],
+        [108,"config","CfgVehicles.Machete","Inventory_Base"],
+        [114,"config","CfgVehicles.OrientalMachete","Inventory_Base"],
+        [120,"config","CfgVehicles.Pickaxe","Inventory_Base"],
+        [126,"config","CfgVehicles.Screwdriver","Inventory_Base"],
+        [132,"config","CfgVehicles.Sickle","Inventory_Base"],
+        [138,"config","CfgVehicles.SteakKnife","Inventory_Base"],
+        [144,"config","CfgVehicles.StoneKnife","Inventory_Base"],
+        [150,"config","CfgVehicles.Sword","Inventory_Base"],
+        [156,"config","CfgVehicles.WoodAxe","Inventory_Base"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Cooking.c",
+      "candidates": [
+        [1,"modded","Cooking",""],
+        [3,"override","Cooking.UpdateCookingStateOnStick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Environment/Environment.c",
+      "candidates": [
+        [1,"modded","Environment",""],
+        [3,"override","Environment.GetEnvironmentTemperature","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+      "candidates": [
+        [1,"modded","HungerMdfr",""],
+        [3,"override","HungerMdfr.GetTerjeMetabolicSpeedModifier","seen"],
+        [43,"override","HungerMdfr.GetTerjeHealthDammageModifier","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+      "candidates": [
+        [1,"modded","ThirstMdfr",""],
+        [3,"override","ThirstMdfr.GetTerjeMetabolicSpeedModifier","seen"],
+        [43,"override","ThirstMdfr.GetTerjeHealthDammageModifier","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c",
+      "candidates": [
+        [1,"modded","PlayerStomach",""],
+        [6,"override","PlayerStomach.Update","seen"],
+        [27,"override","PlayerStomach.AddToStomach","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+      "candidates": [
+        [1,"modded","CraftFishingRod",""],
+        [3,"override","CraftFishingRod.CanDo","seen"],
+        [8,"override","CraftFishingRod.Do","seen"],
+        [25,"modded","CraftFishNetTrap",""],
+        [27,"override","CraftFishNetTrap.CanDo","seen"],
+        [32,"override","CraftFishNetTrap.Do","seen"],
+        [49,"modded","CraftBoneHook",""],
+        [51,"override","CraftBoneHook.CanDo","seen"],
+        [56,"override","CraftBoneHook.Do","seen"],
+        [73,"modded","CraftWoodenHook",""],
+        [75,"override","CraftWoodenHook.CanDo","seen"],
+        [80,"override","CraftWoodenHook.Do","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+      "candidates": [
+        [1,"modded","CraftHandDrillKit",""],
+        [3,"override","CraftHandDrillKit.CanDo","seen"],
+        [8,"override","CraftHandDrillKit.Do","seen"],
+        [25,"modded","CraftArrow",""],
+        [27,"override","CraftArrow.CanDo","seen"],
+        [32,"override","CraftArrow.Do","seen"],
+        [49,"modded","CraftArrowBone",""],
+        [51,"override","CraftArrowBone.CanDo","seen"],
+        [56,"override","CraftArrowBone.Do","seen"],
+        [73,"modded","CraftBaseBallBatBarbed",""],
+        [75,"override","CraftBaseBallBatBarbed.CanDo","seen"],
+        [80,"override","CraftBaseBallBatBarbed.Do","seen"],
+        [97,"modded","CraftBaseBallBatNailed",""],
+        [99,"override","CraftBaseBallBatNailed.CanDo","seen"],
+        [104,"override","CraftBaseBallBatNailed.Do","seen"],
+        [121,"modded","CraftBoneKnife",""],
+        [123,"override","CraftBoneKnife.CanDo","seen"],
+        [128,"override","CraftBoneKnife.Do","seen"],
+        [145,"modded","CraftStoneKnife",""],
+        [147,"override","CraftStoneKnife.CanDo","seen"],
+        [152,"override","CraftStoneKnife.Do","seen"],
+        [169,"modded","CraftSpearStone",""],
+        [171,"override","CraftSpearStone.CanDo","seen"],
+        [176,"override","CraftSpearStone.Do","seen"],
+        [193,"modded","CraftGhillieAttachment",""],
+        [195,"override","CraftGhillieAttachment.CanDo","seen"],
+        [200,"override","CraftGhillieAttachment.Do","seen"],
+        [217,"modded","CraftGhillieBushrag",""],
+        [219,"override","CraftGhillieBushrag.CanDo","seen"],
+        [224,"override","CraftGhillieBushrag.Do","seen"],
+        [241,"modded","CraftGhillieHood",""],
+        [243,"override","CraftGhillieHood.CanDo","seen"],
+        [248,"override","CraftGhillieHood.Do","seen"],
+        [265,"modded","CraftGhillieSuit",""],
+        [267,"override","CraftGhillieSuit.CanDo","seen"],
+        [272,"override","CraftGhillieSuit.Do","seen"],
+        [289,"modded","CraftGhillieTop",""],
+        [291,"override","CraftGhillieTop.CanDo","seen"],
+        [296,"override","CraftGhillieTop.Do","seen"],
+        [313,"modded","CraftImprovisedLeatherBag",""],
+        [315,"override","CraftImprovisedLeatherBag.CanDo","seen"],
+        [320,"override","CraftImprovisedLeatherBag.Do","seen"],
+        [337,"modded","CraftLeatherCourierBag",""],
+        [339,"override","CraftLeatherCourierBag.CanDo","seen"],
+        [344,"override","CraftLeatherCourierBag.Do","seen"],
+        [361,"modded","CraftLeatherSack",""],
+        [363,"override","CraftLeatherSack.CanDo","seen"],
+        [368,"override","CraftLeatherSack.Do","seen"],
+        [385,"modded","CraftSpearBone",""],
+        [387,"override","CraftSpearBone.CanDo","seen"],
+        [392,"override","CraftSpearBone.Do","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+      "candidates": [
+        [1,"modded","PluginRecipesManagerBase",""],
+        [3,"override","PluginRecipesManagerBase.RegisterRecipies","seen"],
+        [6,"registration","PluginRecipesManagerBase","RegisterRecipe","TerjeCutRottenMeat"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareAnimal.c",
+      "candidates": [
+        [1,"modded","PrepareChicken",""],
+        [3,"override","PrepareChicken.Do","seen"],
+        [14,"modded","PrepareRabbit",""],
+        [16,"override","PrepareRabbit.Do","seen"],
+        [27,"modded","PrepareFox",""],
+        [29,"override","PrepareFox.Do","seen"],
+        [40,"modded","PrepareAnimal",""],
+        [42,"override","PrepareAnimal.GetLengthInSecs","possibly conditional"],
+        [221,"override","PrepareAnimal.GetTerjeCraftingTimeModifier","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+      "candidates": [
+        [1,"modded","PrepareFish",""],
+        [3,"override","PrepareFish.GetLengthInSecs","possibly conditional"],
+        [16,"override","PrepareFish.Do","possibly conditional"],
+        [90,"override","PrepareFish.GetTerjeCraftingTimeModifier","none seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+      "candidates": [
+        [1,"modded","StaminaConsumers",""],
+        [23,"override","StaminaConsumers.HasEnoughStaminaFor","seen"],
+        [28,"override","StaminaConsumers.HasEnoughStaminaToStart","seen"],
+        [34,"modded","StaminaModifiers",""],
+        [50,"modded","StaminaModifier",""],
+        [59,"override","StaminaModifier.GetMinValue","seen"],
+        [64,"override","StaminaModifier.GetMaxValue","seen"],
+        [70,"modded","StaminaHandler",""],
+        [75,"override","StaminaHandler.RegisterStaminaConsumers","seen"],
+        [86,"override","StaminaHandler.RegisterStaminaModifiers","seen"],
+        [101,"override","StaminaHandler.Update","possibly conditional"],
+        [172,"override","StaminaHandler.SetDepletionMultiplier","seen"],
+        [177,"override","StaminaHandler.SetRecoveryMultiplier","seen"],
+        [182,"override","StaminaHandler.StaminaProcessor_Move","seen"],
+        [213,"override","StaminaHandler.StaminaProcessor_Ladder","seen"],
+        [234,"override","StaminaHandler.StaminaProcessor_Swimming","seen"],
+        [255,"override","StaminaHandler.SetCooldown","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSkillAthletic.c",
+      "candidates": [
+        [1,"class","TerjePlayerModifierSkillAthletic","TerjePlayerModifierBase"],
+        [6,"override","TerjePlayerModifierSkillAthletic.GetTimeout","none seen"],
+        [11,"override","TerjePlayerModifierSkillAthletic.OnServerFixedTick","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+      "candidates": [
+        [1,"modded","TerjePlayerSkillsAccessor",""],
+        [3,"override","TerjePlayerSkillsAccessor.GetSkillLevel","none seen"],
+        [25,"override","TerjePlayerSkillsAccessor.GetSkillExperience","none seen"],
+        [46,"override","TerjePlayerSkillsAccessor.SetSkillLevel","none seen"],
+        [89,"override","TerjePlayerSkillsAccessor.AddSkillExperience","none seen"],
+        [167,"override","TerjePlayerSkillsAccessor.GetSkillPerkPoints","none seen"],
+        [182,"override","TerjePlayerSkillsAccessor.ResetAll","none seen"],
+        [210,"override","TerjePlayerSkillsAccessor.ResetAllSkillPerks","none seen"],
+        [236,"override","TerjePlayerSkillsAccessor.ResetSkill","none seen"],
+        [284,"override","TerjePlayerSkillsAccessor.SetPerkLevel","none seen"],
+        [320,"override","TerjePlayerSkillsAccessor.AddPerkLevel","none seen"],
+        [372,"override","TerjePlayerSkillsAccessor.GetPerkLevel","none seen"],
+        [420,"override","TerjePlayerSkillsAccessor.GetPerkValue","none seen"],
+        [479,"override","TerjePlayerSkillsAccessor.GetPerkStatus","none seen"],
+        [533,"override","TerjePlayerSkillsAccessor.GetSkillModifierValue","none seen"],
+        [566,"override","TerjePlayerSkillsAccessor.IsPerkRegistered","none seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c",
+      "candidates": [
+        [1,"modded","TerjeSkillsCraftingHelper",""],
+        [3,"override","TerjeSkillsCraftingHelper.CanDoCraftPerkRequired","seen"],
+        [24,"override","TerjeSkillsCraftingHelper.DoCraftPerkRequired","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsRegistry.c",
+      "candidates": [
+        [1,"modded","TerjeSkillsRegistry",""],
+        [5,"override","TerjeSkillsRegistry.OnInit","seen"],
+        [53,"override","TerjeSkillsRegistry.HasSkillsMod","none seen"],
+        [59,"modded","TerjeSkillCfg",""],
+        [61,"override","TerjeSkillCfg.OnInit","seen"],
+        [130,"modded","TerjePerkCfg",""],
+        [132,"override","TerjePerkCfg.OnInit","seen"],
+        [177,"modded","TerjeSkillModifierCfg",""],
+        [179,"override","TerjeSkillModifierCfg.OnInit","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionCraftKnifeEnv.c",
+      "candidates": [
+        [1,"modded","ActionCraftStoneKnifeEnv",""],
+        [3,"override","ActionCraftStoneKnifeEnv.ActionCondition","seen"],
+        [8,"override","ActionCraftStoneKnifeEnv.OnFinishProgressServer","seen"],
+        [17,"modded","ActionCraftBoneKnifeEnv",""],
+        [19,"override","ActionCraftBoneKnifeEnv.ActionCondition","seen"],
+        [24,"override","ActionCraftBoneKnifeEnv.OnFinishProgressServer","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionDigGardenPlot.c",
+      "candidates": [
+        [1,"modded","ActionDigGardenPlotCB",""],
+        [3,"override","ActionDigGardenPlotCB.CreateActionComponent","seen"],
+        [23,"modded","ActionDigGardenPlot",""],
+        [25,"override","ActionDigGardenPlot.OnFinishProgressServer","possibly conditional"],
+        [77,"modded","ActionCreateGreenhouseGardenPlotCB",""],
+        [79,"override","ActionCreateGreenhouseGardenPlotCB.CreateActionComponent","seen"],
+        [99,"modded","ActionCreateGreenhouseGardenPlot",""],
+        [101,"override","ActionCreateGreenhouseGardenPlot.OnFinishProgressServer","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+      "candidates": [
+        [1,"modded","ActionFishingNew",""],
+        [3,"override","ActionFishingNew.TrySpawnCatch","possibly conditional"],
+        [86,"modded","CatchingContextFishingRodAction",""],
+        [88,"override","CatchingContextFishingRodAction.TryDamageItems","possibly conditional"],
+        [118,"override","CatchingContextFishingRodAction.GetChanceCoef","seen"],
+        [133,"override","CatchingContextFishingRodAction.RandomizeSignalDuration","seen"],
+        [148,"override","CatchingContextFishingRodAction.RandomizeSignalStartTime","seen"],
+        [163,"override","CatchingContextFishingRodAction.GetQualityModifier","seen"],
+        [180,"override","CatchingContextFishingRodAction.GetHookLossChanceModifierClamped","seen"],
+        [195,"override","CatchingContextFishingRodAction.GetBaitLossChanceModifierClamped","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionHarvestCrops.c",
+      "candidates": [
+        [1,"modded","ActionHarvestCrops",""],
+        [3,"override","ActionHarvestCrops.OnFinishProgressServer","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",
+      "candidates": [
+        [1,"modded","ActionLightItemOnFireCB",""],
+        [3,"override","ActionLightItemOnFireCB.CreateActionComponent","seen"],
+        [28,"modded","ActionLightItemOnFire",""],
+        [43,"override","ActionLightItemOnFire.OnFinishProgressServer","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionPlantSeed.c",
+      "candidates": [
+        [1,"modded","ActionPlantSeed",""],
+        [3,"override","ActionPlantSeed.OnExecuteServer","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+      "candidates": [
+        [1,"modded","ActionSkinningCB","ActionContinuousBaseCB"],
+        [3,"override","ActionSkinningCB.CreateActionComponent","seen"],
+        [65,"modded","ActionSkinning",""],
+        [69,"override","ActionSkinning.OnFinishProgressServer","possibly conditional"],
+        [126,"override","ActionSkinning.CreateOrgan","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionWaterGardenSlot.c",
+      "candidates": [
+        [1,"modded","ActionWaterGardenSlot",""],
+        [3,"override","ActionWaterGardenSlot.OnEndServer","seen"],
+        [20,"modded","ActionWaterPlant",""],
+        [22,"override","ActionWaterPlant.OnEndServer","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Entities/FireplaceBase.c",
+      "candidates": [
+        [1,"modded","FireplaceBase",""],
+        [10,"override","FireplaceBase.GetFuelBurnRateMP","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+      "candidates": [
+        [14,"modded","PlayerBase",""],
+        [19,"override","PlayerBase.Init","seen"],
+        [25,"override","PlayerBase.GetInColdArea","possibly conditional"],
+        [40,"override","PlayerBase.OnTerjePlayerRespawned","seen"],
+        [61,"override","PlayerBase.OnTerjeProfileFirstCreation","seen"],
+        [78,"override","PlayerBase.SetActions","seen"],
+        [81,"registration","PlayerBase","AddAction","ActionTerjeMaskStash"],
+        [84,"override","PlayerBase.OnTerjeRegisterModifiers","seen"],
+        [92,"override","PlayerBase.SpawnEntityOnGroundPos","seen"],
+        [106,"override","PlayerBase.OnTerjeRPC","seen"],
+        [180,"override","PlayerBase.OnTerjePlayerKilledEvent","seen"],
+        [211,"override","PlayerBase.EEHitBy","seen"],
+        [219,"override","PlayerBase.CanBeTargetedByAI","seen"],
+        [237,"override","PlayerBase.GetWeightSpecialized","seen"],
+        [270,"override","PlayerBase.OnTerjeCharacterLifetimeUpdated","none seen"],
+        [286,"override","PlayerBase.TerjeSendSoundEvent","possibly conditional"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+      "candidates": [
+        [1,"modded","TerjeSettingsCollection",""],
+        [94,"override","TerjeSettingsCollection.OnInit","seen"],
+        [226,"override","TerjeSettingsCollection.AfterServerSettingsLoaded","seen"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/UndergroundStash/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeUnderground_Stash",""],
+        [16,"config","CfgVehicles",""],
+        [19,"config","CfgVehicles.UndergroundStash","Inventory_Base"],
+        [28,"config","CfgVehicles.UndergroundStashSnow","UndergroundStash"]
+      ]
+    },
+    {
+      "path": "TerjeSkills/athletic.hpp",
+      "candidates": [
+        [1,"config","Athletic","SkillsBase"],
+        [8,"config","Athletic.Modifiers",""],
+        [10,"config","Athletic.Modifiers.MaxStaminaModifier",""],
+        [18,"config","Athletic.Perks",""],
+        [20,"config","Athletic.Perks.QuickFeet",""],
+        [33,"config","Athletic.Perks.Marathoner",""],
+        [46,"config","Athletic.Perks.ProperBreathing",""],
+        [59,"config","Athletic.Perks.Swimmer",""],
+        [72,"config","Athletic.Perks.StairMaster",""],
+        [86,"config","Athletic.Perks.NoPanting",""],
+        [99,"config","Athletic.Perks.Enduring",""],
+        [112,"config","Athletic.Perks.Stuntman",""],
+        [125,"config","Athletic.Perks.StrongBones",""]
+      ]
+    },
+    {
+      "path": "TerjeSkills/config.cpp",
+      "candidates": [
+        [1,"config","CfgPatches",""],
+        [3,"config","CfgPatches.TerjeSkills",""],
+        [15,"config","CfgMods",""],
+        [17,"config","CfgMods.TerjeSkills",""],
+        [29,"config","CfgMods.TerjeSkills.defs",""],
+        [31,"config","CfgMods.TerjeSkills.defs.imageSets",""],
+        [42,"config","CfgMods.TerjeSkills.defs.gameScriptModule",""],
+        [47,"config","CfgMods.TerjeSkills.defs.worldScriptModule",""],
+        [52,"config","CfgMods.TerjeSkills.defs.missionScriptModule",""],
+        [61,"config","CfgTerjeSkills",""],
+        [63,"config","CfgTerjeSkills.SkillsBase",""]
+      ]
+    },
+    {
+      "path": "TerjeSkills/fishing.hpp",
+      "candidates": [
+        [1,"config","Fishing","SkillsBase"],
+        [8,"config","Fishing.Modifiers",""],
+        [10,"config","Fishing.Modifiers.CatchFishModifier",""],
+        [18,"config","Fishing.Perks",""],
+        [20,"config","Fishing.Perks.MasterFillet",""],
+        [33,"config","Fishing.Perks.QuickClean",""],
+        [46,"config","Fishing.Perks.StraightArms",""],
+        [59,"config","Fishing.Perks.MasterTrap",""],
+        [72,"config","Fishing.Perks.SkilledFisherman",""],
+        [85,"config","Fishing.Perks.FishermanLuck",""],
+        [98,"config","Fishing.Perks.ReliableGear",""],
+        [111,"config","Fishing.Perks.WormHunter",""],
+        [124,"config","Fishing.Perks.CraftsMan",""],
+        [137,"config","Fishing.Perks.RemoveRottenFish",""]
+      ]
+    },
+    {
+      "path": "TerjeSkills/survival.hpp",
+      "candidates": [
+        [1,"config","Survival","SkillsBase"],
+        [8,"config","Survival.Modifiers",""],
+        [10,"config","Survival.Modifiers.ReducedTempModifier",""],
+        [17,"config","Survival.Modifiers.ReducedZombDmgModifier",""],
+        [24,"config","Survival.Modifiers.ReducedFireStartModifier",""],
+        [32,"config","Survival.Perks",""],
+        [34,"config","Survival.Perks.StartingFire",""],
+        [47,"config","Survival.Perks.ColdResistance",""],
+        [60,"config","Survival.Perks.RoughFeet",""],
+        [73,"config","Survival.Perks.RoughHands",""],
+        [86,"config","Survival.Perks.AncestralTechnologies",""],
+        [99,"config","Survival.Perks.MaintainingFire",""],
+        [112,"config","Survival.Perks.DurableEquipment",""],
+        [125,"config","Survival.Perks.Bushcraft",""],
+        [138,"config","Survival.Perks.Expert",""],
+        [151,"config","Survival.Perks.Stashes",""],
+        [164,"config","Survival.Perks.SurvivalInstinct",""],
+        [177,"config","Survival.Perks.MushroomPremonition",""]
+      ]
+    },
+    {
+      "path": "TerjeStartScreen/Scripts/4_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+      "candidates": [
+        [2,"modded","TerjeStartScreenParams",""],
+        [4,"override","TerjeStartScreenParams.OnServerDone","seen"]
+      ]
+    },
+    {
+      "path": "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextSkills.c",
+      "candidates": [
+        [1,"class","TerjeStartScreenContextSkills","TerjeStartScreenContextBase"],
+        [7,"override","TerjeStartScreenContextSkills.GetPageName","none seen"],
+        [12,"override","TerjeStartScreenContextSkills.Serialize","possibly conditional"],
+        [36,"override","TerjeStartScreenContextSkills.Deserialize","possibly conditional"],
+        [65,"override","TerjeStartScreenContextSkills.Build","seen"],
+        [72,"override","TerjeStartScreenContextSkills.Apply","seen"]
+      ]
+    },
+    {
+      "path": "TerjeStartScreen/Scripts/5_Compatibility/TerjeToSaveLootOnDeathCompatibility.c",
+      "candidates": [
+        [2,"modded","MissionServer",""],
+        [4,"override","MissionServer.SL_EquipCharacter","none seen"]
+      ]
+    }
+  ]
+}
