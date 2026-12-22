@@ -1,5 +1,7 @@
 # Research methodology
 
+See the [project coverage audit, validation results and proposed backlog](project-backlog.md).
+
 Use the immutable revision in source-lock.json, not a moving branch, for evidence links.
 
 For each entry:
