@@ -1,3 +1,4 @@
+import {storageKey} from "./site-edition.mjs";
 import {simulateTreatment} from "./treatment.mjs";
 import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
 import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,surgery,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
@@ -20,7 +21,7 @@ const duration=s=>s==null?"Unknown":s+" s"+(s>=60?" ("+(s/60).toFixed(1).replace
 let pharmacology,items,conditions,medicalConditions,medicalInjuries,tools,icons,source,records,groups,skillData,skillMechanics,skillSources,skillTraining,medicalSkills,skillVisuals,beginnerGuides;
 
 function getCatalogView(key){
- try{return localStorage.getItem("terje-view-v2-"+key)==="list"?"list":"grid";}
+ try{return localStorage.getItem(storageKey("terje-view-v2-"+key))==="list"?"list":"grid";}
  catch{return "grid";}
 }
 function viewToggle(key,current,onChange){
@@ -35,7 +36,7 @@ function viewToggle(key,current,onChange){
   button.setAttribute("aria-pressed",String(current===value));
   button.addEventListener("click",()=>{
    if(value===current)return;
-   try{localStorage.setItem("terje-view-v2-"+key,value)}catch{}
+   try{localStorage.setItem(storageKey("terje-view-v2-"+key),value)}catch{}
    onChange(value);
   });
   group.append(button);

@@ -201,3 +201,9 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 
 - [x] Trace [survival mechanics](research/survival.md), publish food and camp guides and test local calculations.
 - [ ] Join W15 profiles and W16 inherited configs. Verify weather, fuel, clothing and rest traces on a matching server before W26 publishes comparisons. Keep recovery and radiation in W20 and W21.
+
+## Publication architecture
+
+- [x] Separate release-only public deployment from main preview artifact generation; add preview labeling and storage namespaces.
+- [ ] Verify release-only Pages environment policy and actual deployment; configure iMac private artifact sync, Caddy, DNS and timer.
+- [ ] Define publication manifests, release metadata, rollback and offline packages. Keep TerjeMods calculators in the wiki; reuse data for future separate vanilla products.

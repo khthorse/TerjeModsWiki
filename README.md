@@ -112,3 +112,7 @@ See the [player guide](research/radiation-guide.md) and [equipment, exposure and
 ## Survival research
 
 [Food, weather, camp and carrying weight](research/survival.md) documents the pinned scripts and limits. Open Guides in the wiki for **Food, drinks and travel** and **Cold weather, camp and carrying weight**. Run `node --test tests/survival.test.mjs` for the calculation checks.
+
+## Development and publication
+
+See [deployment architecture](research/deployment.md). Worker PRs target main; successful main builds provide the private iMac preview artifact. The release branch automatically publishes the stable wiki after validation.
