@@ -41,7 +41,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
                     assert page.locator("#app select").count()
                     metric = page.locator("#app .metric")
                     before = metric.all_inner_texts()
-                    page.locator("#app input[type=range]").nth(1).press("End")
+                    page.locator(".surgery-calculator .attempt-control input").press("Home")
                     assert before and before != metric.all_inner_texts()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
         assert not errors, errors

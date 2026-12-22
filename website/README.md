@@ -1,5 +1,7 @@
 # Website preview
 
+For calculator changes, follow the [calculator design standard](../docs/calculator-design.md) and the surgery reference implementation.
+
 Static HTML/CSS/JavaScript, no dependencies. From repository root run:
 
     python -m http.server 8000
