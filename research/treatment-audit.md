@@ -2,6 +2,8 @@
 
 [TerjeMods e924a028ac68bd433786c4394ee5ec4759998984](https://github.com/TerjeBruoygard/TerjeMods/tree/e924a028ac68bd433786c4394ee5ec4759998984) · static source verification, upstream defaults. No named server or live gameplay validation.
 
+For the current implementation and the disposition of the original PR fixtures, see [W20 regression reconciliation](treatment-regressions.md).
+
 ## Reading the results
 
 A badge is an interval. A medicine can run out while symptoms remain, or natural healing can finish after it expires. The condition page's continuous coverage figures divide estimated time by configured duration and round up. They are neither minimum quantities nor instructions for repeat dosing. A scheduled run instead counts exactly the supplied events, including rejected weaker effects and any unnecessary later events. Compare its untreated run before inferring any benefit.

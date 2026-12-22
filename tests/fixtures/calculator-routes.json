@@ -1,0 +1,14 @@
+{
+  "tools": "treatment",
+  "procedures": "surgery",
+  "condition/bullet_wound": "surgery",
+  "condition/influenza/3": "treatment",
+  "condition/food_poisoning/3": "treatment",
+  "condition/radiation/3": "treatment",
+  "condition/sepsis/2": "treatment",
+  "condition/hematoma": "treatment",
+  "condition/concussion": "treatment",
+  "condition/mind/5": "treatment",
+  "condition/sleep/5": "sleep",
+  "condition/overdose/3": "information"
+}
