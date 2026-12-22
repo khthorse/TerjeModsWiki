@@ -100,3 +100,15 @@ Explore [crafting](research/crafting.md) and [changes from vanilla](research/van
 The [configuration resolver](research/config-resolution.md), [server profiles](research/server-profiles.md)
 and [timed treatment model](research/treatment-simulation.md) are development interfaces.
 The poisoning calculator includes a single-application estimate. Site calculators still assume upstream defaults.
+
+## Radiation
+
+See the [player guide](research/radiation-guide.md) and [equipment, exposure and source reference](research/radiation.md).
+
+## Character creation and respawning
+
+[Player guide](research/character-guide.md) · [Server settings, persistence and source evidence](research/character-lifecycle.md)
+
+## Survival research
+
+[Food, weather, camp and carrying weight](research/survival.md) documents the pinned scripts and limits. Open Guides in the wiki for **Food, drinks and travel** and **Cold weather, camp and carrying weight**. Run `node --test tests/survival.test.mjs` for the calculation checks.

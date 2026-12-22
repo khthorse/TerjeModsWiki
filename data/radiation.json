@@ -1,0 +1,315 @@
+{
+  "source": {
+    "repository": "https://github.com/TerjeBruoygard/TerjeMods",
+    "branch": "master",
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+    "scope": "Upstream source reference; not a verified IntenZ server build"
+  },
+  "vanilla": "806f1085c4f350b96ea2adfb314d16738f634659",
+  "files": [
+    "TerjeRadiation/Areas/config.cpp",
+    "TerjeRadiation/Container/config.cpp",
+    "TerjeRadiation/Dosimeter/config.cpp",
+    "TerjeRadiation/External/mod.cpp",
+    "TerjeRadiation/Injectors/config.cpp",
+    "TerjeRadiation/Liquids/config.cpp",
+    "TerjeRadiation/Protection/config.cpp",
+    "TerjeRadiation/Scripts/3_Game/Constants.c",
+    "TerjeRadiation/Scripts/3_Game/PPEManager/Materials/PPEFilmGrain.c",
+    "TerjeRadiation/Scripts/3_Game/PPEManager/Materials/PPEGlow.c",
+    "TerjeRadiation/Scripts/3_Game/PPEManager/PPERequesterBank.c",
+    "TerjeRadiation/Scripts/3_Game/PPEManager/Requesters/PPERequester_TerjeMedRadiation.c",
+    "TerjeRadiation/Scripts/3_Game/ParticleList.c",
+    "TerjeRadiation/Scripts/3_Game/TerjeDamageSources.c",
+    "TerjeRadiation/Scripts/4_Compatibility/TerjeToA6Compatibility.c",
+    "TerjeRadiation/Scripts/4_Compatibility/TerjeToDogTagsCompatibility.c",
+    "TerjeRadiation/Scripts/4_World/Classes/InjuryAnimationHandler.c",
+    "TerjeRadiation/Scripts/4_World/Classes/Recipes/PluginRecipesManagerBase.c",
+    "TerjeRadiation/Scripts/4_World/Classes/Recipes/TerjeCraftRadTent.c",
+    "TerjeRadiation/Scripts/4_World/Classes/Recipes/TerjeCraftSoapWater.c",
+    "TerjeRadiation/Scripts/4_World/Classes/TerjeConsumableEffects.c",
+    "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadiation.c",
+    "TerjeRadiation/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierRadioactiveScriptableAreas.c",
+    "TerjeRadiation/Scripts/4_World/Classes/TerjePlayerInspectableStats.c",
+    "TerjeRadiation/Scripts/4_World/Classes/TerjePlayerStats.c",
+    "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/ActionConstructor.c",
+    "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionSkinning.c",
+    "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTurnOffTerjeRadTent.c",
+    "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionTurnOnTerjeRadTent.c",
+    "TerjeRadiation/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionWashRadioactiveItems.c",
+    "TerjeRadiation/Scripts/4_World/Compatibility/TerjeAdmintoolSupport.c",
+    "TerjeRadiation/Scripts/4_World/Entities/AnimalBase.c",
+    "TerjeRadiation/Scripts/4_World/Entities/CarScript.c",
+    "TerjeRadiation/Scripts/4_World/Entities/DayZPlayer/ModItemRegisterCallbacks.c",
+    "TerjeRadiation/Scripts/4_World/Entities/Dosimetrs/TerjeDosimetrCdv700.c",
+    "TerjeRadiation/Scripts/4_World/Entities/Dosimetrs/TerjeDosimetrDpg05.c",
+    "TerjeRadiation/Scripts/4_World/Entities/Dosimetrs/TerjeDosimetrMkc01A.c",
+    "TerjeRadiation/Scripts/4_World/Entities/Dosimetrs/TerjeDosimetrPripyat.c",
+    "TerjeRadiation/Scripts/4_World/Entities/EdibleBase.c",
+    "TerjeRadiation/Scripts/4_World/Entities/ItemBase.c",
+    "TerjeRadiation/Scripts/4_World/Entities/PlayerBase.c",
+    "TerjeRadiation/Scripts/4_World/Entities/ScriptableAreas/TerjeRadioactiveScriptableArea.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeAntiradInjector.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeArtifactBase.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeArtifactFireBall.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeContainers.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeDosimetrBase.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeRadTent.c",
+    "TerjeRadiation/Scripts/4_World/Entities/TerjeRadTentStatic.c",
+    "TerjeRadiation/Scripts/4_World/Entities/ZombieBase.c",
+    "TerjeRadiation/Scripts/4_World/Plugins/PluginTerjeCore.c",
+    "TerjeRadiation/Scripts/4_World/Plugins/PluginTerjeScriptableAreas.c",
+    "TerjeRadiation/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+    "TerjeRadiation/Scripts/5_Mission/IngameHud.c",
+    "TerjeRadiation/Scripts/5_Mission/MissionGameplay.c",
+    "TerjeRadiation/Tent/config.cpp",
+    "TerjeRadiation/Tools/config.cpp",
+    "TerjeRadiation/config.cpp"
+  ],
+  "settings": {
+    "Radiation.CommonDecPerSec": 0.001,
+    "Radiation.MedsDecPerSec": 0.003,
+    "Radiation.CriticalDmgMultiplier": 1.5,
+    "Radiation.LightSymptomChance": 0.005,
+    "Radiation.HeavySymptomChance": 0.004,
+    "Radiation.VomitForceModifier": 1.0,
+    "Radiation.BufferCommonDecPerSec": 0.1,
+    "Radiation.BufferMedsDecPerSec": 1.0,
+    "Radiation.BufferLightDiseaseThrshld": 100.0,
+    "Radiation.BufferHeavyDiseaseThrshld": 500.0,
+    "Radiation.BufferCriticalDiseaseThrshld": 1500.0,
+    "Radiation.BufferLightDiseaseIncrement": 0.005,
+    "Radiation.BufferHeavyDiseaseIncrement": 0.015,
+    "Radiation.BufferCriticalDiseaseIncrement": 0.05,
+    "Radiation.RadioactiveRainPower": 0,
+    "Radiation.NearestObjectsTransferRadius": 3,
+    "Radiation.NearestObjectsTransferThreshold": 0.25,
+    "Radiation.ActionDecontaminatePlayers": false,
+    "Radiation.ImmunityExpGain": 100,
+    "Radiation.AreasPowerMod": 1.0,
+    "Radiation.DamageZombies": false,
+    "Radiation.DamageAnimals": true,
+    "Radiation.DoItemsAccumulate": true,
+    "Radiation.DoVehiclesAccumulate": true,
+    "Radiation.DoAnimalsAccumulate": true,
+    "Radiation.DoZombiesAccumulate": true,
+    "Radiation.TransferWithParent": true,
+    "Radiation.ItemLosePerSec": 0.1,
+    "Radiation.TransferThreshold": 0.25,
+    "Radiation.TransferPerSecond": 0.75,
+    "Radiation.ZonePowerRadLimit": 1000,
+    "Radiation.ProtectiveClothingAccumulate": true,
+    "Radiation.ZoneGasMaskFilterConsumption": 0.1,
+    "Radiation.RadtentLiquidConsume": 25,
+    "Radiation.RadtentEfficiencyMod": 0.5,
+    "Radiation.RadtentDecontaminatePlayers": true
+  },
+  "slots": {
+    "Feet": {
+      "weight": 0.5,
+      "values": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "below": [
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ]
+    },
+    "Legs": {
+      "weight": 1.0,
+      "values": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "below": [
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ]
+    },
+    "Body": {
+      "weight": 1.0,
+      "values": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "below": [
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ]
+    },
+    "Gloves": {
+      "weight": 0.5,
+      "values": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "below": [
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ]
+    },
+    "Headgear": {
+      "weight": 0.5,
+      "values": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "below": [
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ]
+    },
+    "Armband": {
+      "weight": 0.0,
+      "values": [],
+      "below": []
+    },
+    "Back": {
+      "weight": 0.0,
+      "values": [],
+      "below": []
+    },
+    "Mask": {
+      "weight": 2.5,
+      "values": [],
+      "below": []
+    },
+    "Eyewear": {
+      "weight": 0.0,
+      "values": [],
+      "below": []
+    }
+  },
+  "protection": {
+    "NBCJacketBase": 0.95,
+    "NBCBootsBase": 0.95,
+    "NBCPantsBase": 0.95,
+    "NBCHoodBase": 0.95,
+    "NBCGloves_ColorBase": 0.95,
+    "GasMask": 0.95,
+    "GasMask_Filter": 0.9,
+    "GasMask_Filter_Improvised": 0.7
+  },
+  "isolated": [
+    "TerjeCaseRadMilitary",
+    "TerjeCaseRadSpecial",
+    "TerjeDosimetrBase"
+  ],
+  "detectors": {
+    "TerjeDosimetrCdv700": {
+      "radius": 10,
+      "scale": 1000,
+      "limit": 5000,
+      "display": "needle",
+      "sound": "Clasic"
+    },
+    "TerjeDosimetrDpg05": {
+      "radius": 1.5,
+      "scale": 100,
+      "limit": 999,
+      "display": "sound only",
+      "sound": "Electro"
+    },
+    "TerjeDosimetrMkc01A": {
+      "radius": 5,
+      "scale": 1000,
+      "limit": 9999,
+      "display": "digits",
+      "sound": "Clasic"
+    },
+    "TerjeDosimetrPripyat": {
+      "radius": 3,
+      "scale": 10000,
+      "limit": 9999,
+      "display": "digits",
+      "sound": "Electro"
+    }
+  },
+  "sources": {
+    "area": {
+      "id": "TerjeRadioactiveScriptableArea",
+      "inner": 25,
+      "outer": 150,
+      "height": [
+        -100,
+        100
+      ],
+      "power": 1
+    },
+    "weather": "max(rain,snowfall) * RadioactiveRainPower outside roof",
+    "nearby": "max(buffer * falloff) / ZonePowerRadLimit * NearestObjectsTransferThreshold",
+    "player": "max(area,weather,nearby) * AreasPowerMod",
+    "seconds": 2.5,
+    "bufferMax": 5000
+  },
+  "transfer": {
+    "contact": "min(max(0, source * TransferThreshold - target), TransferPerSecond * seconds * quantityFraction * transmission)",
+    "ingestion": "Edible_Base.Consume",
+    "organMultiplier": 1
+  },
+  "cleaning": {
+    "SoapyWater": 10,
+    "RadDesactivator": 50,
+    "TerjeRadTent": [
+      "TerjeShower",
+      "TerjePump",
+      "CarBattery",
+      "CanisterGasoline"
+    ],
+    "TerjeRadTentStatic": {
+      "radius": 1.8,
+      "points": 5,
+      "stopAfter": 60
+    },
+    "TerjeCanisterChemical": 10000
+  },
+  "artifacts": {
+    "TerjeArtifactAntirad": {
+      "staticValue": -10,
+      "targets": [
+        "parent",
+        "distinct root player"
+      ]
+    }
+  },
+  "links": {
+    "condition": "radiation",
+    "catalog": "TerjeAntiradInjector",
+    "skills": [
+      "immunity:radres",
+      "immunity:radregen",
+      "immunity:resdiseasesmod"
+    ]
+  }
+}

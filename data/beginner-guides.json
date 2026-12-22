@@ -346,6 +346,142 @@
           ]
         }
       ]
+    },
+    {
+      "id": "w22-supplies",
+      "title": "Food, drinks and travel",
+      "sections": [
+        {
+          "title": "Take a portion, then check fullness",
+          "text": "Food and ordinary drinks digest over time. A portion with both energy and water can trigger both Metabolism perks. Each increases the same amount in your stomach. Give it time to empty before eating again.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c",
+              60
+            ]
+          ]
+        },
+        {
+          "title": "Check what you are drinking",
+          "text": "Some custom liquids grant their nutrition immediately. Extra effects depend on the liquid, so check the contents before choosing a drink for bedtime. An active positive sleep increment can prevent ordinary sleep recovery.",
+          "sources": [
+            [
+              "TerjeCore/Scripts/4_World/Entities/PlayerBase.c",
+              740
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+              65
+            ]
+          ]
+        },
+        {
+          "title": "Handle food after skinning",
+          "text": "Wash bloody hands before eating. Medicine can add food poison when you consume with bloody, ungloved hands. Trimming rot can restore raw food and removes only one poison agent. Check the resulting stage before cooking.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+              392
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/TerjeCutRottenMeat.c",
+              96
+            ]
+          ]
+        },
+        {
+          "title": "Plan the pace of a long trip",
+          "text": "Sprint in short stretches when supplies are scarce. Sprinting raises both baseline drains. Metabolism checks different perks for standing still, sprinting and other movement. Resting still uses energy and water.",
+          "sources": [
+            [
+              "TerjeCore/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+              3
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/HungerMdfr.c",
+              14
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w22-camp",
+      "title": "Cold weather, camp and carrying weight",
+      "sections": [
+        {
+          "title": "Before leaving shelter",
+          "text": "Dry wet layers and check their condition. Both affect insulation, and wetness can increase carried weight. Drop spare cargo first if your stamina bar shrinks. Strength adjusts load while Athletic perks affect exertion and recovery.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+              237
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+              182
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Environment/Environment.c",
+              3
+            ]
+          ]
+        },
+        {
+          "title": "Keep a second ignition attempt ready",
+          "text": "Start with dry kindling and a suitable site. Starting Fire improves a separate roll, so even good equipment can fail. Maintaining Fire slows fuel use on a successful fireplace target.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",
+              51
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Entities/FireplaceBase.c",
+              10
+            ]
+          ]
+        },
+        {
+          "title": "Warm up before sleeping",
+          "text": "Pitch your sleeping bag and stay close. Its heat reaches only one metre. Look for a heat-buffer stage before sleeping for faster recovery. Move away from excess heat if you get too hot. A buffer cannot bypass the temperature checks.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+              3
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/TerjeSleepingBag.c",
+              72
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+              146
+            ]
+          ]
+        },
+        {
+          "title": "If sleep fails",
+          "text": "Check food and water as well as injuries. With the default wound check, very low energy or hydration can block sleep even beside a fire. Restore supplies and address illness first.",
+          "sources": [
+            [
+              "TerjeCore/Scripts/4_World/Entities/PlayerBase.c",
+              208
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Entities/PlayerBase.c",
+              201
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSleeping.c",
+              130
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

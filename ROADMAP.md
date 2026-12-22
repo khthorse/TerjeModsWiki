@@ -186,3 +186,18 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [ ] Reproduce private vanilla inheritance on the target build and verify loader conversions, timer ordering and exposure in game.
 - [ ] Port remaining alternative regression cases listed in the [review](research/integration-w26.md). Extend catalogue provenance and treatment channel coverage.
 - [ ] Connect opt-in server and character inputs with per-value uncertainty, then expose recipe availability and comparisons in the UI.
+
+## Radiation research
+
+- [x] W21 R01–R06 source audit, player guide and tested exposure functions. See [radiation research](research/radiation.md).
+- [ ] Check engine timing, stored cargo, shower coverage and optional compatibility on a live server. Connect recovery through W20 and website controls through W26.
+
+## Character lifecycle
+
+- [x] [W23 source audit and player guide](research/character-lifecycle.md) for creation, respawn, progression, souls and passports.
+- [ ] Verify engine rounding, interrupted setup, restart saves and optional mod combinations on a test server before publishing server-specific forecasts.
+
+## Survival follow-up
+
+- [x] Trace [survival mechanics](research/survival.md), publish food and camp guides and test local calculations.
+- [ ] Join W15 profiles and W16 inherited configs. Verify weather, fuel, clothing and rest traces on a matching server before W26 publishes comparisons. Keep recovery and radiation in W20 and W21.
