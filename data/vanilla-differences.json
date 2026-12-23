@@ -1588,7 +1588,9 @@
       "items": [
         "ImprovisedFishingRod"
       ],
-      "catalog": [],
+      "catalog": [
+        "ImprovisedFishingRod"
+      ],
       "recipes": [
         "CraftFishingRod"
       ],
@@ -1642,7 +1644,9 @@
       "items": [
         "FishNetTrap"
       ],
-      "catalog": [],
+      "catalog": [
+        "FishNetTrap"
+      ],
       "recipes": [
         "CraftFishNetTrap"
       ],
@@ -1696,7 +1700,9 @@
       "items": [
         "BoneHook"
       ],
-      "catalog": [],
+      "catalog": [
+        "BoneHook"
+      ],
       "recipes": [
         "CraftBoneHook"
       ],
@@ -1753,7 +1759,12 @@
         "StoneKnife",
         "Screwdriver"
       ],
-      "catalog": [],
+      "catalog": [
+        "WoodenHook",
+        "WoodenStick",
+        "StoneKnife",
+        "Screwdriver"
+      ],
       "recipes": [
         "CraftWoodenHook"
       ],
@@ -1807,7 +1818,9 @@
       "items": [
         "HandDrillKit"
       ],
-      "catalog": [],
+      "catalog": [
+        "HandDrillKit"
+      ],
       "recipes": [
         "CraftHandDrillKit"
       ],
@@ -1969,7 +1982,9 @@
       "items": [
         "BarbedBaseballBat"
       ],
-      "catalog": [],
+      "catalog": [
+        "BarbedBaseballBat"
+      ],
       "recipes": [
         "CraftBaseBallBatBarbed"
       ],
@@ -2023,7 +2038,9 @@
       "items": [
         "NailedBaseballBat"
       ],
-      "catalog": [],
+      "catalog": [
+        "NailedBaseballBat"
+      ],
       "recipes": [
         "CraftBaseBallBatNailed"
       ],
@@ -2077,7 +2094,9 @@
       "items": [
         "BoneKnife"
       ],
-      "catalog": [],
+      "catalog": [
+        "BoneKnife"
+      ],
       "recipes": [
         "CraftBoneKnife"
       ],
@@ -2131,7 +2150,9 @@
       "items": [
         "StoneKnife"
       ],
-      "catalog": [],
+      "catalog": [
+        "StoneKnife"
+      ],
       "recipes": [
         "CraftStoneKnife"
       ],
@@ -2185,7 +2206,9 @@
       "items": [
         "SpearStone"
       ],
-      "catalog": [],
+      "catalog": [
+        "SpearStone"
+      ],
       "recipes": [
         "CraftSpearStone"
       ],
@@ -2239,7 +2262,9 @@
       "items": [
         "GhillieAtt_Tan"
       ],
-      "catalog": [],
+      "catalog": [
+        "GhillieAtt_Tan"
+      ],
       "recipes": [
         "CraftGhillieAttachment"
       ],
@@ -2293,7 +2318,9 @@
       "items": [
         "GhillieBushrag_Tan"
       ],
-      "catalog": [],
+      "catalog": [
+        "GhillieBushrag_Tan"
+      ],
       "recipes": [
         "CraftGhillieBushrag"
       ],
@@ -2347,7 +2374,9 @@
       "items": [
         "GhillieHood_Tan"
       ],
-      "catalog": [],
+      "catalog": [
+        "GhillieHood_Tan"
+      ],
       "recipes": [
         "CraftGhillieHood"
       ],
@@ -2401,7 +2430,9 @@
       "items": [
         "GhillieSuit_Tan"
       ],
-      "catalog": [],
+      "catalog": [
+        "GhillieSuit_Tan"
+      ],
       "recipes": [
         "CraftGhillieSuit"
       ],
@@ -2455,7 +2486,9 @@
       "items": [
         "GhillieTop_Tan"
       ],
-      "catalog": [],
+      "catalog": [
+        "GhillieTop_Tan"
+      ],
       "recipes": [
         "CraftGhillieTop"
       ],
@@ -2509,7 +2542,9 @@
       "items": [
         "FurImprovisedBag"
       ],
-      "catalog": [],
+      "catalog": [
+        "FurImprovisedBag"
+      ],
       "recipes": [
         "CraftImprovisedLeatherBag"
       ],
@@ -2563,7 +2598,9 @@
       "items": [
         "FurCourierBag"
       ],
-      "catalog": [],
+      "catalog": [
+        "FurCourierBag"
+      ],
       "recipes": [
         "CraftLeatherCourierBag"
       ],
@@ -2617,7 +2654,9 @@
       "items": [
         "LeatherSack_Brown"
       ],
-      "catalog": [],
+      "catalog": [
+        "LeatherSack_Brown"
+      ],
       "recipes": [
         "CraftLeatherSack"
       ],
@@ -2671,7 +2710,9 @@
       "items": [
         "SpearBone"
       ],
-      "catalog": [],
+      "catalog": [
+        "SpearBone"
+      ],
       "recipes": [
         "CraftSpearBone"
       ],
@@ -2725,7 +2766,9 @@
       "items": [
         "StoneKnife"
       ],
-      "catalog": [],
+      "catalog": [
+        "StoneKnife"
+      ],
       "recipes": [],
       "settings": [
         "Skills.AllowCraftingWithoutPerks",
@@ -2777,7 +2820,9 @@
       "items": [
         "BoneKnife"
       ],
-      "catalog": [],
+      "catalog": [
+        "BoneKnife"
+      ],
       "recipes": [],
       "settings": [
         "Skills.AllowCraftingWithoutPerks",
@@ -2830,6 +2875,7 @@
         "BandageDressing"
       ],
       "catalog": [
+        "Splint",
         "Rag",
         "BandageDressing"
       ],
@@ -2906,7 +2952,9 @@
       "items": [
         "LeatherSewingKit"
       ],
-      "catalog": [],
+      "catalog": [
+        "LeatherSewingKit"
+      ],
       "recipes": [
         "RepairWithLeatherSewingKit"
       ],
@@ -2942,7 +2990,9 @@
       "items": [
         "HandDrillKitBirch"
       ],
-      "catalog": [],
+      "catalog": [
+        "HandDrillKitBirch"
+      ],
       "recipes": [
         "CraftHandDrillKitBirch"
       ],
@@ -2978,7 +3028,9 @@
       "items": [
         "HandDrillKitPalm"
       ],
-      "catalog": [],
+      "catalog": [
+        "HandDrillKitPalm"
+      ],
       "recipes": [
         "CraftHandDrillKitPalm"
       ],
@@ -3016,7 +3068,10 @@
         "Bait",
         "BoneBait"
       ],
-      "catalog": [],
+      "catalog": [
+        "Worm",
+        "Bait"
+      ],
       "recipes": [
         "CraftBait",
         "CraftBoneBait"
@@ -3159,7 +3214,10 @@
         "FishingRod",
         "ImprovisedFishingRod"
       ],
-      "catalog": [],
+      "catalog": [
+        "FishingRod",
+        "ImprovisedFishingRod"
+      ],
       "recipes": [],
       "settings": [
         "Skills.FishingOverrideBaseCatchChance",
@@ -3551,7 +3609,9 @@
       "items": [
         "Splint"
       ],
-      "catalog": [],
+      "catalog": [
+        "Splint"
+      ],
       "recipes": [],
       "settings": [
         "Medicine.MedicineSplintExpGain",
@@ -4015,7 +4075,9 @@
       "items": [
         "Worm"
       ],
-      "catalog": [],
+      "catalog": [
+        "Worm"
+      ],
       "recipes": [],
       "settings": [],
       "evidence": [

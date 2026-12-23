@@ -74,6 +74,118 @@
     "TerjeAmpouleBase",
     "Bottle_Base"
   ],
+  "variants": {
+    "Barrel_ColorBase": [
+      "Barrel_Blue",
+      "Barrel_Green",
+      "Barrel_Red",
+      "Barrel_Yellow"
+    ],
+    "GunCase_ColorBase": [
+      "GunCase_Black",
+      "GunCase_Orange",
+      "GunCase_White"
+    ],
+    "GunCaseKeys_Colorbase": [
+      "GunCaseKeys_Blue",
+      "GunCaseKeys_Orange",
+      "GunCaseKeys_Red"
+    ],
+    "Raincoat_ColorBase": [
+      "Raincoat_Black",
+      "Raincoat_Blue",
+      "Raincoat_Green",
+      "Raincoat_Orange",
+      "Raincoat_Pink",
+      "Raincoat_Red",
+      "Raincoat_Yellow"
+    ],
+    "WaterproofBag_ColorBase": [
+      "WaterproofBag_Green",
+      "WaterproofBag_Orange",
+      "WaterproofBag_Yellow"
+    ],
+    "EyeMask_ColorBase": [
+      "EyeMask_Black",
+      "EyeMask_Blue",
+      "EyeMask_Christmas",
+      "EyeMask_Dead",
+      "EyeMask_NewYears",
+      "EyeMask_Red",
+      "EyeMask_Valentines",
+      "EyeMask_Yellow"
+    ],
+    "Spear": [
+      "SpearBone",
+      "SpearStone"
+    ],
+    "Shemag_ColorBase": [
+      "Shemag_Brown",
+      "Shemag_Green",
+      "Shemag_Red",
+      "Shemag_White"
+    ],
+    "WitchHood_ColorBase": [
+      "WitchHood_Black",
+      "WitchHood_Brown",
+      "WitchHood_Red"
+    ],
+    "GhillieAtt_ColorBase": [
+      "GhillieAtt_Desert",
+      "GhillieAtt_Mossy",
+      "GhillieAtt_Tan",
+      "GhillieAtt_Winter",
+      "GhillieAtt_Woodland"
+    ],
+    "GhillieBushrag_ColorBase": [
+      "GhillieBushrag_Desert",
+      "GhillieBushrag_Mossy",
+      "GhillieBushrag_Tan",
+      "GhillieBushrag_Winter",
+      "GhillieBushrag_Woodland"
+    ],
+    "GhillieSuit_ColorBase": [
+      "GhillieSuit_Desert",
+      "GhillieSuit_Mossy",
+      "GhillieSuit_Tan",
+      "GhillieSuit_Winter",
+      "GhillieSuit_Woodland"
+    ],
+    "GhillieTop_ColorBase": [
+      "GhillieTop_Desert",
+      "GhillieTop_Mossy",
+      "GhillieTop_Tan",
+      "GhillieTop_Winter",
+      "GhillieTop_Woodland"
+    ],
+    "GhillieHood_ColorBase": [
+      "GhillieHood_Desert",
+      "GhillieHood_Mossy",
+      "GhillieHood_Tan",
+      "GhillieHood_Winter",
+      "GhillieHood_Woodland"
+    ],
+    "LeatherSack_ColorBase": [
+      "LeatherSack_Beige",
+      "LeatherSack_Black",
+      "LeatherSack_Brown",
+      "LeatherSack_Natural"
+    ],
+    "Waterskin_ColorBase": [
+      "Waterskin_Natural"
+    ],
+    "DeadChicken_ColorBase": [
+      "DeadChicken_Brown",
+      "DeadChicken_Spotted",
+      "DeadChicken_White",
+      "DeadRooster"
+    ],
+    "WitchHoodCoif_ColorBase": [
+      "WitchHoodCoif_Black",
+      "WitchHoodCoif_Brown",
+      "WitchHoodCoif_Red"
+    ]
+  },
   "batches": [
     [
       [

@@ -185,3 +185,17 @@ Expected discovery: 45 book jobs; stop and inspect if missing. Category selectio
 ### Asset Studio 3D framing
 
 The local review viewer uses model-viewer 4.1.0's default 30° aspect-aware framing, with an initial orbit distance of 90% of its computed fit. The previous 1° FOV conflicted with its default 12° minimum FOV. Use +/− Zoom, scroll/pinch or Fit model. Editing azimuth/polar angle preserves the current preview distance; Reset view restores render angles and default framing. These controls are preview-only and do not change render framing, exported assets, publication camera settings or saved review decisions. Restart the local Python reviewer after pulling changes.
+
+## Crafting and vanilla catalogue expansion
+
+From the repository root, refresh the inventory with the existing private index and a new private queue path outside the checkout.
+
+    node scripts/crafting_assets.mjs tools/asset-pipeline/work/vanilla-config-index.json ../private/queue.json
+
+This updates the public selector groups, shared item catalogue and comparison links. Review the diff. Recipe classes are the join keys. Names and search tags are editorial. The index supplies inherited scope and concrete colour variants. Keep class IDs stable when extending coverage. Add new bounded selectors to the generator and test that each concrete ID links back to the original recipe. Generic selectors stay unresolved until reviewed.
+
+After changing the worker, rebuild with `docker compose build assets` from this directory and restart `review_thumbnails.py`. Open missing-model discovery. Filter by Crafting, First hour, Fishing, Cutting tools, Storage, Materials or Cooking. Review the dependency gaps, select individual jobs and use Render selected. An empty selection starts nothing. Include verified wiki pairs for regeneration only when intentionally replacing a missing local copy. For an existing local render use the normal rerender queue. CLI selection with `--select` requests rendering instead of copying a verified pair. Completed local results still resume unless queued or forced.
+
+    docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml run --rm assets render-all --include-vanilla --category Crafting --dry-run
+
+Studio checks explicit DZ paths using the same resolver as Blender. Only importing a model reveals embedded dependencies. Attachment triangles are recorded in `omitted_proxy_markers` and excluded from both previews. Review each result independently. See [validation and unresolved dependencies](../../research/crafting-appearances.md).
