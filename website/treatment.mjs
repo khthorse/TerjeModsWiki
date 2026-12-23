@@ -169,6 +169,32 @@ export function radiationTick({buffer,sickness,strength=0,exposure=0,dt=1,resist
   return {buffer,sickness,hud:hud(sickness)};
 }
 
+// One eligible action during active knockout. Adrnl assumes a positive timer.
+// Report only Terje's direct requests, before any vanilla completion or next coma tick.
+export function knockoutAction({health,blood,action,epinephrineDepletionActive},thresholds,settings){
+  if(![health,blood].every(nonnegative) || !["CPR","Adrnl","Defib"].includes(action)
+    || (action==="Adrnl" && typeof epinephrineDepletionActive!=="boolean"))
+    throw Error("Invalid knockout inputs");
+  const {critical_health_below:criticalHealth,critical_blood_below:criticalBlood,
+    revival_health_target:lowHealth,revival_blood_target:lowBlood}=thresholds;
+  if(![criticalHealth,criticalBlood,lowHealth,lowBlood].every(nonnegative))
+    throw Error("Invalid knockout thresholds");
+  const enabled=key=>settings["Medicine."+key]===true;
+  if(!enabled("KnockoutReviveBy"+action)
+    || (action==="Adrnl" && (!enabled("AdrenalinEnabled") || epinephrineDepletionActive))) return null;
+
+  let shockRequest=0;
+  if(action==="CPR"){
+    if(health<lowHealth) health++;
+    if(blood<lowBlood) blood+=10;
+  }else{
+    health=Math.max(health,lowHealth);
+    blood=Math.max(blood,lowBlood);
+    shockRequest=100;
+  }
+  return {health,blood,shockRequest,critical:health<criticalHealth || blood<criticalBlood};
+}
+
 // Rates are blood units per second. Supply eligible natural and IV rates separately.
 export function bloodBalance({natural,iv=0,medicine=0,medicineMultiplier=1,wounds,
   hemostasis=0,thickBlood=0,otherLoss=0}){

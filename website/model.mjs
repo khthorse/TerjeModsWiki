@@ -206,26 +206,38 @@ export function mindRecovery(range,strength,seconds,defaults){
   fullRecovery:minAfter>=100?"all":maxAfter>=100&&(max+gain>100||max_inclusive)?"some":"none"};
 }
 
+// One nominal infection tick under the condition's exposure and warmth
+// assumptions. Callers supply active effects, not remaining timer seconds.
+export function infectionTick(model,value,{strength=0,antidote=false,immunity=0}={}){
+ const {kind,max,tick,decay,growth=0,growthThreshold=0,warmThreshold,warmFactor}=model;
+ if(!["influenza","rabies","zvirus"].includes(kind)||!Number.isFinite(value)||value<0||value>max||
+    !Number.isInteger(strength)||strength<0||strength>3||typeof antidote!=="boolean"||
+    !Number.isFinite(immunity)||immunity<0||immunity>1)throw Error("Invalid infection inputs");
+ if(value===0)return 0;
+ if(kind==="zvirus"){
+  value+=(growth*Math.max(.35,1-immunity)-(antidote?decay:0))*tick;
+ }else{
+  if(kind==="influenza"&&value<warmThreshold)value-=warmFactor*decay*tick;
+  else if(value>growthThreshold)value+=growth*Math.max(kind==="rabies" ? .2 : 0,1-immunity)*tick;
+  const level=Math.trunc(value);
+  if(strength>0&&strength>=level)value-=(strength-level+1)*decay*tick;
+ }
+ return Math.max(0,Math.min(max,value));
+}
+
 // Estimate continuous medicine coverage using the pinned modifier's nominal
 // fixed tick, including changing integer disease levels and concurrent growth.
 // This excludes further exposure, existing timers, perks and real tick jitter.
 export function recoveryTime(model,start,strength){
- const {kind,max,tick,decay,growth=0,growthThreshold=0,warmThreshold,warmFactor,medicineMultiplier=1}=model;
+ const {kind,max,tick,decay,medicineMultiplier=1}=model;
  if(![start,max,tick,decay].every(Number.isFinite)||start<0||start>max||tick<=0||decay<=0)throw Error("Invalid recovery inputs");
  if(["influenza","rabies","poison","biohazard","radiation"].includes(kind)&&(!Number.isInteger(strength)||strength<1||strength>3))throw Error("Invalid medicine strength");
  let value=start,elapsed=0;
  for(let n=0;value>1e-9&&n<100000;n++){
   const before=value;
   switch(kind){
-   case "influenza":
-    if(value<warmThreshold)value-=warmFactor*decay*tick;
-    else if(value>growthThreshold)value+=growth*tick;
-    if(strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
-    break;
-   case "rabies":
-    if(value>growthThreshold)value+=growth*tick;
-    if(strength>=Math.trunc(value))value-=(strength-Math.trunc(value)+1)*decay*tick;
-    break;
+   case "influenza":case "rabies":value=infectionTick(model,value,{strength});break;
+   case "zvirus":value=infectionTick(model,value,{antidote:true});break;
    case "poison": {
     const level=Math.trunc(value);
     value-=decay*tick;
@@ -233,7 +245,6 @@ export function recoveryTime(model,start,strength){
     break;
    }
    case "biohazard":value-=decay*(1+strength*medicineMultiplier)*tick;break;
-   case "zvirus":value+=(growth-decay)*tick;break;
    case "radiation":value-=(strength-Math.trunc(value)+1)*decay*tick;break;
    case "hematoma":case "concussion":value-=decay*tick;break;
    default:throw Error("Unknown recovery model");

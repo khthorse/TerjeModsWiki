@@ -1,10 +1,15 @@
 """Optional smoke test after build_site.py, with Playwright and Chromium."""
+import json
+import re
+from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from shutil import which
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+
+routes = json.loads(Path(__file__).with_name("fixtures").joinpath("calculator-routes.json").read_text())
 
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory="dist")) as server:
     Thread(target=server.serve_forever, daemon=True).start()
@@ -28,7 +33,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 844})
             for route in ("", "items", "item/TerjePillsCharcoalTablets", "condition/sleep",
-                          "procedures", "skills", "character", "planner", "condition/food_poisoning"):
+                          "skills", "character", "planner", "condition/food_poisoning", *routes):
                 page.goto(f"http://127.0.0.1:{server.server_port}/website/#{route}", wait_until="networkidle")
                 content = page.locator("#app").inner_text()
                 print(width, route, content[:45])
@@ -43,6 +48,25 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
                     before = metric.all_inner_texts()
                     page.locator("#app input[type=range]").nth(1).press("End")
                     assert before and before != metric.all_inner_texts()
+                if route in routes:
+                    kind = routes[route]
+                    if kind == "information":
+                        assert "Overdose" in content and not page.locator(".calculator").count()
+                    else:
+                        assert page.locator(".calculator").count(), route
+                        for control in page.locator(".calculator input, .calculator select").all():
+                            control.dispatch_event("input")
+                            control.dispatch_event("change")
+                    if kind == "treatment":
+                        choices = page.locator(".treatment-candidate-available")
+                        assert choices.count(), route
+                        for choice in choices.all():
+                            choice.click()
+                            assert choice.get_attribute("aria-pressed") == "true", route
+                            assert results.locator(".metric").first.is_visible(), route
+                            assert not re.search(r"NaN|undefined|Infinity", results.inner_text()), route
+                    assert not re.search(r"NaN|undefined|Infinity|Catalog unavailable",
+                                         page.locator("#app").inner_text()), route
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
         assert not errors, errors
         browser.close()
