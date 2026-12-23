@@ -1,0 +1,920 @@
+{
+  "revisions": {
+    "terje": "e924a028ac68bd433786c4394ee5ec4759998984",
+    "dayz": "806f1085c4f350b96ea2adfb314d16738f634659"
+  },
+  "items": {
+    "AK_Bayonet": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "weight": 470,
+      "hitpoints": 150
+    },
+    "Akinaka": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        12
+      ],
+      "itemsCargoSize": [],
+      "weight": 800,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "BoneHook": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 1,
+      "heatIsolation": 0,
+      "absorbency": 0.80000001,
+      "hitpoints": 10
+    },
+    "BoneKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [],
+      "repairCosts": [
+        5
+      ],
+      "itemsCargoSize": [],
+      "weight": 50,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 45
+    },
+    "BrickTrowel": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        5
+      ],
+      "itemsCargoSize": [],
+      "weight": 250,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "Carp": {
+      "knifeTag": false,
+      "terjeSkinningKnifeDamageModifier": 0.6,
+      "terjeOnButchFishingExp": 25,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 300,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "Catfish": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 600,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "Cleaver": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        15
+      ],
+      "itemsCargoSize": [],
+      "weight": 500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 140
+    },
+    "CombatKnife": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "itemsCargoSize": [],
+      "weight": 312,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 150
+    },
+    "CourierBag": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        5,
+        2
+      ],
+      "repairCosts": [
+        30,
+        25
+      ],
+      "itemsCargoSize": [
+        5,
+        6
+      ],
+      "weight": 900,
+      "heatIsolation": 0.30000001,
+      "hitpoints": 100
+    },
+    "Crowbar": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        20
+      ],
+      "itemsCargoSize": [],
+      "weight": 4400,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 500
+    },
+    "CrudeMachete": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        12
+      ],
+      "itemsCargoSize": [],
+      "weight": 500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "DonerKnife": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        12
+      ],
+      "itemsCargoSize": [],
+      "weight": 700,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "FangeKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "itemsCargoSize": [],
+      "weight": 200,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 130
+    },
+    "FarmingHoe": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        20
+      ],
+      "itemsCargoSize": [],
+      "weight": 1600,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "FieldShovel": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 1800,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "FirefighterAxe": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        20
+      ],
+      "itemsCargoSize": [],
+      "weight": 2600,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 250
+    },
+    "FishingRod": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 910,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 150
+    },
+    "FurCourierBag": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        3
+      ],
+      "repairCosts": [
+        25
+      ],
+      "itemsCargoSize": [
+        5,
+        6
+      ],
+      "weight": 1200,
+      "heatIsolation": 0.30000001,
+      "hitpoints": 120
+    },
+    "FurImprovisedBag": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        3
+      ],
+      "repairCosts": [
+        25
+      ],
+      "itemsCargoSize": [
+        7,
+        5
+      ],
+      "weight": 3300,
+      "heatIsolation": 0.40000001,
+      "hitpoints": 140
+    },
+    "Hacksaw": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        15
+      ],
+      "itemsCargoSize": [],
+      "weight": 800,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "HandSaw": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        15
+      ],
+      "itemsCargoSize": [],
+      "weight": 800,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "HandsCover_Improvised": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        2
+      ],
+      "repairCosts": [
+        25
+      ],
+      "itemsCargoSize": [],
+      "weight": 100,
+      "heatIsolation": 0.15000001,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "Hatchet": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        18
+      ],
+      "itemsCargoSize": [],
+      "weight": 1000,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 150
+    },
+    "HayHook": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        8
+      ],
+      "itemsCargoSize": [],
+      "weight": 250,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "Hook": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 1,
+      "heatIsolation": 0,
+      "absorbency": 0.80000001,
+      "hitpoints": 30
+    },
+    "HuntingKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 2.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "itemsCargoSize": [],
+      "weight": 200,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 130
+    },
+    "Iceaxe": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        20
+      ],
+      "itemsCargoSize": [],
+      "weight": 550,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "ImprovisedBag": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        5,
+        2
+      ],
+      "repairCosts": [
+        30,
+        25
+      ],
+      "itemsCargoSize": [
+        7,
+        5
+      ],
+      "weight": 2400,
+      "heatIsolation": 0.40000001,
+      "hitpoints": 120
+    },
+    "ImprovisedFishingRod": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 950,
+      "heatIsolation": 0,
+      "absorbency": 0.80000001,
+      "hitpoints": 150
+    },
+    "Jambiya": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "itemsCargoSize": [],
+      "weight": 400,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "KitchenKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        5
+      ],
+      "itemsCargoSize": [],
+      "weight": 170,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 85
+    },
+    "KukriKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "itemsCargoSize": [],
+      "weight": 250,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 150
+    },
+    "LongWoodenStick": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 670,
+      "heatIsolation": 0,
+      "absorbency": 0.89999998,
+      "hitpoints": 100
+    },
+    "M9A1_Bayonet": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "weight": 450,
+      "hitpoints": 150
+    },
+    "Machete": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        12
+      ],
+      "itemsCargoSize": [],
+      "weight": 500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "Mackerel": {
+      "knifeTag": false,
+      "terjeSkinningKnifeDamageModifier": 0.6,
+      "terjeOnButchFishingExp": 25,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 300,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "Mosin_Bayonet": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "weight": 480,
+      "hitpoints": 150
+    },
+    "OrientalMachete": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 1.0,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        12
+      ],
+      "itemsCargoSize": [],
+      "weight": 500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "P1907_Bayonet": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "weight": 500,
+      "hitpoints": 85
+    },
+    "Pickaxe": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        25
+      ],
+      "itemsCargoSize": [],
+      "weight": 2500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 250
+    },
+    "SKS_Bayonet": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        10
+      ],
+      "weight": 450,
+      "hitpoints": 150
+    },
+    "Scimitar": {
+      "knifeTag": true,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        12
+      ],
+      "itemsCargoSize": [],
+      "weight": 1100,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "Screwdriver": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        5
+      ],
+      "itemsCargoSize": [],
+      "weight": 150,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "Shovel": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 3000,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "Sickle": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        15
+      ],
+      "itemsCargoSize": [],
+      "weight": 350,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 100
+    },
+    "SteakKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        5
+      ],
+      "itemsCargoSize": [],
+      "weight": 90,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 65
+    },
+    "SteelheadTrout": {
+      "knifeTag": false,
+      "terjeSkinningKnifeDamageModifier": 0.6,
+      "terjeOnButchFishingExp": 25,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 0,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "StoneKnife": {
+      "knifeTag": true,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [],
+      "repairCosts": [
+        5
+      ],
+      "itemsCargoSize": [],
+      "weight": 260,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 45
+    },
+    "Sword": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        25
+      ],
+      "itemsCargoSize": [],
+      "weight": 1500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 200
+    },
+    "WalleyePollock": {
+      "knifeTag": false,
+      "terjeSkinningKnifeDamageModifier": 0.6,
+      "terjeOnButchFishingExp": 25,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 0,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "Whetstone": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "repairKitType": 4,
+      "weight": 200,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 50
+    },
+    "WoodAxe": {
+      "knifeTag": false,
+      "terjeSkinningExpModifier": 0.5,
+      "repairableWithKits": [
+        4
+      ],
+      "repairCosts": [
+        20
+      ],
+      "itemsCargoSize": [],
+      "weight": 1500,
+      "heatIsolation": 0,
+      "absorbency": 0,
+      "hitpoints": 250
+    },
+    "WoodenHook": {
+      "knifeTag": false,
+      "repairableWithKits": [
+        0
+      ],
+      "repairCosts": [
+        0
+      ],
+      "itemsCargoSize": [],
+      "weight": 10,
+      "heatIsolation": 0,
+      "absorbency": 0.80000001,
+      "hitpoints": 4.5
+    }
+  },
+  "plants": {
+    "BushHard_b_BetulaPendula_1f": {
+      "cycleTimeOverride": 2,
+      "isCuttable": 1,
+      "primaryDropsAmount": 1,
+      "primaryOutput": "LongWoodenStick",
+      "secondaryDropsAmount": 0,
+      "secondaryOutput": "",
+      "toolDamage": 4
+    },
+    "BushHard_b_Gardenia_1s": {
+      "cycleTimeOverride": 2,
+      "isCuttable": 1,
+      "primaryDropsAmount": 2,
+      "primaryOutput": "WoodenStick",
+      "secondaryDropsAmount": 0,
+      "secondaryOutput": "",
+      "toolDamage": 4
+    },
+    "TreeSoft_t_quercusRobur_2fb": {
+      "barkType": "Bark_Oak",
+      "cycleTimeOverride": 2,
+      "isCuttable": 1,
+      "primaryDropsAmount": 4,
+      "primaryOutput": "FireWood",
+      "secondaryDropsAmount": 3,
+      "secondaryOutput": "LongWoodenStick",
+      "toolDamage": 4
+    }
+  },
+  "actions": {
+    "DigWorms": [
+      "AK_Bayonet",
+      "Akinaka",
+      "BoneKnife",
+      "BrickTrowel",
+      "Cleaver",
+      "CombatKnife",
+      "CrudeMachete",
+      "DonerKnife",
+      "FangeKnife",
+      "FarmingHoe",
+      "FieldShovel",
+      "Hatchet",
+      "HuntingKnife",
+      "Iceaxe",
+      "Jambiya",
+      "KitchenKnife",
+      "KukriKnife",
+      "M9A1_Bayonet",
+      "Machete",
+      "Mosin_Bayonet",
+      "OrientalMachete",
+      "P1907_Bayonet",
+      "Pickaxe",
+      "SKS_Bayonet",
+      "Scimitar",
+      "Shovel",
+      "Sickle",
+      "SteakKnife",
+      "StoneKnife"
+    ],
+    "MineBush": [
+      "AK_Bayonet",
+      "Akinaka",
+      "BoneKnife",
+      "BrickTrowel",
+      "Cleaver",
+      "CombatKnife",
+      "CrudeMachete",
+      "DonerKnife",
+      "FangeKnife",
+      "FirefighterAxe",
+      "Hacksaw",
+      "HandSaw",
+      "Hatchet",
+      "HuntingKnife",
+      "Iceaxe",
+      "Jambiya",
+      "KitchenKnife",
+      "KukriKnife",
+      "M9A1_Bayonet",
+      "Machete",
+      "OrientalMachete",
+      "P1907_Bayonet",
+      "SKS_Bayonet",
+      "Scimitar",
+      "Sickle",
+      "SteakKnife",
+      "StoneKnife",
+      "Sword",
+      "WoodAxe"
+    ],
+    "MineTree": [
+      "FirefighterAxe",
+      "Hatchet",
+      "WoodAxe"
+    ],
+    "MineTreeBark": [
+      "AK_Bayonet",
+      "Akinaka",
+      "BoneKnife",
+      "BrickTrowel",
+      "Cleaver",
+      "CombatKnife",
+      "CrudeMachete",
+      "DonerKnife",
+      "FangeKnife",
+      "FirefighterAxe",
+      "Hacksaw",
+      "HandSaw",
+      "Hatchet",
+      "HuntingKnife",
+      "Iceaxe",
+      "Jambiya",
+      "KitchenKnife",
+      "KukriKnife",
+      "M9A1_Bayonet",
+      "Machete",
+      "OrientalMachete",
+      "P1907_Bayonet",
+      "SKS_Bayonet",
+      "Scimitar",
+      "Screwdriver",
+      "Sickle",
+      "SteakKnife",
+      "StoneKnife",
+      "Sword",
+      "WoodAxe"
+    ]
+  }
+}

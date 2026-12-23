@@ -17,6 +17,8 @@ DATASETS = (
     "medicine-settings.raw.json",
 )
 PUBLIC_DATA = (
+    "crafting.json",
+    "survival-tools.json",
     "medicine-settings.raw.json",
     "server-settings.raw.json",
     "beginner-guides.json",
@@ -35,6 +37,10 @@ PUBLIC_DATA = (
     "medical-icons.raw.json",
 )
 PUBLIC_FILES = (
+    "research/crafting-reviewed.json",
+    "tools/crafting.mjs",
+    "website/crafting-pages.mjs",
+    "website/fishing-reference.mjs",
     "index.html",
     ".nojekyll",
     "website/index.html",

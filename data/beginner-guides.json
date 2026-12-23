@@ -94,6 +94,106 @@
           ]
         },
         {
+          "title": "Pick up a long stick and protect your hands",
+          "text": "Avoid fights. A long stick has melee attacks and can serve in an emergency until you find a better weapon. Fist attacks can miss out on Strength XP. A separate damage penalty is unconfirmed. Try a cuttable bush with empty hands. Each unprotected drop has a 1 in 10 chance to attempt bleeding. Wear serviceable gloves. If you have spare rags, crouch with a non-ruined stack of at least two. Crafting hand wraps takes 5 seconds and two rags. On the sampled Betula 1f bush one long stick takes 6 seconds by hand. Gardenia 1s gives one short stick per cycle for two cycles. A suitable tool takes 2 seconds and loses 4 HP per cycle on both examples. Gloves take that wear when gathering by hand. Break a spare long stick by hand for three short sticks in 5 seconds or cut it in 4 seconds for 4 tool HP.",
+          "recipes": [
+            "SplitLongWoodenStick",
+            "CraftSpearBone"
+          ],
+          "sources": [
+            [
+              "TerjeSkills/Ammo/config.cpp",
+              1
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/useractionscomponent/actions/continuous/actionminebushbyhand.c",
+              1
+            ],
+            [
+              "scripts/4_world/classes/useractionscomponent/actions/continuous/actioncraftimprovisedhandscover.c",
+              1
+            ]
+          ],
+          "items": [
+            "Rag"
+          ]
+        },
+        {
+          "title": "Find an edge before spending it",
+          "text": "Keep a usable knife, hatchet or compatible saw. Check the tool list for each job. With Survival Bushcrafter I, combine a small stone or one bone with a stone or small stone. A standing player with working legs can also use the material against a rock in 5 seconds. A separate two-bone action exists, but its prompt is unconfirmed. Keep a spare blade for food.",
+          "recipes": [
+            "CraftStoneKnife",
+            "CraftBoneKnife",
+            "SharpenMelee"
+          ],
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+              1
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/recipes/recipes/craftboneknife.c",
+              1
+            ]
+          ]
+        },
+        {
+          "title": "Keep dry clothes and choose where the rope goes",
+          "text": "Keep insulation, gloves and clean bandaging supplies first. Cut spare eligible clothes for a garment-dependent rag yield at 2 tool HP. Save two stacks of six for rope, or use a whole guts item with at least 250 quantity and 5 tool HP. Collect burlap. A sack and rope make a courier bag (5 × 6, 900 g, insulation 0.30, 100 HP). Three short sticks upgrade it (7 × 5, 2400 g, 0.40, 120 HP). These local config values may differ on your server. Wild boar pelt bags need Bushcrafter by default. Empty the courier bag and cut it apart for sack and rope at 5 tool HP. The upgraded bag returns three sticks and a sack instead.",
+          "recipes": [
+            "CraftRag",
+            "CraftRagRope",
+            "CraftGutsRope",
+            "CraftCourierBag",
+            "CraftImprovisedBag",
+            "DeCraftCourierBag",
+            "DeCraftImprovisedBag",
+            "CraftLeatherCourierBag",
+            "CraftImprovisedLeatherBag"
+          ],
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftSurvivalSkill.c",
+              1
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/recipes/recipes/craftrag.c",
+              1
+            ]
+          ]
+        },
+        {
+          "title": "Secure water, heat and a meal",
+          "text": "Find potable water and shelter. If wet or cold, warm up before waiting by water. Keep a found rod and usable hook. Otherwise save a separate rope and long stick for a rod, a short stick for two hooks and another long stick for roasting. Keep kindling, fuel and an igniter dry. Without access to water for fishing or a way to cook, look for ready food first. Check local loot and skill settings before committing points.",
+          "recipes": [
+            "CraftFishingRod",
+            "CraftWoodenHook",
+            "CraftBoneHook",
+            "CraftFireplace",
+            "CraftHandDrillKit",
+            "SharpenLongStick",
+            "PrepareCarp"
+          ],
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+              1
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/useractionscomponent/actions/continuous/actioncookonstick.c",
+              1
+            ]
+          ]
+        },
+        {
           "title": "Cold or wet · winter Livonia example",
           "text": "Get dry and out of the wind. Gather kindling and fuel before spending a match. A working road flare can be useful if you actually have one. Its remaining burn time limits retries. No source guarantees ignition. Use a successful fire to warm up and cook together. If repeated starts are the problem, Pyromaniac I raises the extra check from 20% to 28%. If fuel is scarce, consider Fire Efficiency instead.",
           "sources": [

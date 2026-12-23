@@ -32,9 +32,10 @@ class AssetIndexTests(unittest.TestCase):
         dz = self.root / 'DZ'
         dz.mkdir()
         config = dz / 'config.cpp'
-        config.write_text('class CfgVehicles { class Can { weight = 3; }; };', encoding='utf-8')
+        config.write_text('class cfgVehicles { class Can { weight = 3; }; };', encoding='utf-8')
         (dz / 'config.bin').touch()
         vanilla_config_index.build(self.root, self.index)
+        self.assertIn("Can", json.loads(self.index.read_text())["classes"])
         # Stale flattened records cannot establish the effective value or its history.
         config.write_text('class CfgVehicles { class Base { weight = 15; }; class Can: Base {}; };',
                           encoding='utf-8')

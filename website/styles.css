@@ -404,3 +404,16 @@ button.source-note:hover{text-decoration:underline}
  .supply-row{grid-template-columns:54px 1fr}
  .supply-values{grid-column:1/-1;grid-template-columns:1fr 1fr}
 }
+
+.craft-filter,.craft-parts{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.craft-filter input,.craft-filter select{padding:.8rem;max-width:100%;min-width:0;border:1px solid #748184;border-radius:.4rem;font:inherit}
+.craft-filter input{flex:1 1 18rem}
+.craft-list{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.craft-list .card{display:grid;align-content:start;gap:.5rem;margin:0}
+.craft-list a{font-size:1.15rem;font-weight:bold}
+.craft-parts>*{padding:.4rem .65rem;background:#879a981a;border-radius:.3rem}
+.craft-scroll{overflow-x:auto;max-width:100%}
+.craft-scroll table{border-collapse:collapse;width:100%;min-width:36rem}
+.craft-scroll td,.craft-scroll th{padding:.65rem;text-align:left;border-bottom:1px solid #879a9855}
+.craft-scroll tr:nth-child(even){background:#879a9810}
+.craft-list,.craft-parts,details a{overflow-wrap:anywhere}

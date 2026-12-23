@@ -327,6 +327,13 @@ export function showGuides(root,guides,id,data){
   let section=h("section",undefined,"card");section.append(h("h2",entry.title));
   for(const part of entry.sections){
    section.append(h("h3",part.title),h("p",part.text));
+   if(part.recipes){
+    const links=h("div",undefined,"quick-actions");
+    for(const item of part.items||[])links.append(link(item,"#item/"+item));
+    for(const recipe of part.recipes)links.append(link(recipe.replace(/([a-z])([A-Z])/g,"$1 $2"),"#crafting/"+recipe));
+    links.append(link("Fishing supplies and tool life","#crafting/fishing"));
+    section.append(links);
+   }
    if(part.sources.length){let details=h("details");details.append(h("summary","Source evidence"));for(const [path,line] of part.sources)details.append(source(guides.source.commit,path,line),h("br"));
     for(const [path,line] of part.vanilla||[]){
      details.append(link(path+":"+line,"https://github.com/BohemiaInteractive/DayZ-Script-Diff/blob/"+guides.source.dayz+"/"+path+"#L"+line),h("br"));
