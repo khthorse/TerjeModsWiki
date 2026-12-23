@@ -19,13 +19,13 @@ def _asset_digest(path, size, mtime_ns):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def wiki_asset_pairs(wiki):
-    """Exact PNG/GLB pairs referenced by the local wiki, not live deployment status."""
+def wiki_asset_entries(wiki):
+    """Read verified catalog pairs, grouping identical files without changing reviews."""
     wiki = Path(wiki).resolve()
     assets = (wiki / "assets").resolve()
     catalog = json.loads((wiki / "data/item-catalog.raw.json").read_text(encoding="utf-8"))
-    pairs = set()
-    def verified_digest(record):
+    entries = {}
+    def verified_file(record):
         if not isinstance(record, dict) or record.get("status") != "verified":
             return None
         rel = record.get("path")
@@ -36,17 +36,34 @@ def wiki_asset_pairs(wiki):
             return None
         try:
             stat = path.stat()
-            return _asset_digest(path, stat.st_size, stat.st_mtime_ns)
+            return path, _asset_digest(path, stat.st_size, stat.st_mtime_ns)
         except OSError:
             return None
     for entry in catalog.get("entries", []):
         presentation = entry.get("presentation") or {}
-        for appearance in [presentation, *presentation.get("appearances", [])]:
-            png = verified_digest(appearance.get("thumbnail"))
-            glb = verified_digest(appearance.get("model"))
-            if png and glb:
-                pairs.add((png, glb))
-    return pairs
+        # Explicit variants come first so the primary shortcut does not replace
+        # a real variant's label or appearance identifier.
+        for appearance in [*presentation.get("appearances", []), presentation]:
+            png = verified_file(appearance.get("thumbnail"))
+            glb = verified_file(appearance.get("model"))
+            if not png or not glb:
+                continue
+            pair = (png[1], glb[1])
+            if pair not in entries:
+                ident = str(appearance.get("id") or presentation.get("primary_appearance") or entry["id"])
+                entries[pair] = dict(appearance_id=ident,
+                    name=appearance.get("label") or entry.get("name") or entry["id"],
+                    category=entry.get("category", ""), aliases=[],
+                    png=png[0], glb=glb[0],
+                    orbit=appearance["model"].get("camera_orbit") or "45deg 65deg 100%")
+            if entry["id"] not in entries[pair]["aliases"]:
+                entries[pair]["aliases"].append(entry["id"])
+    return entries
+
+
+def wiki_asset_pairs(wiki):
+    """Exact PNG/GLB pairs referenced by the local wiki, not live deployment status."""
+    return set(wiki_asset_entries(wiki))
 
 
 def ensure_default_manifest(root, revision):
@@ -69,14 +86,14 @@ PAGE = """<!doctype html><meta charset=utf-8><title>TerjeMods thumbnail review</
 <script type="module" src="/viewer.js"></script><script>
 let rows=[], visible=[], current=null; const $=id=>document.getElementById(id), main=document.querySelector('main'), dialog=$('itemdialog');
 const node=(tag,t)=>{let n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n};
-function matches(r){let f=$('filter').value,q=$('query').value.toLowerCase(),w=$('wikifilter').value;let queued=r.decision==='rerender'||r.model_decision==='rerender';if(w==='hide'&&r.on_wiki&&!queued||w==='only'&&!r.on_wiki)return false;return (f==='all'||(f==='reference'?r.reference_only:f==='warning'?r.status==='needs-review'||r.status==='failed':f.startsWith('model-')?r.model_decision===f.slice(6):r.decision===f&&!r.reference_only))&&[r.id,r.name,r.category,...r.aliases,r.group_label,r.custom_label,r.representation].join(' ').toLowerCase().includes(q)}
-function buttons(r){let d=node('div');d.className='buttons';if(r.status==='awaiting-state-render'){d.append(node('span','Saved state — queued'));return d;}for(let [v,l] of [['approved','Approve PNG'],['reject','Reject PNG'],['rerender','Rerender'],['pending','Reset']]){let b=node('button',l);b.title={approved:'Approve this PNG thumbnail only, tied to its current file hash.',reject:'Reject this PNG thumbnail without changing its 3D approval.',rerender:'Queue this appearance for regeneration; does not start rendering.',pending:'Clear this PNG review decision without deleting files.'}[v];b.disabled=v==='approved'&&(!r.image||r.reference_only);b.onclick=()=>save([{id:r.id,decision:v,fingerprint:r.fingerprint}]);d.append(b)}let ref=node('button',r.reference_only?'Restore release eligibility':'Reference only');ref.title='Keep this model for editing, but exclude its PNG and GLB from wiki release.';ref.onclick=()=>save([{id:r.id,reference_only:!r.reference_only}]);d.append(ref);if(!r.reference_only){let primary=node('button',r.primary?'Primary appearance ✓':'Set as primary');primary.title='Choose the default appearance for this item; independent PNG and GLB approval is still required.';primary.disabled=r.primary;primary.onclick=()=>save([{id:r.id,primary:true}]);d.append(primary)}let edit=node('button','Edit appearance');edit.onclick=()=>{let group=prompt('Local appearance group (empty = automatic)',r.group_label||'');if(group===null)return;let label=prompt('Appearance label (empty = automatic)',r.custom_label||'');if(label===null)return;save([{id:r.id,group_label:group,custom_label:label}])};d.append(edit);return d}
+function matches(r){let f=$('filter').value,q=$('query').value.toLowerCase(),w=$('wikifilter').value;let queued=r.decision==='rerender'||r.model_decision==='rerender';if(w==='hide'&&r.on_wiki&&!queued||w==='only'&&!r.on_wiki)return false;return (f==='all'||(f==='reference'?r.reference_only:f==='warning'?r.status==='needs-review'||r.status==='failed':f.startsWith('model-')?r.model_decision===f.slice(6):r.decision===f&&!r.reference_only))&&[r.id,r.base_id,r.name,r.category,...r.aliases,r.group_label,r.custom_label,r.representation].join(' ').toLowerCase().includes(q)}
+function buttons(r){let d=node('div');d.className='buttons';if(r.wiki_only){d.append(node('span','Wiki asset · view only'));return d;}if(r.status==='awaiting-state-render'){d.append(node('span','Saved state — queued'));return d;}for(let [v,l] of [['approved','Approve PNG'],['reject','Reject PNG'],['rerender','Rerender'],['pending','Reset']]){let b=node('button',l);b.title={approved:'Approve this PNG thumbnail only, tied to its current file hash.',reject:'Reject this PNG thumbnail without changing its 3D approval.',rerender:'Queue this appearance for regeneration; does not start rendering.',pending:'Clear this PNG review decision without deleting files.'}[v];b.disabled=v==='approved'&&(!r.image||r.reference_only);b.onclick=()=>save([{id:r.id,decision:v,fingerprint:r.fingerprint}]);d.append(b)}let ref=node('button',r.reference_only?'Restore release eligibility':'Reference only');ref.title='Keep this model for editing, but exclude its PNG and GLB from wiki release.';ref.onclick=()=>save([{id:r.id,reference_only:!r.reference_only}]);d.append(ref);if(!r.reference_only){let primary=node('button',r.primary?'Primary appearance ✓':'Set as primary');primary.title='Choose the default appearance for this item; independent PNG and GLB approval is still required.';primary.disabled=r.primary;primary.onclick=()=>save([{id:r.id,primary:true}]);d.append(primary)}let edit=node('button','Edit appearance');edit.onclick=()=>{let group=prompt('Local appearance group (empty = automatic)',r.group_label||'');if(group===null)return;let label=prompt('Appearance label (empty = automatic)',r.custom_label||'');if(label===null)return;save([{id:r.id,group_label:group,custom_label:label}])};d.append(edit);return d}
 function approvalBlock(r){if(r.reference_only)return "Reference-only appearance";if(!r.model)return "No GLB file";if($("opaque").checked||hiddenParts.size)return "Restore original material and geometry visibility first";return ""}
 function modelButtons(r){let d=node("div");d.className="buttons";for(let [v,l] of [["approved","Approve 3D"],["reject","Reject 3D"],["rerender","Queue 3D rerender"],["pending","Reset 3D"]]){let b=node("button",l);b.title={approved:"Approve the original GLB at its current file hash. Solid preview and hidden parts must be off.",reject:"Reject this GLB without changing its PNG approval.",rerender:"Queue regeneration of this appearance (currently both PNG and GLB).",pending:"Clear this GLB review decision without deleting files."}[v];b.disabled=!r.model||(v==="approved"&&!!approvalBlock(r));if(v==="approved"){b.title=approvalBlock(r)||"Approve the current GLB after inspection";}b.onclick=()=>{if(v==="approved"&&!viewer.model&&!confirm("The 3D preview is not loaded. Approve the GLB only if you have inspected it separately?"))return;save([{id:r.id,model_decision:v,model_fingerprint:r.model_fingerprint}]);};d.append(b)}return d}
 let rendering=false;
 let collapsedGroups=new Set();
 $('groupgallery').onchange=()=>draw();
-function draw(){let n=rows.filter(r=>r.decision==='rerender'||r.model_decision==='rerender').length;$('renderqueue').textContent='Render queued items ('+n+')';$('renderqueue').disabled=rendering||!n;$('stageapproved').disabled=rendering;$('bulk3d').disabled=rendering;$('rendernew').disabled=rendering;$('sourcesettings').disabled=rendering;$('queuevisible').disabled=rendering;visible=rows.filter(matches);main.replaceChildren();$('counts').textContent=visible.length+' visible / '+rows.length+' total · '+rows.filter(r=>r.on_wiki).length+' on wiki · '+rows.filter(r=>r.decision==='approved').length+' approved · '+rows.filter(r=>r.decision==='pending').length+' unreviewed';let sections=new Map();for(let r of visible){let c=node('article');c.className='card';c.dataset.state=r.reference_only?'reference':r.decision==='approved'&&r.model_decision!=='approved'?'partial':r.decision;if(r.image){let im=node('img');im.src=r.image;im.alt=r.name;im.loading='lazy';im.onclick=()=>open(r);c.append(im)}c.append(node('h3',r.custom_label||r.name),node('div',r.id+' · '+(r.representation||'inventory')),node('p',r.status+' · PNG: '+r.decision+' · 3D: '+r.model_decision+(r.on_wiki?' · ON LOCAL WIKI':'')+(r.private_asset?' · PRIVATE':'')+(r.reference_only?' · REFERENCE ONLY':'')+(r.primary?' · PRIMARY':'')),buttons(r));if(!$('groupgallery').checked){main.append(c);continue}let key=r.group_label||r.base_id;if(!sections.has(key)){let section=node('details');section.style.gridColumn='1 / -1';section.open=!collapsedGroups.has(key);section.ontoggle=()=>{if(section.open)collapsedGroups.delete(key);else collapsedGroups.add(key)};let summary=node('summary',key+' ('+visible.filter(x=>(x.group_label||x.base_id)===key).length+')');let inner=node('div');inner.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px';section.append(summary,inner);main.append(section);sections.set(key,inner)}sections.get(key).append(c)}}
+function draw(){let n=rows.filter(r=>r.decision==='rerender'||r.model_decision==='rerender').length;$('renderqueue').textContent='Render queued items ('+n+')';$('renderqueue').disabled=rendering||!n;$('stageapproved').disabled=rendering;$('bulk3d').disabled=rendering;$('rendernew').disabled=rendering;$('sourcesettings').disabled=rendering;$('queuevisible').disabled=rendering;visible=rows.filter(matches);main.replaceChildren();$('counts').textContent=visible.length+' visible / '+rows.length+' total · '+rows.filter(r=>r.on_wiki).length+' on wiki · '+rows.filter(r=>r.decision==='approved').length+' approved · '+rows.filter(r=>r.decision==='pending').length+' unreviewed';let sections=new Map();for(let r of visible){let c=node('article');c.className='card';c.dataset.state=r.reference_only?'reference':r.decision==='approved'&&r.model_decision!=='approved'?'partial':r.decision;if(r.image){let im=node('img');im.src=r.image;im.alt=r.name;im.loading='lazy';im.onclick=()=>open(r);c.append(im)}c.append(node('h3',r.custom_label||r.name),node('div',(r.wiki_only?r.base_id:r.id)+' · '+(r.representation||'inventory')),node('p',r.status+' · PNG: '+r.decision+' · 3D: '+r.model_decision+(r.on_wiki?' · ON LOCAL WIKI':'')+(r.private_asset?' · PRIVATE':'')+(r.reference_only?' · REFERENCE ONLY':'')+(r.primary?' · PRIMARY':'')),buttons(r));if(!$('groupgallery').checked){main.append(c);continue}let key=r.group_label||r.base_id;if(!sections.has(key)){let section=node('details');section.style.gridColumn='1 / -1';section.open=!collapsedGroups.has(key);section.ontoggle=()=>{if(section.open)collapsedGroups.delete(key);else collapsedGroups.add(key)};let summary=node('summary',key+' ('+visible.filter(x=>(x.group_label||x.base_id)===key).length+')');let inner=node('div');inner.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px';section.append(summary,inner);main.append(section);sections.set(key,inner)}sections.get(key).append(c)}}
 function showReport(r){
  const box=$('info'),d=r.details||{},q=d.quality||{},o=d.thumbnail_orientation,device=q.render_device||{};
  box.replaceChildren();
@@ -132,7 +149,7 @@ function showReport(r){
  if(r.private_asset||d.private_vanilla_dependencies?.length){const panel=section('Private source dependencies ('+(d.private_vanilla_dependencies||[]).length+')');panel.append(node('p',d.publication||'Contains private source assets; not cleared for publication.'));items(panel,d.private_vanilla_dependencies,'No dependency paths recorded.');}
  const raw=section('Full technical report (JSON)');const copy=node('button','Copy JSON');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(d,null,2));copy.textContent='Copied';}catch(e){alert('Could not copy: '+e.message);}};raw.append(copy,node('pre',JSON.stringify(d,null,2)));
 }
-function open(r){if(viewer.model){hiddenParts.clear();$('opaque').checked=false;previewAlpha();}hiddenParts.clear();$('editor').hidden=true;$('opaque').checked=false;$('orient').disabled=!r.model;current=r;$('name').textContent=r.name;$('large').src=r.image||'';showReport(r);$('actions').replaceChildren(buttons(r));if(!dialog.open)dialog.showModal();loadPreview(r);}
+function open(r){if(viewer.model){hiddenParts.clear();$('opaque').checked=false;previewAlpha();}hiddenParts.clear();$('editor').hidden=true;$('opaque').checked=false;$('orient').disabled=!r.model||r.wiki_only;$('openfolder').disabled=!!r.wiki_only;current=r;$('name').textContent=r.name;$('large').src=r.image||'';showReport(r);$('actions').replaceChildren(buttons(r));if(!dialog.open)dialog.showModal();loadPreview(r);}
 async function loadPreview(r){
  $('previewstatus').textContent=r.model?'Loading model…':'No 3D model available';
  $('modelactions').replaceChildren();zoomControls(false);viewer.removeAttribute('src');modelControls();
@@ -146,7 +163,7 @@ function step(n){let list=visible.filter(r=>r.image),i=list.findIndex(r=>r.id===
 async function save(changes){if(rendering)return;try{let res=await fetch('/decisions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(changes)});if(!res.ok)throw Error(await res.text());rows=await res.json();$('error').textContent='';draw();if(dialog.open){let r=rows.find(r=>r.id===current.id);if(r){current=r;showReport(r);$('actions').replaceChildren(buttons(r));modelControls()}}}catch(e){$('error').textContent=e.message;alert(e.message)}}
 $('openfolder').onclick=async()=>{try{let res=await fetch('/open-folder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current.id})});if(!res.ok)throw Error(await res.text())}catch(e){alert(e.message)}};
 $('query').oninput=draw;$('filter').onchange=draw;$('wikifilter').onchange=draw;$('close').onclick=()=>dialog.close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('queuevisible').onclick=()=>{let batch=visible.filter(r=>r.image);if(batch.length&&confirm('Queue '+batch.length+' visible items? This replaces their PNG approval decisions.'))save(batch.map(r=>({id:r.id,decision:'rerender',fingerprint:r.fingerprint})))};
+$('queuevisible').onclick=()=>{let batch=visible.filter(r=>r.image&&!r.wiki_only);if(batch.length&&confirm('Queue '+batch.length+' visible items? This replaces their PNG approval decisions.'))save(batch.map(r=>({id:r.id,decision:'rerender',fingerprint:r.fingerprint})))};
 $('stageapproved').onclick=async()=>{if(!confirm('Stage all eligible independently approved PNG and GLB pairs into the local wiki? Private and unverified assets will be skipped. Nothing is pushed to GitHub.'))return;try{let res=await fetch('/stage',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!res.ok)throw Error(await res.text());let r=await res.json();rows=await (await fetch('/rows')).json();draw();alert('Staged '+r.staged.length+' appearances.\\n'+r.skipped.map(x=>x.id+': '+x.reason).join('\\n')+'\\nInspect local Git changes before committing.')}catch(e){alert(e.message)}};
 $('bulk').onclick=()=>{let batch=visible.filter(r=>r.image&&!r.reference_only&&r.decision==='pending'&&r.status==='rendered');if(batch.length&&confirm('Approve '+batch.length+' visible clean thumbnails?'))save(batch.map(r=>({id:r.id,decision:'approved',fingerprint:r.fingerprint})))};
 $('bulk3d').onclick=()=>{const batch=visible.filter(r=>r.image&&r.model&&!r.reference_only&&r.status==='rendered'&&r.decision==='approved'&&r.model_decision==='pending'&&!(r.details?.warnings||[]).length&&!(r.details?.missing_assets||[]).length);if(!batch.length){alert('No visible clean PNG-approved appearances with pending 3D approval.');return;}if(confirm('Approve '+batch.length+' 3D models? Confirm you have inspected these models. Private assets remain private.'))save(batch.map(r=>({id:r.id,model_decision:'approved',model_fingerprint:r.model_fingerprint})));};
@@ -197,7 +214,7 @@ function previewAlpha(){
 function componentControls(){let box=$('components');box.replaceChildren();let groups=current?.details.geometry_selections||{},parts=current?.details.geometry_partitions||{};let ready=Object.keys(parts).length>0&&viewer.model?.materials.some(m=>Object.hasOwn(parts,m.name));$('savestate').disabled=!ready||!hiddenParts.size;$('showallparts').disabled=!ready;$('stateinfo').textContent=ready?'Uncheck selections to hide their complete faces. Selections can overlap. Save each appearance separately.':'No interactive partitions. Queue this base model for rerender using the updated renderer first.';for(let [name,count] of Object.entries(groups)){let label=node('label'),input=node('input');input.type='checkbox';input.title="Toggle complete faces belonging to "+name+". Named selections may overlap.";input.checked=!hiddenParts.has(name);input.disabled=!ready;input.onchange=()=>{if(input.checked)hiddenParts.delete(name);else hiddenParts.add(name);previewAlpha();modelControls();componentControls()};label.append(input,document.createTextNode(name+' ('+count+' faces)'));box.append(label,node('br'))}};
 $('showallparts').onclick=()=>{hiddenParts.clear();previewAlpha();modelControls();componentControls()};
 $('savestate').onclick=async()=>{try{let label=$('statelabel').value.trim();if(!label)throw Error('Enter a state name');let res=await fetch('/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current.id,label,replace:rows.some(r=>r.id===current.id+'--state-'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))&&confirm('Replace existing saved state?'),hidden_components:[...hiddenParts],orientation:applyNumbers()})});if(!res.ok)throw Error(await res.text());let result=await res.json();$('stateinfo').textContent='Saved '+result.id+'. Queued as a separate appearance. Close preview and click Render queued items.';$('statelabel').value='';rows=await (await fetch('/rows')).json();draw()}catch(e){alert(e.message)}};
-function modelControls(){if(!current)return;const controls=modelButtons(current);const both=node('button','Approve both');both.disabled=!!(approvalBlock(current)||!current.image);both.title=approvalBlock(current)||(!current.image?'No PNG file':'Approve both current files after inspection');both.onclick=()=>{if(!viewer.model&&!confirm('The 3D preview is not loaded. Approve both only if you have inspected the GLB separately?'))return;save([{id:current.id,decision:'approved',fingerprint:current.fingerprint},{id:current.id,model_decision:'approved',model_fingerprint:current.model_fingerprint}]);};controls.prepend(both);$('modelactions').replaceChildren(controls);$('materialinfo').textContent=viewer.model?viewer.model.materials.map(m=>m.name+': '+(originalAlpha.get(m)||m.getAlphaMode())).join(' | '):''}
+function modelControls(){if(!current)return;if(current.wiki_only){$('modelactions').replaceChildren(node('span','Existing wiki model · view only'));return;}const controls=modelButtons(current);const both=node('button','Approve both');both.disabled=!!(approvalBlock(current)||!current.image);both.title=approvalBlock(current)||(!current.image?'No PNG file':'Approve both current files after inspection');both.onclick=()=>{if(!viewer.model&&!confirm('The 3D preview is not loaded. Approve both only if you have inspected the GLB separately?'))return;save([{id:current.id,decision:'approved',fingerprint:current.fingerprint},{id:current.id,model_decision:'approved',model_fingerprint:current.model_fingerprint}]);};controls.prepend(both);$('modelactions').replaceChildren(controls);$('materialinfo').textContent=viewer.model?viewer.model.materials.map(m=>m.name+': '+(originalAlpha.get(m)||m.getAlphaMode())).join(' | '):''}
 viewer.addEventListener('load',()=>{if(!current||!current.model)return;setView();zoomControls(true);$('previewstatus').textContent='Drag to orbit · scroll or pinch to zoom · Fit model restores framing';originalAlpha=new Map();originalColors=new Map();previewAlpha();modelControls();componentControls()});
 $('opaque').onchange=()=>{previewAlpha();modelControls()};
 function setView(){let o=current.orientation||current.details.thumbnail_orientation;let a=(current.details.viewer_camera_orbit||'45deg 65deg').split(' ');$('theta').value=o?.theta??parseFloat(a[0]);$('phi').value=Math.max(0.1,Math.min(179.9,o?.phi??parseFloat(a[1])));$('roll').value=o?.roll||0;fitPreview();}
@@ -215,8 +232,8 @@ $('applynumbers').onclick=()=>{try{applyNumbers()}catch(e){alert(e.message)}};
 $('copyview').onclick=()=>{try{copied=numbers();$('viewstatus').textContent='Angles copied for this session.'}catch(e){alert(e.message)}};
 $('pasteview').onclick=()=>{if(!copied)return;for(let k of ['theta','phi','roll'])$(k).value=copied[k];applyNumbers()};
 $('saveview').onclick=()=>{try{if(hiddenParts.size)throw Error('Geometry is hidden. Use Save new state to save visibility and orientation together, or Show all before changing the original.');let o=applyNumbers();save([{id:current.id,decision:'rerender',fingerprint:current.fingerprint,orientation:o}])}catch(e){alert(e.message)}};
-$('samegeometry').onclick=()=>{try{if(hiddenParts.size)throw Error('Save the selected geometry as a new state first.');let o=applyNumbers();let batch=rows.filter(r=>r.model&&r.image&&r.model_path&&r.model_path.toLowerCase()===current.model_path.toLowerCase()&&!r.id.includes('--state-'));if(confirm('Queue '+batch.length+' appearances sharing this model? Existing approvals will be replaced.'))save(batch.map(r=>({id:r.id,decision:'rerender',fingerprint:r.fingerprint,orientation:o})))}catch(e){alert(e.message)}};
-document.addEventListener('keydown',e=>{if($('logdialog').open||!dialog.open||!current||e.ctrlKey||e.altKey||e.metaKey||!$('editor').hidden||e.composedPath().some(n=>n===viewer||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(n.tagName)))return;let v={a:'approved',r:'reject',f:'rerender'}[e.key.toLowerCase()];if(v){e.preventDefault();if(v!=='approved'||(current.image&&!current.reference_only))save([{id:current.id,decision:v,fingerprint:current.fingerprint}])}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+$('samegeometry').onclick=()=>{try{if(hiddenParts.size)throw Error('Save the selected geometry as a new state first.');let o=applyNumbers();let batch=rows.filter(r=>!r.wiki_only&&r.model&&r.image&&r.model_path&&r.model_path.toLowerCase()===current.model_path.toLowerCase()&&!r.id.includes('--state-'));if(confirm('Queue '+batch.length+' appearances sharing this model? Existing approvals will be replaced.'))save(batch.map(r=>({id:r.id,decision:'rerender',fingerprint:r.fingerprint,orientation:o})))}catch(e){alert(e.message)}};
+document.addEventListener('keydown',e=>{if($('logdialog').open||!dialog.open||!current||e.ctrlKey||e.altKey||e.metaKey||!$('editor').hidden||e.composedPath().some(n=>n===viewer||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(n.tagName)))return;let v={a:'approved',r:'reject',f:'rerender'}[e.key.toLowerCase()];if(v){e.preventDefault();if(current.wiki_only)return;if(v!=='approved'||(current.image&&!current.reference_only))save([{id:current.id,decision:v,fingerprint:current.fingerprint}])}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 async function startRender(missing,selected=null){if(!confirm((selected?`Render ${selected.length} selected appearances`:missing?'Discover and render missing custom and explicit vanilla appearances, plus queued corrections':'Render all queued items')+' using '+$('device').value.toUpperCase()+'?'))return;try{rendering=true;draw();let res=await fetch('/render',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:$('device').value,missing,selected})});if(!res.ok)throw Error(await res.text());pollRender()}catch(e){rendering=false;draw();alert(e.message)}}
 $('renderqueue').onclick=()=>startRender(false);
 async function sourceRequest(action, extra={}){let res=await fetch('/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});if(!res.ok)throw Error(await res.text());return res.json()}
@@ -249,6 +266,7 @@ def serve(root, port):
     images = {}
     folders = {}
     models = {}
+    wiki_files = {}
     bundle = Path(__file__).resolve().parents[2] / "assets/vendor/model-viewer.min.js"
     def reload_rows():
         rows.clear(); images.clear(); models.clear(); folders.clear()
@@ -291,7 +309,8 @@ def serve(root, port):
             base = known.get(state["base_id"])
             if base:
                 result.append(dict(base,id=ident,name=base["name"]+" — "+state["label"],status="awaiting-state-render",image=None,model=None,fingerprint=None,model_fingerprint=None,decision="rerender",model_decision="pending",orientation=state["orientation"],details={"hidden_components":state["hidden_components"]}))
-        pairs = wiki_asset_pairs(bundle.parents[2])
+        entries = wiki_asset_entries(bundle.parents[2])
+        pairs = set(entries)
         for row in result:
             row["on_wiki"] = (row["fingerprint"], row["model_fingerprint"]) in pairs
             d = decisions.get(row["id"], {})
@@ -299,6 +318,24 @@ def serve(root, port):
             row["primary"] = bool(d.get("primary")) and not row["reference_only"]
             row["group_label"] = d.get("group_label") or (row["aliases"][0] if len(row["aliases"]) == 1 else row["base_id"])
             row["custom_label"] = d.get("custom_label") or row.get("appearance_label") or row["name"]
+        # Display verified catalog assets even in a fresh workspace. They are
+        # read-only references, not new manifest jobs or local approvals.
+        local_pairs = {(r["fingerprint"], r["model_fingerprint"]) for r in result}
+        wiki_files.clear()
+        for (png_hash, glb_hash), entry in entries.items():
+            if (png_hash, glb_hash) in local_pairs:
+                continue
+            ident = "wiki:" + png_hash + ":" + glb_hash
+            wiki_files[ident] = (entry["png"], entry["glb"])
+            result.append(dict(
+                id=ident, base_id=entry["appearance_id"], representation="wiki",
+                name=entry["name"], category=entry["category"], aliases=entry["aliases"],
+                status="wiki-reference", fingerprint=png_hash, model_fingerprint=glb_hash,
+                image="/wiki-image/" + ident, model="/wiki-model/" + ident,
+                decision="not-local", model_decision="not-local", orientation=None,
+                private_asset=False, model_path="", details={"viewer_camera_orbit":entry["orbit"]},
+                on_wiki=True, wiki_only=True, reference_only=False, primary=False,
+                group_label=entry["aliases"][0], custom_label=entry["name"]))
         return result
     from threading import Lock
     lock = Lock()
@@ -423,6 +460,20 @@ def serve(root, port):
             elif p=="/viewer.js" and bundle.is_file(): self.respond(bundle.read_bytes(),"text/javascript")
             elif p.startswith("/model/") and unquote(p[7:]) in models:
                 self.respond(models[unquote(p[7:])].read_bytes(),"model/gltf-binary")
+            elif p.startswith(("/wiki-image/", "/wiki-model/")):
+                prefix, _, ident = p[1:].partition("/")
+                with lock:
+                    pair = wiki_files.get(unquote(ident))
+                    if pair is None:
+                        self.send_error(404)
+                        return
+                    path = pair[0 if prefix == "wiki-image" else 1]
+                    assets = (bundle.parents[2] / "assets").resolve()
+                    if not path.resolve().is_relative_to(assets) or not path.is_file():
+                        self.send_error(404)
+                        return
+                    data = path.read_bytes()
+                self.respond(data, "image/png" if prefix == "wiki-image" else "model/gltf-binary")
             elif p=="/render-status":
                 with lock: self.send_json(dict(render))
             elif p=="/rows":
@@ -439,6 +490,10 @@ def serve(root, port):
                 if not 0<size<=1000000: raise ValueError("Invalid payload size")
                 changes=json.loads(self.rfile.read(size))
                 with lock:
+                    if isinstance(changes, dict) and str(changes.get("id", "")).startswith("wiki:"):
+                        raise ValueError("Wiki reference is read-only")
+                    if isinstance(changes, list) and any(str(c.get("id", "")).startswith("wiki:") for c in changes):
+                        raise ValueError("Wiki reference is read-only")
                     if self.path == "/open-folder":
                         folder = folders[changes["id"]].resolve()
                         if not folder.is_relative_to(root) or not folder.is_dir():
