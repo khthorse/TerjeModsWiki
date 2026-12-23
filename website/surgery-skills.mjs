@@ -64,11 +64,16 @@ export function surgerySkills(data,interactions,procedure,onChange) {
     const select = node("select");
     select.setAttribute("aria-label",perk.displayNameEn+" purchased tier");
     select.disabled = status==="unavailable";
-    select.add(new Option("Unknown",""));
-    select.add(new Option("No perk","0"));
+    function option(text,value) {
+      const item=node("option",text);
+      item.value=value;
+      select.append(item);
+    }
+    option("Unknown","");
+    option("No perk","0");
     perk.requiredSkillLevels.forEach((min,i)=>{
       const amount = Math.round(Math.abs(perk.values[i])*100);
-      select.add(new Option("Tier "+(i+1)+" · Level "+min+" · "+amount+"%",String(i+1)));
+      option("Tier "+(i+1)+" · Level "+min+" · "+amount+"%",String(i+1));
     });
     select.value = purchases[key] ?? "";
     const field = node("label",role+" · Purchased tier");

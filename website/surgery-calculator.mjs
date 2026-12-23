@@ -20,18 +20,23 @@ export function surgeryCalculator(initial, initialProcedure, context){
    update();
  }});
 
- const wounds=el("input");
- wounds.type="number";
- wounds.min="0";
- wounds.step="1";
- wounds.max=String(woundLimit.bullet);
- wounds.inputMode="numeric";
+ function counter(){
+   const input=el("input");
+   input.type="number";
+   input.min="0";
+   input.step="1";
+   input.max=String(woundLimit.bullet);
+   input.inputMode="numeric";
+   return input;
+ }
+ const wounds=counter();
  const woundName=el("span");
  const woundLabel=add(el("label",undefined,"wound-count"),woundName,wounds);
  const bandages=el("div",undefined,"bandage-counts");
  const pools=["clean","dirty"].map(kind=>{
-   const input=wounds.cloneNode();
+   const input=counter();
    input.value="0";
+   input.required=true;
    const badge=el("span");
    const label=kind==="clean"?"Clean bandages":"Dirty bandages";
    input.setAttribute("aria-label",label);
@@ -69,17 +74,17 @@ export function surgeryCalculator(initial, initialProcedure, context){
    bandages.hidden=!stab;
    let total=count;
    if(stab)for(const {input,badge,kind} of pools){
-     const value=input.valueAsNumber;
+     const value=Number(input.value);
      total+=value;
-     badge.replaceChildren(...(input.validity.valid&&Number.isInteger(value)?[tiles.bandageBadge(kind,value)]:[]));
+     badge.replaceChildren(...(input.checkValidity()&&Number.isInteger(value)?[tiles.bandageBadge(kind,value)]:[]));
    }
    woundLabel.hidden=flag;
    if(!flag && !Object.is(wounds.valueAsNumber,count))wounds.value=Number.isFinite(count)?String(count):"";
-   const n=attempts.valueAsNumber;
+   const n=Number(attempts.value);
    available.textContent=n+" / "+attempts.max;
-   const valid=flag || (wounds.validity.valid && Number.isInteger(count));
+   const valid=flag || (wounds.checkValidity() && Number.isInteger(count));
    tiles.update(tool.id,procedure,valid?count:undefined);
-   if(!valid || (stab && pools.some(({input})=>!input.validity.valid || !Number.isInteger(input.valueAsNumber)))){
+   if(!valid || (stab && pools.some(({input})=>!input.checkValidity() || !Number.isInteger(Number(input.value))))){
      output.replaceChildren(el("p","Enter a whole number from 0 to "+wounds.max+" for each counter."));
      return;
    }
