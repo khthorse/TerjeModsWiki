@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {attemptLimit, surgeryPlan} from "../website/surgery-plan.mjs";
+import {attemptLimit, surgeryPlan, supplyPlan} from "../website/surgery-plan.mjs";
 import {surgery} from "../website/model.mjs";
 
 const {entries: tools} = JSON.parse(readFileSync(new URL("../data/surgery-tools.raw.json", import.meta.url)));
@@ -84,4 +84,32 @@ test("stab treatment counts only the first two successes and stops on the second
   assert.ok(Math.abs(v.complete - (3 * 0.7**2 * 0.3 + 0.7**3)) < 1e-14);
   assert.ok(Math.abs(v.expectedRemaining - (2 * 0.3**3 + 3 * 0.7 * 0.3**2)) < 1e-14);
   assert.ok(Math.abs(v.expectedAttempts - (3 - 0.7**2)) < 1e-14);
+});
+
+test("three bullets across full items at all goals", () => {
+  // Independent integer check: sum C(n,k) a^k (100-a)^(n-k) for k=0..2
+  // against (100-goal) * 100^(n-1), with a in percent.
+  for (const [index,target] of [0.9,0.95,0.99].entries()) {
+    const plans=tools.map(tool=>supplyPlan(tool,"bullet",0,0,3,target));
+    assert.deepEqual(plans.map(v=>v.attempts),[[52,25,9,7,7],[61,30,11,8,8],[81,39,14,11,11]][index]);
+    if (index===1) assert.deepEqual(plans.map(v=>v.items),[null,30,3,1,1]);
+  }
+  const sewing=tools.find(t=>t.id==="SewingKit");
+  assert.equal(supplyPlan(sewing,"bullet",0,0,3,.95,4).items,16);
+  assert.equal(supplyPlan(sewing,"bullet",0,0,0,.95).items,0);
+  assert.throws(()=>supplyPlan(sewing,"bullet",0,0,1,.95,0));
+});
+
+test("planning handles equality, impossible rolls, rare events and invalid goals",()=>{
+  const budget=(p,w=1,target=.95)=>supplyPlan(field,"bullet",0,0,w,target,null,{efficiency:2*p});
+  assert.equal(budget(.95).attempts,1);
+  assert.equal(budget(.9499999999999998).attempts,2);
+  assert.equal(budget(.9,1,.99).attempts,2);
+  assert.equal(budget(.5,2,.5).attempts,3);
+  assert.equal(budget(1,9).attempts,9);
+  assert.equal(budget(0).reason,"Impossible");
+  assert.equal(budget(1e-8).attempts,Math.ceil(Math.log(.05)/Math.log1p(-1e-8)));
+  assert.match(budget(1e-15).reason,/Over/);
+  for(const t of [NaN,0,1,Infinity])assert.throws(()=>budget(.5,1,t));
+  assert.throws(()=>budget(.5,10));
 });

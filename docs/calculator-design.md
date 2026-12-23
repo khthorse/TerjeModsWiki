@@ -22,3 +22,45 @@ Label manual inputs, upstream defaults and unknowns. Future current-character in
 - Identify reused components, datasets and approved assets. Explain any exception. Update this guide when shared conventions change.
 - Test route defaults, switching and retained values, missing visuals, prerequisite boundaries, zero and maximum inputs, insufficient resources and numerical extremes.
 - Run deployment checks and treatment smoke tests. For surgery, run `python tests/smoke_surgery.py` after building. Inspect desktop and phone screenshots, keyboard focus, touch targets, text equivalents, immediate feedback and overflow.
+
+## Discrete inputs
+
+Use `integerCounter(el, {label, min, max, value, optional, onChange})` from
+[calculator-counter.mjs](../website/calculator-counter.mjs) for discrete counts,
+attempts and skill levels. Keep sliders for continuous quantities where dragging
+helps. Supply the DOM factory, a visible accessible label, verified integer bounds
+(min defaults to zero), an initial value and a callback. Append `node` once.
+Read `value` on every change. Blank optional inputs return null for unknown.
+Invalid edits return NaN and must suppress dependent estimates. Never convert
+unknown into zero, an assumed purchase or full stock. Use `set(value, max)` to
+reset without invoking the callback, then render once. Retain separate instances
+for independent counts. Label any computational limit separately from game bounds.
+
+Keep the label above a row of equal-height controls at least 44 pixels tall.
+Use a large minus and plus around a dark, bold, centered editable field.
+Keep subtle rounded borders, visible focus, disabled bounds, arrow keys and
+numeric touch entry. Preserve HUD overlays independently, including zero. Check
+direct edits, blank and invalid states, keyboard, touch and narrow screens.
+
+## Teaching and comparing
+
+Start with a short how-to in player action order. Explain what each field changes
+near the input. Show the primary objective first, then per-action chance, remaining
+targets, expected use and time, and the maximum budget. Distinguish averages with
+early stopping from hypothetical rolls. Put secondary metrics, formulas, limitations
+and source links in expandable details.
+
+For consumables, show attempts per full item on each tile. Explain current stock,
+cost on both outcomes, interruption, refill and empty behavior beside the selection.
+Give quantity, attempts and whole items separate labels. Mark inferred, manual,
+unknown and server-dependent values at the point of use.
+
+When comparing alternatives, keep the goal visible below current results even with
+insufficient stock. Reuse approved thumbnails and calculate each option with its own
+mechanics under identical actor, target and setting assumptions. For independent
+one-target successes use `supplyPlan` as the example. Find the smallest budget
+meeting the chosen completion probability before rounding up to whole fresh items.
+State refill and mixing assumptions. Preserve attempt estimates for unknown capacity.
+Explain why one success can leave targets and why finite random budgets can fail.
+Test exact thresholds, rare rolls, zero targets, impossible and certain outcomes,
+out-of-range work and a separately calculated example.

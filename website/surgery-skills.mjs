@@ -1,3 +1,4 @@
+import {integerCounter} from "./calculator-counter.mjs";
 import {activePerkInput,perkState} from "./skills.mjs";
 import {iconLabel} from "./skill-pages.mjs";
 
@@ -37,24 +38,23 @@ function effect(id,value) {
 
 export function surgerySkills(data,interactions,procedure,onChange) {
   const element = node("div",null,"surgery-skills");
-  const label = node("label","Operator level","surgery-level");
-  const level = node("input");
-  level.type = "number";
-  level.min = "0";
-  level.max = String(data.levels.length);
-  level.placeholder = "Unknown";
-  level.setAttribute("aria-label","Operator Medicine level");
-  label.append(level);
+  const level = integerCounter(node,{label:"Operator Medicine level",optional:true,
+    max:data.levels.length,onChange:()=>{
+      success.refresh();
+      speed.refresh();
+      onChange();
+    }});
+  level.node.className+=" surgery-level";
   const purchases = {};
-  const resolve = key=>surgeryPerk(data,interactions,key,level.valueAsNumber,purchases[key]);
+  const resolve = key=>surgeryPerk(data,interactions,key,level.value,purchases[key]);
   const modeled = node("div",null,"surgery-perks");
   const related = node("div",null,"surgery-perks");
   const details = node("details");
   const research = node("a","How surgical contamination works");
   research.href = "https://github.com/khthorse/TerjeModsWiki/blob/main/research/medical-skill-interactions.md";
   details.append(node("summary","Infection risk · excluded from results"),related,research);
-  element.append(heading({skill:resolve("med:surgeon").skill}),label,
-    node("p","Manual inputs · Default settings. Levels unlock tiers but never buy them. Only the highest purchased tier your level supports applies. Unknown, disabled or unregistered perks add no bonus.","muted"),
+  element.append(heading({skill:resolve("med:surgeon").skill}),level.node,
+    node("p","Manual inputs · Default settings. Clear the level for unknown. Surgeon shortens the action time only. Levels unlock tiers but never buy them. Only the highest purchased tier your level supports applies. Unknown, disabled or unregistered perks add no bonus.","muted"),
     modeled,details);
 
   function input(key) {
@@ -117,14 +117,9 @@ export function surgerySkills(data,interactions,procedure,onChange) {
     modeled.replaceChildren(success.card,speed.card);
   }
   setProcedure(procedure);
-  level.oninput = ()=>{
-    success.refresh();
-    speed.refresh();
-    onChange();
-  };
   function tiers() {
     return {rank:resolve("med:"+successPerks[procedure]).active ?? 0,
             speed:resolve("med:surgeon").active ?? 0};
   }
-  return {element,setProcedure,tiers};
+  return {element,setProcedure,tiers,get valid(){return !Number.isNaN(level.value)}};
 }

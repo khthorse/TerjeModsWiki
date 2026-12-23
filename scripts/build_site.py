@@ -42,6 +42,7 @@ PUBLIC_FILES = (
     "website/app.mjs",
     "website/surgery-calculator.mjs",
     "website/calculator-tiles.mjs",
+    "website/calculator-counter.mjs",
     "website/surgery-skills.mjs",
     "website/surgery-plan.mjs",
     "website/model.mjs",

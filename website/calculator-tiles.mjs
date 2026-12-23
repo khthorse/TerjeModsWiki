@@ -14,6 +14,7 @@ export function calculatorTiles(el, kind, title, choices, select) {
     const preview = el("span", undefined, "treatment-candidate-thumb");
     preview.setAttribute("aria-hidden", "true");
     button.append(preview, el("span", choice.label));
+    if(choice.note) button.append(el("small",choice.note));
     wrapper.append(button);
     if (choice.item) {
       const link = el("a", "Details");
@@ -33,7 +34,7 @@ export function calculatorTiles(el, kind, title, choices, select) {
       const selected = id === choice.id;
       button.setAttribute("aria-pressed", String(selected));
       const value = selected && choice.counter ? count : undefined;
-      button.setAttribute("aria-label", choice.label + (value == null ? "" : ", count " + value));
+      button.setAttribute("aria-label", choice.label + (choice.note?", "+choice.note:"") + (value == null ? "" : ", count " + value));
       if (choice.badge) preview.replaceChildren(choice.badge(value));
       else if (choice.counter) preview.replaceChildren(el("small", value == null ? "No image" : "Count " + value));
     };
@@ -57,9 +58,15 @@ export function equipmentChoice(tool, items, appearanceOptions, thumbnailImage) 
 
 const injuries = {bullet:"bullet_wound", stab:"stab_wound", internal:"internal_injury"};
 
+export function capacityLabel(tool) {
+  const n=tool.resources.full_attempts;
+  return n==null?"Capacity unknown":tool.resources.delete_if_no_quantity?
+    "1 attempt (inferred)":n+" attempts when full";
+}
+
 export function surgeryTiles({tools, items, conditions, icons, appearanceOptions, thumbnailImage, coloredBadge, el, onTool, onProcedure}) {
   const equipment = calculatorTiles(el, "equipment", "Surgery equipment",
-    tools.map(tool => equipmentChoice(tool, items, appearanceOptions, thumbnailImage)), onTool);
+    tools.map(tool => ({...equipmentChoice(tool, items, appearanceOptions, thumbnailImage), note:capacityLabel(tool)})), onTool);
   const wounds = calculatorTiles(el, "wound", "Injury", Object.entries(injuries).map(([id, injury]) => {
     const condition = conditions.find(c => c.id === injury);
     const icon = icons.find(i => i.id === condition?.icon_id);
