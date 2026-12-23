@@ -15952,6 +15952,7237 @@
         },
         "primary_appearance": "TerjeBookSurvival5"
       }
+    },
+    {
+      "id": "AK_Bayonet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "AK Bayonet",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "AK_Bayonet"
+      ]
+    },
+    {
+      "id": "Akinaka",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Akinaka",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Akinaka"
+      ]
+    },
+    {
+      "id": "BoneHook",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bone Hook",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "BoneHook"
+      ]
+    },
+    {
+      "id": "BoneKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bone Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "BoneKnife"
+      ]
+    },
+    {
+      "id": "BrickTrowel",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Brick Trowel",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "BrickTrowel"
+      ]
+    },
+    {
+      "id": "Carp",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Carp",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Carp"
+      ]
+    },
+    {
+      "id": "Catfish",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Catfish",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Catfish"
+      ]
+    },
+    {
+      "id": "Cleaver",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Cleaver",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Cleaver"
+      ]
+    },
+    {
+      "id": "CombatKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Combat Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "CombatKnife"
+      ]
+    },
+    {
+      "id": "CourierBag",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Courier Bag",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "CourierBag"
+      ]
+    },
+    {
+      "id": "Crowbar",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Crowbar",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Crowbar"
+      ]
+    },
+    {
+      "id": "CrudeMachete",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Crude Machete",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "CrudeMachete"
+      ]
+    },
+    {
+      "id": "DonerKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Doner Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "DonerKnife"
+      ]
+    },
+    {
+      "id": "FangeKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fange Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "FangeKnife"
+      ]
+    },
+    {
+      "id": "FarmingHoe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Farming Hoe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "FarmingHoe"
+      ]
+    },
+    {
+      "id": "FieldShovel",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Field Shovel",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "FieldShovel"
+      ]
+    },
+    {
+      "id": "FirefighterAxe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Firefighter Axe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "FirefighterAxe"
+      ]
+    },
+    {
+      "id": "FishingRod",
+      "vanilla_class": true,
+      "parent": "FishingRod_Base_New",
+      "inheritance": [
+        "FishingRod_Base_New"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fishing Rod",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "FishingRod"
+      ]
+    },
+    {
+      "id": "FurCourierBag",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fur Courier Bag",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "FurCourierBag"
+      ]
+    },
+    {
+      "id": "FurImprovisedBag",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fur Improvised Bag",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "FurImprovisedBag"
+      ]
+    },
+    {
+      "id": "Hacksaw",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hacksaw",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Hacksaw"
+      ]
+    },
+    {
+      "id": "HandSaw",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hand Saw",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "HandSaw"
+      ]
+    },
+    {
+      "id": "HandsCover_Improvised",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hands Cover Improvised",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "HandsCover_Improvised"
+      ]
+    },
+    {
+      "id": "Hatchet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hatchet",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Hatchet"
+      ]
+    },
+    {
+      "id": "HayHook",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hay Hook",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "HayHook"
+      ]
+    },
+    {
+      "id": "Hook",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hook",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Hook"
+      ]
+    },
+    {
+      "id": "HuntingKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hunting Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "HuntingKnife"
+      ]
+    },
+    {
+      "id": "Iceaxe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Iceaxe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Iceaxe"
+      ]
+    },
+    {
+      "id": "ImprovisedBag",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Improvised Bag",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "ImprovisedBag"
+      ]
+    },
+    {
+      "id": "ImprovisedFishingRod",
+      "vanilla_class": true,
+      "parent": "FishingRod_Base_New",
+      "inheritance": [
+        "FishingRod_Base_New"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Improvised Fishing Rod",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "ImprovisedFishingRod"
+      ]
+    },
+    {
+      "id": "Jambiya",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Jambiya",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Jambiya"
+      ]
+    },
+    {
+      "id": "KitchenKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Kitchen Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "KitchenKnife"
+      ]
+    },
+    {
+      "id": "KukriKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Kukri Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "KukriKnife"
+      ]
+    },
+    {
+      "id": "LongWoodenStick",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Long Wooden Stick",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LongWoodenStick"
+      ]
+    },
+    {
+      "id": "M9A1_Bayonet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "M9A1 Bayonet",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "M9A1_Bayonet"
+      ]
+    },
+    {
+      "id": "Machete",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Machete",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Machete"
+      ]
+    },
+    {
+      "id": "Mackerel",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Mackerel",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Mackerel"
+      ]
+    },
+    {
+      "id": "Mosin_Bayonet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Mosin Bayonet",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Mosin_Bayonet"
+      ]
+    },
+    {
+      "id": "OrientalMachete",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Oriental Machete",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "OrientalMachete"
+      ]
+    },
+    {
+      "id": "P1907_Bayonet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "P1907 Bayonet",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "P1907_Bayonet"
+      ]
+    },
+    {
+      "id": "Pickaxe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pickaxe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Pickaxe"
+      ]
+    },
+    {
+      "id": "SKS_Bayonet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "SKS Bayonet",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "SKS_Bayonet"
+      ]
+    },
+    {
+      "id": "Scimitar",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Scimitar",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Scimitar"
+      ]
+    },
+    {
+      "id": "Screwdriver",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Screwdriver",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Screwdriver"
+      ]
+    },
+    {
+      "id": "Shovel",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Shovel",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "Shovel"
+      ]
+    },
+    {
+      "id": "Sickle",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sickle",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "Sickle"
+      ]
+    },
+    {
+      "id": "SteakKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Steak Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "SteakKnife"
+      ]
+    },
+    {
+      "id": "SteelheadTrout",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Steelhead Trout",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "SteelheadTrout"
+      ]
+    },
+    {
+      "id": "StoneKnife",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Stone Knife",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "StoneKnife"
+      ]
+    },
+    {
+      "id": "Sword",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sword",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Sword"
+      ]
+    },
+    {
+      "id": "WalleyePollock",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Walleye Pollock",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "WalleyePollock"
+      ]
+    },
+    {
+      "id": "Whetstone",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Whetstone",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "Whetstone"
+      ]
+    },
+    {
+      "id": "WoodAxe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wood Axe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "WoodAxe"
+      ]
+    },
+    {
+      "id": "WoodenHook",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wooden Hook",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "WoodenHook"
+      ]
+    },
+    {
+      "id": "Stone",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Stone",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Stone"
+      ]
+    },
+    {
+      "id": "SmallStone",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Small Stone",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "SmallStone"
+      ]
+    },
+    {
+      "id": "Bone",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bone",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Bone"
+      ]
+    },
+    {
+      "id": "BurlapSack",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Burlap Sack",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Storage",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "BurlapSack"
+      ]
+    },
+    {
+      "id": "Rope",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Rope",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Rope"
+      ]
+    },
+    {
+      "id": "Worm",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Worm",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Worm"
+      ]
+    },
+    {
+      "id": "Bait",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bait",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "Bait"
+      ]
+    },
+    {
+      "id": "WoodenStick",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wooden Stick",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "WoodenStick"
+      ]
+    },
+    {
+      "id": "SharpWoodenStick",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sharp Wooden Stick",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "SharpWoodenStick"
+      ]
+    },
+    {
+      "id": "Firewood",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Firewood",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Firewood"
+      ]
+    },
+    {
+      "id": "Bark_Oak",
+      "vanilla_class": true,
+      "parent": "Bark_ColorBase",
+      "inheritance": [
+        "Bark_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bark Oak",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Bark_Oak"
+      ]
+    },
+    {
+      "id": "Bark_Birch",
+      "vanilla_class": true,
+      "parent": "Bark_ColorBase",
+      "inheritance": [
+        "Bark_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bark Birch",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Bark_Birch"
+      ]
+    },
+    {
+      "id": "Bark_Palm",
+      "vanilla_class": true,
+      "parent": "Bark_ColorBase",
+      "inheritance": [
+        "Bark_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Bark Palm",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Bark_Palm"
+      ]
+    },
+    {
+      "id": "Fireplace",
+      "vanilla_class": true,
+      "parent": "FireplaceBase",
+      "inheritance": [
+        "FireplaceBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fireplace",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Fireplace"
+      ]
+    },
+    {
+      "id": "HandDrillKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hand Drill Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "HandDrillKit"
+      ]
+    },
+    {
+      "id": "PetrolLighter",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Petrol Lighter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "PetrolLighter"
+      ]
+    },
+    {
+      "id": "Matchbox",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Matchbox",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour"
+      ],
+      "recipe_selectors": [
+        "Matchbox"
+      ]
+    },
+    {
+      "id": "FishNetTrap",
+      "vanilla_class": true,
+      "parent": "Trap_Base",
+      "inheritance": [
+        "Trap_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fish Net Trap",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "FishNetTrap"
+      ]
+    },
+    {
+      "id": "CarpFilletMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Carp Fillet Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "CarpFilletMeat"
+      ]
+    },
+    {
+      "id": "CatfishFilletMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Catfish Fillet Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "CatfishFilletMeat"
+      ]
+    },
+    {
+      "id": "MackerelFilletMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Mackerel Fillet Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "MackerelFilletMeat"
+      ]
+    },
+    {
+      "id": "SteelheadTroutFilletMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Steelhead Trout Fillet Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "SteelheadTroutFilletMeat"
+      ]
+    },
+    {
+      "id": "RedCaviar",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Red Caviar",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "RedCaviar"
+      ]
+    },
+    {
+      "id": "WalleyePollockFilletMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Walleye Pollock Fillet Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "First hour",
+        "Fishing",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "WalleyePollockFilletMeat"
+      ]
+    },
+    {
+      "id": "PlateCarrierPouches",
+      "vanilla_class": true,
+      "parent": "Container_Base",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Plate Carrier Pouches",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "PlateCarrierPouches"
+      ]
+    },
+    {
+      "id": "PlateCarrierHolster",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Plate Carrier Holster",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "PlateCarrierHolster"
+      ]
+    },
+    {
+      "id": "BloodSyringe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Blood Syringe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "BloodSyringe"
+      ]
+    },
+    {
+      "id": "Pot",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pot",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Pot"
+      ]
+    },
+    {
+      "id": "CanisterGasoline",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Canister Gasoline",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "CanisterGasoline"
+      ]
+    },
+    {
+      "id": "Canteen",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Canteen",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "Canteen"
+      ]
+    },
+    {
+      "id": "WaterBottle",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Water Bottle",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "WaterBottle"
+      ]
+    },
+    {
+      "id": "FilteringBottle",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Filtering Bottle",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "FilteringBottle"
+      ]
+    },
+    {
+      "id": "GlassBottle",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Glass Bottle",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GlassBottle"
+      ]
+    },
+    {
+      "id": "WineBottle",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wine Bottle",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "WineBottle"
+      ]
+    },
+    {
+      "id": "Barrel_Blue",
+      "vanilla_class": true,
+      "parent": "Barrel_ColorBase",
+      "inheritance": [
+        "Barrel_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Barrel Blue",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "Barrel_ColorBase"
+      ]
+    },
+    {
+      "id": "Barrel_Green",
+      "vanilla_class": true,
+      "parent": "Barrel_ColorBase",
+      "inheritance": [
+        "Barrel_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Barrel Green",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "Barrel_ColorBase"
+      ]
+    },
+    {
+      "id": "Barrel_Red",
+      "vanilla_class": true,
+      "parent": "Barrel_ColorBase",
+      "inheritance": [
+        "Barrel_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Barrel Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "Barrel_ColorBase"
+      ]
+    },
+    {
+      "id": "Barrel_Yellow",
+      "vanilla_class": true,
+      "parent": "Barrel_ColorBase",
+      "inheritance": [
+        "Barrel_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Barrel Yellow",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "Barrel_ColorBase"
+      ]
+    },
+    {
+      "id": "Cauldron",
+      "vanilla_class": true,
+      "parent": "Bottle_Base",
+      "inheritance": [
+        "Bottle_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Cauldron",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Cauldron"
+      ]
+    },
+    {
+      "id": "AyranBottle",
+      "vanilla_class": true,
+      "parent": "WaterBottle",
+      "inheritance": [
+        "WaterBottle"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ayran Bottle",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "AyranBottle"
+      ]
+    },
+    {
+      "id": "WeaponCleaningKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Weapon Cleaning Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WeaponCleaningKit"
+      ]
+    },
+    {
+      "id": "GunCase_Black",
+      "vanilla_class": true,
+      "parent": "GunCase_ColorBase",
+      "inheritance": [
+        "GunCase_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gun Case Black",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GunCase_ColorBase"
+      ]
+    },
+    {
+      "id": "GunCase_Orange",
+      "vanilla_class": true,
+      "parent": "GunCase_ColorBase",
+      "inheritance": [
+        "GunCase_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gun Case Orange",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GunCase_ColorBase"
+      ]
+    },
+    {
+      "id": "GunCase_White",
+      "vanilla_class": true,
+      "parent": "GunCase_ColorBase",
+      "inheritance": [
+        "GunCase_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gun Case White",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GunCase_ColorBase"
+      ]
+    },
+    {
+      "id": "GunCaseKeys_Blue",
+      "vanilla_class": true,
+      "parent": "GunCaseKeys_Colorbase",
+      "inheritance": [
+        "GunCaseKeys_Colorbase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gun Case Keys Blue",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GunCaseKeys_Colorbase"
+      ]
+    },
+    {
+      "id": "GunCaseKeys_Orange",
+      "vanilla_class": true,
+      "parent": "GunCaseKeys_Colorbase",
+      "inheritance": [
+        "GunCaseKeys_Colorbase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gun Case Keys Orange",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GunCaseKeys_Colorbase"
+      ]
+    },
+    {
+      "id": "GunCaseKeys_Red",
+      "vanilla_class": true,
+      "parent": "GunCaseKeys_Colorbase",
+      "inheritance": [
+        "GunCaseKeys_Colorbase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gun Case Keys Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "GunCaseKeys_Colorbase"
+      ]
+    },
+    {
+      "id": "ScientificBriefcase",
+      "vanilla_class": true,
+      "parent": "Container_Base",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Scientific Briefcase",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ScientificBriefcase"
+      ]
+    },
+    {
+      "id": "ScientificBriefcaseKeys",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Scientific Briefcase Keys",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ScientificBriefcaseKeys"
+      ]
+    },
+    {
+      "id": "Armband_White",
+      "vanilla_class": true,
+      "parent": "Armband_ColorBase",
+      "inheritance": [
+        "Armband_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Armband White",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Armband_White"
+      ]
+    },
+    {
+      "id": "Raincoat_Black",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Black",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "Raincoat_Blue",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Blue",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "Raincoat_Green",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Green",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "Raincoat_Orange",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Orange",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "Raincoat_Pink",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Pink",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "Raincoat_Red",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "Raincoat_Yellow",
+      "vanilla_class": true,
+      "parent": "Raincoat_ColorBase",
+      "inheritance": [
+        "Raincoat_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Raincoat Yellow",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Raincoat_ColorBase"
+      ]
+    },
+    {
+      "id": "BarbedWire",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Barbed Wire",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "BarbedWire"
+      ]
+    },
+    {
+      "id": "BaseballBat",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Baseball Bat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "BaseballBat"
+      ]
+    },
+    {
+      "id": "BarbedBaseballBat",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Barbed Baseball Bat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "BarbedBaseballBat"
+      ]
+    },
+    {
+      "id": "Nail",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Nail",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Nail"
+      ]
+    },
+    {
+      "id": "NailedBaseballBat",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Nailed Baseball Bat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "NailedBaseballBat"
+      ]
+    },
+    {
+      "id": "BurlapStrip",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Burlap Strip",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "BurlapStrip"
+      ]
+    },
+    {
+      "id": "ChristmasHeadband_Trees",
+      "vanilla_class": true,
+      "parent": "ChristmasHeadband_ColorBase",
+      "inheritance": [
+        "ChristmasHeadband_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Christmas Headband Trees",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ChristmasHeadband_Trees"
+      ]
+    },
+    {
+      "id": "ChristmasHeadband_Antlers",
+      "vanilla_class": true,
+      "parent": "ChristmasHeadband_ColorBase",
+      "inheritance": [
+        "ChristmasHeadband_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Christmas Headband Antlers",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ChristmasHeadband_Antlers"
+      ]
+    },
+    {
+      "id": "ChristmasHeadband_Gingerbread",
+      "vanilla_class": true,
+      "parent": "ChristmasHeadband_ColorBase",
+      "inheritance": [
+        "ChristmasHeadband_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Christmas Headband Gingerbread",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ChristmasHeadband_Gingerbread"
+      ]
+    },
+    {
+      "id": "XmasLights",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Xmas Lights",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "XmasLights"
+      ]
+    },
+    {
+      "id": "CookingStand",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Cooking Stand",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "CookingStand"
+      ]
+    },
+    {
+      "id": "WaterproofBag_Green",
+      "vanilla_class": true,
+      "parent": "WaterproofBag_ColorBase",
+      "inheritance": [
+        "WaterproofBag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Waterproof Bag Green",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "WaterproofBag_ColorBase"
+      ]
+    },
+    {
+      "id": "WaterproofBag_Orange",
+      "vanilla_class": true,
+      "parent": "WaterproofBag_ColorBase",
+      "inheritance": [
+        "WaterproofBag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Waterproof Bag Orange",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "WaterproofBag_ColorBase"
+      ]
+    },
+    {
+      "id": "WaterproofBag_Yellow",
+      "vanilla_class": true,
+      "parent": "WaterproofBag_ColorBase",
+      "inheritance": [
+        "WaterproofBag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Waterproof Bag Yellow",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "WaterproofBag_ColorBase"
+      ]
+    },
+    {
+      "id": "ChickenFeather",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Chicken Feather",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "ChickenFeather"
+      ]
+    },
+    {
+      "id": "FenceKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fence Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "FenceKit"
+      ]
+    },
+    {
+      "id": "Paper",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Paper",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Paper"
+      ]
+    },
+    {
+      "id": "MorsecodeLeaflet_blood",
+      "vanilla_class": true,
+      "parent": "MorsecodeLeaflet_ColorBase",
+      "inheritance": [
+        "MorsecodeLeaflet_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Morsecode Leaflet blood",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "MorsecodeLeaflet_blood"
+      ]
+    },
+    {
+      "id": "MorsecodeLeaflet_fire",
+      "vanilla_class": true,
+      "parent": "MorsecodeLeaflet_ColorBase",
+      "inheritance": [
+        "MorsecodeLeaflet_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Morsecode Leaflet fire",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "MorsecodeLeaflet_fire"
+      ]
+    },
+    {
+      "id": "MorsecodeLeaflet_coffee",
+      "vanilla_class": true,
+      "parent": "MorsecodeLeaflet_ColorBase",
+      "inheritance": [
+        "MorsecodeLeaflet_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Morsecode Leaflet coffee",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "MorsecodeLeaflet_coffee"
+      ]
+    },
+    {
+      "id": "GiftWrapPaper",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gift Wrap Paper",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "GiftWrapPaper"
+      ]
+    },
+    {
+      "id": "EyeMask_Black",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Black",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_Blue",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Blue",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_Christmas",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Christmas",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_Dead",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Dead",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_NewYears",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask New Years",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_Red",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_Valentines",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Valentines",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "EyeMask_Yellow",
+      "vanilla_class": true,
+      "parent": "EyeMask_ColorBase",
+      "inheritance": [
+        "EyeMask_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Eye Mask Yellow",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EyeMask_ColorBase"
+      ]
+    },
+    {
+      "id": "Netting",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Netting",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Netting"
+      ]
+    },
+    {
+      "id": "MetalWire",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Metal Wire",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Fishing",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "MetalWire"
+      ]
+    },
+    {
+      "id": "FoxPelt",
+      "vanilla_class": true,
+      "parent": "Pelt_Base",
+      "inheritance": [
+        "Pelt_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fox Pelt",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "FoxPelt"
+      ]
+    },
+    {
+      "id": "LeatherSewingKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Leather Sewing Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LeatherSewingKit"
+      ]
+    },
+    {
+      "id": "Headdress_Fox",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Headdress Fox",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Headdress_Fox"
+      ]
+    },
+    {
+      "id": "NioshFaceMask",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Niosh Face Mask",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "NioshFaceMask"
+      ]
+    },
+    {
+      "id": "GasMask_Filter_Improvised",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gas Mask Filter Improvised",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GasMask_Filter_Improvised"
+      ]
+    },
+    {
+      "id": "GhillieAtt_Tan",
+      "vanilla_class": true,
+      "parent": "GhillieAtt_ColorBase",
+      "inheritance": [
+        "GhillieAtt_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Att Tan",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieAtt_Tan",
+        "GhillieAtt_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieBushrag_Tan",
+      "vanilla_class": true,
+      "parent": "GhillieBushrag_ColorBase",
+      "inheritance": [
+        "GhillieBushrag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Bushrag Tan",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieBushrag_Tan",
+        "GhillieBushrag_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieSuit_Tan",
+      "vanilla_class": true,
+      "parent": "GhillieSuit_ColorBase",
+      "inheritance": [
+        "GhillieSuit_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Suit Tan",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieSuit_Tan",
+        "GhillieSuit_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieTop_Tan",
+      "vanilla_class": true,
+      "parent": "GhillieTop_ColorBase",
+      "inheritance": [
+        "GhillieTop_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Top Tan",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieTop_Tan",
+        "GhillieTop_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieHood_Tan",
+      "vanilla_class": true,
+      "parent": "GhillieHood_ColorBase",
+      "inheritance": [
+        "GhillieHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Hood Tan",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieHood_Tan",
+        "GhillieHood_ColorBase"
+      ]
+    },
+    {
+      "id": "Guts",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Guts",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Guts"
+      ]
+    },
+    {
+      "id": "HandDrillKitBirch",
+      "vanilla_class": true,
+      "parent": "HandDrillKit",
+      "inheritance": [
+        "HandDrillKit"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hand Drill Kit Birch",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "HandDrillKitBirch"
+      ]
+    },
+    {
+      "id": "HandDrillKitPalm",
+      "vanilla_class": true,
+      "parent": "HandDrillKit",
+      "inheritance": [
+        "HandDrillKit"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hand Drill Kit Palm",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "HandDrillKitPalm"
+      ]
+    },
+    {
+      "id": "SmallProtectorCase",
+      "vanilla_class": true,
+      "parent": "Container_Base",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Small Protector Case",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "SmallProtectorCase"
+      ]
+    },
+    {
+      "id": "ElectronicRepairKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Electronic Repair Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ElectronicRepairKit"
+      ]
+    },
+    {
+      "id": "ImprovisedExplosive",
+      "vanilla_class": true,
+      "parent": "ExplosivesBase",
+      "inheritance": [
+        "ExplosivesBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Improvised Explosive",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ImprovisedExplosive"
+      ]
+    },
+    {
+      "id": "LizardPelt",
+      "vanilla_class": true,
+      "parent": "Pelt_Base",
+      "inheritance": [
+        "Pelt_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Lizard Pelt",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LizardPelt"
+      ]
+    },
+    {
+      "id": "LeatherBelt_Lizard",
+      "vanilla_class": true,
+      "parent": "LeatherBelt_ColorBase",
+      "inheritance": [
+        "LeatherBelt_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Leather Belt Lizard",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LeatherBelt_Lizard"
+      ]
+    },
+    {
+      "id": "WildboarPelt",
+      "vanilla_class": true,
+      "parent": "Pelt_Base",
+      "inheritance": [
+        "Pelt_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wildboar Pelt",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "WildboarPelt"
+      ]
+    },
+    {
+      "id": "TannedLeather",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Tanned Leather",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "TannedLeather"
+      ]
+    },
+    {
+      "id": "LeatherSack_Brown",
+      "vanilla_class": true,
+      "parent": "LeatherSack_ColorBase",
+      "inheritance": [
+        "LeatherSack_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Leather Sack Brown",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LeatherSack_Brown",
+        "LeatherSack_ColorBase"
+      ]
+    },
+    {
+      "id": "LizardKnifeSheath",
+      "vanilla_class": true,
+      "parent": "NylonKnifeSheath",
+      "inheritance": [
+        "NylonKnifeSheath"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Lizard Knife Sheath",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cutting tools"
+      ],
+      "recipe_selectors": [
+        "LizardKnifeSheath"
+      ]
+    },
+    {
+      "id": "LongTorch",
+      "vanilla_class": true,
+      "parent": "Torch",
+      "inheritance": [
+        "Torch"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Long Torch",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "LongTorch"
+      ]
+    },
+    {
+      "id": "Pliers",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pliers",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Pliers"
+      ]
+    },
+    {
+      "id": "MortarMix",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Mortar Mix",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "MortarMix"
+      ]
+    },
+    {
+      "id": "MortarMix_Opened",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Mortar Mix Opened",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "MortarMix_Opened"
+      ]
+    },
+    {
+      "id": "RabbitSnareTrap",
+      "vanilla_class": true,
+      "parent": "Trap_Base",
+      "inheritance": [
+        "Trap_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Rabbit Snare Trap",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "RabbitSnareTrap"
+      ]
+    },
+    {
+      "id": "ShelterKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Shelter Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ShelterKit"
+      ]
+    },
+    {
+      "id": "WatchtowerKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Watchtower Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WatchtowerKit"
+      ]
+    },
+    {
+      "id": "SmallFishTrap",
+      "vanilla_class": true,
+      "parent": "Trap_Base",
+      "inheritance": [
+        "Trap_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Small Fish Trap",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Fishing"
+      ],
+      "recipe_selectors": [
+        "SmallFishTrap"
+      ]
+    },
+    {
+      "id": "SpearBone",
+      "vanilla_class": true,
+      "parent": "Spear",
+      "inheritance": [
+        "Spear"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Spear Bone",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "SpearBone",
+        "Spear"
+      ]
+    },
+    {
+      "id": "SpearStone",
+      "vanilla_class": true,
+      "parent": "Spear",
+      "inheritance": [
+        "Spear"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Spear Stone",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "Spear",
+        "SpearStone"
+      ]
+    },
+    {
+      "id": "DuctTape",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Duct Tape",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "DuctTape"
+      ]
+    },
+    {
+      "id": "Shemag_Brown",
+      "vanilla_class": true,
+      "parent": "Shemag_ColorBase",
+      "inheritance": [
+        "Shemag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Shemag Brown",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Shemag_ColorBase"
+      ]
+    },
+    {
+      "id": "Shemag_Green",
+      "vanilla_class": true,
+      "parent": "Shemag_ColorBase",
+      "inheritance": [
+        "Shemag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Shemag Green",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Shemag_ColorBase"
+      ]
+    },
+    {
+      "id": "Shemag_Red",
+      "vanilla_class": true,
+      "parent": "Shemag_ColorBase",
+      "inheritance": [
+        "Shemag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Shemag Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Shemag_ColorBase"
+      ]
+    },
+    {
+      "id": "Shemag_White",
+      "vanilla_class": true,
+      "parent": "Shemag_ColorBase",
+      "inheritance": [
+        "Shemag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Shemag White",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Shemag_ColorBase"
+      ]
+    },
+    {
+      "id": "Splint",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Splint",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Splint"
+      ]
+    },
+    {
+      "id": "ImprovisedSuppressor",
+      "vanilla_class": true,
+      "parent": "ItemSuppressor",
+      "inheritance": [
+        "ItemSuppressor"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Improvised Suppressor",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ImprovisedSuppressor"
+      ]
+    },
+    {
+      "id": "GardenLime",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Garden Lime",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GardenLime"
+      ]
+    },
+    {
+      "id": "TerritoryFlagKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Territory Flag Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "TerritoryFlagKit"
+      ]
+    },
+    {
+      "id": "Torch",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Torch",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Torch"
+      ]
+    },
+    {
+      "id": "TripwireTrap",
+      "vanilla_class": true,
+      "parent": "Trap_Base",
+      "inheritance": [
+        "Trap_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Tripwire Trap",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "TripwireTrap"
+      ]
+    },
+    {
+      "id": "Truck_01_Wheel",
+      "vanilla_class": true,
+      "parent": "CarWheel",
+      "inheritance": [
+        "CarWheel"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Truck 01 Wheel",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Truck_01_Wheel"
+      ]
+    },
+    {
+      "id": "Truck_01_WheelDouble",
+      "vanilla_class": true,
+      "parent": "Truck_01_Wheel",
+      "inheritance": [
+        "Truck_01_Wheel"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Truck 01 Wheel Double",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Truck_01_WheelDouble"
+      ]
+    },
+    {
+      "id": "Waterskin_Natural",
+      "vanilla_class": true,
+      "parent": "Waterskin_ColorBase",
+      "inheritance": [
+        "Waterskin_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Waterskin Natural",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "Waterskin_Natural",
+        "Waterskin_ColorBase"
+      ]
+    },
+    {
+      "id": "WitchHood_Black",
+      "vanilla_class": true,
+      "parent": "WitchHood_ColorBase",
+      "inheritance": [
+        "WitchHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Witch Hood Black",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WitchHood_ColorBase"
+      ]
+    },
+    {
+      "id": "WitchHood_Brown",
+      "vanilla_class": true,
+      "parent": "WitchHood_ColorBase",
+      "inheritance": [
+        "WitchHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Witch Hood Brown",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WitchHood_ColorBase"
+      ]
+    },
+    {
+      "id": "WitchHood_Red",
+      "vanilla_class": true,
+      "parent": "WitchHood_ColorBase",
+      "inheritance": [
+        "WitchHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Witch Hood Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WitchHood_ColorBase"
+      ]
+    },
+    {
+      "id": "Chainmail_Coif",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Chainmail Coif",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Chainmail_Coif"
+      ]
+    },
+    {
+      "id": "WoodenPlank",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wooden Plank",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "WoodenPlank"
+      ]
+    },
+    {
+      "id": "WoodenCrate",
+      "vanilla_class": true,
+      "parent": "Container_Base",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wooden Crate",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "WoodenCrate"
+      ]
+    },
+    {
+      "id": "WoodenLog",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wooden Log",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "WoodenLog"
+      ]
+    },
+    {
+      "id": "GreenBellPepper",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Green Bell Pepper",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "GreenBellPepper"
+      ]
+    },
+    {
+      "id": "PepperSeeds",
+      "vanilla_class": true,
+      "parent": "SeedBase",
+      "inheritance": [
+        "SeedBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pepper Seeds",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "PepperSeeds"
+      ]
+    },
+    {
+      "id": "Pumpkin",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pumpkin",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Pumpkin"
+      ]
+    },
+    {
+      "id": "Hammer",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Hammer",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Hammer"
+      ]
+    },
+    {
+      "id": "Mace",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Mace",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Mace"
+      ]
+    },
+    {
+      "id": "Wrench",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Wrench",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Wrench"
+      ]
+    },
+    {
+      "id": "LugWrench",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Lug Wrench",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "LugWrench"
+      ]
+    },
+    {
+      "id": "SledgeHammer",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sledge Hammer",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "SledgeHammer"
+      ]
+    },
+    {
+      "id": "PumpkinSeeds",
+      "vanilla_class": true,
+      "parent": "SeedBase",
+      "inheritance": [
+        "SeedBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pumpkin Seeds",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "PumpkinSeeds"
+      ]
+    },
+    {
+      "id": "SlicedPumpkin",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sliced Pumpkin",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "SlicedPumpkin"
+      ]
+    },
+    {
+      "id": "Tomato",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Tomato",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Tomato"
+      ]
+    },
+    {
+      "id": "TomatoSeeds",
+      "vanilla_class": true,
+      "parent": "SeedBase",
+      "inheritance": [
+        "SeedBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Tomato Seeds",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "TomatoSeeds"
+      ]
+    },
+    {
+      "id": "Zucchini",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Zucchini",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Zucchini"
+      ]
+    },
+    {
+      "id": "ZucchiniSeeds",
+      "vanilla_class": true,
+      "parent": "SeedBase",
+      "inheritance": [
+        "SeedBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Zucchini Seeds",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "ZucchiniSeeds"
+      ]
+    },
+    {
+      "id": "CamoNetShelter",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Camo Net Shelter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "CamoNetShelter"
+      ]
+    },
+    {
+      "id": "CamoNet",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Camo Net",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "CamoNet"
+      ]
+    },
+    {
+      "id": "RemoteDetonator",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Remote Detonator",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "RemoteDetonator"
+      ]
+    },
+    {
+      "id": "Battery9V",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Battery9V",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Battery9V"
+      ]
+    },
+    {
+      "id": "GhillieAtt_Desert",
+      "vanilla_class": true,
+      "parent": "GhillieAtt_ColorBase",
+      "inheritance": [
+        "GhillieAtt_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Att Desert",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieAtt_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieAtt_Mossy",
+      "vanilla_class": true,
+      "parent": "GhillieAtt_ColorBase",
+      "inheritance": [
+        "GhillieAtt_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Att Mossy",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieAtt_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieAtt_Winter",
+      "vanilla_class": true,
+      "parent": "GhillieAtt_ColorBase",
+      "inheritance": [
+        "GhillieAtt_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Att Winter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieAtt_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieAtt_Woodland",
+      "vanilla_class": true,
+      "parent": "GhillieAtt_ColorBase",
+      "inheritance": [
+        "GhillieAtt_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Att Woodland",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieAtt_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieBushrag_Desert",
+      "vanilla_class": true,
+      "parent": "GhillieBushrag_ColorBase",
+      "inheritance": [
+        "GhillieBushrag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Bushrag Desert",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieBushrag_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieBushrag_Mossy",
+      "vanilla_class": true,
+      "parent": "GhillieBushrag_ColorBase",
+      "inheritance": [
+        "GhillieBushrag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Bushrag Mossy",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieBushrag_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieBushrag_Winter",
+      "vanilla_class": true,
+      "parent": "GhillieBushrag_ColorBase",
+      "inheritance": [
+        "GhillieBushrag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Bushrag Winter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieBushrag_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieBushrag_Woodland",
+      "vanilla_class": true,
+      "parent": "GhillieBushrag_ColorBase",
+      "inheritance": [
+        "GhillieBushrag_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Bushrag Woodland",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieBushrag_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieSuit_Desert",
+      "vanilla_class": true,
+      "parent": "GhillieSuit_ColorBase",
+      "inheritance": [
+        "GhillieSuit_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Suit Desert",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieSuit_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieSuit_Mossy",
+      "vanilla_class": true,
+      "parent": "GhillieSuit_ColorBase",
+      "inheritance": [
+        "GhillieSuit_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Suit Mossy",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieSuit_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieSuit_Winter",
+      "vanilla_class": true,
+      "parent": "GhillieSuit_ColorBase",
+      "inheritance": [
+        "GhillieSuit_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Suit Winter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieSuit_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieSuit_Woodland",
+      "vanilla_class": true,
+      "parent": "GhillieSuit_ColorBase",
+      "inheritance": [
+        "GhillieSuit_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Suit Woodland",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieSuit_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieTop_Desert",
+      "vanilla_class": true,
+      "parent": "GhillieTop_ColorBase",
+      "inheritance": [
+        "GhillieTop_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Top Desert",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieTop_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieTop_Mossy",
+      "vanilla_class": true,
+      "parent": "GhillieTop_ColorBase",
+      "inheritance": [
+        "GhillieTop_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Top Mossy",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieTop_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieTop_Winter",
+      "vanilla_class": true,
+      "parent": "GhillieTop_ColorBase",
+      "inheritance": [
+        "GhillieTop_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Top Winter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieTop_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieTop_Woodland",
+      "vanilla_class": true,
+      "parent": "GhillieTop_ColorBase",
+      "inheritance": [
+        "GhillieTop_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Top Woodland",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieTop_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieHood_Desert",
+      "vanilla_class": true,
+      "parent": "GhillieHood_ColorBase",
+      "inheritance": [
+        "GhillieHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Hood Desert",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieHood_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieHood_Mossy",
+      "vanilla_class": true,
+      "parent": "GhillieHood_ColorBase",
+      "inheritance": [
+        "GhillieHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Hood Mossy",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieHood_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieHood_Winter",
+      "vanilla_class": true,
+      "parent": "GhillieHood_ColorBase",
+      "inheritance": [
+        "GhillieHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Hood Winter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieHood_ColorBase"
+      ]
+    },
+    {
+      "id": "GhillieHood_Woodland",
+      "vanilla_class": true,
+      "parent": "GhillieHood_ColorBase",
+      "inheritance": [
+        "GhillieHood_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Ghillie Hood Woodland",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GhillieHood_ColorBase"
+      ]
+    },
+    {
+      "id": "LeatherSack_Beige",
+      "vanilla_class": true,
+      "parent": "LeatherSack_ColorBase",
+      "inheritance": [
+        "LeatherSack_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Leather Sack Beige",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LeatherSack_ColorBase"
+      ]
+    },
+    {
+      "id": "LeatherSack_Black",
+      "vanilla_class": true,
+      "parent": "LeatherSack_ColorBase",
+      "inheritance": [
+        "LeatherSack_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Leather Sack Black",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LeatherSack_ColorBase"
+      ]
+    },
+    {
+      "id": "LeatherSack_Natural",
+      "vanilla_class": true,
+      "parent": "LeatherSack_ColorBase",
+      "inheritance": [
+        "LeatherSack_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Leather Sack Natural",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "LeatherSack_ColorBase"
+      ]
+    },
+    {
+      "id": "Broom",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Broom",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Broom"
+      ]
+    },
+    {
+      "id": "GasMask_Filter",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Gas Mask Filter",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "GasMask_Filter"
+      ]
+    },
+    {
+      "id": "InjectionVial",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Injection Vial",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "InjectionVial"
+      ]
+    },
+    {
+      "id": "Syringe",
+      "vanilla_class": true,
+      "parent": "Epinephrine",
+      "inheritance": [
+        "Epinephrine"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Syringe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Syringe"
+      ]
+    },
+    {
+      "id": "ClearSyringe",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Clear Syringe",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "ClearSyringe"
+      ]
+    },
+    {
+      "id": "Chainsaw",
+      "vanilla_class": true,
+      "parent": "Switchable_Base",
+      "inheritance": [
+        "Switchable_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Chainsaw",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Chainsaw"
+      ]
+    },
+    {
+      "id": "BakedBeansCan",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Baked Beans Can",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "BakedBeansCan"
+      ]
+    },
+    {
+      "id": "PeachesCan",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Peaches Can",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "PeachesCan"
+      ]
+    },
+    {
+      "id": "TacticalBaconCan",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Tactical Bacon Can",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "TacticalBaconCan"
+      ]
+    },
+    {
+      "id": "SpaghettiCan",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Spaghetti Can",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "SpaghettiCan"
+      ]
+    },
+    {
+      "id": "SardinesCan",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sardines Can",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "SardinesCan"
+      ]
+    },
+    {
+      "id": "UnknownFoodCan",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Unknown Food Can",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "UnknownFoodCan"
+      ]
+    },
+    {
+      "id": "CanOpener",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Can Opener",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "CanOpener"
+      ]
+    },
+    {
+      "id": "XmasBaseballBat",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Xmas Baseball Bat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "XmasBaseballBat"
+      ]
+    },
+    {
+      "id": "PipeWrench",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pipe Wrench",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "PipeWrench"
+      ]
+    },
+    {
+      "id": "Pitchfork",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Pitchfork",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Pitchfork"
+      ]
+    },
+    {
+      "id": "MeatTenderizer",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Meat Tenderizer",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "MeatTenderizer"
+      ]
+    },
+    {
+      "id": "PotatoSeed",
+      "vanilla_class": true,
+      "parent": "SeedBase",
+      "inheritance": [
+        "SeedBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Potato Seed",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "PotatoSeed"
+      ]
+    },
+    {
+      "id": "Potato",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Potato",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Potato"
+      ]
+    },
+    {
+      "id": "DeadChicken_Brown",
+      "vanilla_class": true,
+      "parent": "DeadChicken_ColorBase",
+      "inheritance": [
+        "DeadChicken_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Chicken Brown",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadChicken_ColorBase"
+      ]
+    },
+    {
+      "id": "DeadChicken_Spotted",
+      "vanilla_class": true,
+      "parent": "DeadChicken_ColorBase",
+      "inheritance": [
+        "DeadChicken_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Chicken Spotted",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadChicken_ColorBase"
+      ]
+    },
+    {
+      "id": "DeadChicken_White",
+      "vanilla_class": true,
+      "parent": "DeadChicken_ColorBase",
+      "inheritance": [
+        "DeadChicken_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Chicken White",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadChicken_ColorBase"
+      ]
+    },
+    {
+      "id": "DeadRooster",
+      "vanilla_class": true,
+      "parent": "DeadChicken_ColorBase",
+      "inheritance": [
+        "DeadChicken_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Rooster",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadChicken_ColorBase"
+      ]
+    },
+    {
+      "id": "ChickenBreastMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Chicken Breast Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "ChickenBreastMeat"
+      ]
+    },
+    {
+      "id": "DeadFox",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Fox",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadFox"
+      ]
+    },
+    {
+      "id": "FoxSteakMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Fox Steak Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "FoxSteakMeat"
+      ]
+    },
+    {
+      "id": "DeadLizard",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Lizard",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadLizard"
+      ]
+    },
+    {
+      "id": "LizardMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Lizard Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "LizardMeat"
+      ]
+    },
+    {
+      "id": "DeadRabbit",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Dead Rabbit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "DeadRabbit"
+      ]
+    },
+    {
+      "id": "RabbitPelt",
+      "vanilla_class": true,
+      "parent": "Pelt_Base",
+      "inheritance": [
+        "Pelt_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Rabbit Pelt",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Materials"
+      ],
+      "recipe_selectors": [
+        "RabbitPelt"
+      ]
+    },
+    {
+      "id": "RabbitLegMeat",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Rabbit Leg Meat",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "RabbitLegMeat"
+      ]
+    },
+    {
+      "id": "EpoxyPutty",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Epoxy Putty",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "EpoxyPutty"
+      ]
+    },
+    {
+      "id": "SeaChest",
+      "vanilla_class": true,
+      "parent": "Container_Base",
+      "inheritance": [
+        "Container_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Sea Chest",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Storage"
+      ],
+      "recipe_selectors": [
+        "SeaChest"
+      ]
+    },
+    {
+      "id": "Chainmail",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Chainmail",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Chainmail"
+      ]
+    },
+    {
+      "id": "Chainmail_Leggings",
+      "vanilla_class": true,
+      "parent": "Clothing",
+      "inheritance": [
+        "Clothing"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Chainmail Leggings",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Chainmail_Leggings"
+      ]
+    },
+    {
+      "id": "WitchHoodCoif_Black",
+      "vanilla_class": true,
+      "parent": "WitchHoodCoif_ColorBase",
+      "inheritance": [
+        "WitchHoodCoif_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Witch Hood Coif Black",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WitchHoodCoif_ColorBase"
+      ]
+    },
+    {
+      "id": "WitchHoodCoif_Brown",
+      "vanilla_class": true,
+      "parent": "WitchHoodCoif_ColorBase",
+      "inheritance": [
+        "WitchHoodCoif_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Witch Hood Coif Brown",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WitchHoodCoif_ColorBase"
+      ]
+    },
+    {
+      "id": "WitchHoodCoif_Red",
+      "vanilla_class": true,
+      "parent": "WitchHoodCoif_ColorBase",
+      "inheritance": [
+        "WitchHoodCoif_ColorBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Witch Hood Coif Red",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "WitchHoodCoif_ColorBase"
+      ]
+    },
+    {
+      "id": "TireRepairKit",
+      "vanilla_class": true,
+      "parent": "Inventory_Base",
+      "inheritance": [
+        "Inventory_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Tire Repair Kit",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "TireRepairKit"
+      ]
+    },
+    {
+      "id": "Broom_Birch",
+      "vanilla_class": true,
+      "parent": "Broom",
+      "inheritance": [
+        "Broom"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Broom Birch",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "Broom_Birch"
+      ]
+    },
+    {
+      "id": "CarTent",
+      "vanilla_class": true,
+      "parent": "TentBase",
+      "inheritance": [
+        "TentBase"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Car Tent",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting"
+      ],
+      "recipe_selectors": [
+        "CarTent"
+      ]
+    },
+    {
+      "id": "Lard",
+      "vanilla_class": true,
+      "parent": "Edible_Base",
+      "inheritance": [
+        "Edible_Base"
+      ],
+      "scope": 2,
+      "category": "Crafting",
+      "wiki_section": "crafting",
+      "name": "Lard",
+      "name_status": "Class identifier",
+      "raw_config": {},
+      "quantity": {},
+      "pharmacology": {
+        "route": null,
+        "channels": []
+      },
+      "asset_categories": [
+        "Crafting",
+        "Cooking"
+      ],
+      "recipe_selectors": [
+        "Lard"
+      ]
     }
   ],
   "pharmacology": {

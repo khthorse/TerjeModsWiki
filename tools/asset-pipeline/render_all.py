@@ -183,6 +183,50 @@ def normalize_game_path(value):
     return re.sub(r"^(?:\./)+", "", value)
 
 
+def vanilla_dependency(raw, relative_to=None, directories=None):
+    """Resolve explicit DZ paths only; never guess by basename across sources."""
+    root = Path(os.environ.get("VANILLA_ROOT", "/work/vanilla")).resolve()
+    candidate = normalize_game_path(raw)
+    if not candidate.lower().startswith("dz/"):
+        parent = normalize_game_path(relative_to or "")
+        if not parent.lower().startswith("dz/"):
+            return None
+        candidate = (Path(parent).parent / candidate).as_posix()
+    current = root
+    for part in candidate.split("/"):
+        if part in ("", ".", ".."):
+            return None
+        if not current.is_dir():
+            return None
+        if directories is None:
+            directories = {}
+        if current not in directories:
+            names = {}
+            for path in current.iterdir():
+                names.setdefault(path.name.casefold(), []).append(path)
+            directories[current] = names
+        matches = directories[current].get(part.casefold(), [])
+        if len(matches) != 1:
+            return None
+        current = matches[0]
+    resolved = current.resolve()
+    return resolved if resolved.is_relative_to(root) and resolved.is_file() else None
+
+
+def missing_dependencies(jobs):
+    """Preflight explicit DZ references. Embedded maps still require Blender."""
+    directories = {}
+    gaps = []
+    for job in jobs:
+        if not job.get("selectors"):
+            continue
+        for raw in dict.fromkeys([job["model_path"], *job["textures"], *job["materials"]]):
+            path = normalize_game_path(raw)
+            if path.casefold().startswith("dz/") and not vanilla_dependency(path, directories=directories):
+                gaps.append({"id": job["id"], "parent": "missing dependency " + path})
+    return gaps
+
+
 def as_list(value):
     if value is None:
         return []
@@ -201,6 +245,37 @@ def git_output(repo, *args):
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def crafting_classes(queue):
+    """Keep recipe selectors searchable but resolve each runtime class separately."""
+    classes = {}
+    for batch in queue["batches"]:
+        for group in batch:
+            for selector in group:
+                for ident in queue.get("variants", {}).get(selector) or [selector]:
+                    classes.setdefault(ident, []).append(selector)
+    return classes
+
+
+def verified_pair(job, wiki):
+    """Only a verified inventory pair or an explicitly named variant can match."""
+    assets = (wiki / "assets").resolve()
+    for alias in job.get("aliases", []):
+        presentation = alias.get("presentation") or {}
+        variants = presentation.get("appearances", [])
+        for appearance in [*variants, presentation]:
+            ident = appearance.get("id") or appearance.get("primary_appearance")
+            if not ident and appearance is presentation and not variants:
+                ident = alias["id"]
+            if ident != job["id"]:
+                continue
+            records = [appearance.get(kind) or {} for kind in ("thumbnail", "model")]
+            if not all(r.get("status") == "verified" and r.get("path") for r in records):
+                continue
+            paths = [(wiki / r["path"]).resolve() for r in records]
+            if all(path.is_relative_to(assets) and path.is_file() for path in paths):
+                return paths[0], paths[1], records[1].get("camera_orbit")
 
 
 def discover_jobs(revision, upstream, wiki, include_vanilla=False):
@@ -240,13 +315,17 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
                 definitions.extend(node["children"])
 
     by_name = {}
+    canonical = {k.casefold(): k for k in ("model", "scope", "hiddenSelections",
+                 "hiddenSelectionsTextures", "hiddenSelectionsMaterials")}
     for definition in definitions:
         name = definition["name"]
         if name not in by_name:
             by_name[name] = {"parent": definition["parent"], "props": {}, "clothing_types": {}}
         if definition["parent"]:
             by_name[name]["parent"] = definition["parent"]
-        by_name[name]["props"].update(definition["props"])
+        # DayZ config properties are case insensitive across inheritance levels.
+        for key, value in definition["props"].items():
+            by_name[name]["props"][canonical.get(key.casefold(), key)] = value
         by_name[name]["clothing_types"].update(definition.get("clothing_types", {}))
         for child in definition.get("children", []):
             if child["name"].casefold() == "clothingtypes":
@@ -280,7 +359,7 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
     vanilla_references = []
     unresolved_model_classes = []
 
-    entries = list(catalog.get("entries", []))
+    entries = [e for e in catalog.get("entries", []) if include_vanilla or not e.get("vanilla_class")]
     for family in ("Bandana_ColorBase", "SurgicalGloves_ColorBase"):
         base = next((e for e in entries if e["id"] == family), None)
         if not base: continue
@@ -298,7 +377,23 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
                 entries.append({**base, "id":name, "appearance_alias":family,
                                 "appearance_label":name.rsplit("_",1)[-1],
                                 "vanilla_config_source":vanilla_definitions[name]["source"]})
+    queue_path = wiki / "data/crafting-assets.json"
+    if include_vanilla and queue_path.is_file():
+        queue = json.loads(queue_path.read_text(encoding="utf-8"))
+        known = {e["id"]: e for e in entries}
+        gaps = {name: "unresolved recipe selector" for name in queue["unresolved"] if name not in known}
+        for name, selectors in crafting_classes(queue).items():
+            if name not in vanilla_definitions or str(resolve(name).get("scope")) != "2":
+                gaps[name] = "no public CfgVehicles class"
+                continue
+            if name not in known:
+                known[name] = {"id": name, "category": "Crafting"}
+                entries.append(known[name])
+            known[name]["selectors"] = selectors
+        unresolved_model_classes.extend({"id": name, "parent": reason} for name, reason in gaps.items())
     for entry in entries:
+        if entry.get("vanilla_class") and str(resolve(entry["id"]).get("scope")) != "2":
+            continue
         props = resolve(entry.get("id"))
         model_value = props.get("model")
         if not model_value and include_vanilla and entry["id"] == "PainkillerTablets":
@@ -335,8 +430,8 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
         key = json.dumps([
             actual_model.lower(),
             [x.lower() for x in selections],
-            [x.lower() for x in textures],
-            [x.lower() for x in materials],
+            [normalize_game_path(x).casefold() for x in textures],
+            [normalize_game_path(x).casefold() for x in materials],
             entry.get("appearance_alias") and entry["id"],
         ], separators=(",", ":"))
         used_models.add(actual_model.lower())
@@ -362,6 +457,14 @@ def discover_jobs(revision, upstream, wiki, include_vanilla=False):
             }
         else:
             grouped[key]["aliases"].append({**item,"id":entry.get("appearance_alias",item["id"])})
+
+        job = grouped[key]
+        for tag in entry.get("asset_categories", ["Crafting"] if entry.get("selectors") else []):
+            if tag not in job.setdefault("categories", []):
+                job["categories"].append(tag)
+        for selector in entry.get("selectors", []):
+            if selector not in job.setdefault("selectors", []):
+                job["selectors"].append(selector)
 
     jobs = list(grouped.values())
     # Inventory job IDs stay stable. Worn representations are separate local
@@ -484,7 +587,7 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                          "hidden_components": state["hidden_components"],
                          "state_orientation": state.get("orientation")})
     if category:
-        jobs = [j for j in jobs if j["category"].casefold() == category.casefold()]
+        jobs = [j for j in jobs if category.casefold() in {c.casefold() for c in [j["category"], *j.get("categories", [])]}]
         if not jobs:
             raise ValueError("No render jobs in category " + category)
     if item:
@@ -572,31 +675,27 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                 pass
 
         reused = False
-        if not force and not queued and job["kind"] == "items" and not job.get("appearance_label"):
-            representative = job["aliases"][0]
-            presentation = representative.get("presentation", {})
-            thumb = presentation.get("thumbnail", {})
-            model = presentation.get("model", {})
-            if thumb.get("status") == "verified" and model.get("status") == "verified":
-                source_png = wiki / thumb.get("path", "")
-                source_glb = wiki / model.get("path", "")
-                if source_png.is_file() and source_glb.is_file():
-                    shutil.copy2(source_png, png_path)
-                    shutil.copy2(source_glb, glb_path)
-                    report = {
-                        "status": "reused-approved",
-                        "item_id": job["id"],
-                        "aliases": [x["id"] for x in job["aliases"]],
-                        "model_path": job["model_path"],
-                        "viewer_camera_orbit": model.get("camera_orbit"),
-                        "note": "Existing verified wiki asset copied for review; not rerendered.",
-                    }
-                    write_json(report_path, report)
-                    job["result"] = report
-                    job["status"] = report["status"]
-                    reused = True
-                    print(f'[{index}/{len(jobs)}] REUSE APPROVED {job["id"]}')
-
+        pair = verified_pair(job, wiki) if not (force or queued or selected) else None
+        if pair and any(p.exists() for p in (png_path, glb_path, report_path)):
+            print(f'[{index}/{len(jobs)}] PRESERVE partial local files {job["id"]}; select explicitly to regenerate')
+            continue
+        if pair:
+            source_png, source_glb, orbit = pair
+            shutil.copy2(source_png, png_path)
+            shutil.copy2(source_glb, glb_path)
+            report = {
+                "status": "reused-approved",
+                "item_id": job["id"],
+                "aliases": [x["id"] for x in job["aliases"]],
+                "model_path": job["model_path"],
+                "viewer_camera_orbit": orbit,
+                "note": "Existing verified wiki asset copied for review; not rerendered.",
+            }
+            write_json(report_path, report)
+            job["result"] = report
+            job["status"] = report["status"]
+            reused = True
+            print(f'[{index}/{len(jobs)}] REUSE APPROVED {job["id"]}')
         if not reused:
             job_payload = {
                 **job,

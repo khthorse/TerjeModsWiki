@@ -13,19 +13,12 @@ import addon_utils
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_all import normalize_game_path as normalize_path, vanilla_dependency
+
 
 def fail(message):
     raise RuntimeError(message)
-
-
-def normalize_path(value):
-    value = str(value or "").strip().replace("\\", "/")
-    value = re.sub(r"^[A-Za-z]:/?", "", value).lstrip("/")
-    lower = value.lower()
-    marker = "terjemedicine/"
-    if marker in lower:
-        value = value[lower.index(marker):]
-    return re.sub(r"^(?:\./)+", "", value)
 
 
 def load_index(path):
@@ -57,29 +50,6 @@ def resolve_repo_path(raw, exact, by_name, relative_to=None):
     if len(matches) == 1:
         return matches[0]
     return None
-
-
-def vanilla_dependency(raw, relative_to=None):
-    """Resolve explicit DZ paths only; never guess by basename across sources."""
-    root = Path(os.environ.get("VANILLA_ROOT", "/work/vanilla")).resolve()
-    candidate = normalize_path(raw)
-    if not candidate.lower().startswith("dz/"):
-        parent = normalize_path(relative_to or "")
-        if not parent.lower().startswith("dz/"):
-            return None
-        candidate = str(Path(parent).parent / candidate)
-    current = root
-    for part in candidate.split("/"):
-        if part in ("", ".", ".."):
-            return None
-        if not current.is_dir():
-            return None
-        matches = [p for p in current.iterdir() if p.name.casefold() == part.casefold()]
-        if len(matches) != 1:
-            return None
-        current = matches[0]
-    resolved = current.resolve()
-    return resolved if resolved.is_relative_to(root) and resolved.is_file() else None
 
 
 def fetch_asset(raw, job, exact, by_name, warnings, missing, relative_to=None):
@@ -488,6 +458,15 @@ def main():
         obj for obj in bpy.context.scene.objects
         if obj.type == "MESH" and len(obj.data.polygons)
     ]
+    # DZOB imports attachment points as standalone, untextured triangles.
+    # They locate optional items and must not affect bounds, PNG or GLB.
+    markers = []
+    for obj in list(meshes):
+        if (obj.name.casefold().startswith("proxy:") and not obj.data.uv_layers
+                and len(obj.data.polygons) == 1 and len(obj.data.vertices) == 3):
+            markers.append(obj.name)
+            meshes.remove(obj)
+            bpy.data.objects.remove(obj, do_unlink=True)
     if not meshes:
         fail("No nonempty mesh imported")
 
@@ -569,7 +548,6 @@ def main():
     bpy.context.view_layer.update()
 
     scene = bpy.context.scene
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from gpu_support import configure_cycles
     render_device = configure_cycles(scene)
     scene.cycles.samples = int(job.get("samples", 128))
@@ -677,6 +655,7 @@ def main():
         "hidden_selection_overrides": overrides,
         "omitted_wearable_selections": job.get("omitted_wearable_selections", []),
         "texture_diagnostics": job.get("texture_diagnostics", []),
+        "omitted_proxy_markers": markers,
         "geometry_selections": components,
         "geometry_partitions": partitions,
         "hidden_components": sorted(hidden),

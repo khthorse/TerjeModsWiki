@@ -65,3 +65,21 @@ test("all referenced assets accounted once, batches bounded",()=>{
   assert.ok(a.batches.every(b=>b.length<=12))
   for(const r of rows)for(const id of [...r.inputs,...r.outputs,...r.r.tools])assert.ok(ids.includes(id),id)
 })
+
+test("crafting appearances link public classes to the shared catalogue",()=>{
+  const {batches,variants}=read("data/crafting-assets")
+  const stock=new Map(read("data/item-catalog.raw").entries.map(i=>[i.id,i]))
+  for(const selector of batches.flat(2)){
+    if(selector==="ItemBook")continue
+    for(const id of variants[selector]||[selector]){
+      const item=stock.get(id)
+      assert.equal(item?.scope,2,id)
+      assert.ok(item.recipe_selectors.includes(selector),selector)
+    }
+  }
+  assert.ok(!stock.has("Raincoat_ColorBase"))
+  for(const [id,tag] of Object.entries({HuntingKnife:"Cutting tools",LongWoodenStick:"Materials",
+    Rope:"First hour",CourierBag:"Storage",WoodenHook:"Fishing",Carp:"Cooking"})){
+    assert.ok(stock.get(id).asset_categories.includes(tag),id)
+  }
+})

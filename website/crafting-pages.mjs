@@ -83,9 +83,14 @@ function detail(root,x,rows,items,thumbnail,revisions,tools){
   const fish=note.formulas?.includes("fishKnife")
   const seconds=fish?30:r.parents.includes("PrepareAnimal")?60:note.seconds??(f.IsInstaRecipe?0:4*(f.AnimationLength??1))
   const stock=new Set(items.map(i=>i.id))
+  const families=new Map()
+  for(const item of items)for(const selector of item.recipe_selectors||[]){
+    if(!families.has(selector))families.set(selector,[])
+    families.get(selector).push(item.id)
+  }
   function list(values){
     const box=el("div",null,"craft-parts")
-    for(const v of values){
+    for(const v of new Set(values.flatMap(id=>stock.has(id)?[id]:families.get(id)||[id]))){
       const node=stock.has(v)?link(words(v),"#item/"+encodeURIComponent(v)):el("span",words(v))
       const img=thumbnail(v)
       if(img)node.prepend(img)
@@ -205,9 +210,10 @@ function fishing(root,{items,actions},recipes,skills,rows){
 
 
 export function itemRecipes(root,id,[db,review],items){
+  const selectors=new Set([id,...(items.find(i=>i.id===id)?.recipe_selectors||[])])
   const matches=lookup(db,review,items,{state:"registered"}).filter(key=>{
     const recipe=db.recipes[key], note=review[key]||{}
-    return [...recipe.inputs.flat(),...recipe.outputs,...recipe.spawns,...(note.outputs||[]),...Object.values(note.selectors||{}).flat()].includes(id)
+    return [...recipe.inputs.flat(),...recipe.tools,...recipe.outputs,...recipe.spawns,...(note.outputs||[]),...Object.values(note.selectors||{}).flat()].some(x=>selectors.has(x))
   })
   if(!matches.length)return
   const box=el("div",null,"quick-actions")
