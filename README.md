@@ -29,6 +29,8 @@ These are different views of the same knowledge base, not separate copies of the
 
 ## Accuracy and development
 
+See the [project coverage audit, validation results and proposed backlog](research/project-backlog.md).
+
 The original source code is our primary reference. We distinguish verified behavior, raw configuration values, configurable defaults, recommendations and unknowns. We do not assume that upstream defaults match a particular server.
 
 This project is in early research and development. A searchable static preview is implemented, with preliminary medical items, conditions and a surgery calculator. The catalog includes reviewed interactive item appearances. The skills encyclopedia and local character progression planner expose pinned upstream defaults, tier requirements, XP thresholds and runtime evidence. Character profiles are preliminary and not connected to medical calculators yet. See [local preview and hosting instructions](website/README.md).
@@ -63,7 +65,7 @@ Survival / Equipment now has its first reviewed camping item, the sleeping bag. 
 
 ### Skill visuals and books
 
-The W12 extractor now supports exact native PNG generation, private review and hash-checked publication. Skill/perk cards and character tools consume approved original sprites. All 45 skillbooks are searchable catalog entries with linked XP/level requirements and slots for reviewed thumbnails and interactive models. The existing Asset Studio supports a targeted Skillbooks batch using the inherited vanilla book model and original cover textures. Visual extraction/rendering and maintainer approval are pending; see [asset pipeline instructions](tools/asset-pipeline/README.md).
+The W12 extractor now supports exact native PNG generation, private review and hash-checked publication. Skill/perk cards and character tools consume approved original sprites. All 45 skillbooks are searchable catalog entries with linked XP/level requirements and approved thumbnails and interactive models. The existing Asset Studio supports a targeted Skillbooks batch using the inherited vanilla book model and original cover textures. All 45 PNG and GLB pairs are published. See [asset pipeline instructions](tools/asset-pipeline/README.md).
 
 Asset Studio's local interactive preview now opens with closer, aspect-aware camera framing and explicit zoom/fit controls; angle edits preserve zoom. No existing render or approval data is changed.
 

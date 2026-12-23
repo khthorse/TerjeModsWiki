@@ -1,18 +1,28 @@
 # Development roadmap
 
+Start with the [coverage matrix, validation record and prioritized issue proposal](research/project-backlog.md) at main 9707a5e. The dispatch order there supersedes the historical queue below. Checked items cover the named milestone only. Runtime and publication require separate evidence.
+
+1. Expose recipes, comparisons, lifecycle and environmental research. Validate current characters and add local server selection before the poison and surgery pilot.
+2. Verify medical evidence and build linked guides and tools. Preserve [existing regression ownership](research/project-backlog.md#dispatch-order).
+3. Continue Asset Studio, monitoring and operational validation, then remaining module coverage. Broader vanilla and map work stays deferred.
+
 ## Phase 1 — Research foundation
 - [x] Establish project name, motivation and scope.
 - [x] Locate upstream source and review licensing.
 - [x] Pin upstream revision and define evidence conventions.
-- [ ] Inventory upstream medicine configurations, localization and scripts.
-- [ ] Inventory all condition and HUD icon implementations.
+- [x] Establish the first medicine configuration, localization and script inventory.
+- [ ] Complete inherited provenance and unresolved routes (MED1).
+- [x] Index initial conditions, injuries and HUD records with [notifier evidence](research/hud-notifiers.md).
+- [ ] Verify remaining mappings, overlaps and runtime presentation (MED2–3, MED7).
 
 ## Phase 2 — Medical knowledge base
-- [ ] Resolve item inheritance and extract medicines and equipment.
-- [ ] Trace effect application, duration, strength, stacking and adverse effects.
+- [x] Extract initial medicines and equipment with partial inheritance. Track missing parents under MED1.
+- [x] Trace initial duration, strength, stacking and adverse effects in the [treatment audit](research/treatment-audit.md).
+- [ ] Verify remaining interactions and expand recovery and overdose coverage (MED2, MED6).
 - [ ] Document conditions, stages, symptoms, causes, treatment and prevention.
 - [ ] Cross-link treatments and conditions; validate references and unknowns.
-- [ ] Verify DayZ and TerjeMods blood transfusion compatibility and adverse effects; build an ABO/Rh donor-to-recipient table and interactive blood-type lookup for donors and recipients.
+- [x] Trace [blood compatibility and reactions](research/blood-transfusion.md) and test the 64 ABO/Rh pairs.
+- [ ] Add bidirectional blood lookup and check live interactions (MED4, MED2).
 - [ ] Establish multi-condition rules before implementing symptom checker.
 
 ## Phase 3 — Skills
@@ -24,29 +34,33 @@
 - [ ] Document progression and practical priorities for general, winter, combat and medic playstyles.
 
 ## Phase 4 — Website
-- [ ] Build responsive static interface with Learn, Quick Lookup and Explore.
-- [ ] Implement search, filters, detail links, skill planner and verified symptom rules.
+- [x] Implement responsive guides, quick lookup and detail pages. Nine routes sampled at two widths.
+- [x] Implement catalogue search, filters, detail links and skill planner.
+- [ ] Extend search to recipes and add only verified symptom rules (WEB1, MED7).
 - [ ] Test mobile, desktop and offline distribution.
-- [ ] Verify GitHub Pages deployment via a tested custom Actions workflow.
+- [x] Confirm [successful release workflow and Pages deployment](https://github.com/khthorse/TerjeModsWiki/actions/runs/51021129966).
 - [ ] Confirm the published site loads on desktop and mobile.
-- [ ] Automate licensed thumbnail rendering, HUD sprite extraction and interactive GLB previews; review generated assets before publication.
+- [x] Implement reviewed item renders, HUD extraction and GLB previews for supported assets. See remaining studio work below.
 
 ## Phase 5 — Server profiles and maintenance
 - [ ] Verify IntenZ-specific configuration where available.
 - [ ] Compare upstream revisions and flag affected entries.
-- [ ] Automate schema validation and publishing checks.
+- [x] Validate selected data, links and public packaging in deployment CI.
+- [ ] Extend drift and source checks to pinned inputs (QA1, UP1).
 
-## Phase 6 — Character profiles and personalized recommendations (future)
+## Phase 6 — Character profiles and personalized recommendations
+
+- [x] Store one current character and a separate planner locally. Keep preview storage isolated.
 - [ ] Design a versioned, portable character profile model: selected server, map and in-game season, skill levels, purchased perks, available points, playstyle and optional character status/inventory.
 - [ ] Let players enter and update their character stats manually, with multiple named profiles.
-- [ ] Start with local browser storage and JSON import/export; no account required.
+- [ ] Add versioned local JSON import/export with validation (CHR2).
 - [ ] Connect profiles to calculators, skill planner, equipment comparisons and contextual recommendations based on verified mechanics.
 - [ ] Model map and season context, including IntenZ summer, autumn and winter; verify environmental settings and allow manual selection or unknown season.
 - [ ] Explain why each recommendation is relevant, show requirements and tradeoffs, and distinguish server-verified values from assumptions.
 - [ ] Explore cross-device synchronization and accounts only if useful; evaluate a backend, privacy and access controls at that stage.
 - [ ] Explore authorized server integrations only if server owners provide a supported interface. Never assume access to live character data.
 
-GitHub Pages remains the initial hosting platform. Local profiles and client-side recommendations can work without a backend. This phase is deferred until the core knowledge base and tools are reliable.
+GitHub Pages hosts stable releases. Defer broad recommendations until the core knowledge base and tools are reliable.
 
 Completion means verified coverage, not merely a populated page. Unknowns remain visible.
 
@@ -59,7 +73,8 @@ The medical work is intentionally split into research, short-form quick lookup, 
 
 - [x] Inventory module patches, source locations and research ownership in the [W07 assignment queue](research/module-inventory.md).
 - [ ] Verify shared Core settings, persistence, conditions, crafting and areas.
-- [ ] Document radiation, character creation, respawns, souls and passports.
+- [x] Document radiation, creation, respawns, souls and passports in W21 and W23 research.
+- [ ] Publish the remaining guide content and verify live behavior (WEB2–3, RUN1–2).
 - [ ] Cover PartyMod, DeathMatch and optional admin and spawn integrations.
 - [ ] Audit unfinished Electronics before listing usable devices or apps.
 
@@ -73,8 +88,9 @@ The medical work is intentionally split into research, short-form quick lookup, 
 - [ ] Generate independent PNG/GLB pairs for alternative states; optionally combine state thumbnails.
 - [ ] Support reusable appearance profiles and manual presentation choices; do not infer in-game states from geometry alone.
 - [x] Resolve explicit vanilla textures/materials on custom geometry; hemostatic bandage verified by maintainer.
-- [ ] Resolve vanilla base models with mod texture overrides, including ampoules and injectors.
-- [ ] Add reviewed asset staging, selective regeneration and dependency-based invalidation.
+- [x] Resolve vanilla geometry with texture overrides for reviewed ampoule and injector examples. See [asset evidence](research/project-backlog.md#decisions-behind-the-ratings).
+- [x] Stage reviewed pairs and support partial batch regeneration.
+- [ ] Invalidate stale dependencies and test publication gates (AST2).
 - [ ] Investigate modular equipment presentation and proxy resolution later; distinguish chosen presentation from actual default item configuration.
 
 ## Reusable DayZ Asset Studio — architecture requirement
@@ -114,24 +130,27 @@ This is a future scope decision, not a claim that every map or server configurat
 - [x] Separate active character entry from purchase planning.
 - [ ] Validate active character storage and add multiple profiles/import/export.
 - [x] Extract and approve skill/perk sprites before publishing.
-- [ ] Implement tested formula adapters and integrate medical role-specific inputs before expanding calculators.
+- [x] Test selected skill formulas and treatment actor adapters.
+- [ ] Integrate verified role-specific inputs in the calculator UI (CAL1).
 
 
 ## Agreed implementation priorities (2026-12-20)
 
-Keep TerjeMods as the active project; build reusable components incrementally, not a second wiki yet.
+Historical plan retained for context. W12 assets and the initial W13–16 passes landed. See the current proposal above for sequencing.
 
 1. Stabilize CI and deployment.
 2. Extract, review and publish original skill/perk icons (W12); render skillbook thumbnails and GLBs through the existing asset studio.
 3. Resolve coma/knockout presentation; use a clearly labeled editorial shock/heartbeat fallback if no genuine dedicated sprite exists.
 4. Reorganize navigation with a reusable section registry, preserving existing routes: Overview, Guides, Medicine (items, conditions, status icons, procedures), Skills & perks (encyclopedia, training, books, planner), Survival (crafting, equipment, environment), Radiation, Electronics (devices, applications, mechanics; in development until verified), My Character, Server Profiles, Calculators, What's New.
-5. Research vanilla differences and build searchable bidirectional crafting catalog; prioritize beginner traps including wooden vs bone fishing hooks (hypothesis pending verification).
+5. Build bidirectional crafting search from W13–14. Both hooks require Fishing Craftsman I by default, subject to bypass and disabled perks.
 6. Expand shared extraction and revision-comparison tools; use GitHub Actions daily and manual checks for upstream changes, produce reviewable reports/PRs, never silently publish unverified runtime changes.
 7. Extract registered server settings and support local browser imports of TerjeSettings category .cfg files, plus separately researched XML formats; preserve defaults, explicit overrides, unknowns and source versions. Calculators consume verified mechanics + selected server settings + character inputs.
 8. Build reusable economy and persistence extraction, prioritizing searchable item stats, configured lifetime and practical ground/container/buried/ruined cleanup behavior, refresh triggers, restart and proximity effects. Never promise an exact despawn countdown from lifetime alone. Support map/mod/server precedence and provenance.
 9. Extend module coverage. Later reuse the same tools for an independent vanilla DayZ and community-map wiki.
 
 ## Research queue after W12
+
+W13–16 have [integrated first passes](research/integration-w26.md). W17–18 remain deferred. W19 has comparison primitives but no scheduled monitor.
 
 - W13: crafting inventory, registration, ingredients, results, consumption, tool wear, duration, XP, skill gates and custom recipes.
 - W14: systematic vanilla-vs-TerjeMods differences, including removed/modified/added recipes and survival mechanics; player guide Coming from Vanilla DayZ.
@@ -143,11 +162,14 @@ Keep TerjeMods as the active project; build reusable components incrementally, n
 
 Each assignment delivers written evidence, structured data, reusable extraction where possible, tests and explicit unknowns. Reuse existing asset pipeline, skill extractor, catalog and site components. Source lock changes require review. See research/hud-notifiers.md for a worked example of written evidence. Future vanilla and map projects remain deferred until TerjeMods is functional.
 
+- [x] Initial W13 inventory and W14 comparisons joined by runtime class and checked against pinned scripts. See [integration review](research/integration-w26.md).
+
 ### Navigation implementation
 
 - [x] Implement expandable section registry and preserve existing hash routes.
 - [x] Add cross-skill training and skillbook catalogues from existing research datasets, plus medical procedures and radiation entry points.
-- [x] Reserve clearly labeled planned routes for crafting, equipment, environment, Electronics, server profiles and revision history.
+- [x] Add equipment listing and Coming from Vanilla, food and camp guides.
+- [x] Reserve planned routes for crafting, environment, Electronics, server profiles and revision history.
 - [ ] Verify navigation on desktop/mobile and replace planned pages as verified datasets become available.
 
 ### Skill visual implementation
@@ -162,7 +184,6 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [x] Publish reviewed original skill/perk sprites (267) and all 45 skillbook PNG/GLB pairs; deployment succeeded for both asset commits.
 - [x] Resolve coma/knockout wiki symbol separately from genuine HUD sprites; document actual screen text, thresholds, revival methods and setting defaults.
 - [ ] Verify desktop/mobile rendering and in-game coma damage interception / finisher attribution.
-- [x] Initial W13 inventory and W14 comparisons joined by runtime class and checked against pinned scripts. See [integration review](research/integration-w26.md).
 
 ### Character UI refinement
 
@@ -178,14 +199,15 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 - [ ] Integrate current character, server settings and timing/overdose models without presenting unverified safe dose schedules.
 
 - [x] Add source-backed sleep and energy-drink recovery comparison, volume inputs, item links and stacking rules.
-- [ ] Verify inherited energy-drink can capacity and liquid-container mask against the matching vanilla config; test live consumption and critical/unconscious interactions, then integrate character/server profile settings.
+- [x] Record [private extraction evidence](research/drink-extraction.md) for 330 ml and absent mask.
+- [ ] Recheck target build, routing, consumption, critical states and character/server inputs (MED2, MED6).
 
 ## Integration follow-up
 
 - [x] First configuration resolver, split settings inventory, profile reader and limited treatment timeline. Run all Node tests during deployment.
 - [ ] Reproduce private vanilla inheritance on the target build and verify loader conversions, timer ordering and exposure in game.
-- [ ] Port remaining alternative regression cases listed in the [review](research/integration-w26.md). Extend catalogue provenance and treatment channel coverage.
-- [ ] Connect opt-in server and character inputs with per-value uncertainty, then expose recipe availability and comparisons in the UI.
+- [ ] Reconcile alternative regression cases under #26–28. Keep catalogue provenance and new treatment channels separate (MED1, MED6).
+- [ ] Connect opt-in server and character inputs with per-value uncertainty (CAL1). Ship static recipe comparisons independently (WEB1).
 
 ## Radiation research
 
@@ -205,5 +227,5 @@ Each assignment delivers written evidence, structured data, reusable extraction 
 ## Publication architecture
 
 - [x] Separate release-only public deployment from main preview artifact generation; add preview labeling and storage namespaces.
-- [ ] Verify release-only Pages environment policy and actual deployment; configure iMac private artifact sync, Caddy, DNS and timer.
+- [ ] Verify release-only Pages environment policy and live rendering. Configure and test iMac private artifact sync, Caddy, DNS and timer (OPS1).
 - [ ] Define publication manifests, release metadata, rollback and offline packages. Keep TerjeMods calculators in the wiki; reuse data for future separate vanilla products.
