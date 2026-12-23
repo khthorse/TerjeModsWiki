@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh wiki when a notification is pending
+
+[Path]
+PathExists=/run/wiki-preview/pending
+Unit=@SYNC@
+
+[Install]
+WantedBy=multi-user.target
