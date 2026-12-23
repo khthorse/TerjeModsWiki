@@ -30,7 +30,7 @@ def build(root, output):
             configs.append(rel)
             print("Parsing:", rel, flush=True)
             for node in parse_config(path.read_text(encoding="utf-8-sig", errors="replace")):
-                if node["name"] != "CfgVehicles":
+                if node["name"].casefold() != "cfgvehicles":
                     continue
                 for child in node["children"]:
                     name = child["name"]

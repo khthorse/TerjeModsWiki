@@ -33,12 +33,22 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 844})
             for route in ("", "items", "item/TerjePillsCharcoalTablets", "condition/sleep",
-                          "training", "guides/fresh-spawn", "guides/first-food", "guides/starting-levels",
+                          "crafting", "crafting/fishing", "crafting/CraftCourierBag", "training", "guides/fresh-spawn", "guides/first-food", "guides/starting-levels",
                           "skill/surv/survinst", "skills", "character", "planner", "condition/food_poisoning", *routes):
                 page.goto(f"http://127.0.0.1:{server.server_port}/website/#{route}", wait_until="networkidle")
                 content = page.locator("#app").inner_text()
                 print(width, route, content[:45])
                 assert len(content) > 60
+                if route == "crafting":
+                    page.get_by_label("Recipe category").select_option(label="Fishing")
+                    page.get_by_label("Search recipes").fill("wooden hook craftsman")
+                    page.locator('.craft-list a[href="#crafting/CraftWoodenHook"]').click()
+                    page.get_by_text("Wooden Hook", exact=True).first.wait_for()
+                    assert "3 HP base wear" in page.locator("#app").inner_text()
+                if route == "crafting/fishing":
+                    assert "Hunting Knife" in content and "Skillful Hands" in content
+                if route == "crafting/CraftCourierBag":
+                    assert "Burlap Sack" in content and "Rope" in content
                 if route == "training":
                     assert "Skill Leveling & XP Sources" in content
                     page.get_by_label("Filter by skill").select_option("fish")
