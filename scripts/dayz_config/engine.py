@@ -6,14 +6,15 @@ from pathlib import Path
 from .parser import Parser, preprocess
 
 
-def discover(roots, diagnostics, exclude):
+def discover(roots, diagnostics, exclude, files=None, verified=None):
     units = {}
     for label, directory in roots.items():
         root = Path(directory)
         if not root.is_dir():
             raise ValueError(f'Missing root {label}')
-        for path in sorted(root.rglob('*')):
-            if path.name.lower() not in ('config.cpp', 'config.bin'):
+        paths = sorted(root.rglob('*')) if files is None else (root / name for name in files[label])
+        for path in paths:
+            if files is None and path.name.lower() not in ('config.cpp', 'config.bin'):
                 continue
             unit = label + '/' + path.relative_to(root).as_posix()
             if any(unit.startswith(prefix.rstrip('/') + '/') for prefix in exclude):
@@ -23,7 +24,7 @@ def discover(roots, diagnostics, exclude):
                 continue
             parser = None
             try:
-                parser = Parser(preprocess(root, path))
+                parser = Parser(preprocess(root, path, verified=(verified or {}).get(label)))
                 events = list(parser.parse())
             except (ValueError, ArithmeticError, OSError, RecursionError) as exc:
                 diagnostics.append(f'{unit} ({parser.loc if parser else "start"}): {exc}')
@@ -79,10 +80,14 @@ def dependencies(units, after, diagnostics):
     return prior, requires, {k: sorted(v) for k, v in providers.items() if v}
 
 
-def resolve(roots, after=(), exclude=()):
+def resolve(roots, after=(), exclude=(), *, files=None, verified=None, priorities=None):
     diagnostics = []
-    units = discover(dict(sorted(roots.items())), diagnostics, exclude)
+    units = discover(dict(sorted(roots.items())), diagnostics, exclude, files, verified)
     after = [list(pair) for pair in after]
+    if priorities and len(set(priorities.values())) > 1:
+        levels = {unit: priorities[unit.split('/', 1)[0]] for unit in units}
+        after.extend([later, earlier] for later in units for earlier in units
+                     if levels[later] > levels[earlier])
     prior, requires, providers = dependencies(units, after, diagnostics)
     declarations = defaultdict(list)
     writes = defaultdict(lambda: defaultdict(list))

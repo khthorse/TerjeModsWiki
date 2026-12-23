@@ -10,14 +10,24 @@ IDENT = re.compile(r'[A-Za-z_]\w*')
 OPS = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv}
 
 
-def preprocess(root, path, defines=None, stack=()):
+class FingerprintError(RuntimeError):
+    """Input integrity failures must abort even when syntax errors are recoverable."""
+
+
+def preprocess(root, path, defines=None, stack=(), verified=None):
     """Emit (token, location), sharing object macros across included files."""
     if defines is None:
         defines = {}
     name = path.resolve().relative_to(root.resolve()).as_posix()
     if name in stack:
         raise ValueError(f'include cycle at {name}')
-    source = path.read_text(encoding='utf-8-sig')
+    if verified is None:
+        source = path.read_text(encoding='utf-8-sig')
+    else:
+        # Parse exactly the bytes checked by the manifest, including nested includes.
+        if name not in verified:
+            raise FingerprintError(f'{name}: missing fingerprint')
+        source = verified[name].decode('utf-8-sig')
     lines = {}
     line, end = 1, 0
     for match in TOKEN.finditer(source):
@@ -45,9 +55,9 @@ def preprocess(root, path, defines=None, stack=()):
         elif len(words) == 3 and words[1] == 'include' and words[2].startswith('"'):
             rel = words[2][1:-1].replace('\\', '/')
             target = root / rel.lstrip('/') if rel.startswith('/') else path.parent / rel
-            if not target.is_file():
+            if verified is None and not target.is_file():
                 raise ValueError(f'{loc}: missing include {rel}')
-            yield from preprocess(root, target, defines, stack + (name,))
+            yield from preprocess(root, target, defines, stack + (name,), verified)
         elif len(words) >= 3 and words[1] == 'define' and IDENT.fullmatch(words[2]):
             if re.search(r'#\s*define\s+\w+\(', source.splitlines()[number-1]) or '\\' in words:
                 raise ValueError(f'{loc}: unsupported macro')
