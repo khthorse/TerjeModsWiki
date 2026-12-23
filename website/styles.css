@@ -323,6 +323,18 @@ button.source-note:hover{text-decoration:underline}
 .training-cooldown{display:block;margin-top:4px;color:var(--muted)}
 @media(max-width:1050px){.skill-quick-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:480px){.skill-quick-item{padding:6px 2px}.skill-quick-item .skill-sprite{width:28px;height:28px}}
+.condition-quick-nav>.action{min-height:44px}
+.condition-quick-nav .skill-quick-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr))}
+.condition-quick-nav .skill-quick-item{position:relative;min-height:60px}
+.condition-quick-nav .skill-quick-item span{font-size:12px;line-height:1.2}
+.condition-quick-nav .hud-icon{width:32px;height:32px}
+.condition-quick-nav [aria-current] .hud-icon{opacity:.45;filter:grayscale(1)}
+.condition-quick-nav [aria-current]::after{content:"✓";position:absolute;top:2px;right:5px;color:var(--accent)}
+.condition-quick-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:480px){
+ .condition-quick-nav .skill-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .condition-quick-nav .hud-icon{width:26px;height:26px}
+}
 
 /* Surgery reference calculator and shared visual selectors */
 .surgery-calculator .calc-layout{grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr)}
