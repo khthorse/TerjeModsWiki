@@ -9,11 +9,15 @@ import sys
 import time
 from pathlib import Path
 
+from collections import Counter
+import tempfile
+import numpy as np
 import addon_utils
 import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from material_alpha import classify, glb_materials, paa_header, rvmat_info
 from render_all import normalize_game_path as normalize_path, vanilla_dependency
 
 
@@ -93,18 +97,54 @@ def fetch_asset(raw, job, exact, by_name, warnings, missing, relative_to=None):
     return target
 
 
+def alpha_stats(alpha):
+    zero = int(np.count_nonzero(alpha == 0))
+    one = int(np.count_nonzero(alpha == 1))
+    return dict(zero=zero, opaque=one, fractional=int(alpha.size)-zero-one,
+                minimum=float(alpha.min()), maximum=float(alpha.max()))
+
+
+def image_stats(image):
+    pixels = np.empty(len(image.pixels), dtype=np.float32)
+    image.pixels.foreach_get(pixels)
+    return alpha_stats(pixels[3::4])
+
+
+def embedded_stats(data):
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "base.png"
+        path.write_bytes(data)
+        image = bpy.data.images.load(str(path), check_existing=False)
+        try:
+            return image_stats(image)
+        finally:
+            bpy.data.images.remove(image)
+
+
 def decode_paa(path, colorspace):
-    before = set(bpy.data.images)
-    result = bpy.ops.dzob.import_paa(filepath=str(path))
-    images = [
-        image for image in bpy.data.images
-        if image not in before and image.size[0] > 0 and image.size[1] > 0
-    ]
-    if "FINISHED" not in result or len(images) != 1:
-        fail(f"PAA import failed: {path}; result={result}; decoded={len(images)}")
-    image = images[0]
+    # DZOB 5.1.2 import_paa packs DXT1 as RGB, discarding selector 3
+    # transparency on reload. Use its decompressor but own the RGBA buffer.
+    from DZObjectBuilder.io.data_paa import PAA_File
+    with path.open("rb") as stream:
+        texture = PAA_File.read(stream)
+    mip = texture.mips[0]
+    mip.decompress(texture.type)
+    swizzle = texture.get_tagg("SWIZ")
+    if swizzle is not None:
+        mip.swizzle(swizzle.data)
+    image = bpy.data.images.new(path.name, mip.width, mip.height, alpha=True,
+                                is_data=colorspace == "Non-Color")
     image.colorspace_settings.name = colorspace
-    return image
+    image.alpha_mode = "CHANNEL_PACKED" if colorspace == "Non-Color" else "STRAIGHT"
+    image.pixels.foreach_set(np.stack(mip.data, axis=1).ravel())
+    image.update()
+    image.pack()
+    stats = image_stats(image)
+    # Byte images can round endpoints differently by a float32 ULP.
+    expected = alpha_stats(np.rint(np.asarray(mip.data[3]) * 255) / 255)
+    if any(not math.isclose(stats[k], v, abs_tol=1e-6) for k, v in expected.items()):
+        fail(f"Packed alpha mismatch: {path}")
+    return image, stats
 
 
 def load_image(raw, colorspace, relative_to, job, exact, by_name, cache, warnings, missing):
@@ -119,15 +159,17 @@ def load_image(raw, colorspace, relative_to, job, exact, by_name, cache, warning
     key = (str(source.resolve()), colorspace)
     if key not in cache:
         cache[key] = decode_paa(source, colorspace)
-    image = cache[key]
+    image, stats = cache[key]
     import hashlib
+    data = source.read_bytes()
     record = {"requested": str(raw), "resolved": str(source), "colorspace": colorspace,
               "decoded_size": list(image.size), "source_bytes": source.stat().st_size,
-              "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+              "sha256": hashlib.sha256(data).hexdigest()}
     # PAA header: type, optional GGAT tags, palette, first mip dimensions.
     # Record only plausible dimensions; unsupported layouts stay unknown.
     import struct
-    data = source.read_bytes()
+    record.update(paa_header(data), alpha=stats)
+    image["evidence"] = json.dumps(record)
     try:
         offset = 2
         while data[offset:offset+4] == b"GGAT":
@@ -152,7 +194,7 @@ def load_image(raw, colorspace, relative_to, job, exact, by_name, cache, warning
 def rvmat_texture(rvmat_path, stage):
     text = Path(rvmat_path).read_text(encoding="utf-8", errors="replace")
     match = re.search(
-        rf"class\s+Stage{stage}\s*\{{.*?texture\s*=\s*\"([^\"]+)\"",
+        rf"class\s+Stage{stage}\s*\{{[^}}]*?texture\s*=\s*\"([^\"]+)\"",
         text,
         re.IGNORECASE | re.DOTALL,
     )
@@ -167,6 +209,7 @@ def material_maps(raw_material, relative_to, job, exact, by_name, cache, warning
     if rvmat is None:
         return {}
     result = {"rvmat_path": str(rvmat), "rvmat_repo_path": rvmat_repo_path}
+    result["info"] = rvmat_info(rvmat.read_text(encoding="utf-8", errors="replace"))
     for stage, label in ((1, "normal"), (5, "smdi")):
         texture = rvmat_texture(rvmat, stage)
         if texture:
@@ -196,21 +239,32 @@ def make_material(name, image=None, color=(0.8, 0.8, 0.8, 1.0), maps=None):
     shader.inputs["Metallic"].default_value = 0.0
     mat.diffuse_color = color
 
+    texture = json.loads(image["evidence"]) if image else {}
+    info = maps.get("info", {})
+    mode, reason = classify(texture, color[3], info)
+    mat.use_backface_culling = False
+    mat["decision"] = json.dumps(dict(mode=mode, reason=reason, slot=name, opacity=color[3],
+        texture=texture.get("resolved"), rvmat=maps.get("rvmat_path"), **info))
     if image:
         node = nodes.new("ShaderNodeTexImage")
         node.image = image
         node.label = "DayZ base colour"
         links.new(node.outputs["Color"], shader.inputs["Base Color"])
-        # Do not export every colour texture as a blended material. Only use
-        # alpha when decoded pixels actually contain non-opaque values.
-        # Cache the result per decoded Blender image.
-        if "terje_has_alpha" not in image:
-            from array import array
-            pixels = array("f", [0.0]) * len(image.pixels)
-            image.pixels.foreach_get(pixels)
-            image["terje_has_alpha"] = any(a < 0.999 for a in pixels[3::4])
-        if image["terje_has_alpha"]:
-            links.new(node.outputs["Alpha"], shader.inputs["Alpha"])
+        if mode == "MASK":
+            # Blender 4.5 glTF recognises ROUND as MASK at the default 0.5.
+            mask = nodes.new("ShaderNodeMath")
+            mask.operation = "ROUND"
+            links.new(node.outputs["Alpha"], mask.inputs[0])
+            links.new(mask.outputs[0], shader.inputs["Alpha"])
+        elif mode == "BLEND":
+            alpha = node.outputs["Alpha"]
+            if color[3] != 1:
+                multiply = nodes.new("ShaderNodeMath")
+                multiply.operation = "MULTIPLY"
+                multiply.inputs[1].default_value = color[3]
+                links.new(alpha, multiply.inputs[0])
+                alpha = multiply.outputs[0]
+            links.new(alpha, shader.inputs["Alpha"])
 
     normal_image = maps.get("normal")
     if normal_image:
@@ -251,7 +305,7 @@ def make_material(name, image=None, color=(0.8, 0.8, 0.8, 1.0), maps=None):
         if specular_socket:
             links.new(separate.outputs["Green"], specular_socket)
 
-    mat.surface_render_method = "DITHERED"
+    mat.surface_render_method = "BLENDED" if mode == "BLEND" else "DITHERED"
     return mat
 
 
@@ -260,6 +314,15 @@ def get_props(material):
         return material.a3ob_properties_material
     except Exception:
         return None
+
+
+def stage_zero(maps, job, exact, by_name, cache, warnings, missing):
+    if maps.get("rvmat_path"):
+        texture = rvmat_texture(maps["rvmat_path"], 0)
+        if texture:
+            return load_image(texture, "sRGB", maps.get("rvmat_repo_path") or job["model_path"],
+                              job, exact, by_name, cache, warnings, missing)
+    return None
 
 
 def build_slot_material(old, slot_name, job, exact, by_name, cache, warnings, missing):
@@ -280,15 +343,8 @@ def build_slot_material(old, slot_name, job, exact, by_name, cache, warnings, mi
         material_raw, job["model_path"], job, exact, by_name,
         cache, warnings, missing
     )
-    if image is None and material_raw:
-        rvmat = maps.get("rvmat_path")
-        if rvmat:
-            stage0 = rvmat_texture(rvmat, 0)
-            if stage0:
-                image = load_image(
-                    stage0, "sRGB", maps.get("rvmat_repo_path") or job["model_path"], job, exact, by_name,
-                    cache, warnings, missing
-                )
+    if image is None:
+        image = stage_zero(maps, job, exact, by_name, cache, warnings, missing)
     if texture_type == "TEX" and texture_raw and image is None:
         warnings.append(f"Base texture unresolved for material {slot_name}: {texture_raw}")
     return make_material(slot_name, image=image, color=color, maps=maps)
@@ -319,7 +375,7 @@ def apply_materials(meshes, job, exact, by_name, warnings, missing):
             old_slots[index] = {
                 "texture": original_texture,
                 "material": original_material,
-                "color": tuple(old.diffuse_color),
+                "color": tuple(new.diffuse_color),
             }
         original[obj.name] = old_slots
 
@@ -354,39 +410,41 @@ def apply_materials(meshes, job, exact, by_name, warnings, missing):
             ]
             if not faces:
                 continue
-            source_material = None
+            by_slot = {}
             for polygon in faces:
-                slot = polygon.material_index
-                if slot < len(original[obj.name]) and isinstance(original[obj.name][slot], dict):
-                    source_material = original[obj.name][slot]
-                    if source_material.get("material"):
-                        break
-            source_texture = source_material.get("texture") if source_material else None
-            inferred_material = source_material.get("material") if source_material else None
-            chosen_material = material_raw or inferred_material
-            chosen_texture = texture_raw or source_texture
-            image = load_image(
-                chosen_texture, "sRGB", job["model_path"], job,
-                exact, by_name, image_cache, warnings, missing
-            ) if chosen_texture else None
-            maps = material_maps(
-                chosen_material, job["model_path"], job, exact, by_name,
-                image_cache, warnings, missing
-            )
-            if chosen_texture and image is None:
-                warnings.append(
-                    f"Hidden selection texture unresolved: {selection} -> {chosen_texture}"
+                by_slot.setdefault(polygon.material_index, []).append(polygon)
+            for slot, faces in by_slot.items():
+                source_material = original[obj.name][slot] if slot < len(original[obj.name]) else None
+                source_texture = source_material.get("texture") if source_material else None
+                inferred_material = source_material.get("material") if source_material else None
+                chosen_material = material_raw or inferred_material
+                chosen_texture = texture_raw or source_texture
+                image = load_image(
+                    chosen_texture, "sRGB", job["model_path"], job,
+                    exact, by_name, image_cache, warnings, missing
+                ) if chosen_texture else None
+                maps = material_maps(
+                    chosen_material, job["model_path"], job, exact, by_name,
+                    image_cache, warnings, missing
                 )
-            override = make_material(
-                f"{job['id']}::{selection}", image=image,
-                color=source_material.get("color", (0.8, 0.8, 0.8, 1.0)) if source_material else (0.8, 0.8, 0.8, 1.0),
-                maps=maps,
-            )
-            mesh.materials.append(override)
-            slot_index = len(mesh.materials) - 1
-            for polygon in faces:
-                polygon.material_index = slot_index
-            applied_faces += len(faces)
+                if image is None:
+                    image = stage_zero(maps, job, exact, by_name, image_cache, warnings, missing)
+                if chosen_texture and image is None:
+                    warnings.append(
+                        f"Hidden selection texture unresolved: {selection} -> {chosen_texture}"
+                    )
+                override = make_material(
+                    f"{job['id']}::{selection}", image=image,
+                    color=source_material.get("color", (0.8, 0.8, 0.8, 1.0)) if source_material else (0.8, 0.8, 0.8, 1.0),
+                    maps=maps,
+                )
+                mesh.materials.append(override)
+                slot_index = len(mesh.materials) - 1
+                original[obj.name].append(dict(texture=chosen_texture, material=chosen_material,
+                                               color=tuple(override.diffuse_color)))
+                for polygon in faces:
+                    polygon.material_index = slot_index
+                applied_faces += len(faces)
 
         if not found_group:
             warnings.append(f"Hidden selection group not found in imported model: {selection}")
@@ -552,6 +610,10 @@ def main():
     render_device = configure_cycles(scene)
     scene.cycles.samples = int(job.get("samples", 128))
     scene.cycles.use_denoising = True
+    # A stack of cutout cards can exhaust the default transparent bounce limit.
+    if any(json.loads(m["decision"])["mode"] == "MASK" for obj in meshes
+           for m in obj.data.materials if m and "decision" in m):
+        scene.cycles.transparent_max_bounces = 64
     resolution = int(job.get("resolution", 1024))
     scene.render.resolution_x = scene.render.resolution_y = resolution
     scene.render.resolution_percentage = 100
@@ -637,6 +699,30 @@ def main():
     if "FINISHED" not in export_result or not glb_path.is_file():
         fail(f"GLB export failed: {export_result}")
 
+    exported = glb_materials(glb_path.read_bytes(), embedded_stats)
+    decisions = []
+    for obj in meshes:
+        mesh = obj.data
+        for slot, count in Counter(p.material_index for p in mesh.polygons).items():
+            if slot >= len(mesh.materials) or not mesh.materials[slot]:
+                continue
+            mat = mesh.materials[slot]
+            decision = json.loads(mat["decision"])
+            decision.update(name=mat.name, faces=count,
+                            uv=mesh.uv_layers.active.name if mesh.uv_layers.active else None)
+            decisions.append(decision)
+            actual = next((m for m in exported if m["name"] == mat.name), {})
+            source = next((t for t in job.get("texture_diagnostics", [])
+                           if t["resolved"] == decision["texture"] and t["colorspace"] == "sRGB"), None)
+            if (actual.get("mode") != decision["mode"] or
+                    not math.isclose(actual.get("opacity", 1), decision["opacity"], abs_tol=1e-6) or
+                    (decision["mode"] == "MASK" and (actual.get("cutoff") != 0.5 or not actual.get("doubleSided"))) or
+                    (source and actual.get("alpha") != source["alpha"])):
+                warnings.append(f"GLB material mismatch: {mat.name}")
+            if decision.get("render_flags") or "unknown" in decision["reason"] or (
+                    decision.get("pixel_shader") or "").lower() not in ("", "super", "superhair", "normal"):
+                warnings.append(f"Check approximated shader or flags: {mat.name}")
+
     scene.render.filepath = str(output / "thumbnail.png")
     render_start = time.perf_counter()
     render_result = bpy.ops.render.render(write_still=True)
@@ -654,6 +740,8 @@ def main():
         "model_path": job["model_path"],
         "hidden_selection_overrides": overrides,
         "omitted_wearable_selections": job.get("omitted_wearable_selections", []),
+        "material_decisions": decisions,
+        "glb_materials": exported,
         "texture_diagnostics": job.get("texture_diagnostics", []),
         "omitted_proxy_markers": markers,
         "geometry_selections": components,
@@ -671,6 +759,7 @@ def main():
             "camera": "Manual review orientation" if orientation else "Codeine-tested thinnest-axis 3/4 view",
             "frame_padding": padding,
             "transparent_background": True,
+            "transparent_max_bounces": scene.cycles.transparent_max_bounces,
         },
         "warnings": sorted(set(warnings)),
         "missing_assets": sorted(set(missing)),

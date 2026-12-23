@@ -655,7 +655,10 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
         import hashlib
         queued = decision.get("decision") == "rerender" and png_path.is_file() and hashlib.sha256(png_path.read_bytes()).hexdigest() == decision.get("fingerprint")
         model_queued = decision.get("model_decision") == "rerender" and glb_path.is_file() and hashlib.sha256(glb_path.read_bytes()).hexdigest() == decision.get("model_fingerprint")
-        queued = queued or model_queued
+        alpha_queued = (not item and selected is not None and decision.get("alpha_queue")
+                        and glb_path.is_file()
+                        and hashlib.sha256(glb_path.read_bytes()).hexdigest() == decision["alpha_queue"])
+        queued = queued or model_queued or alpha_queued
         if job["kind"] == "states" and report_path.is_file():
             try:
                 old_state = json.loads(report_path.read_text(encoding="utf-8"))
@@ -708,6 +711,16 @@ def run(revision, upstream, wiki, work, dry_run=False, force=False, limit=None, 
                 "thumbnail_orientation": orientation,
             }
             job_file = output_dir / "job.json"
+            if alpha_queued:
+                # Preserve the exact prior pair and review metadata before replacement.
+                import tempfile
+                history = output_dir / "history"
+                history.mkdir(exist_ok=True)
+                backup = Path(tempfile.mkdtemp(prefix="alpha-", dir=history))
+                for previous_file in (job_file, report_path, png_path, glb_path):
+                    if previous_file.is_file():
+                        shutil.copy2(previous_file, backup)
+                write_json(backup / "review.json", decision)
             write_json(job_file, job_payload)
             command = [
                 os.environ.get("BLENDER_BIN", "blender"),
