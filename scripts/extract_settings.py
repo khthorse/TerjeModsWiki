@@ -1,5 +1,6 @@
 """Rebuild the two disjoint parts of the pinned TerjeSettings catalog."""
 import argparse
+import io
 import json
 import re
 import subprocess
@@ -76,6 +77,29 @@ def changes(old, new):
                               if old[key].get(k) != new[key].get(k))
 
 
+def committed_scripts(checkout, commit):
+    """Read the locked tree in Git order, independent of index flags and worktree filters."""
+    git = ['git', '-C', checkout]
+    tree = subprocess.check_output([*git, 'ls-tree', '-rz', commit])
+    scripts = []
+    for entry in tree.split(b'\0'):
+        if entry.endswith(b'.c'):
+            metadata, path = entry.split(b'\t', 1)
+            scripts.append((metadata.split()[-1], path.decode()))
+
+    # Batch the blobs so regeneration needs only one cat-file process.
+    request = b''.join(oid + b'\n' for oid, _ in scripts)
+    blobs = io.BytesIO(subprocess.check_output([*git, 'cat-file', '--batch'], input=request))
+    for oid, path in scripts:
+        actual, kind, size = blobs.readline().split()
+        if actual != oid or kind != b'blob':
+            raise ValueError(f'Unexpected Git object for {path}')
+        source = blobs.read(int(size))
+        if blobs.read(1) != b'\n':
+            raise ValueError(f'Incomplete Git object for {path}')
+        yield path, source.decode('utf-8-sig')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkout', type=Path)
@@ -92,8 +116,7 @@ def main():
         parser.error('Revision mismatch')
     if git('status', '--porcelain', '--', '*.c'):
         parser.error('Dirty script tree')
-    paths = git('ls-files', '-z', '--', '*.c').rstrip('\0').split('\0')
-    rows = extract(((p, (checkout / p).read_text(encoding='utf-8-sig')) for p in paths), skills['skills'])
+    rows = extract(committed_scripts(checkout, lock['commit']), skills['skills'])
     stale = False
     for medicine, name in enumerate(['server', 'medicine']):
         target = DATA / f'{name}-settings.raw.json'

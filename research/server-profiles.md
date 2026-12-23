@@ -25,7 +25,7 @@ Run from the wiki root with a clean checkout at the lock.
 ```sh
 python scripts/extract_settings.py /path/to/TerjeMods --check
 node --test tests/server-settings.test.mjs
-python -m unittest discover -s tests -p test_settings.py
+python -m unittest discover -s tests -p 'test_settings*.py'
 ```
 
 Omit `--check` to regenerate. W19 can use the exit code and per-ID field diff, then review changed declarations and linked consumers. Regenerate the pinned skill catalog first on any future revision change. The scanner reads tracked Enforce scripts and targets the pinned one-line registration syntax. Review any new calling convention, conditional compilation or registry construction before accepting a new lock. Keep reviewed runtime findings here, outside generated files.
@@ -77,3 +77,18 @@ Required fields are shown above. Revision is the pinned mod commit. Date is the 
 - The browser accepts canonical booleans, signed 32-bit integers, finite decimal floats within conservative representability checks and a quoted three-number position only. It rejects private-key blocks and unsupported filenames. These import limits are independent of gameplay limits. Provide synthetic or sanitized inputs only.
 - W20 should use `api.select()` for upstream or `api.select(profile)` for a server. `read(id)` resolves typed local `overrides` first, imported values second and the original upstream default last. An explicit override can equal the default. Compare `changed`, `override`, `source`, `serverVerified`, `verified` and `assumed` separately. Missing IDs appear in `selected.unresolved` and never inherit verification. Unknown module coverage leaves availability uncertain.
 - Use `mechanic(id, [[booleanId, true], [numericId, n => n > 0]])` with predicates established for that mechanic. Automatic gates cover hematoma recovery and critical settings, safe position and generated perk switches. Other gates and player-state checks belong to the caller. Show the returned label and dependency assumptions even for disabled outcomes. Disabled mechanics yield null. Do not calculate with raw disabled values, silently replace missing values or treat an unverified estimate as a server prediction. Keep upstream defaults in the catalog.
+
+## W15 regression reconciliation (#27)
+
+Compared [the reviewed #16 tests](https://github.com/khthorse/TerjeModsWiki/blob/dd59cf9903cda5b5a26d6799a4f4e4d3e4bed2f5fd8ff31a58b3b392504453fc/tests/server-settings.test.mjs) with main at `9707a5e7`. The commands above run the migrated cases offline with a local locked checkout. The unit tests use synthetic inputs and require no server files.
+
+| Reviewed case | Coverage in the selected implementation |
+| --- | --- |
+| Locked catalog, annotations and dynamic keys | The site build already rejects overlapping IDs and the integration test checks annotation revision and symbol membership. The server settings tests now check dependencies, lexical references, the untraced biohazard key, sepsis units, provider and imports of all 627 defaults. Checking both generated files against Git replaces the old medicine row digests. |
+| Registration mutations | `test_settings.py` already rejected duplicates and unknown types. New tests change a default, comment out and restore a declaration, reject a computed default and locate the consumer by file, function and line. |
+| Committed sources | `test_settings_checkout.py` checks HEAD and skills revision failures, dirty script rejection and an edit hidden from status. The extractor reads locked blobs even when the worktree looks clean. It generates both catalogs, so a stale medicine file is an output mismatch. Each stale file fails `--check` without being rewritten. |
+| Conditional and seasonal context | Existing module, provider and mechanic gates now have complementary disabled skill/perk expansion tests. Profile JSON retains explicit map and season and leaves omitted context unknown. A season label supplies no schedule or automatic overrides. The lexical scanner cannot evaluate preprocessor branches or identify installed providers on a live server. |
+| Delimiters, coercion and conflicts | Existing case, position, duplicate and numeric tests now include a trimmed suffix, noncanonical booleans, ambiguous integers, recovery on a later valid line and both manual choices for a cross-file conflict. The importer rejects ambiguous values. Engine numeric conversion and category order remain unverified. Neither choice clears the conflict diagnostic. |
+| Calculator round trip | Existing revision, module and local override tests now include an explicit zero, file and line provenance, typed value tampering and a missing key marked assumed and unresolved. Unknown keys retain only a redacted diagnostic. Verification never extends to fallback values. |
+
+These checks use the loading evidence above. They cannot establish runtime reload or client cache behavior on a particular installation. Configuration inheritance (#26), treatment simulation (#28) and the project audit (#29) remain separate.
