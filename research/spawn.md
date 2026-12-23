@@ -23,3 +23,16 @@ These alternatives supplement the linked traces. Paths relative to TerjeSkills/S
 | Water scarcity | Saving Water while idle or Hydration Control sprinting, Classes/PlayerModifiers/ThirstMdfr.c:13–30 | Digest food and drink for variable Metabolism XP. Neither perk solves missing water. |
 | Repeated injury | Wounds Healing, Medicine Classes/TerjeModifiers/TerjePlayerModifierWounds.c:27, versus Master of Dressing, Medicine Classes/UserActionsComponent/Actions/ActionBandageBase.c:11,45 | Patient recovery versus faster operator bandaging. Immunity grants two points per new level. Recovery awards are conditional. Treat real wounds for bandaging XP (50), never manufacture injuries. |
 | Load or distance | Heavyweight, Entities/PlayerBase.c:245–258, reduces effective weight. Marathoner, Classes/StaminaHandler.c:184–203, improves positive running/walking stamina recovery | Drop spare weight first. Wood gathering can pay 10 Strength and each qualifying run 10 Athletics. Prefer an immediate unlock if carrying essentials on a long escape. |
+
+## Ignition handoff (#45)
+
+See [one-flare progression](spawn-fire.md#one-flare-progression-for-41) and
+`node scripts/compare_ignition.mjs`. For fresh default scenarios only, pass
+the Survival share of the available allocation, ordered tier purchases,
+eligible target count, usable seconds, per-target setup, per-attempt handling
+and any source attempt cap to [ignitionTraining](../website/ignition-training.mjs).
+Resolve eligibility before calling. Only one failed target is reused at a time.
+A stack offered whole counts once. Include crafting in setup when done on the
+clock. Treat expected successful lights, time spent on actions and handling
+(excludes setup), and ideal fuel depletion as separate outputs. The L01 flare
+duration is a theoretical input. Actual burnSeconds and attempts remain unknown.

@@ -957,6 +957,148 @@
       }
     }
   ],
+  "kindling": {
+    "CfgVehicles/Paper": {
+      "varQuantityInit": {
+        "status": "absent",
+        "value": null
+      },
+      "varQuantityMax": {
+        "status": "absent",
+        "value": null
+      },
+      "canBeSplit": {
+        "status": "explicit",
+        "value": 0
+      }
+    },
+    "CfgSlots/Slot_Paper": {
+      "stackMax": {
+        "status": "absent",
+        "value": null
+      }
+    },
+    "CfgVehicles/Rag": {
+      "varQuantityInit": {
+        "status": "ambiguous",
+        "value": null
+      },
+      "varQuantityMax": {
+        "status": "ambiguous",
+        "value": null
+      },
+      "canBeSplit": {
+        "status": "ambiguous",
+        "value": null
+      }
+    },
+    "CfgSlots/Slot_Rags": {
+      "stackMax": {
+        "status": "explicit",
+        "value": 6
+      }
+    },
+    "CfgVehicles/BandageDressing": {
+      "varQuantityInit": {
+        "status": "explicit",
+        "value": 4
+      },
+      "varQuantityMax": {
+        "status": "explicit",
+        "value": 4
+      },
+      "canBeSplit": {
+        "status": "explicit",
+        "value": 0
+      }
+    },
+    "CfgSlots/Slot_MedicalBandage": {
+      "stackMax": {
+        "status": "absent",
+        "value": null
+      }
+    },
+    "CfgVehicles/Bark_Oak": {
+      "varQuantityInit": {
+        "status": "explicit",
+        "value": 1
+      },
+      "varQuantityMax": {
+        "status": "explicit",
+        "value": 8
+      },
+      "canBeSplit": {
+        "status": "overridden",
+        "value": 1
+      }
+    },
+    "CfgSlots/Slot_OakBark": {
+      "stackMax": {
+        "status": "explicit",
+        "value": 8
+      }
+    },
+    "CfgVehicles/Bark_Birch": {
+      "varQuantityInit": {
+        "status": "explicit",
+        "value": 1
+      },
+      "varQuantityMax": {
+        "status": "explicit",
+        "value": 8
+      },
+      "canBeSplit": {
+        "status": "overridden",
+        "value": 1
+      }
+    },
+    "CfgSlots/Slot_BirchBark": {
+      "stackMax": {
+        "status": "explicit",
+        "value": 8
+      }
+    },
+    "CfgVehicles/Bark_Palm": {
+      "varQuantityInit": {
+        "status": "explicit",
+        "value": 1
+      },
+      "varQuantityMax": {
+        "status": "explicit",
+        "value": 8
+      },
+      "canBeSplit": {
+        "status": "overridden",
+        "value": 1
+      }
+    },
+    "CfgSlots/Slot_PalmBark": {
+      "stackMax": {
+        "status": "explicit",
+        "value": 8
+      }
+    },
+    "CfgVehicles/WoodenStick": {
+      "varQuantityInit": {
+        "status": "explicit",
+        "value": 1
+      },
+      "varQuantityMax": {
+        "status": "explicit",
+        "value": 50
+      },
+      "canBeSplit": {
+        "status": "overridden",
+        "value": 1
+      }
+    },
+    "CfgSlots/Slot_WoodenStick": {
+      "stackMax": {
+        "status": "explicit",
+        "value": 10
+      }
+    }
+  },
   "derived": {
     "status": "conditional_calculation",
     "Roadflare": {
