@@ -33,10 +33,11 @@
         "destroy_on_empty": null,
         "dirty_item_infection_chance": 0.8,
         "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalKit.c",
-        "notes": "Vanilla quantity maximum, minimum and destruction behavior not verified. Runtime checks nonempty quantity, not whether 50 units remain.",
+        "notes": "Local extraction resolves init/max 100, min 0 and destroy-on-min 1; two nominal completed surgery attempts from maximum. Local configuration evidence remains separate from calculator defaults pending server/runtime checks. Runtime checks nonempty quantity, not whether 50 units remain.",
         "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
         "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
-        "disinfected_item_infection_chance": 0
+        "disinfected_item_infection_chance": 0,
+        "configuration_evidence": "data/spawn-config.json"
       }
     },
     {
@@ -67,7 +68,7 @@
         "delete_if_no_quantity": true,
         "dirty_item_infection_chance": 0.8,
         "entity_path": "TerjeMedicine/Scripts/4_World/Entities/TerjeSurgicalTool_ColorBase.c",
-        "notes": "No quantity declared locally. Single-use conclusion assumes inherited HasQuantity is false; concrete White and Ceramic variants. Also consumed as refill ingredient.",
+        "notes": "Complete local chain has absent quantity init/min/max. Expected engine zeros imply non-quantity single use; runtime HasQuantity remains unverified. See data/spawn-config.json.",
         "consumption_source": "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
         "refill_source": "TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c",
         "disinfected_item_infection_chance": 0

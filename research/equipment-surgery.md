@@ -20,7 +20,7 @@ Animation loop start raises lower pain to the floor even before completion. Fail
 
 | Tool | Internal, bullet, stab (base % / seconds) | Completed attempts |
 |---|---|---|
-| SewingKit | 1/300, 10/120, 30/60 | 50 quantity each, vanilla capacity unknown |
+| SewingKit | 1/300, 10/120, 30/60 | 50 quantity each; local config maximum 100 gives 2 attempts |
 | White or Ceramic bowl | 5/90, 20/40, 40/30 | One inferred if no inherited quantity |
 | TerjeSurgicalKit | 20/40, 50/25, 70/20 | 5, destroyed at minimum |
 | Individual (IFAK) | 30/60, 60/30, 80/15 | 10, persists empty |
@@ -93,7 +93,7 @@ With destroy_config true, varQuantityDestroyOnMin controls deletion.
 can fund a last roll and clamp to minimum. The nominal debit can exceed the
 actual quantity removed.
 
-**Unresolved.** The script checkout lacks CfgVehicles configs. No matching
+**Historical gap (superseded by L01 local extraction below).** The script checkout lacks CfgVehicles configs. No matching
 private extraction manifest was available locally. Neither the Terje patch nor
 the script class establishes effective min, max, initial quantity or deletion.
 TerjeMedicine/Tools/config.cpp gives TerjeSurgicalTool_ColorBase an Inventory_Base
@@ -111,3 +111,14 @@ Maintainers can resolve this privately on the matching build.
    minimum + 1 and minimum where representable. Check eligibility, deletion and
    repeatability. Test interruption separately. Count actual completed attempts
    from maximum and compare a freshly spawned item. Keep extracts private.
+
+### L01 local configuration follow-up
+
+[Configuration review and provenance](config-resolution.md#l01-first-configuration-phase-issue-45)
+resolve SewingKit init/max 100, min 0 and inherited destroy-on-min 1. Thus a full
+configured kit funds two 50-unit completions. For positive current quantity q,
+ceil(q/50) is the conditional attempt bound on the traced partial-charge path.
+Actual spawn quantity and deletion were not observed. Both concrete bowls have no
+quantity init/min/max anywhere on their complete chains; expected missing-key zeros
+imply non-quantity single use, but engine HasQuantity and deletion remain unverified.
+This resolves the configuration gap, not the runtime or server-build checks above.

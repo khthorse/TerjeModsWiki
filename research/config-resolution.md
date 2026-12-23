@@ -134,3 +134,64 @@ facts with build and source references.
   migration. No rendering, simulation, recipe interpretation or publication occurs.
 
 See also [local extraction evidence](drink-extraction.md) for a separate build. Its reported 330 ml does not establish capacity on the target server.
+
+## L01 first configuration phase (issue #45)
+
+**raw_config, local extraction reviewed 2026-12-23.** [Selected numeric records](../data/spawn-config.json)
+retain ancestry, declaring paths, line references and override histories. Full results,
+diagnostics and normalized SHA-256 input fingerprints remain private. No game assets
+or complete extracted classes are published. Game build, conversion version and live
+server load order were unavailable; this is not server_verified evidence.
+
+The existing resolver recursively scanned the private virtual filesystem and clean
+locked TerjeMods checkout, excluding mod/WIKI: 285,021 classes, 754 diagnostics.
+All ten selected root chains are complete and selected present properties are explicit
+or overridden. Diagnostics include unrelated ambiguous properties, missing ancestors
+and weather cycles; they do not establish a clean whole-game resolution. No unsupported
+unit diagnostics were found. No manual load-order precedence was added. RequiredAddons
+orders the observed Terje patches. Vanilla scripts remain separately pinned at
+806f1085c4f350b96ea2adfb314d16738f634659, not a fingerprint of this extracted game.
+
+| Item | Local configuration | Conditional calculation |
+| --- | --- | --- |
+| Roadflare | EnergyManager.energyAtSpawn 1200, energyUsagePerSecond 1 energy unit/s; energyStorageMax absent | Script fallback capacity 1200 energy units; 1200 / 1 = 1200 s (20 min) theoretical working time |
+| SewingKit | quantity init/max 100, min 0; inherited destroy-on-min 1; Terje surgery debit 50 | Two completed attempts from maximum; positive partial remainder can fund a last attempt |
+| Matchbox | quantity init/max 100, min 0, destroy-on-min 1 | 100 completed attempts at 1 unit each |
+| PetrolLighter | quantity init/max 20, min 0, destroy-on-min 0 | 40 completed attempts at 0.5 units each |
+| HandDrillKit | vanilla 20 HP overridden to 100 by TerjeSkills/GearCrafting/config.cpp:27 | Five full-health debits of 20 HP with Skills; one without the patch |
+| HandDrillKitBirch / HandDrillKitPalm | Both inherit the patched 100 HP without local HP override | Same full-health arithmetic; regional availability is not established |
+| Medical bowls | varQuantityInit/Min/Max absent through Inventory_Base → Static → All; destroy-on-min inherited 1 | Expected non-quantity deletion after one completion, pending engine missing-key check |
+
+Source paths and lines: DZ/gear/consumables/config.cpp:1444–1447 (matches),
+1621–1624 and 1700–1701 (flare); DZ/gear/cooking/config.cpp:1716–1719 (lighter);
+DZ/gear/tools/config.cpp:1101–1103 (sewing); DZ/data/config.cpp:3228 (inherited deletion);
+DZ/gear/crafting/config.cpp:1341–1426 (base drill and birch declaration);
+DZ/gear_takistan/crafting/config.cpp:18 (palm declaration). These are virtual paths in
+the private extraction, not links to redistributed game files.
+
+**Verified script trace / derived behavior.** Vanilla scripts/3_game/tools/component/
+componentenergymanager.c:228–234 uses positive spawn energy as capacity when the capacity
+key is absent. This is separate from the flare's quantity 20, and from its final-phase
+60-second constant. Continuous consumption and activation/expiry timing still need a
+matching runtime observation. The ignition callbacks and surgery debit paths are traced
+in [spawn-fire](spawn-fire.md) and [equipment-surgery](equipment-surgery.md).
+ItemBaseType.c:63–65 reads quantity fields with ConfigGetInt; itembase.c:3485–3488
+implements HasQuantity as max != min. Bowl missing keys are preserved as absent,
+not silently converted to zero. Expected engine zero defaults imply HasQuantity false,
+and the Terje surgery non-quantity branch deletes the bowl. Runtime getter values,
+actual spawn stock/health, final-use deletion and interrupted actions remain unobserved.
+
+Reproduce the full scan using the existing CLI with private vanilla and locked mod
+roots, then run `py -3.12 -m scripts.extract_spawn_config PRIVATE.json --output data/spawn-config.json`.
+Review diagnostics before selecting records. The selector rejects incomplete ancestry
+and unresolved selected fields. Its calculations assume unchanged callbacks, no other
+resource use and full configured stock/health. Crafted drills may start damaged; the
+35% oak result at tier I permits only ceil(35/20) = 2 debits. No gameplay trials were run.
+
+**Validation.** Node syntax checks and all 117 Node tests pass with clean locked
+TERJE_ROOT/DAYZ_ROOT checkouts; Python 3.12 discovery passes 52 tests (two optional
+private tests skipped) with PYTHONUTF8=1. The Windows suite emits an existing socket
+server thread shutdown WinError 10038 despite reporting OK. Without UTF-8 mode,
+two existing tests fail on cp1252 decoding/encoding. Skillbook sync and site build
+pass. No UI code or calculator defaults changed; local values remain in the research
+dataset. No gameplay or Chromium UI observation is claimed in this phase.

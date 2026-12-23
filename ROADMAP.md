@@ -6,6 +6,8 @@ Start with the [coverage matrix, validation record and prioritized issue proposa
 2. Verify medical evidence and build linked guides and tools. Preserve [existing regression ownership](research/project-backlog.md#dispatch-order).
 3. Continue Asset Studio, monitoring and operational validation, then remaining module coverage. Broader vanilla and map work stays deferred.
 
+Issue #45 configuration phase L01: [reviewed local facts](research/config-resolution.md#l01-first-configuration-phase-issue-45) now cover flare energy, sewing stock, match/lighter capacities, drill variants and bowl quantity absence. Matching runtime observations and server provenance remain open.
+
 ## Phase 1 — Research foundation
 - [x] Establish project name, motivation and scope.
 - [x] Locate upstream source and review licensing.
