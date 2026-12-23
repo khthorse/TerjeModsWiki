@@ -18,7 +18,7 @@ function skillIcon(skill,perk,state){
  const ref=perk?entry?.perks?.[perk.id]?.[state===0||state===null?"disabled":"enabled"]:entry?.icon;
  return sprite(ref);
 }
-function iconLabel(skill,perk,node,state){
+export function iconLabel(skill,perk,node,state){
  const label=h("div",undefined,"skill-icon-label"),img=skillIcon(skill,perk,state);
  if(img)label.append(img);label.append(node);return label;
 }
