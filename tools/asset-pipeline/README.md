@@ -126,7 +126,9 @@ After completing the custom batch render, launch on the host (not inside Docker)
 
 On Linux use python3 if necessary. The application opens http://127.0.0.1:8766 and binds only to loopback. No additional Python packages are required. The local model-viewer 4.1.0 bundle must exist at assets/vendor/model-viewer.min.js in the wiki checkout. Use --port for an alternate port or --root for an alternate compatible batch manifest directory.
 
-Search and filter the gallery, click a thumbnail to enlarge, then approve, reject or queue a rerender. A/R/F and arrow keys work in the thumbnail preview; Escape closes it. Bulk approval applies only to visible unreviewed clean PNGs, not GLBs.
+Search and filter the gallery, click a thumbnail to enlarge, then approve, reject or queue a rerender.
+
+The independent wiki visibility selector offers **All wiki states**, **Hide already on wiki**, and **Only already on wiki**. A row matches only when its current PNG and GLB together have the same SHA-256 fingerprints as a verified appearance referenced by this checkout's catalog. Changed or partially staged pairs remain visible; explicitly queued rerenders are also retained when hiding wiki matches. This is local wiki usage, not confirmation that the live release contains the files. Local PNG/GLB approval decisions remain independent. A fresh default workspace can open with an empty render manifest; the filter applies to available local gallery rows, and does not download or import every released model. Run a pinned render-all dry run to populate the upstream cache before discovery. A/R/F and arrow keys work in the thumbnail preview; Escape closes it. Bulk approval applies only to visible unreviewed clean PNGs, not GLBs.
 
 Open Adjust orientation in 3D to inspect the original GLB materials and review the model independently. The optional Solid preview suppresses transparency for inspection only; turn it off before approving a GLB. Material alpha modes are listed for troubleshooting. PNG and GLB decisions are independently associated with SHA-256 hashes so changed files require fresh review.
 
