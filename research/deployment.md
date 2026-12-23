@@ -8,3 +8,4 @@
 - Local builds still use `python scripts/build_site.py`. Local developers may use `python scripts/prepare_preview.py --commit "$(git rev-parse HEAD)"` after building to label the local preview.
 - The sync script intentionally does not prune older builds; inspect disk usage and define retention before unattended long-term operation. A failed download leaves the last working build available. The iMac setup, Caddy routing, DNS and timer require host-side validation.
 - TerjeMods calculators stay in the TerjeMods wiki. Future vanilla and map products can reuse the same structured data and models. Publication manifests and release history are follow-up work, not yet implemented.
+- See [Private iMac preview notifications](preview-notify.md) for opt-in Tailscale setup, verification, fallback polling and rollback.

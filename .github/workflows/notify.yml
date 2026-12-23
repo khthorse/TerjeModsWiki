@@ -1,0 +1,45 @@
+name: Notify private preview
+
+on:
+  workflow_run:
+    workflows: ["Validate and deploy wiki"]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      vars.PREVIEW_NOTIFY_ENABLED == 'true' &&
+      github.repository == 'khthorse/TerjeModsWiki' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.path == '.github/workflows/deploy.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    permissions:
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.PREVIEW_TS_CLIENT_ID }}
+          audience: ${{ secrets.PREVIEW_TS_AUDIENCE }}
+          tags: tag:wiki-preview-ci
+          use-cache: 'false'
+          retry: '1'
+      - name: Request refresh
+        env:
+          HOST: ${{ secrets.PREVIEW_TS_IPV4 }}
+          TOKEN: ${{ secrets.PREVIEW_NOTIFY_TOKEN }}
+        run: |
+          python3 -c 'import ipaddress, os; ip = ipaddress.ip_address(os.environ["HOST"]); exit(ip not in ipaddress.ip_network("100.64.0.0/10") or str(ip) != os.environ["HOST"])'
+          [[ "$TOKEN" =~ ^[0-9a-f]{64}$ ]]
+          status=$(printf 'Authorization: Bearer %s\n' "$TOKEN" |
+            curl -q --silent --noproxy '*' --connect-timeout 5 --max-time 15 \
+              --header @- --data '' --output /dev/null --write-out '%{http_code}' \
+              "http://$HOST:8787/refresh")
+          [[ "$status" == 202 ]]
