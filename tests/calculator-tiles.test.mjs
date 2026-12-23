@@ -52,7 +52,7 @@ test("missing or failed thumbnails keep the equipment name and a visible fallbac
     const preview = button.children[0];
     preview.children[0].error?.();
     assert.equal(preview.children[0].text, "No image");
-    assert.equal(button["aria-label"], "Sewing kit");
+    assert.equal(button["aria-label"], "Sewing kit, Capacity unknown");
   }
 });
 

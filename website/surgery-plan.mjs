@@ -1,7 +1,6 @@
 import {surgery} from "./model.mjs";
-
-// The sewing kit slider is illustrative. Its vanilla capacity is unknown.
-export const attemptLimit = tool => tool.resources.full_attempts ?? 20;
+// Runtime work limit for manually reported stock, independent of item capacity.
+export const attemptLimit = tool => tool.resources.full_attempts ?? 10000;
 
 // TerjePlayerStats clamps each of the three stab-eligible pools separately.
 export const woundLimit = Object.freeze({bullet: 9, stab: 9 + 9 + 9, internal: 1});
@@ -44,4 +43,51 @@ export function surgeryPlan(tool, procedure, rank, speed, attempts, wounds, modi
     expectedSupplies: expectedAttempts * cost,
     maxSupplies: attempts * cost
   };
+}
+
+// Sum P(X < wounds) in log space. At most 27 terms, even for rare rolls.
+// Compare the failure tail directly to avoid rounding success to certainty.
+function reaches(n, p, wounds, target) {
+  if (n < wounds) return false;
+  const logQ = Math.log1p(-p);
+  let term = n * logQ, failure = 0;
+  for (let k = 0; k < wounds; k++) {
+    failure += Math.exp(term);
+    term += Math.log(n-k) - Math.log(k+1) + Math.log(p) - logQ;
+  }
+  const delta = failure - (1-target);
+  if (Math.abs(delta) > 1e-13 || n > 1000) return delta <= 0;
+  // Resolve close decimal boundaries exactly for small budgets.
+  const fraction = x => {
+    const [digits, exponent = 0] = String(x).split("e");
+    return [BigInt(digits.replace(".", "")), 10n ** BigInt((digits.split(".")[1]?.length ?? 0) - exponent)];
+  };
+  const [a,b] = fraction(p), [c,d] = fraction(target);
+  let mass = (b-a) ** BigInt(n), sum = 0n;
+  for (let k = 0; k < wounds; k++) {
+    sum += mass;
+    mass = mass * BigInt(n-k) * a / (BigInt(k+1) * (b-a));
+  }
+  return sum*d <= (d-c)*b**BigInt(n);
+}
+
+export const planningLimit = 1_000_000_000;
+
+export function supplyPlan(tool, procedure, rank, speed, wounds, target, manualCapacity = null, modifiers = {}) {
+  const {p} = surgery(tool, procedure, rank, speed, 1, modifiers);
+  const capacity = tool.resources.full_attempts ?? manualCapacity;
+  if (!Number.isInteger(wounds) || wounds < 0 || wounds > woundLimit[procedure] ||
+      !Number.isFinite(p) || !Number.isFinite(target) || target <= 0 || target >= 1 ||
+      (capacity !== null && (!Number.isSafeInteger(capacity) || capacity < 1)))
+    throw Error("Invalid supply plan");
+  if (!wounds) return {p, attempts:0, items:0};
+  if (!p) return {p, reason:"Impossible"};
+  let low = wounds, high = p === 1 ? wounds : planningLimit;
+  if (p < 1 && !reaches(high,p,wounds,target)) return {p, reason:"Over 1 billion attempts"};
+  while (low < high) {
+    const mid = Math.floor((low+high)/2);
+    if (reaches(mid,p,wounds,target)) high = mid;
+    else low = mid+1;
+  }
+  return {p, attempts:low, items:capacity === null ? null : Math.ceil(low/capacity)};
 }

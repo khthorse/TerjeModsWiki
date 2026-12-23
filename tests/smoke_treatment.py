@@ -46,7 +46,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
                     assert page.locator("#app select").count()
                     metric = page.locator("#app .metric")
                     before = metric.all_inner_texts()
-                    page.locator(".surgery-calculator .attempt-control input").press("Home")
+                    page.locator(".surgery-calculator .attempt-control input").press("ArrowDown")
                     assert before and before != metric.all_inner_texts()
                 if route in routes:
                     kind = routes[route]

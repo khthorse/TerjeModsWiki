@@ -26,7 +26,7 @@ Animation loop start raises lower pain to the floor even before completion. Fail
 | Individual (IFAK) | 30/60, 60/30, 80/15 | 10, persists empty |
 | Advanced (AFAK) | 30/40, 60/30, 80/20 | 20, persists empty |
 
-[Tools](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/config.cpp), [FixVanilla](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FixVanilla/config.cpp) and [FirstAidKit](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/config.cpp) config.cpp. Black, Brown, Green and Camo inherit each wearable kit's procedure fields. Both bowls and the three kits declare 100 hitpoints. No separate tool HP debit in ApplySurgery or ChangeBandage. They subtract a positive terjeOverrideSurgeryConsumeQuantity or 1, deleting non-quantity items. Even 1 remaining above minimum passes the SewingKit gate. Actual vanilla underflow behavior remains untested.
+[Tools](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Tools/config.cpp), [FixVanilla](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FixVanilla/config.cpp) and [FirstAidKit](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FirstAidKit/config.cpp) config.cpp. Black, Brown, Green and Camo inherit each wearable kit's procedure fields. Both bowls and the three kits declare 100 hitpoints. No separate tool HP debit in ApplySurgery or ChangeBandage. They subtract a positive terjeOverrideSurgeryConsumeQuantity or 1, deleting non-quantity items. Even 1 remaining above minimum passes the SewingKit gate. See the partial charge evidence below for the vanilla script path.
 
 [TerjeRefillSurgicalKit.c](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Classes/Recipes/TerjeRefillSurgicalKit.c) consumes one bowl for +1 on a non-full Inventory_Base with terjeSurgeryKitRefill. Both damage levels must be at most 3. Non-instant recipe, no HP repair. A zero-cleanness bowl sets the kit to zero cleanness. A clean bowl does not sterilize it. Refill the field kit before its last use. The bowl base itself declares the flag but no local quantity, so bowl-to-bowl refill is unverified. Medium and Large are medicalItem-filtered storage (8×8 and 10×10 cargo), with no local surgery registration. IFAK and AFAK also filter cargo and register both bandaging and sewing.
 
@@ -59,7 +59,7 @@ Plaster has 10 units and hemostatic bandage 1, destroyed at minimum. Raw hemosta
 - Replace nonpositive base success with 0.01. Threshold = (base + clamp(1 − base, 0, 1) × procedure perk) × EffMod. The game compares RandomFloat01() strictly below threshold. Clamp only the displayed probability.
 - Replace base seconds below 1 with 60 internal, 30 bullet or 20 stab. Repeat interval = max(1, seconds × clamp(1 + signed surgeon perk, 0, 1) × TimeMod). Both server factors default to 1.
 - Existing normal defaults matched. The previous model missed fallbacks, gap clamping and server factors. The revised model accepts optional efficiency and time factors. The page still uses defaults. A tier-six bullet attempt with efficiency 0.5 gives 50%, even with perfect perk contribution.
-- For n independent completed attempts, expected successes = np and chance of any = 1 − (1 − p)^n. Total time n × interval assumes all attempts run. A single injury can stop the sequence. The slider ceiling of 20 for SewingKit is illustrative. Bowl capacity was presented too definitively and is now labeled inferred in the calculator.
+- For n independent completed attempts, expected successes = np and chance of any = 1 − (1 − p)^n. Total time n × interval assumes all attempts run. A single injury can stop the sequence. SewingKit stock is manual and independent of per-item capacity. Bowl capacity was presented too definitively and is now labeled inferred in the calculator.
 
 ### Planning repeated surgery
 
@@ -72,3 +72,42 @@ Plaster has 10 units and hemostatic bandage 1, destroyed at minimum. Raw hemosta
 The mixed-wound suture check above depends on treatment order. This estimate covers one procedure and one tool with unchanged eligibility apart from successful removals. It excludes mixed sequencing, tool changes, evolving damage, pain, infection and interruptions. Completion probability measures treatment only, with no survival prediction.
 
 Run `node --test tests/website-model.test.mjs tests/surgery-plan.test.mjs`. Coverage includes five tools × three procedures × seven success tiers × seven speed tiers plus boundary cases. No live server values verified. Next checks are vanilla costs and injector deletion, last-use syringe replacement, partial sewing charges and interrupted multiplayer actions.
+
+### Partial charge evidence and remaining checks
+
+**Verified in source.** At the [TerjeMods lock](source-lock.json),
+[FixVanilla/config.cpp L316–325](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/FixVanilla/config.cpp#L316-L325)
+patches SewingKit on Inventory_Base with terjeOverrideSurgeryConsumeQuantity=50.
+The surgery actions linked above accept a quantity item while
+[ItemBase.IsTerjeEmptyQuantity](https://github.com/TerjeBruoygard/TerjeMods/blob/e924a028ac68bd433786c4394ee5ec4759998984/TerjeMedicine/Scripts/4_World/Entities/ItemBase.c#L177-L180)
+is false (quantity strictly above minimum). ActionBandageBase.c lines 315, 389
+and 470 read the override after the roll and request AddQuantity(-50, true).
+
+At the separate [vanilla comparison revision](../data/vanilla-differences.json),
+[SewingKit](https://github.com/BohemiaInteractive/DayZ-Script-Diff/blob/806f1085c4f350b96ea2adfb314d16738f634659/scripts/4_world/entities/itembase/gear/tools/sewingkit.c)
+inherits Inventory_Base without a quantity setter override.
+[ItemBase.AddQuantity and SetQuantity](https://github.com/BohemiaInteractive/DayZ-Script-Diff/blob/806f1085c4f350b96ea2adfb314d16738f634659/scripts/4_world/entities/itembase.c#L3319-L3396)
+add the signed debit and snap results at or below minimum + 0.001 to minimum.
+With destroy_config true, varQuantityDestroyOnMin controls deletion.
+**Derived, conditional on this server path.** A positive remainder below 50
+can fund a last roll and clamp to minimum. The nominal debit can exceed the
+actual quantity removed.
+
+**Unresolved.** The script checkout lacks CfgVehicles configs. No matching
+private extraction manifest was available locally. Neither the Terje patch nor
+the script class establishes effective min, max, initial quantity or deletion.
+TerjeMedicine/Tools/config.cpp gives TerjeSurgicalTool_ColorBase an Inventory_Base
+parent without local quantity fields. Bowl deletion assumes HasQuantity is false.
+The vanilla comparison pin does not prove the server build or mod load order.
+
+Maintainers can resolve this privately on the matching build.
+
+1. Record build, mod order and extraction fingerprints. Resolve CfgVehicles
+   inheritance through Inventory_Base and all overrides for SewingKit and both
+   bowl variants. Compare varQuantityInit, varQuantityMin, varQuantityMax and
+   varQuantityDestroyOnMin with runtime HasQuantity and min/max getters.
+2. With an undamaged item and eligible targets, log quantity before and after
+   completed successes and failures at full, minimum + 50, just under that,
+   minimum + 1 and minimum where representable. Check eligibility, deletion and
+   repeatability. Test interruption separately. Count actual completed attempts
+   from maximum and compare a freshly spawned item. Keep extracts private.
