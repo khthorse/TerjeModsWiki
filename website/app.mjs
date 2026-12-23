@@ -801,7 +801,31 @@ function sleepRecoveryPanel(c,initial=1){
  panel.append(add(el("div",undefined,"calc-header"),uiIcon("tools"),el("h3","Sleep & energy drink calculator")),el("p","Select your in-game sleep indicator and enter how much you drink. The reserve ranges from 0 to 14,000; awake depletion is 1 point per second under default settings."),tiles,rest,el("h4","Energy drink comparison"),controls,tableWrap,el("p","Boost rate is the gross gain per second. Effect time scales with the ml consumed. Net gain is a continuous estimate after awake depletion. The game subtracts elapsed time first and skips the boost on the update when it expires. Reserve caps at 14,000. The volume to full is a continuous-rate estimate, not a count of cans."),el("p",settings.energy_drink.assumption,"muted"),el("p","A stronger drink replaces the current strength and remaining timer. Equal strength extends the timer. Weaker drinks do not add to an active stronger boost. Neither Pharmacology nor Fast Sleep multiplies this drink effect. Normal sleep is blocked while energized."));
  draw();return panel;
 }
+function conditionNavigation(current){
+ const nav=el("nav",undefined,"skill-quick-nav condition-quick-nav");
+ nav.setAttribute("aria-label","Condition and injury navigation");
+ const back=a("← Conditions & injuries","#conditions");
+ back.className="action";
+ const grid=el("div",undefined,"skill-quick-grid");
+ const shortNames={influenza:"Influenza",biohazard:"Biohazard",coma:"Coma / knockout",hematoma:"Bruises",bullet_wound:"Bullet wound",stab_wound:"Stab wound",internal_injury:"Organ injury"};
+ for(const c of conditions){
+  const selected=c.id===current.id;
+  const item=selected?el("div"):a("","#condition/"+encodeURIComponent(c.id));
+  item.className="skill-quick-item";
+  item.title=c.name;
+  if(selected){
+   item.dataset.current="true";
+   item.setAttribute("aria-current","page");
+  }
+  const icon=conditionIcon(c);
+  if(c.wiki_icon?.kind!=="editorial")icon.setAttribute("aria-hidden","true");
+  item.append(icon,el("span",shortNames[c.id]||c.name));
+  grid.append(item);
+ }
+ return add(nav,back,grid);
+}
 function showCondition(c,level=1){
+ root.append(conditionNavigation(c));
  root.append(add(el("div",undefined,"icon-heading"),conditionIcon(c),title(c.name,"Default configuration · partial runtime audit")),el("p",c.summary),el("p",c.notes||""));
  const symptoms=c.player_symptoms||c.stages;
  if(symptoms?.length)root.append(el("h2",c.wiki_icon?"State progression":"Symptoms & progression"),add(el("ul"),...symptoms.map(x=>el("li",x))));

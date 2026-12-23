@@ -8,6 +8,7 @@ class Element {
  children=[];listeners={};style={setProperty(){}};dataset={};classList={add(){},toggle(){}};
  append(...nodes){this.children.push(...nodes)}
  replaceChildren(...nodes){this.children=nodes}
+ removeAttribute(k){delete this[k]}
  setAttribute(k,v){this[k]=v}
  addEventListener(type,fn){this.listeners[type]=fn}
  checkValidity(){return true}
@@ -35,10 +36,28 @@ test("calculator routes and treatment selections render with real data",{timeout
  const valid=route=>{
   for(const node of app.walk())assert.doesNotMatch(node.textContent??"",/NaN|undefined|Infinity|Catalog unavailable/,route);
  };
+ const entries=[];
+ for(const file of ["medical-conditions","medical-injuries"]){
+  entries.push(...JSON.parse(await readFile(new URL("../data/"+file+".json",import.meta.url))).entries);
+ }
+ for(const current of entries){
+  location.hash="#condition/"+current.id;
+  win.listeners.hashchange();
+  const [nav]=byClass("condition-quick-nav");
+  assert.equal(nav.children[0].href,"#conditions");
+  const tiles=byClass("skill-quick-item",nav);
+  assert.deepEqual(tiles.map(t=>t.title),entries.map(c=>c.name));
+  assert.deepEqual(tiles.filter(t=>t["aria-current"]==="page").map(t=>t.title),[current.name]);
+  assert.deepEqual(tiles.map(t=>t.href),entries.map(c=>c===current?undefined:"#condition/"+c.id));
+ }
  for(const [route,kind] of Object.entries(routes)){
   location.hash="#"+route;
   win.listeners.hashchange();
   valid(route);
+  if(route.startsWith("condition/")){
+   const current=byClass("skill-quick-item").find(t=>t["aria-current"]==="page");
+   assert.equal(current.title,entries.find(c=>c.id===route.split("/")[1]).name);
+  }
   if(kind==="information"){
    assert.ok([...app.walk()].some(n=>n.textContent==="Overdose"),route);
    assert.equal(byClass("calculator").length,0);
