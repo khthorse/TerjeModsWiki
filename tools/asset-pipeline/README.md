@@ -199,3 +199,25 @@ After changing the worker, rebuild with `docker compose build assets` from this 
     docker compose -f compose.yaml -f compose.gpu.yaml -f compose.vanilla.yaml run --rm assets render-all --include-vanilla --category Crafting --dry-run
 
 Studio checks explicit DZ paths using the same resolver as Blender. Only importing a model reveals embedded dependencies. Attachment triangles are recorded in `omitted_proxy_markers` and excluded from both previews. Review each result independently. See [validation and unresolved dependencies](../../research/crafting-appearances.md).
+
+## Inspect missing cutouts in an existing batch
+
+From this directory, with the usual local work directory, pinned upstream cache and VANILLA_SOURCE configured, close Studio and run
+
+```powershell
+docker compose build assets
+docker compose -f compose.yaml -f compose.vanilla.yaml run --rm --entrypoint blender assets -b --factory-startup --python-exit-code 1 -P /wiki/tools/asset-pipeline/audit_alpha.py
+py -3.12 review_thumbnails.py
+```
+
+The audit writes only a private alpha-audit.json index next to the current manifest. Check its gaps. It matches hash-verified first-mip DXT1 FLAG 2 sources with transparent selectors to opaque GLB base colours by image stem. It excludes normal/specular maps and unused overrides where the names differ. Duplicate stems and unused UV regions can cause false positives. Renamed images, missing reports, swizzles, unflagged sources and other formats can escape this targeted scan.
+
+In Studio choose **Alpha candidates** and inspect the PNG and model with **Solid preview** off. Use **Queue alpha repair** on individual appearances, or narrow the search and use **Queue visible alpha repairs**. Check **Alpha queued** before **Render queued items**, which also runs any unrelated existing queues. The ordinary rerender buttons retain their original approval-reset behavior. The alpha queue is separate and tied to the current GLB hash. It leaves the approval fingerprints intact. Replacement archives the prior job, report, pair and review metadata under the appearance's history directory. Each changed file needs independent review. An unchanged GLB may remain queued until manually unqueued. Rescan after batch changes.
+
+For a synthetic transparent/opaque black pixel test without game assets, run
+
+```powershell
+docker compose run --rm --entrypoint blender assets -b --factory-startup --python-exit-code 1 -P /wiki/tools/asset-pipeline/smoke_alpha.py
+```
+
+See [material evidence and limitations](../../research/asset-alpha.md).
