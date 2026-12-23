@@ -265,17 +265,78 @@ export function showCharacter(root,data,mechanics){
  root.append(h("p","Purchased tiers may become inactive after a skill-level loss. Removing a tier here edits the plan; it is not an in-game refund.","muted"));
 }
 
-export function showGuides(root,guides,id){
+export function levelingGuide(training){
+ const section=h("section");
+ section.append(h("p","Each skill has its own experience (XP). At 100 total XP you reach level 1. At 200 you reach level 2. Each new level gives one perk point in that skill, or two for Immunity. Buy tiers in order once you meet both the level and price."),
+  h("p","Starting levels set your starting XP. You still choose perks separately. Death normally costs 100 XP per skill. A purchased tier can stop working until you regain its level. Servers can change losses or reset progress."),
+  h("h2","What to do first"),h("p","Choose the task that keeps you alive. These are suggestions using base rewards. Skip anything you lack the time, gear or safety to finish."));
+ const cards=h("div",undefined,"grid");
+ for(const [skill,id,title,advice] of [
+  ["stlth","sneak","Slip past infected","Pass 30 metres of sampled crouch movement. Standing resets the count. Take the quiet route when you can spare the travel time."],
+  ["surv","ignite","Get warm and cook","Use dry kindling, shelter and a working igniter. Allow 15 seconds before modifiers. A completed failed check gives 10 XP and can still cost a match. Each qualifying stick cook adds 5 XP."],
+  ["fish","catch","Fish at a safe bank","A retained result pays the full amount with a standard rod or 25 XP with an improvised one. A failed catch gives zero and can cost bait. Leave time to prepare food."],
+  ["athlc","run","Travel between supplies","Run or sprint upright for over 100 sampled metres without breaking stride. Save stamina near danger. Walking does not count."]
+ ]){
+  const event=training.events.find(e=>e.skill===skill&&e.id===id);
+  const card=h("article",undefined,"card");
+  card.append(iconLabel({id:skill},null,link(title,"#skill/"+skill)),h("p",event.baseXP+" XP · "+event.player.activity,"muted"),h("p",advice));
+  cards.append(card);
+ }
+ const links=h("p");
+ for(const [name,id] of [["First steps and infected","fresh-spawn"],["Finding food","first-food"],["Starting builds","starting-levels"]]){
+  if(links.childNodes.length)links.append(" · ");
+  links.append(link(name,"#guides/"+id));
+ }
+ const rules=h("details");
+ rules.append(h("summary","How XP bonuses and books work"),h("p","Ordinary XP uses the area factor if present, otherwise the global factor. Fractions drop off after multiplication. Out-of-bounds gains are blocked. Eligible books add XP directly, normally once per volume per profile. Check the inclusive level range before reading."),link("Find a skillbook","#skillbooks"));
+ section.append(cards,links,rules,h("h2","All XP sources"),trainingIntro(training));
+ return section;
+}
+
+function startingExample(data,example){
+ const box=h("details");
+ box.append(h("summary",example.budget+" starting levels · "+example.title),
+  h("p","Assumed gear · "+(example.gear?.join(", ")??"unknown")+" · Fishing access · "+(example.fishing??"unknown")+" · Infected pressure · "+(example.infected??"unknown"),"muted"),
+  h("p",example.reason));
+ for(const [id,level] of Object.entries(example.levels)){
+  const skill=data.skills.find(s=>s.id===id);
+  const first=example.purchases[id]||[];
+  const plan=skillPlan(data,skill,level,Object.fromEntries(first.map(p=>[p,1])));
+  const row=h("p",skill.displayNameEn+" "+level+" ("+data.levels[level-1]+" XP) · ");
+  first.forEach((p,i)=>{
+   if(i)row.append(", ");
+   row.append(link(skill.perks.find(x=>x.id===p).displayNameEn+" I","#skill/"+id+"/"+p));
+  });
+  row.append(" · "+plan.remaining+" of "+plan.total+" points left");
+  box.append(row);
+ }
+ const [id,p,tier]=example.target.split(".");
+ const perk=data.skills.find(s=>s.id===id).perks.find(x=>x.id===p);
+ const level=perk.requiredSkillLevels[tier-1];
+ const gap=data.levels[level-1]-(data.levels[example.levels[id]-1]??0);
+ const goal=h("p","Next goal · ");
+ goal.append(link(perk.displayNameEn+" "+(tier==="1"?"I":"II"),"#skill/"+id+"/"+p),
+  " · level "+level+" · "+gap.toLocaleString("en-US")+" XP to go · tier cost "+perk.requiredPerkPoints[tier-1]);
+ box.append(goal);
+ return box;
+}
+
+export function showGuides(root,guides,id,data){
  root.append(h("h1","Player guides"),h("p","Practical guidance based on the pinned upstream implementation. Server settings may differ."));
  for(const entry of guides.entries.filter(e=>!id||e.id===id)){
   let section=h("section",undefined,"card");section.append(h("h2",entry.title));
   for(const part of entry.sections){
    section.append(h("h3",part.title),h("p",part.text));
-   if(part.sources.length){let details=h("details");details.append(h("summary","Source evidence"));for(const [path,line] of part.sources)details.append(source(guides.source.commit,path,line),h("br"));section.append(details)}
+   if(part.sources.length){let details=h("details");details.append(h("summary","Source evidence"));for(const [path,line] of part.sources)details.append(source(guides.source.commit,path,line),h("br"));
+    for(const [path,line] of part.vanilla||[]){
+     details.append(link(path+":"+line,"https://github.com/BohemiaInteractive/DayZ-Script-Diff/blob/"+guides.source.dayz+"/"+path+"#L"+line),h("br"));
+    }
+    section.append(details)}
   }
+  for(const example of entry.examples||[])section.append(startingExample(data,example));
   root.append(section);
  }
- root.append(link("Skill encyclopedia","#skills"));
+ root.append(link("Skill Leveling","#training"),h("span"," · "),link("Skill encyclopedia","#skills"));
 }
 const activeKey=storageKey("terje-active-character-v1");
 export function loadActiveCharacter(data){

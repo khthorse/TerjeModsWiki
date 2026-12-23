@@ -33,11 +33,21 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 844})
             for route in ("", "items", "item/TerjePillsCharcoalTablets", "condition/sleep",
-                          "skills", "character", "planner", "condition/food_poisoning", *routes):
+                          "training", "guides/fresh-spawn", "guides/first-food", "guides/starting-levels",
+                          "skill/surv/survinst", "skills", "character", "planner", "condition/food_poisoning", *routes):
                 page.goto(f"http://127.0.0.1:{server.server_port}/website/#{route}", wait_until="networkidle")
                 content = page.locator("#app").inner_text()
                 print(width, route, content[:45])
                 assert len(content) > 60
+                if route == "training":
+                    assert "Skill Leveling & XP Sources" in content
+                    page.get_by_label("Filter by skill").select_option("fish")
+                    assert "Catch fish" in page.locator("#app table").first.inner_text()
+                    assert page.locator("#app table").count() == 1
+                    assert page.locator("#app .skill-icon-label img").count() >= 4
+                if route == "guides/starting-levels":
+                    page.get_by_text("10 starting levels", exact=False).first.click()
+                    assert "1,450 XP to go" in page.locator("#app").inner_text()
                 if route == "condition/sleep":
                     assert "Sleep & energy drink calculator" in content
                     page.get_by_label("Energy drink amount in ml").fill("200")

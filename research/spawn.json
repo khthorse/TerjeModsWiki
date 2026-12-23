@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "vanilla": "806f1085c4f350b96ea2adfb314d16738f634659",
+  "examples": "starting-levels",
+  "fishingAccess": [null, "limited", "available", "unavailable"],
+  "actions": {
+    "surv.ignite": {
+      "evidence": "spawn-fire.md", "requires": ["workingSource", "compatibleTarget", "weatherAllows", "completed"],
+      "failure": "surv.ignitionFailure", "baseSeconds": 15, "extraChance": 0.2, "finalChance": null,
+      "sources": {
+        "Matchbox": {"quantity": 1, "wetnessBelow": 0.05},
+        "PetrolLighter": {"quantity": 0.5},
+        "HandDrillKit": {"hp": 20},
+        "Roadflare": {"burnSeconds": null, "attempts": null},
+        "Blowtorch": {"baseSeconds": 4, "fuel": null}
+      }
+    },
+    "surv.cook": {"evidence":"spawn-fire.md","requires":["stick","heat","nonBurnedTransition"],"baseSeconds":null},
+    "surv.lifetime": {"evidence":"spawn-fire.md","requires":["lifetimeCallbackActive"],"intervalSeconds":3600},
+    "surv.craft": {"evidence":"spawn-fire.md","requires":["registeredRecipe","materials","gainExperience"],"examples":{"CraftHandDrillKit":"surv.anctech","CraftStoneKnife":"surv.bushcraft"}},
+    "fish.craft": {"evidence":"spawn-food.md","requires":["materials","gainExperience"],"examples":{"CraftFishingRod":"fish.craftsman","CraftBoneHook":"fish.craftsman","CraftWoodenHook":"fish.craftsman"}},
+    "fish.catch": {
+      "evidence":"spawn-food.md","requires":["reachableFishing","rod","hook","nonNullSpawn","retained"],
+      "extraChance":0.25,"finalChance":null,"baseSeconds":null,"failureXP":0,
+      "rodFactors":{"standard":1,"improvised":0.5},"hit":{"baitRemoved":true,"rodHP":5,"survivingHookHP":5}
+    },
+    "fish.prepare": {"evidence":"spawn-food.md","requires":["eligibleBody","cuttingTool"],"baseSeconds":30,"mealEnergy":null},
+    "stlth.sneak": {"evidence":"spawn-risk.md","requires":["onFoot","crouch"],"sampleSeconds":3,"strictlyOverMetres":30,"capsMetres":{"walk":5,"run":10,"sprint":15}},
+    "athlc.run": {"evidence":"skill-training.md","requires":["upright","runOrSprint"],"sampleSeconds":3,"strictlyOverMetres":100}
+  },
+  "priorities": {
+    "cold": ["surv.startfire","surv.coldres","surv.maintngfire"],
+    "noTools": ["surv.bushcraft","surv.anctech"],
+    "missingTackle": ["fish.craftsman"],
+    "readyTackle": ["fish.masterf","fish.strgarms","fish.reliabgear"],
+    "infected": ["stlth.invisman"],
+    "playerAudio": ["stlth.qtstep"],
+    "knockouts": ["surv.survinst"],
+    "game": ["hunt.meathunt"],
+    "garden": ["farm.richhrv"],
+    "dryWait": ["mtblsm.watrsave"],
+    "drySprint": ["mtblsm.hydrcontr"],
+    "wounds": ["immunity.whealing","med.mastdress"],
+    "heavyLoad": ["strng.hvweight"],
+    "longRoute": ["athlc.marathon"]
+  }
+}

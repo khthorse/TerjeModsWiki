@@ -1,7 +1,7 @@
 import {surgeryCalculator} from "./surgery-calculator.mjs";
 import {storageKey} from "./site-edition.mjs";
 import {simulateTreatment} from "./treatment.mjs";
-import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,trainingIntro,trainingTable} from "./skill-pages.mjs";
+import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,levelingGuide,trainingTable} from "./skill-pages.mjs";
 import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json"];
@@ -69,7 +69,7 @@ const sections=[
  {id:"medicine",label:"Medicine",icon:"kit",children:[
   {id:"items",label:"Medical items"},{id:"conditions",label:"Conditions & injuries"},{id:"icons",label:"Status icons"},{id:"procedures",label:"Medical procedures"}]},
  {id:"progression",label:"Skills & perks",icon:"research",children:[
-  {id:"skills",label:"Skill encyclopedia"},{id:"training",label:"Training"},{id:"skillbooks",label:"Skillbooks"},{id:"planner",label:"Progression planner"}]},
+  {id:"skills",label:"Skill encyclopedia"},{id:"training",label:"Skill Leveling"},{id:"skillbooks",label:"Skillbooks"},{id:"planner",label:"Progression planner"}]},
  {id:"survival",label:"Survival",icon:"items",children:[
   {id:"crafting",label:"Crafting",status:"Planned",note:"Recipe inventory and vanilla comparisons are being researched. Verified recipes will be searchable by ingredients and results."},
   {id:"equipment",label:"Equipment"},
@@ -129,8 +129,8 @@ function showPlannedSection(page){
  root.append(add(el("p"),a("Project roadmap","https://github.com/khthorse/TerjeModsWiki/blob/main/ROADMAP.md")));
 }
 function showTrainingCatalogue(books=false){
- root.append(title(books?"Skillbooks":"Training","Verified upstream defaults; server settings and active perks may affect results."));
- if(!books)root.append(trainingIntro(skillTraining));
+ root.append(title(books?"Skillbooks":"Skill Leveling & XP Sources","Verified upstream defaults; server settings and active perks may affect results."));
+ if(!books)root.append(levelingGuide(skillTraining));
  const filter=el("select");filter.setAttribute("aria-label","Filter by skill");
  const all=el("option","All skills");all.value="";filter.append(all);
  for(const skill of skillData.skills){const option=el("option",skill.displayNameEn);option.value=skill.id;filter.append(option);}
@@ -861,7 +861,7 @@ function calculator(initial,initialProcedure="bullet"){
  });
 }
 function showHome(){const image=el("img");image.src=localAsset("assets/branding/TerjeMedicine.jpg");image.alt="TerjeMedicine module artwork";root.append(add(el("section",undefined,"home-banner"),add(el("div"),el("div","PLAYER REFERENCE","section-label"),el("h1","TerjeMods Wiki"),el("p","Medical items, conditions, skills, guides and treatment calculators."),add(el("div",undefined,"quick-actions"),action("Browse items","#items","items",true),action("Beginner guides","#guides","research"),action("Skills","#skills","research"),action("Find a status icon","#icons","icons"),action("Calculators","#tools","tools"))),image),el("h2","Find a condition by icon"),statusGrid(icons.filter(i=>i.visual&&conditions.some(c=>c.icon_id===i.id))),el("h3","Other medical states"),editorialConditionGrid(),el("h2","Browse medical items"),categoryTiles(),action("Survival equipment","#equipment","items"),el("h2","Calculators"),calculator());}
-function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="skills")return showSkills(root,skillData,skillMechanics);if(view==="character")return showActiveCharacter(root,skillData,skillMechanics);if(view==="planner")return showCharacter(root,skillData,skillMechanics);if(view==="guides")return showGuides(root,beginnerGuides,key);if(view==="skill"&&showSkill(root,skillData,skillMechanics,skillSources,key,level,skillTraining,medicalSkills,skillVisuals,bookThumbnail))return;if(view==="item"){const i=items.find(x=>x.id===key);if(i){activeNav(itemSection(i));return showItem(groups.find(g=>g.variants.some(v=>v.id===key))?.item||i)}}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));if(i.description)root.append(el("p",i.description));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
+function route(){search.value="";root.replaceChildren();let [view,id,level]=location.hash.slice(1).split("/");activeNav(view);let key="";try{key=decodeURIComponent(id||"")}catch{}if(view==="skills")return showSkills(root,skillData,skillMechanics);if(view==="character")return showActiveCharacter(root,skillData,skillMechanics);if(view==="planner")return showCharacter(root,skillData,skillMechanics);if(view==="guides")return showGuides(root,beginnerGuides,key,skillData);if(view==="skill"&&showSkill(root,skillData,skillMechanics,skillSources,key,level,skillTraining,medicalSkills,skillVisuals,bookThumbnail))return;if(view==="item"){const i=items.find(x=>x.id===key);if(i){activeNav(itemSection(i));return showItem(groups.find(g=>g.variants.some(v=>v.id===key))?.item||i)}}if(view==="condition"){const c=conditions.find(x=>x.id===key);if(c)return showCondition(c,Number(level)||1)}if(view==="icon"){const i=icons.find(x=>x.id===key);if(i){root.append(iconHeading(i.id,title(iconName(i.id),"Medical status icon")),dl([["Asset",i.asset],["Widget",i.widget],["Type",i.type]]));if(i.description)root.append(el("p",i.description));const hud=hudColorExamples(i.id);if(hud)root.append(hud);root.append(action("All status icons","#icons","icons"));return;}}
  if(view==="equipment"){showEquipment();return}
  if(view==="items"){const category=Object.hasOwn(cats,key)?key:"";showItems(category);return}
  if(view==="conditions"){showConditions();return}
