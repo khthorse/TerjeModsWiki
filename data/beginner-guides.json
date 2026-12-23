@@ -1,7 +1,8 @@
 {
   "source": {
     "repository": "https://github.com/TerjeBruoygard/TerjeMods",
-    "commit": "e924a028ac68bd433786c4394ee5ec4759998984"
+    "commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+    "dayz": "806f1085c4f350b96ea2adfb314d16738f634659"
   },
   "entries": [
     {
@@ -71,12 +72,377 @@
       ]
     },
     {
+      "id": "fresh-spawn",
+      "title": "Fresh spawn · what to do first",
+      "sections": [
+        {
+          "title": "Get out of danger before training",
+          "text": "Break contact, control bleeding and find cover. Check your temperature, water and food before choosing a route. If you have no map or season information, use the conditions you see. Pick a sheltered stop with an exit before starting a long action. These are priorities for survival, not measured XP rankings.",
+          "sources": [
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+              84
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+              238
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Cooking.c",
+              16
+            ]
+          ]
+        },
+        {
+          "title": "Cold or wet · winter Livonia example",
+          "text": "Get dry and out of the wind. Gather kindling and fuel before spending a match. A working road flare can be useful if you actually have one. Its remaining burn time limits retries. No source guarantees ignition. Use a successful fire to warm up and cook together. If repeated starts are the problem, Pyromaniac I raises the extra check from 20% to 28%. If fuel is scarce, consider Fire Efficiency instead.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",
+              71
+            ],
+            [
+              "TerjeSkills/survival.hpp",
+              99
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/worlds/enoch.c",
+              40
+            ],
+            [
+              "scripts/4_world/entities/itembase/roadflare.c",
+              226
+            ]
+          ]
+        },
+        {
+          "title": "Hot or dry · Nasdara example",
+          "text": "Plan the next safe refill before a long run. Take shade and carry water instead of waiting at an uncertain fishing spot. Saving Water slows water use while idle. Hydration Control applies during sprints. Neither refills a bottle. Check the mission weather and accessible water. A map name or today’s date cannot tell you the in-game season.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/PlayerModifiers/ThirstMdfr.c",
+              17
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/worlds/nasdara.c",
+              29
+            ],
+            [
+              "scripts/3_game/worlddata.c",
+              132
+            ]
+          ]
+        },
+        {
+          "title": "Avoid infected on supply runs",
+          "text": "Skirt groups and crouch through exposed approaches. Every three seconds the game samples displacement, capped at 5 m walking, 10 running or 15 sprinting in crouch. Pass 30 credited metres for 10 Stealth XP. Standing resets progress. If you already move this way, let Stealth grow naturally. For a crowded first crossing, buy Invisible Man I for noise and for sight checks against undamaged infected. Quiet Steps reduces footstep audio. Neither makes a route safe.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierSkillStealth.c",
+              58
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Entities/DayZPlayerImplement.c",
+              94
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Entities/AITargetCallbacksPlayer.c",
+              21
+            ]
+          ]
+        },
+        {
+          "title": "After a knockout",
+          "text": "Survival Instinct needs Survival 15 (2,750 XP) and two saved Survival points. It prevents the mod’s extra targeting of an unconscious survivor on foot by infected and animals. Other targeting, bleeding and damage can still kill you. A default 100 XP death loss from exactly 2,750 leaves 2,650. Regain 100 to reactivate the purchased perk without paying again, assuming your profile survives.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+              181
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+              219
+            ],
+            [
+              "TerjeSkills/survival.hpp",
+              164
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-food",
+      "title": "Getting your first meal",
+      "sections": [
+        {
+          "title": "Eat now or invest in gear?",
+          "text": "Prefer ready-to-eat food if you are fading. On a mild Livonia start with a safe bank, time and a way to cook, fish while supplies last. If you have a rod and hook already, save the crafting point for Sushi Master to improve fillet yield. Otherwise check for rope, a long stick and a cutter plus a stick or bone for a hook before buying Craftsman I at Fishing 1. A compatible Fishing Volume 1 can take you from zero to level 3.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjeSkillsCraftingHelper.c",
+              48
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+              85
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/CraftFishingSkill.c",
+              11
+            ]
+          ]
+        },
+        {
+          "title": "Set a limit on attempts",
+          "text": "The extra 25% check at level zero comes after the bite mechanics. A hit can cost bait and wear gear even when you keep nothing. Retained results can be junk. Leave enough time to cut and cook fish and clean your hands before eating. Nasdara has fish entries in the reference scripts, but that cannot confirm a usable fishing spot on your server.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionFishingNew.c",
+              77
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareFish.c",
+              85
+            ]
+          ],
+          "vanilla": [
+            [
+              "scripts/4_world/classes/worlds/nasdara.c",
+              107
+            ]
+          ]
+        },
+        {
+          "title": "When fishing is out of reach",
+          "text": "Look for safe supplies along your water route. If you find game and have a cutting tool and cooking plan, train Hunting by processing it. A garden needs seeds, tools, water and time to come back. Save it for a settled camp. Metabolism trains as you digest suitable food and drink.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Classes/Recipes/PrepareAnimal.c",
+              216
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionHarvestCrops.c",
+              15
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/PlayerStomach.c",
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starting-levels",
+      "title": "Choosing starting levels",
+      "sections": [
+        {
+          "title": "Read the character screen first",
+          "text": "If enabled, the starting screen allocates whole skill levels. Its upstream budget is 10, but use the number shown on your server. Applying it sets exact XP thresholds, including zero for omitted skills, replacing initial XP. Perks are separate purchases. Each example assumes a new profile, default rewards and costs, and the relevant modules enabled. Each named first purchase costs one point in its own skill. Open a plan for balances and next goals.",
+          "sources": [
+            [
+              "TerjeStartScreen/Scripts/4_World/Plugins/TerjeSettingsCollection.c",
+              99
+            ],
+            [
+              "TerjeStartScreen/Scripts/4_World/Classes/TerjeStartScreenContextSkills.c",
+              72
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/TerjePlayerSkillsAccessor.c",
+              46
+            ]
+          ]
+        },
+        {
+          "title": "When to spend elsewhere",
+          "text": "If you carry supplies for a group, compare Heavyweight for load with Marathoner for stamina recovery while walking or running. A medic who regularly treats others can start with Master of Dressing for faster bandaging. For your own recovery consider Wounds Healing in Immunity. Each needs level 1 and one local point. If you can travel light or avoid combat, keep the level for a tool or food unlock.",
+          "sources": [
+            [
+              "TerjeSkills/Scripts/4_World/Entities/PlayerBase.c",
+              250
+            ],
+            [
+              "TerjeSkills/Scripts/4_World/Classes/StaminaHandler.c",
+              198
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionBandageBase.c",
+              45
+            ],
+            [
+              "TerjeMedicine/Scripts/4_World/Classes/TerjeModifiers/TerjePlayerModifierWounds.c",
+              27
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Unknown start",
+          "budget": 0,
+          "map": null,
+          "season": null,
+          "fishing": null,
+          "gear": null,
+          "infected": null,
+          "levels": {},
+          "purchases": {},
+          "target": "surv.startfire.1",
+          "reason": "Take cover and use found supplies. Two successful fire checks or ten completed failures would reach level 1. Train through useful fires and cooking instead of wasting fuel."
+        },
+        {
+          "title": "Mild Livonia · make a rod",
+          "budget": 3,
+          "map": "Livonia",
+          "season": "temperate",
+          "fishing": "available",
+          "gear": [
+            "rope",
+            "long stick",
+            "hook materials",
+            "matches"
+          ],
+          "infected": "low",
+          "levels": {
+            "fish": 1,
+            "surv": 2
+          },
+          "purchases": {
+            "fish": [
+              "craftsman"
+            ],
+            "surv": [
+              "startfire"
+            ]
+          },
+          "target": "surv.startfire.2",
+          "reason": "Craft a rod and hook, then cook your catch. If the kit is complete, take Sushi Master instead. If a suitable book is available, move the Fishing level to Survival."
+        },
+        {
+          "title": "Crowded town · ready kit",
+          "budget": 3,
+          "map": "Livonia",
+          "season": "temperate",
+          "fishing": "limited",
+          "gear": [
+            "rod",
+            "hook",
+            "bait"
+          ],
+          "infected": "high",
+          "levels": {
+            "stlth": 1,
+            "fish": 1,
+            "surv": 1
+          },
+          "purchases": {
+            "stlth": [
+              "invisman"
+            ],
+            "fish": [
+              "masterf"
+            ],
+            "surv": [
+              "startfire"
+            ]
+          },
+          "target": "surv.startfire.2",
+          "reason": "Cross quietly before stopping at the bank. If the bank is unsafe, move the Fishing level to Survival and loot food on the way out."
+        },
+        {
+          "title": "Winter Livonia · exposed route",
+          "budget": 5,
+          "map": "Livonia",
+          "season": "winter",
+          "fishing": "limited",
+          "gear": [
+            "matches",
+            "kindling"
+          ],
+          "infected": "low",
+          "levels": {
+            "surv": 5
+          },
+          "purchases": {
+            "surv": [
+              "startfire",
+              "coldres",
+              "maintngfire"
+            ]
+          },
+          "target": "surv.survinst.1",
+          "reason": "Start with warmth and fuel economy. Pyromaniac II is already within reach. Without ignition gear, consider Ancestral Technologies for an oak hand drill or Bushcrafter for a stone knife."
+        },
+        {
+          "title": "Dry Nasdara · no usable bank",
+          "budget": 5,
+          "map": "Nasdara",
+          "season": "hot",
+          "fishing": "unavailable",
+          "gear": [
+            "water bottle"
+          ],
+          "infected": "high",
+          "levels": {
+            "mtblsm": 1,
+            "stlth": 1,
+            "surv": 3
+          },
+          "purchases": {
+            "mtblsm": [
+              "watrsave"
+            ],
+            "stlth": [
+              "invisman"
+            ],
+            "surv": [
+              "bushcraft"
+            ]
+          },
+          "target": "mtblsm.watrsave.2",
+          "reason": "Save water while waiting for a safe opening. Reach a refill quietly and make a knife if materials allow. If water is plentiful and a fishing spot is confirmed, trade the Metabolism level for Fishing."
+        },
+        {
+          "title": "Repeated knockouts · supplied start",
+          "budget": 10,
+          "map": null,
+          "season": null,
+          "fishing": null,
+          "gear": [
+            "food",
+            "lighter"
+          ],
+          "infected": "high",
+          "levels": {
+            "surv": 9,
+            "stlth": 1
+          },
+          "purchases": {
+            "surv": [
+              "startfire"
+            ],
+            "stlth": [
+              "invisman"
+            ]
+          },
+          "target": "surv.survinst.1",
+          "reason": "Buy detection protection before entering town and reserve two Survival points. If you can bypass town, all ten in Survival leave 1,250 XP to the same target."
+        }
+      ]
+    },
+    {
       "id": "early-xp",
       "title": "Earn early experience through everyday survival",
       "sections": [
         {
           "title": "Make fires to train Survival",
-          "text": "A completed fire-lighting action awards 50 Survival XP when successful and 10 XP when unsuccessful under upstream defaults, before global XP modifiers. Simply constructing a fireplace does not establish this award. Success requires both the mod's ignition chance check and the underlying ignition eligibility check. Two successful ignitions from zero XP reach Survival level 1 under default settings. Build fires for warmth and cooking during normal play; server settings can change rewards and success chances.",
+          "text": "A completed standard fire-lighting check awards 50 Survival XP when passed and 10 XP when failed under upstream defaults, before global XP modifiers. Simply constructing a fireplace does not establish this award. The mod checks chance and eligibility before vanilla finishes. Even a 50 XP award cannot guarantee a burning fire. Two successful ignitions from zero XP reach Survival level 1 under default settings. Build fires for warmth and cooking during normal play; server settings can change rewards and success chances.",
           "sources": [
             [
               "TerjeSkills/Scripts/4_World/Classes/UserActionsComponent/Actions/ActionLightItemOnFire.c",

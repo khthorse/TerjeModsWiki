@@ -83,3 +83,5 @@ The reading action does not call `SetSkillLevel`. At the pinned revision, [Actio
 ### Player-facing presentation
 
 All 48 event records retain their original technical condition, base XP, chance/cooldown and award-line fields. The `player` fields add reviewed activity labels and plain-language descriptions; `playerGuide` provides shared explanations, skill summaries and level-effect descriptions. The public tables distinguish variable XP and recovery award cooldowns from actual recovery duration. Fishing failure XP is not presented as an obtainable award on the traced runtime path (see the W09 correction above). The site references exact award locations using numbered footnotes rather than placing raw source URLs beside player guidance. No underlying XP calculations or defaults were changed.
+
+For conditional early priorities and scenario fixtures see [Fresh starts](spawn.md).
