@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/asset-pipeline"))
-from review_thumbnails import PAGE, ensure_default_manifest, wiki_asset_pairs
+from review_thumbnails import PAGE, ensure_default_manifest, wiki_asset_entries, wiki_asset_pairs
 
 
 class WikiFilterTests(unittest.TestCase):
@@ -34,13 +34,17 @@ class WikiFilterTests(unittest.TestCase):
             outside.write_bytes(b"outside")
             escaped = {"thumbnail": {"status": "verified", "path": "outside.png"},
                        "model": first["model"]}
-            catalog = {"entries": [{"presentation": {**first,
-                        "appearances": [first, variant, unverified, missing, escaped]}}]}
+            catalog = {"entries": [{"id": "Example", "presentation": {**first,
+                        "appearances": [{**first, "id": "First"}, {**variant, "id": "Variant"}, unverified, missing, escaped]}},
+                        {"id": "Alias", "presentation": first}]}
             (wiki / "data/item-catalog.raw.json").write_text(json.dumps(catalog), encoding="utf-8")
 
             def digest(name):
                 return hashlib.sha256(name.encode()).hexdigest()
 
+            entries = wiki_asset_entries(wiki)
+            self.assertEqual(entries[(digest('a.png'), digest('a.glb'))]['aliases'], ['Example', 'Alias'])
+            self.assertEqual(entries[(digest('b.png'), digest('b.glb'))]['appearance_id'], 'Variant')
             pairs = wiki_asset_pairs(wiki)
             self.assertEqual(pairs, {(digest("a.png"), digest("a.glb")),
                                      (digest("b.png"), digest("b.glb"))})
