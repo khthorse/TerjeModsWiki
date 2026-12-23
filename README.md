@@ -35,6 +35,8 @@ The original source code is our primary reference. We distinguish verified behav
 
 This project is in early research and development. A searchable static preview is implemented, with preliminary medical items, conditions and a surgery calculator. The catalog includes reviewed interactive item appearances. The skills encyclopedia and local character progression planner expose pinned upstream defaults, tier requirements, XP thresholds and runtime evidence. Character profiles are preliminary and not connected to medical calculators yet. See [local preview and hosting instructions](website/README.md).
 
+The [L01 configuration review](research/config-resolution.md#l01-first-configuration-phase-issue-45) records local flare, ignition-tool and surgery supply values separately from unverified server behavior.
+
 See [roadmap](ROADMAP.md), [research methodology](research/README.md), [data conventions](data/README.md) and [source revision](research/source-lock.json).
 
 ## Community and attribution

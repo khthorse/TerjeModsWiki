@@ -1,0 +1,979 @@
+{
+  "scope": "Reviewed local extraction; build and server parity unknown. Absent fields are not zero.",
+  "terje_commit": "e924a028ac68bd433786c4394ee5ec4759998984",
+  "vanilla_script_commit": "806f1085c4f350b96ea2adfb314d16738f634659",
+  "review": "research/config-resolution.md#l01-first-configuration-phase-issue-45",
+  "entries": [
+    {
+      "id": "Roadflare",
+      "chain": [
+        "CfgVehicles/Roadflare",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "declaring": "CfgVehicles/Roadflare",
+          "history": [
+            {
+              "key": "varQuantityInit",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1621",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 20
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 20
+        },
+        "varQuantityMin": {
+          "declaring": "CfgVehicles/Roadflare",
+          "history": [
+            {
+              "key": "varQuantityMin",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1622",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 0
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 0
+        },
+        "varQuantityMax": {
+          "declaring": "CfgVehicles/Roadflare",
+          "history": [
+            {
+              "key": "varQuantityMax",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1623",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 20
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 20
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Roadflare",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            },
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1624",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 0
+            }
+          ],
+          "inherited": false,
+          "status": "overridden",
+          "value": 0
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "declaring": "CfgVehicles/Roadflare/EnergyManager",
+          "history": [
+            {
+              "key": "energyAtSpawn",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare/EnergyManager",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1700",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 1200
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 1200
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "declaring": "CfgVehicles/Roadflare/EnergyManager",
+          "history": [
+            {
+              "key": "energyUsagePerSecond",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare/EnergyManager",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1701",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 1
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/Roadflare/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/Roadflare/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1651",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "SewingKit",
+      "chain": [
+        "CfgVehicles/SewingKit",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "declaring": "CfgVehicles/SewingKit",
+          "history": [
+            {
+              "key": "varQuantityInit",
+              "op": "=",
+              "path": "CfgVehicles/SewingKit",
+              "source": "vanilla/DZ/gear/tools/config.cpp:1101",
+              "unit": "vanilla/DZ/gear/tools/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        },
+        "varQuantityMin": {
+          "declaring": "CfgVehicles/SewingKit",
+          "history": [
+            {
+              "key": "varQuantityMin",
+              "op": "=",
+              "path": "CfgVehicles/SewingKit",
+              "source": "vanilla/DZ/gear/tools/config.cpp:1102",
+              "unit": "vanilla/DZ/gear/tools/config.cpp",
+              "value": 0
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 0
+        },
+        "varQuantityMax": {
+          "declaring": "CfgVehicles/SewingKit",
+          "history": [
+            {
+              "key": "varQuantityMax",
+              "op": "=",
+              "path": "CfgVehicles/SewingKit",
+              "source": "vanilla/DZ/gear/tools/config.cpp:1103",
+              "unit": "vanilla/DZ/gear/tools/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "declaring": "CfgVehicles/SewingKit",
+          "history": [
+            {
+              "key": "terjeOverrideSurgeryConsumeQuantity",
+              "op": "=",
+              "path": "CfgVehicles/SewingKit",
+              "source": "mod/TerjeMedicine/FixVanilla/config.cpp:318",
+              "unit": "mod/TerjeMedicine/FixVanilla/config.cpp",
+              "value": 50
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 50
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/SewingKit/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/SewingKit/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/tools/config.cpp:1115",
+              "unit": "vanilla/DZ/gear/tools/config.cpp",
+              "value": 50
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 50
+        }
+      }
+    },
+    {
+      "id": "Matchbox",
+      "chain": [
+        "CfgVehicles/Matchbox",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "declaring": "CfgVehicles/Matchbox",
+          "history": [
+            {
+              "key": "varQuantityInit",
+              "op": "=",
+              "path": "CfgVehicles/Matchbox",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1444",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        },
+        "varQuantityMin": {
+          "declaring": "CfgVehicles/Matchbox",
+          "history": [
+            {
+              "key": "varQuantityMin",
+              "op": "=",
+              "path": "CfgVehicles/Matchbox",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1445",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 0
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 0
+        },
+        "varQuantityMax": {
+          "declaring": "CfgVehicles/Matchbox",
+          "history": [
+            {
+              "key": "varQuantityMax",
+              "op": "=",
+              "path": "CfgVehicles/Matchbox",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1446",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Matchbox",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            },
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Matchbox",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1447",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": false,
+          "status": "overridden",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/Matchbox/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/Matchbox/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/consumables/config.cpp:1455",
+              "unit": "vanilla/DZ/gear/consumables/config.cpp",
+              "value": 80
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 80
+        }
+      }
+    },
+    {
+      "id": "PetrolLighter",
+      "chain": [
+        "CfgVehicles/PetrolLighter",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "declaring": "CfgVehicles/PetrolLighter",
+          "history": [
+            {
+              "key": "varQuantityInit",
+              "op": "=",
+              "path": "CfgVehicles/PetrolLighter",
+              "source": "vanilla/DZ/gear/cooking/config.cpp:1716",
+              "unit": "vanilla/DZ/gear/cooking/config.cpp",
+              "value": 20
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 20
+        },
+        "varQuantityMin": {
+          "declaring": "CfgVehicles/PetrolLighter",
+          "history": [
+            {
+              "key": "varQuantityMin",
+              "op": "=",
+              "path": "CfgVehicles/PetrolLighter",
+              "source": "vanilla/DZ/gear/cooking/config.cpp:1717",
+              "unit": "vanilla/DZ/gear/cooking/config.cpp",
+              "value": 0
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 0
+        },
+        "varQuantityMax": {
+          "declaring": "CfgVehicles/PetrolLighter",
+          "history": [
+            {
+              "key": "varQuantityMax",
+              "op": "=",
+              "path": "CfgVehicles/PetrolLighter",
+              "source": "vanilla/DZ/gear/cooking/config.cpp:1718",
+              "unit": "vanilla/DZ/gear/cooking/config.cpp",
+              "value": 20
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 20
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/PetrolLighter",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            },
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/PetrolLighter",
+              "source": "vanilla/DZ/gear/cooking/config.cpp:1719",
+              "unit": "vanilla/DZ/gear/cooking/config.cpp",
+              "value": 0
+            }
+          ],
+          "inherited": false,
+          "status": "overridden",
+          "value": 0
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/PetrolLighter/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/PetrolLighter/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/cooking/config.cpp:1727",
+              "unit": "vanilla/DZ/gear/cooking/config.cpp",
+              "value": 20
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 20
+        }
+      }
+    },
+    {
+      "id": "HandDrillKit",
+      "chain": [
+        "CfgVehicles/HandDrillKit",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMin": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMax": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/crafting/config.cpp:1357",
+              "unit": "vanilla/DZ/gear/crafting/config.cpp",
+              "value": 20
+            },
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+              "source": "mod/TerjeSkills/GearCrafting/config.cpp:27",
+              "unit": "mod/TerjeSkills/GearCrafting/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "overridden",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "HandDrillKitBirch",
+      "chain": [
+        "CfgVehicles/HandDrillKitBirch",
+        "CfgVehicles/HandDrillKit",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMin": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMax": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/crafting/config.cpp:1357",
+              "unit": "vanilla/DZ/gear/crafting/config.cpp",
+              "value": 20
+            },
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+              "source": "mod/TerjeSkills/GearCrafting/config.cpp:27",
+              "unit": "mod/TerjeSkills/GearCrafting/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": true,
+          "status": "overridden",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "HandDrillKitPalm",
+      "chain": [
+        "CfgVehicles/HandDrillKitPalm",
+        "CfgVehicles/HandDrillKit",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMin": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMax": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/gear/crafting/config.cpp:1357",
+              "unit": "vanilla/DZ/gear/crafting/config.cpp",
+              "value": 20
+            },
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/HandDrillKit/DamageSystem/GlobalHealth/Health",
+              "source": "mod/TerjeSkills/GearCrafting/config.cpp:27",
+              "unit": "mod/TerjeSkills/GearCrafting/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": true,
+          "status": "overridden",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "TerjeSurgicalTool_ColorBase",
+      "chain": [
+        "CfgVehicles/TerjeSurgicalTool_ColorBase",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMin": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMax": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/Inventory_Base/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base/DamageSystem/GlobalHealth/Health",
+              "source": "vanilla/DZ/data/config.cpp:3247",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "TerjeSurgicalTool_White",
+      "chain": [
+        "CfgVehicles/TerjeSurgicalTool_White",
+        "CfgVehicles/TerjeSurgicalTool_ColorBase",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMin": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMax": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/TerjeSurgicalTool_White/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/TerjeSurgicalTool_White/DamageSystem/GlobalHealth/Health",
+              "source": "mod/TerjeMedicine/Tools/config.cpp:716",
+              "unit": "mod/TerjeMedicine/Tools/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "TerjeSurgicalTool_Ceramic",
+      "chain": [
+        "CfgVehicles/TerjeSurgicalTool_Ceramic",
+        "CfgVehicles/TerjeSurgicalTool_ColorBase",
+        "CfgVehicles/Inventory_Base",
+        "CfgVehicles/Static",
+        "CfgVehicles/All"
+      ],
+      "status": "raw_config",
+      "properties": {
+        "varQuantityInit": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMin": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityMax": {
+          "status": "absent",
+          "value": null
+        },
+        "varQuantityDestroyOnMin": {
+          "declaring": "CfgVehicles/Inventory_Base",
+          "history": [
+            {
+              "key": "varQuantityDestroyOnMin",
+              "op": "=",
+              "path": "CfgVehicles/Inventory_Base",
+              "source": "vanilla/DZ/data/config.cpp:3228",
+              "unit": "vanilla/DZ/data/config.cpp",
+              "value": 1
+            }
+          ],
+          "inherited": true,
+          "status": "explicit",
+          "value": 1
+        },
+        "terjeOverrideSurgeryConsumeQuantity": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyAtSpawn": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyStorageMax": {
+          "status": "absent",
+          "value": null
+        },
+        "EnergyManager/energyUsagePerSecond": {
+          "status": "absent",
+          "value": null
+        },
+        "DamageSystem/GlobalHealth/Health/hitpoints": {
+          "declaring": "CfgVehicles/TerjeSurgicalTool_Ceramic/DamageSystem/GlobalHealth/Health",
+          "history": [
+            {
+              "key": "hitpoints",
+              "op": "=",
+              "path": "CfgVehicles/TerjeSurgicalTool_Ceramic/DamageSystem/GlobalHealth/Health",
+              "source": "mod/TerjeMedicine/Tools/config.cpp:743",
+              "unit": "mod/TerjeMedicine/Tools/config.cpp",
+              "value": 100
+            }
+          ],
+          "inherited": false,
+          "status": "explicit",
+          "value": 100
+        }
+      }
+    }
+  ],
+  "derived": {
+    "status": "conditional_calculation",
+    "Roadflare": {
+      "capacity_from_script_fallback": 1200,
+      "theoretical_burn_seconds": 1200.0
+    },
+    "SewingKit": {
+      "attempts_from_configured_maximum": 2
+    },
+    "Matchbox": {
+      "attempts_from_configured_maximum": 100
+    },
+    "PetrolLighter": {
+      "attempts_from_configured_maximum": 40
+    },
+    "HandDrillKit": {
+      "attempts_from_full_health_with_TerjeSkills": 5.0
+    }
+  }
+}
