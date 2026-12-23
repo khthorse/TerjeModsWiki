@@ -5,7 +5,8 @@ from scripts.extract_spawn_config import select
 
 class SpawnConfigTests(unittest.TestCase):
     def snapshot(self):
-        entries = json.loads(Path('data/spawn-config.json').read_text())['entries']
+        data = json.loads(Path('data/spawn-config.json').read_text())
+        entries = data['entries']
         classes = {}
         for entry in entries:
             path = 'CfgVehicles/' + entry['id']
@@ -16,7 +17,24 @@ class SpawnConfigTests(unittest.TestCase):
                 suffix, _, key = field.rpartition('/')
                 node = path + ('/' + suffix if suffix else '')
                 classes.setdefault(node, {'properties': {}})['properties'][key] = prop
+        for path, fields in data['kindling'].items():
+            classes[path] = {'complete': True, 'properties': {
+                k: v for k, v in fields.items() if v['status'] != 'absent'}}
         return {'classes': classes}
+
+    def test_slot_limits_and_unresolved_quantity(self):
+        s = self.snapshot()
+        rag = s['classes']['CfgVehicles/Rag']['properties']['varQuantityMax']
+        rag.update(value=99, candidates=['private'])
+        facts = select(s)['kindling']
+        self.assertEqual(facts['CfgVehicles/Rag']['varQuantityMax'], dict(status='ambiguous', value=None))
+        self.assertEqual(facts['CfgSlots/Slot_Rags']['stackMax']['value'], 6)
+        self.assertEqual(facts['CfgSlots/Slot_WoodenStick']['stackMax']['value'], 10)
+        self.assertEqual(facts['CfgVehicles/WoodenStick']['varQuantityMax']['value'], 50)
+        self.assertEqual(facts['CfgSlots/Slot_Paper']['stackMax']['status'], 'absent')
+        s['classes']['CfgSlots/Slot_Rags']['complete'] = False
+        with self.assertRaises(ValueError):
+            select(s)
 
     def test_rejects_unresolved_or_incomplete(self):
         s = self.snapshot()

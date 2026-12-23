@@ -16,6 +16,27 @@ FIELDS = {'': ('varQuantityInit', 'varQuantityMin', 'varQuantityMax',
           '/DamageSystem/GlobalHealth/Health': ('hitpoints',)}
 
 
+def kindling(snapshot):
+    """Only numeric L02 facts. Preserve unresolved status without candidate values."""
+    result = {}
+    for item, slot in (('Paper', 'Paper'), ('Rag', 'Rags'), ('BandageDressing', 'MedicalBandage'),
+                       ('Bark_Oak', 'OakBark'), ('Bark_Birch', 'BirchBark'),
+                       ('Bark_Palm', 'PalmBark'), ('WoodenStick', 'WoodenStick')):
+        for path, keys in (('CfgVehicles/' + item, ('varQuantityInit', 'varQuantityMax', 'canBeSplit')),
+                           ('CfgSlots/Slot_' + slot, ('stackMax',))):
+            cls = snapshot['classes'][path]
+            if not cls['complete']:
+                raise ValueError(f'Incomplete ancestry: {path}')
+            result[path] = {}
+            for key in keys:
+                prop = cls['properties'].get(key, {'status': 'absent'})
+                value = prop.get('value') if prop['status'] in ('explicit', 'overridden') else None
+                if value is not None and type(value) not in (int, float):
+                    raise ValueError(f'Expected number: {path}/{key}')
+                result[path][key] = dict(status=prop['status'], value=value)
+    return result
+
+
 def select(snapshot):
     entries = []
     for name in NAMES:
@@ -48,6 +69,7 @@ def select(snapshot):
             'vanilla_script_commit': '806f1085c4f350b96ea2adfb314d16738f634659',
             'review': 'research/config-resolution.md#l01-first-configuration-phase-issue-45',
             'entries': entries,
+            'kindling': kindling(snapshot),
             'derived': {'status': 'conditional_calculation',
                         'Roadflare': {'capacity_from_script_fallback': energy,
                                       'theoretical_burn_seconds': energy / flare['EnergyManager/energyUsagePerSecond']},

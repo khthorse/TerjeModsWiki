@@ -195,3 +195,13 @@ server thread shutdown WinError 10038 despite reporting OK. Without UTF-8 mode,
 two existing tests fail on cp1252 decoding/encoding. Skillbook sync and site build
 pass. No UI code or calculator defaults changed; local values remain in the research
 dataset. No gameplay or Chromium UI observation is claimed in this phase.
+
+## L02 kindling selection (issue #45)
+
+The same command now also selects the numeric fields under `kindling` for seven
+CfgVehicles classes and their CfgSlots records. The L01 rejection rules above
+still apply to the original ten entries. All 14 added chains are complete.
+Only explicit or overridden values are retained. Absent and ambiguous fields
+carry separate status with null value, including conflicting Rag declarations.
+See [stack limits, transfer and depletion](spawn-fire.md#loose-kindling-or-a-prepared-fire-45-l02).
+No new precedence, game build or server assumptions.

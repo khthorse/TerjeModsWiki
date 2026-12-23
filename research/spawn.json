@@ -8,11 +8,22 @@
     "surv.ignite": {
       "evidence": "spawn-fire.md", "requires": ["workingSource", "compatibleTarget", "weatherAllows", "completed"],
       "failure": "surv.ignitionFailure", "baseSeconds": 15, "extraChance": 0.2, "finalChance": null,
+      "targets": {
+        "loose": {"transfer": "entity", "fireEfficiency": false},
+        "prepared": {"recipe": "CraftFireplace", "craftSeconds": 4, "craftSurvivalXP": 0, "fireEfficiency": true}
+      },
+      "fuel": {
+        "secondsPerTick": 3, "unitsPerSecond": 0.5,
+        "rates": {"ordinary": 1, "stones": 0.92, "oven": 0.85},
+        "energy": {"Paper": 5, "GiftWrapPaper": 5, "PunchedCard": 5, "EyeMask_ColorBase": 5,
+          "Rag": 8, "BandageDressing": 8, "Bark_Birch": 8, "Bark_Palm": 8, "Bark_Oak": 10,
+          "ItemBook": 20, "WoodenStick": 30, "Firewood": 100}
+      },
       "sources": {
         "Matchbox": {"quantity": 1, "wetnessBelow": 0.05},
         "PetrolLighter": {"quantity": 0.5},
         "HandDrillKit": {"hp": 20},
-        "Roadflare": {"burnSeconds": null, "attempts": null},
+        "Roadflare": {"theoreticalSecondsFrom": "data/spawn-config.json#derived.Roadflare.theoretical_burn_seconds", "burnSeconds": null, "attempts": null},
         "Blowtorch": {"baseSeconds": 4, "fuel": null}
       }
     },
