@@ -303,3 +303,55 @@ A full database import and lookup parity on the actual large export remain
 to be validated by the maintainer. The new search interface and explicit
 inheritance edges form a foundation for a future local Research Studio.
 No private assets or configuration are published.
+
+## Indexed configuration validation and local Research Studio
+
+The maintainer validated the persistent configuration projection after PR #63:
+257,943 CfgVehicles root/nested records, including 7,111 root class records.
+These are not counts of distinct spawnable items. The indexed HuntingKnife
+and WoodenHook queries reproduced the previously inspected configuration
+values and complete chains. The five fixture revision checks passed. Knife:
+10 direct and 18 inherited named action candidates; hook: zero direct and
+18 inherited. Both preserve two unresolved `actionName` call occurrences.
+The script edges follow the candidate inheritance hierarchy. The 64 and 14
+recipe candidates (54 and one exact respectively) remain unchanged. This
+validates two local examples, not the entire configuration projection.
+
+Launch the first read-only browser interface from the wiki checkout:
+
+```powershell
+$db = "C:\workspace\terje-private\enforce-index.sqlite"
+$configDb = "C:\workspace\terje-private\config-index.sqlite"
+py -3.12 -X utf8 -m scripts.research_studio --db $db --config-db $configDb --port 8770
+```
+
+On the laptop, in a separate local terminal:
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 8770:127.0.0.1:8770 gaming
+```
+
+Open `http://127.0.0.1:8770` on the laptop. Keep the server and tunnel
+running. Stop the server with Ctrl+C; restart it after changing either
+snapshot or the reviewed datasets. Default snapshots are `locked-v2`
+and `local`; use `--snapshot` and `--config-snapshot` to select others.
+
+The interface reuses the existing read-only database queries. It searches
+configuration class identifiers, including base classes, shows resolved
+properties and histories, separates config and script inheritance,
+allows expandable script ancestry with class and method inspection,
+separates exact and ancestor-only recipe references and direct/inherited
+action registrations, displays candidate skill and setting evidence,
+and exports the selected evidence packet locally. Names and catalogue
+entries come from compatible existing datasets. No new gameplay facts
+are inferred. The server binds only to IPv4 loopback, checks the exact
+Host header, rejects cross-origin browser requests, restricts static files
+and accepts no write API. Do not expose this private research service via
+a public reverse proxy. Exported JSON may contain private configuration
+records; keep it outside Git. No original private game assets are served.
+
+This is the first functional UI, not the public wiki or a runtime resolver.
+Asset thumbnails, eligibility evaluation, editable research annotations,
+whole-database auditing and upstream impact reports remain follow-ups.
+Automated fixture/HTTP tests are included; actual local browser interaction
+and performance on the full private snapshots remain unverified.
