@@ -20,15 +20,14 @@ SELECTED = {
 }
 
 
-def read_config_classes(path, identifiers):
+def iter_config_classes(path, identifiers=None):
     """Select records from the resolver's pretty-printed full JSON in one pass.
 
     This is an export reader, not another config parser. Full resolver snapshots
     can be very large. Read only requested CfgVehicles records and their nested
     blocks, preserving case and provenance. Other export formats are rejected.
     """
-    names = set(identifiers)
-    records = {}
+    names = None if identifiers is None else set(identifiers)
     with open(path, encoding="utf-8-sig") as stream:
         for line in stream:
             if line.rstrip("\r\n") == '  "classes": {':
@@ -37,24 +36,28 @@ def read_config_classes(path, identifiers):
             raise ValueError("Expected full pretty-printed dayz_config snapshot with classes")
         for line in stream:
             if line.rstrip("\r\n") in ("  },", "  }"):
-                return records
+                return
             match = KEY.fullmatch(line)
             if not match:
                 raise ValueError("Unexpected format in config classes object")
             key = json.loads(match[1])
             parts = key.split("/")
-            wanted = len(parts) >= 2 and parts[0].casefold() == "cfgvehicles" and parts[1] in names
+            wanted = len(parts) >= 2 and parts[0].casefold() == "cfgvehicles" and (names is None or parts[1] in names)
             lines = ["{"] if wanted else None
             for part in stream:
                 if part.rstrip("\r\n") in ("    },", "    }"):
                     if wanted:
-                        records[key] = json.loads("".join(lines) + "}")
+                        yield key, json.loads("".join(lines) + "}")
                     break
                 if wanted:
                     lines.append(part)
             else:
                 raise ValueError("Incomplete config class record")
     raise ValueError("Incomplete config classes object")
+
+
+def read_config_classes(path, identifiers):
+    return dict(iter_config_classes(path, identifiers))
 
 
 def config_evidence(records, name):
@@ -128,20 +131,25 @@ def script_link(db,snapshot,name,ancestors):
         if not any(not c["owner"] and not c["forward"] for c in classes):
             continue
         chain = idx.ancestry(db,snapshot,candidate)
-        owners = sorted({c["qualified"] for c in chain["declarations"] if not c["owner"]})
+        owners = list(dict.fromkeys(c["qualified"] for c in chain["declarations"] if not c["owner"]))
+        edges = sorted({(c["qualified"],c["parent"]) for c in chain["declarations"]
+                        if not c["owner"] and c["parent"]})
         return {"status":"exact_name_candidate" if candidate==name else "config_ancestor_candidate",
                 "linked_class":candidate,"ancestry":chain,"owners":owners,
+                "inheritance_edges":[{"child":c,"parent":p} for c,p in edges],
                 "scope":"name-based lexical link; not a verified engine type mapping"}
     return {"status":"no_script_link","owners":[]}
 
 
-def action_candidates(link, registrations):
+def action_candidates(link, registrations, declared_classes):
     result = []
     for ref in registrations:
         if ref["owner"] not in link["owners"]:
             continue
         argument = ref.get("args","").strip()
-        result.append({**ref,"action":argument if IDENT.fullmatch(argument) else None,
+        declared = bool(IDENT.fullmatch(argument) and argument in declared_classes)
+        result.append({**ref,"action":argument if declared else None,
+                       "argument_resolution":"declared_class_candidate" if declared else "unresolved_argument",
                        "relationship":"linked_class" if ref["owner"]==link.get("linked_class") else "script_ancestor",
                        "scope":"lexical registration or removal; effective availability unresolved"})
     return result
@@ -197,7 +205,10 @@ def item_packet(db,snapshot,name,config_records,data,registrations):
     config = config_evidence(config_records,name) if config_records is not None else {"status":"not_supplied"}
     ancestors = cfg_ancestors(config)
     link = script_link(db,snapshot,name,ancestors)
-    actions = action_candidates(link,registrations)
+    possible_names = {r.get("args","").strip() for r in registrations if r["owner"] in link["owners"]}
+    declared_classes = {n for n in possible_names if IDENT.fullmatch(n) and
+                        any(not c["owner"] and not c["forward"] for c in idx.records(db,snapshot,"class",name=n))}
+    actions = action_candidates(link,registrations,declared_classes)
     recipes = recipe_candidates(data["recipes"],name,ancestors)
     action_names = sorted({a["action"] for a in actions if a["action"]})
     # Action and recipe declarations are candidates; no claim that the action
@@ -228,12 +239,15 @@ def summary(packet):
     exact = sum(any(m["relation"]=="exact" for m in r["matches"]) for r in recipes)
     link = packet["script_link"]
     return {"item":packet["item"],"config":compact_config(packet["config"]),
-            "script_link":{k:link[k] for k in ("status","linked_class","owners","scope") if k in link},
+            "script_link":{k:link[k] for k in ("status","linked_class","owners","inheritance_edges","scope") if k in link},
             "script_ancestry_gaps":link.get("ancestry",{}).get("gaps",[]),
             "action_registration_candidates":sorted({r["action"] for r in packet["actions"] if r["action"] and r["target"]=="AddAction"}),
             "action_removal_candidates":sorted({r["action"] for r in packet["actions"] if r["action"] and r["target"]=="RemoveAction"}),
+            "direct_action_candidates":sorted({r["action"] for r in packet["actions"] if r["action"] and r["target"]=="AddAction" and r["relationship"]=="linked_class"}),
+            "inherited_action_candidates":sorted({r["action"] for r in packet["actions"] if r["action"] and r["target"]=="AddAction" and r["relationship"]=="script_ancestor"}),
             "action_occurrences":len(packet["actions"]),
-            "dynamic_action_occurrences":sum(r["action"] is None for r in packet["actions"]),
+            "unresolved_action_arguments":sorted({r.get("args","") for r in packet["actions"] if r["action"] is None}),
+            "unresolved_action_occurrences":sum(r["action"] is None for r in packet["actions"]),
             "recipe_candidates":len(recipes),"exact_recipe_candidates":exact,
             "ancestor_only_recipe_candidates":len(recipes)-exact,
             "recipe_ids":[r["recipe"] for r in recipes],
@@ -248,7 +262,10 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--db",required=True,type=Path)
     cli.add_argument("--snapshot",default="locked")
-    cli.add_argument("--config",type=Path,help="Full pretty-printed private dayz_config export")
+    config_input=cli.add_mutually_exclusive_group()
+    config_input.add_argument("--config",type=Path,help="Full pretty-printed private dayz_config export")
+    config_input.add_argument("--config-db",type=Path,help="Local imported config index")
+    cli.add_argument("--config-snapshot",default="local")
     cli.add_argument("--summary-only",action="store_true")
     cli.add_argument("items",nargs="+")
     args=cli.parse_args()
@@ -263,10 +280,15 @@ def main():
             cli.error("Unknown snapshot: "+args.snapshot)
         data=datasets(pins)
         config=read_config_classes(args.config,args.items) if args.config else None
+        if args.config_db:
+            from scripts import config_index
+            config=config_index.read_records(args.config_db,args.config_snapshot,args.items)
         registrations=[r for target in ("AddAction","RemoveAction") for r in idx.references(db,args.snapshot,"call",target)]
         packets=[item_packet(db,args.snapshot,n,config,data,registrations) for n in dict.fromkeys(args.items)]
         out={"scope":"candidate static item evidence; no runtime or server verification",
              "source_revisions":pins,"fixture_pin_matches":data["compatible"],
+             "config_input":"indexed_snapshot" if args.config_db else "full_export" if args.config else "not_supplied",
+             "config_snapshot":args.config_snapshot if args.config_db else None,
              "items":[summary(p) for p in packets] if args.summary_only else packets}
         print(json.dumps(out,ensure_ascii=False,indent=2))
     finally:
