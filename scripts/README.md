@@ -26,3 +26,5 @@ revision comparisons. This complements the existing configuration resolver and
 specialist extractors; it does not replace their reviewed datasets.
 
 The [unified item research query](../research/enforce-index.md#unified-item-research-first-integration) (`python -m scripts.item_research`) joins the index with existing crafting, skill, settings, catalogue and optional private resolved-config evidence.
+
+The [local Research Studio](../research/enforce-index.md#indexed-configuration-validation-and-local-research-studio) (`python -m scripts.research_studio`) provides read-only browser research against the two private SQLite indexes.
