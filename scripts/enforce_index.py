@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = 1
+VERSION = 2
 DAYZ_PIN = "806f1085c4f350b96ea2adfb314d16738f634659"
 TOKEN = re.compile(
     r'(?P<space>\s+)|(?P<comment>//[^\n]*|/\*[\s\S]*?\*/)|'
@@ -148,8 +148,16 @@ def parse(source):
             if tokens[i].value in (";", "}"):
                 i += 1
                 continue
+            # Leading Enforce attributes belong to the declaration, not its
+            # parameter list. Keep their source spans and fingerprint tokens.
+            decl = i
+            attributes = []
+            while decl < stop and tokens[decl].value == "[":
+                after = pairs[decl] + 1
+                attributes.append(raw(decl,after))
+                decl = after
             # Scan only the declaration header at this lexical depth.
-            j = i
+            j = decl
             groups = []
             while j < stop and tokens[j].value not in (";", "{", "}"):
                 if j in pairs and tokens[j].value in ("(", "["):
@@ -161,7 +169,7 @@ def parse(source):
                 if j > i:
                     diagnostics.append({"line": tokens[i].line, "reason": "unrecognized trailing declaration"})
                 return
-            header = [t.value for t in tokens[i:j]]
+            header = [t.value for t in tokens[decl:j]]
             block = tokens[j].value == "{"
             end = pairs[j] + 1 if block else j+1
             first = next((k for k, v in enumerate(header) if v not in MODIFIERS), len(header))
@@ -179,21 +187,22 @@ def parse(source):
                 qualified = owner+"."+name if owner else name
                 ordinal = add(lead, name, owner, i, j+1 if lead == "class" else end,
                     qualified=qualified, parent=parent, modded="modded" in header[:first],
-                    forward=not block, header=raw(i,end) if lead=="enum" else raw(i,j))
+                    forward=not block, header=raw(i,end) if lead=="enum" else raw(i,j),
+                    attributes=attributes)
                 symbols[ordinal]["end_line"] = tokens[end-1].line
                 if block and lead == "class":
                     walk(j+1, end-1, qualified)
             elif groups and tokens[groups[0]].value == "(":
                 p = groups[0]
                 name = tokens[p-1].value if p > i else ""
-                prefix = [t.value for t in tokens[i:p-1]]
+                prefix = [t.value for t in tokens[decl:p-1]]
                 # Reject field initializer calls and control statements. Constructors
                 # and proto/native declarations have no required return type.
-                if (IDENT.fullmatch(name) and name not in CONTROL and lead not in CONTROL
+                if (IDENT.fullmatch(name) and name not in CONTROL and (lead not in CONTROL or lead == "typename")
                         and not set(prefix).intersection({"=", ".", "::", "new"})):
                     params = raw(p+1, pairs[p])
                     ordinal = add("method" if owner else "function", name, owner, i, end,
-                                  header=raw(i,j), parameters=params,
+                                  header=raw(i,j), parameters=params, attributes=attributes,
                                   parameter_key=canonical([t.value for t in tokens[p+1:pairs[p]]]),
                                   override="override" in prefix, static="static" in prefix,
                                   declaration_only=not block,
@@ -207,7 +216,7 @@ def parse(source):
                 limit = header.index("=") if "=" in header else len(header)
                 names = [v for v in header[:limit] if IDENT.fullmatch(v) and v not in MODIFIERS | {"const"}]
                 if names:
-                    add("constant", names[-1], owner, i, end, header=raw(i,end))
+                    add("constant", names[-1], owner, i, end, header=raw(i,end), attributes=attributes)
             elif block and "=" not in header:
                 diagnostics.append({"line": tokens[i].line, "reason": "unrecognized block header",
                                     "header": raw(i,j)[:160]})
@@ -217,7 +226,7 @@ def parse(source):
                 limit = header.index("=") if "=" in header else len(header)
                 names = [v for v in header[:limit] if IDENT.fullmatch(v) and v not in MODIFIERS]
                 if len(names)>=2:
-                    add("field",names[-1],owner,i,end,header=raw(i,end))
+                    add("field",names[-1],owner,i,end,header=raw(i,end),attributes=attributes)
             i = end
 
     walk(0,len(tokens))
@@ -290,11 +299,50 @@ def fetch_blobs(root, oids):
         yield oid,data
 
 
-def cache_blob(db, oid, data):
+def parse_bytes(data):
+    """Recover legacy Windows-1252 bytes only inside lexically identified comments.
+
+    Invalid bytes in code, literals or directives remain a file-level failure.
+    Preserve valid UTF-8 and original line boundaries; never decode the whole
+    file with a permissive fallback or alter the raw content fingerprint.
+    """
     try:
-        result = parse(data.decode("utf-8-sig"))
-    except UnicodeDecodeError:
-        result = dict(symbols=[],refs=[],diagnostics=[{"line":1,"reason":"unsupported source encoding"}])
+        return parse(data.decode("utf-8-sig"))
+    except UnicodeDecodeError as exc:
+        failure = {"line":data[:exc.start].count(b"\n")+1,
+                   "reason":"unsupported source encoding",
+                   "byte_offset":exc.start,"invalid_bytes":data[exc.start:exc.end].hex()}
+    source = data.decode("utf-8-sig", errors="surrogateescape")
+    bad = re.compile(r"[\udc80-\udcff]")
+    pieces, notices = [], []
+    pos = 0
+    line = 1
+    for match in TOKEN.finditer(source):
+        value = match.group()
+        if bad.search(value):
+            if match.lastgroup != "comment":
+                return dict(symbols=[],refs=[],diagnostics=[failure])
+            try:
+                repaired = bad.sub(lambda c: bytes([ord(c.group())-0xdc00]).decode("cp1252"),value)
+            except UnicodeDecodeError:
+                return dict(symbols=[],refs=[],diagnostics=[failure])
+            notices.append({"line":line,"reason":"legacy comment encoding recovered",
+                            "encoding":"cp1252","bytes_recovered":len(bad.findall(value))})
+            pieces.append(source[pos:match.start()])
+            pieces.append(repaired)
+            pos = match.end()
+        line += value.count("\n")
+    pieces.append(source[pos:])
+    repaired = "".join(pieces)
+    if bad.search(repaired) or not notices:
+        return dict(symbols=[],refs=[],diagnostics=[failure])
+    result = parse(repaired)
+    result["diagnostics"] = notices + result["diagnostics"]
+    return result
+
+
+def cache_blob(db, oid, data):
+    result = parse_bytes(data)
     db.execute("INSERT INTO blobs VALUES(?,?,?,?)",
                (VERSION,oid,hashlib.sha256(data).hexdigest(),canonical(result["diagnostics"])))
     for n,s in enumerate(result["symbols"]):
@@ -417,6 +465,8 @@ def ancestry(db,snapshot,name):
 def diagnostic_kind(reason):
     if reason.startswith("preprocessor directive"):
         return "preprocessor"
+    if reason == "legacy comment encoding recovered":
+        return "encoding_recovery"
     if reason in ("unrecognized token", "unterminated literal/comment",
                   "unbalanced delimiters; file not indexed",
                   "unclosed delimiters; file not indexed",
@@ -437,7 +487,7 @@ def snapshot_info(db,snapshot):
         coverage[source["source"]] = dict(files=0, files_with_symbols=0,
             files_without_symbols=0, files_with_diagnostics=0,
             files_with_preprocessor_directives=0, files_with_parse_failure=0,
-            files_with_other_parser_diagnostics=0, diagnostic_counts=Counter(),
+            files_with_other_parser_diagnostics=0, files_with_encoding_recovery=0, diagnostic_counts=Counter(),
             symbol_counts={})
     for r in db.execute("""SELECT f.source,f.path,b.diagnostics,
        EXISTS(SELECT 1 FROM symbols y WHERE y.oid=f.oid AND y.version=s.version) AS has_symbols
@@ -462,7 +512,8 @@ def snapshot_info(db,snapshot):
             diagnostics.append(dict(entry,source=r["source"],path=r["path"],kind=kind))
         for kind,key in (("preprocessor","files_with_preprocessor_directives"),
                          ("file_parse_failure","files_with_parse_failure"),
-                         ("other_parser_diagnostic","files_with_other_parser_diagnostics")):
+                         ("other_parser_diagnostic","files_with_other_parser_diagnostics"),
+                         ("encoding_recovery","files_with_encoding_recovery")):
             row[key] += int(kind in file_kinds)
     counts = Counter()
     for r in db.execute("SELECT f.source,y.kind,COUNT(*) AS n"+JOIN+
@@ -659,7 +710,7 @@ def main():
             p.add_argument("target")
         if cmd=="summary":
             p.add_argument("--limit",type=int,default=30)
-            p.add_argument("--diagnostic-kind",choices=("all","preprocessor","file_parse_failure","other_parser_diagnostic"),default="all")
+            p.add_argument("--diagnostic-kind",choices=("all","preprocessor","file_parse_failure","other_parser_diagnostic","encoding_recovery"),default="all")
         if cmd=="fishing":
             p.add_argument("--summary-only",action="store_true")
     p=commands.add_parser("diff")
