@@ -1,6 +1,6 @@
 """Conservative, local-only Enforce Script source index. No game code is executed."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 import hashlib
 import io
@@ -414,22 +414,71 @@ def ancestry(db,snapshot,name):
     return {"declarations":rows,"gaps":gaps,"scope":"lexical candidates, not runtime load order"}
 
 
+def diagnostic_kind(reason):
+    if reason.startswith("preprocessor directive"):
+        return "preprocessor"
+    if reason in ("unrecognized token", "unterminated literal/comment",
+                  "unbalanced delimiters; file not indexed",
+                  "unclosed delimiters; file not indexed",
+                  "unsupported source encoding"):
+        return "file_parse_failure"
+    return "other_parser_diagnostic"
+
+
 def snapshot_info(db,snapshot):
     sources = [dict(r) for r in db.execute(
         "SELECT source,revision,version FROM sources WHERE snapshot=? ORDER BY source",(snapshot,))]
     if not sources:
         raise ValueError("Unknown snapshot: "+snapshot)
     diagnostics = []
-    count = 0
-    for r in db.execute("""SELECT f.source,f.path,b.diagnostics FROM files f
-     JOIN sources s ON s.snapshot=f.snapshot AND s.source=f.source
-     JOIN blobs b ON b.oid=f.oid AND b.version=s.version
-     WHERE f.snapshot=? ORDER BY f.source,f.path""",(snapshot,)):
-        count += 1
-        diagnostics.extend(dict(d,source=r["source"],path=r["path"]) for d in json.loads(r["diagnostics"]))
-    counts = dict(db.execute("SELECT y.kind,COUNT(*)"+JOIN+" WHERE f.snapshot=? GROUP BY y.kind",(snapshot,)))
-    return {"sources":sources,"files":count,"symbol_counts":counts,
-            "diagnostics_count":len(diagnostics),"diagnostics":diagnostics}
+    coverage = {}
+    kinds, reasons = Counter(), Counter()
+    for source in sources:
+        coverage[source["source"]] = dict(files=0, files_with_symbols=0,
+            files_without_symbols=0, files_with_diagnostics=0,
+            files_with_preprocessor_directives=0, files_with_parse_failure=0,
+            files_with_other_parser_diagnostics=0, diagnostic_counts=Counter(),
+            symbol_counts={})
+    for r in db.execute("""SELECT f.source,f.path,b.diagnostics,
+       EXISTS(SELECT 1 FROM symbols y WHERE y.oid=f.oid AND y.version=s.version) AS has_symbols
+       FROM files f
+       JOIN sources s ON s.snapshot=f.snapshot AND s.source=f.source
+       JOIN blobs b ON b.oid=f.oid AND b.version=s.version
+       WHERE f.snapshot=? ORDER BY f.source,f.path""",(snapshot,)):
+        row = coverage[r["source"]]
+        row["files"] += 1
+        row["files_with_symbols" if r["has_symbols"] else "files_without_symbols"] += 1
+        entries = json.loads(r["diagnostics"])
+        if entries:
+            row["files_with_diagnostics"] += 1
+        file_kinds = set()
+        for entry in entries:
+            reason = entry["reason"]
+            kind = diagnostic_kind(reason)
+            reasons[reason] += 1
+            kinds[kind] += 1
+            row["diagnostic_counts"][kind] += 1
+            file_kinds.add(kind)
+            diagnostics.append(dict(entry,source=r["source"],path=r["path"],kind=kind))
+        for kind,key in (("preprocessor","files_with_preprocessor_directives"),
+                         ("file_parse_failure","files_with_parse_failure"),
+                         ("other_parser_diagnostic","files_with_other_parser_diagnostics")):
+            row[key] += int(kind in file_kinds)
+    counts = Counter()
+    for r in db.execute("SELECT f.source,y.kind,COUNT(*) AS n"+JOIN+
+                        " WHERE f.snapshot=? GROUP BY f.source,y.kind",(snapshot,)):
+        counts[r["kind"]] += r["n"]
+        coverage[r["source"]]["symbol_counts"][r["kind"]] = r["n"]
+    return {"sources":sources,"files":sum(r["files"] for r in coverage.values()),
+            "symbol_counts":dict(sorted(counts.items())),
+            "coverage_by_source":coverage,
+            "diagnostics_count":len(diagnostics),
+            "diagnostics_by_kind":dict(sorted(kinds.items())),
+            "diagnostics_by_reason":dict(sorted(reasons.items())),
+            "diagnostics":diagnostics,
+            "coverage_scope":"lexical inventory; files without symbols are not necessarily failures; "
+                             "conditional branches and silent omissions remain possible"}
+
 
 
 def compare(db,old,new):
@@ -610,6 +659,7 @@ def main():
             p.add_argument("target")
         if cmd=="summary":
             p.add_argument("--limit",type=int,default=30)
+            p.add_argument("--diagnostic-kind",choices=("all","preprocessor","file_parse_failure","other_parser_diagnostic"),default="all")
         if cmd=="fishing":
             p.add_argument("--summary-only",action="store_true")
     p=commands.add_parser("diff")
@@ -633,7 +683,12 @@ def main():
             snapshot_info(db,args.snapshot)
             if args.command=="summary":
                 out=snapshot_info(db,args.snapshot)
-                out["diagnostics"]=out["diagnostics"][:max(0,args.limit)]
+                entries=out["diagnostics"]
+                if args.diagnostic_kind!="all":
+                    entries=[d for d in entries if d["kind"]==args.diagnostic_kind]
+                out["diagnostic_filter"]=args.diagnostic_kind
+                out["diagnostics_matching_filter"]=len(entries)
+                out["diagnostics"]=entries[:max(0,args.limit)]
             elif args.command=="class":
                 out=ancestry(db,args.snapshot,args.name)
             elif args.command=="method":

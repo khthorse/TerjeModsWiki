@@ -107,3 +107,29 @@ mechanics change. Configuration values are compared separately using
 - Tests use synthetic source and Git snapshots. The full locked-source scan
   and pilot must still be run on the actual checkouts before reporting coverage
   or accepting the broader extraction assignment.
+
+## First locked-source run (maintainer, 2026-12-24)
+
+At main 85ec912, the maintainer indexed 3,627 script-file entries from the two
+pinned checkouts. The initial run parsed 3,618 unique blobs and reused 9 file
+entries. It indexed 7,599 class declarations, 35,780 methods, 398 global
+functions, 12,229 fields, 4,136 constants and 442 enums. These are lexical
+declaration counts, not unique runtime types or proof of complete coverage.
+
+The fishing summary matched all fixture revisions and all nine source anchors,
+with 37 selected method declarations, 11 existing setting records and no
+reported class ancestry gaps in the selected pilot. This does not independently
+verify the numeric formulas or runtime behavior.
+
+The run reported 5,511 diagnostics. Use the new per-source coverage and
+diagnostic categories to distinguish preprocessor notices from file parse
+failures and other parser diagnostics before interpreting this total. Files
+without symbols may be empty, macro-only or unsupported; do not automatically
+count them as failures. Category file counts may overlap. No extraction
+rebuild is required for the reporting change.
+
+```powershell
+py -3.12 -X utf8 scripts/enforce_index.py --db $db summary --diagnostic-kind file_parse_failure --limit 10
+```
+
+The warm-cache build and full snapshot check remain to be recorded.
