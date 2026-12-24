@@ -133,6 +133,15 @@ export function groupCatalog(items){
 // Exclude technical bases from the visual gallery but retain them in raw class data.
 export function visualVariants(variants){return variants.filter(v=>v.presentation?.kind!=="technical_base");}
 
+// DayZ itemSize and itemsCargoSize are [columns, rows]. Unknown or malformed
+// values must not become a plausible-looking inventory footprint.
+export function inventoryFootprint(size){
+  if(!Array.isArray(size)||size.length!==2||!size.every(v=>Number.isSafeInteger(v)&&v>0))return null;
+  const [columns,rows]=size,slots=columns*rows;
+  if(!Number.isSafeInteger(slots))return null;
+  return {columns,rows,slots};
+}
+
 // Group visible item variants that share the same physical inventory properties.
 // Keep technical base classes out of the player-facing table.
 export function itemPropertyRows(variants){

@@ -3,7 +3,7 @@ import {surgeryCalculator} from "./surgery-calculator.mjs";
 import {storageKey} from "./site-edition.mjs";
 import {simulateTreatment} from "./treatment.mjs";
 import {setSkillVisuals,showSkills,showSkill,showCharacter,showActiveCharacter,showGuides,skillRecords,skillCard,skillbookGuide,skillbookCell,pageSources,levelingGuide,trainingTable} from "./skill-pages.mjs";
-import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,groupCatalog,visualVariants,itemPropertyRows,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
+import {sharedEffectItems,treatmentEffect,itemEffects,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,itemRiskSummary,overdoseMechanics,effectStackingMechanics,searchRecords,groupCatalog,visualVariants,itemPropertyRows,inventoryFootprint,sepsisCoverage,mindRecovery,treatmentCoverage,sleepDrinkEstimate,hudBadgeText,hudDisplayRows} from "./model.mjs";
 const root=document.querySelector("#app"), search=document.querySelector("#search");
 const paths=["item-catalog.raw.json","medical-conditions.json","medical-injuries.json","surgery-tools.raw.json","medical-icons.raw.json","appearance-groups.json","skills.raw.json","skill-mechanics.json","skill-sources.json","skill-training.json","medical-skill-interactions.json","skill-visuals.json","beginner-guides.json","crafting.json","../research/crafting-reviewed.json","survival-tools.json"];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -558,14 +558,42 @@ function appearanceSwitcher(i,context="grid"){
  }
  return wrapper;
 }
+// Exact-variant approved art only: never borrow an image or footprint from a
+// visually similar class whose inventory size may differ.
+function inventoryPreview(size,variants=[],cargo=false,compact=false){
+ const f=inventoryFootprint(size),wrap=el("div",undefined,"inventory-preview"+(compact?" inventory-preview-compact":""));
+ if(!f){wrap.append(el("span",cargo&&Array.isArray(size)&&size.length===0?"No cargo":"Not resolved","muted"));return wrap;}
+ const label=f.columns+" × "+f.rows+" · "+f.slots+" "+(f.slots===1?"slot":"slots");
+ const cells=el("div",undefined,"inventory-footprint"+(cargo?" inventory-footprint-cargo":""));
+ const cell=Math.min(compact?22:36,(compact?110:216)/Math.max(f.columns,f.rows));
+ cells.style.setProperty("--inventory-width",(cell*f.columns)+"px");
+ cells.style.setProperty("--inventory-height",(cell*f.rows)+"px");
+ cells.style.setProperty("--inventory-columns",String(f.columns));
+ cells.style.setProperty("--inventory-rows",String(f.rows));
+ cells.setAttribute("role","img");
+ cells.setAttribute("aria-label",(cargo?"Cargo capacity: ":"Inventory footprint: ")+label);
+ if(!cargo){
+  for(const v of variants){
+   const appearance=(v.presentation?.appearances||[]).find(a=>approved(a.thumbnail));
+   const image=thumbnailImage(v)||(appearance?thumbnailImage({...v,presentation:{...v.presentation,...appearance}}):null);
+   if(image){image.alt="";image.classList.add("inventory-footprint-art");cells.append(image);break;}
+  }
+ }
+ wrap.append(cells,el("span",label,"inventory-footprint-label"));
+ return wrap;
+}
 function appearanceGallery(i){
  const options=appearanceOptions(i);
  if(!options.length)return null;
- const panel=el("div"),controls=el("div",undefined,"appearance-options"),caption=el("p");
+ const panel=el("div"),controls=el("div",undefined,"appearance-options"),caption=el("p"),footprint=el("div",undefined,"appearance-footprint");
  const buttons=[],sections=new Map();
  function choose(index){
   const v=options[index];panel.replaceChildren(modelPreview(v)||thumbnailImage(v)||el("p","Preview unavailable"));
   caption.textContent=[v.presentation.variant,v.presentation.label,v.id].filter(Boolean).join(" · ");
+  footprint.replaceChildren();
+  if(inventoryFootprint(v.size))footprint.append(el("strong","Inventory footprint"),inventoryPreview(v.size,[v]));
+  if(inventoryFootprint(v.cargo))footprint.append(el("strong","Cargo capacity"),inventoryPreview(v.cargo,[],true));
+  footprint.hidden=!footprint.childElementCount;
   buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===index)));
  }
  for(const [index,v] of options.entries()){
@@ -574,7 +602,7 @@ function appearanceGallery(i){
   b.append(el("span",v.presentation.label));b.addEventListener("click",()=>choose(index));buttons.push(b);const variant=v.presentation.variant;if(variant){if(!sections.has(variant)){const section=el("div",undefined,"appearance-variant-group");section.append(el("h3",variant));const row=el("div",undefined,"appearance-options");section.append(row);sections.set(variant,row);controls.append(section);}sections.get(variant).append(b);}else controls.append(b);
  }
  choose(0);
- return add(el("section"),el("h2","In-game appearances"),panel,caption,controls,el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
+ return add(el("section"),el("h2","In-game appearances"),add(el("div",undefined,"appearance-preview-layout"),panel,footprint),caption,controls,el("p","Drag to rotate · scroll or pinch to zoom","model-hint"));
 }
 function itemCard(i){const effects=itemEffectSummary(i.raw_config),allRisks=itemRisks(i.raw_config),risks=itemRiskSummary(i.raw_config),overdose=allRisks.find(r=>r.id==="overdose"),thumb=appearanceSwitcher(i,"grid");const link=a(itemName(i),"#item/"+encodeURIComponent(i.id));const summary=[effects||(risks?"Harmful: "+risks:i.description||"Effect details pending."),overdose?"Overdose "+overdose.display:null].filter(Boolean).join(" · ");return add(el("article",undefined,"card item-card"),add(el("div",undefined,"item-thumb"),thumb),add(el("div",undefined,"item-copy"),el("div",itemCategory(i),"tag"),add(el("h3"),link),el("p",summary),el("small",variantSummary(i)||"")));}
 function conditionCard(c){return add(el("article",undefined,"card condition-card"),conditionIcon(c),add(el("div"),add(el("h3"),condLink(c)),el("p",c.summary)));}
@@ -608,12 +636,15 @@ function itemInventoryDetails(i){
  for(const row of rows){
   const labels=row.variants.map(v=>v.presentation?.label||itemVariantLabel(v)).join(" / ");
   const parts=[
-   row.size?"Size: "+row.size.join(" × ")+" slots":null,
-   row.cargo?"Cargo: "+row.cargo.join(" × ")+" slots":null,
    row.weight_g==null?null:"Weight: "+row.weight_g+" g",
    row.quantity_max==null?null:"Quantity: "+(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max
   ].filter(Boolean);
-  if(parts.length)block.append(el("p",(rows.length>1?labels+" — ":"")+parts.join(" · ")));
+  const dimensions=el("div",undefined,"inventory-list-dimensions");
+  if(inventoryFootprint(row.size))dimensions.append(add(el("div"),el("small","Size"),inventoryPreview(row.size,row.variants,false,true)));
+  if(inventoryFootprint(row.cargo))dimensions.append(add(el("div"),el("small","Cargo"),inventoryPreview(row.cargo,[],true,true)));
+  if(rows.length>1&&(dimensions.childElementCount||parts.length))block.append(el("p",labels));
+  if(dimensions.childElementCount)block.append(dimensions);
+  if(parts.length)block.append(el("p",parts.join(" · ")));
  }
  return block;
 }
@@ -746,15 +777,15 @@ function itemPropertiesTable(variants){
   const labels=row.variants.map(itemVariantLabel);
   const name=el("td",labels.join(" / "));
   if(row.variants.length>1)name.append(el("small",row.variants.length+" cosmetic classes","property-variant-count"));
-  const size=row.size?row.size.join(" × ")+" slots":"Not resolved";
-  const cargo=row.cargo?row.cargo.join(" × ")+" slots":"Not resolved";
+  const size=inventoryPreview(row.size,row.variants,false,true);
+  const cargo=inventoryPreview(row.cargo,[],true,true);
   const weight=row.weight_g==null?"Not resolved":row.weight_g+" g";
   const quantity=row.quantity_max==null?"Not resolved":(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max;
-  body.append(add(el("tr"),name,el("td",size),el("td",cargo),el("td",weight),el("td",quantity)));
+  body.append(add(el("tr"),name,add(el("td"),size),add(el("td"),cargo),el("td",weight),el("td",quantity)));
  }
  return add(el("div",undefined,"table-scroll"),add(table,head,body));
 }
-function showItem(i){const bookNotes=itemSection(i)==="skillbooks"?pageSources(skillTraining.commit):null;const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),itemCategory(i)+" · "+i.id),el("p",i.description||(i.vanilla_class?"Vanilla DayZ · "+i.asset_categories.join(" · "):"No localized item description resolved. This entry is based on configuration.")));itemRecipes(root,i.id,craftData,items);const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(i.vanilla_class)return;if(itemSection(i)==="skillbooks"){const b=skillTraining.books.find(b=>b[0]===i.id);if(b){const skill=skillData.skills.find(x=>x.id===b[1]);root.append(el("h2","Reading requirements"),dl([["Skill",skill?.displayNameEn||b[1]],["Eligible skill levels",b[2]+"–"+b[3]+" inclusive"],["Base XP",b[4]],["Reading time",skillTraining.bookRules.seconds+" s"]]),add(el("p","Book configuration"),bookNotes.cite([[skillTraining.files[b[5]],b[6]]])),skillbookGuide(skillTraining,bookNotes),action("All skillbooks","#skillbooks","research"),action("Skill details","#skill/"+b[1],"research"));}}if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));if(i.gameplay){root.append(el("h2","Gameplay mechanics"),el("p",i.gameplay.summary),el("h3","How to use"),el("p",i.gameplay.usage),add(el("ul"),...i.gameplay.facts.map(x=>el("li",x))),details("Gameplay source evidence",...i.gameplay.sources.map(([p,l])=>add(el("p"),linkSource(p,l)))));}
+function showItem(i){const bookNotes=itemSection(i)==="skillbooks"?pageSources(skillTraining.commit):null;const raw=i.raw_config,effects=itemEffects(raw),risks=itemRisks(raw),direct=itemDirectEffects(raw),t=toolFor(i),variants=variantsFor(i),usage=itemUseGuide(i),effectGrid=grid(),riskGrid=grid(),directGrid=grid();root.append(title(itemName(i),itemCategory(i)+" · "+i.id),el("p",i.description||(i.vanilla_class?"Vanilla DayZ · "+i.asset_categories.join(" · "):"No localized item description resolved. This entry is based on configuration.")));itemRecipes(root,i.id,craftData,items);const gallery=appearanceGallery(i);if(gallery)root.append(gallery);if(i.vanilla_class){if(itemPropertyRows(variants).some(r=>inventoryFootprint(r.size)||inventoryFootprint(r.cargo)))root.append(el("h2","Item properties"),itemPropertiesTable(variants));return;}if(itemSection(i)==="skillbooks"){const b=skillTraining.books.find(b=>b[0]===i.id);if(b){const skill=skillData.skills.find(x=>x.id===b[1]);root.append(el("h2","Reading requirements"),dl([["Skill",skill?.displayNameEn||b[1]],["Eligible skill levels",b[2]+"–"+b[3]+" inclusive"],["Base XP",b[4]],["Reading time",skillTraining.bookRules.seconds+" s"]]),add(el("p","Book configuration"),bookNotes.cite([[skillTraining.files[b[5]],b[6]]])),skillbookGuide(skillTraining,bookNotes),action("All skillbooks","#skillbooks","research"),action("Skill details","#skill/"+b[1],"research"));}}if(usage)root.append(el("h2","How to use"),add(el("section",undefined,"medicine-usage"),el("strong",usage.title),el("p",usage.text)));if(i.gameplay){root.append(el("h2","Gameplay mechanics"),el("p",i.gameplay.summary),el("h3","How to use"),el("p",i.gameplay.usage),add(el("ul"),...i.gameplay.facts.map(x=>el("li",x))),details("Gameplay source evidence",...i.gameplay.sources.map(([p,l])=>add(el("p"),linkSource(p,l)))));}
 const alternatives=sharedEffectItems(i,items);
 if(alternatives.length){
   const list=el("ul");
