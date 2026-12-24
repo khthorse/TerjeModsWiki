@@ -175,15 +175,19 @@ def datasets(pins):
     recipes = read("crafting.json")
     skills = read("skills.raw.json")
     survival = read("survival-tools.json")
+    catalogue = read("item-catalog.raw.json")
     settings = [read("server-settings.raw.json"),read("medicine-settings.raw.json")]
     compatible = {"crafting":recipes["revisions"]==expected,
                   "skills":skills["commit"]==pins.get("mod"),
                   "survival_tools":survival["revisions"]==expected,
-                  "settings":all(d["source"]["commit"]==pins.get("mod") for d in settings)}
+                  "settings":all(d["source"]["commit"]==pins.get("mod") for d in settings),
+                  "catalogue_mod_pin":catalogue["source"]["commit"]==pins.get("mod")}
     return {
         "compatible":compatible,
         "recipes":recipes["recipes"] if compatible["crafting"] else {},
         "skills":{s["id"]+":"+p["id"]:p for s in skills["skills"] for p in s["perks"]} if compatible["skills"] else {},
+        "modifiers":{s["id"]+":"+m["id"]:m for s in skills["skills"] for m in s.get("modifiers",[])} if compatible["skills"] else {},
+        "catalogue":{e["id"]:e for e in catalogue["entries"]} if compatible["catalogue_mod_pin"] else {},
         "settings":[r for d in settings for r in d["entries"]] if compatible["settings"] else [],
         "survival":survival["items"] if compatible["survival_tools"] else {},
     }
@@ -213,7 +217,9 @@ def item_packet(db,snapshot,name,config_records,data,registrations):
             "setting_candidates":[r for r in data["settings"] if r["symbol"] in setting_ids],
             "perk_candidates":{p:data["skills"][p] for p in sorted(perk_ids) if p in data["skills"]},
             "unresolved_setting_symbols":sorted(setting_ids-{r["symbol"] for r in data["settings"]}),
-            "unresolved_perk_ids":sorted(perk_ids-data["skills"].keys()),
+            "modifier_candidates":{p:data.get("modifiers",{})[p] for p in sorted(perk_ids) if p in data.get("modifiers",{})},
+            "unresolved_perk_or_modifier_ids":sorted(perk_ids-data["skills"].keys()-data.get("modifiers",{}).keys()),
+            "catalogue_entry":data.get("catalogue",{}).get(name),
             "existing_survival_fixture":data["survival"].get(name)}
 
 
@@ -224,7 +230,8 @@ def summary(packet):
     return {"item":packet["item"],"config":compact_config(packet["config"]),
             "script_link":{k:link[k] for k in ("status","linked_class","owners","scope") if k in link},
             "script_ancestry_gaps":link.get("ancestry",{}).get("gaps",[]),
-            "action_registration_candidates":sorted({r["action"] for r in packet["actions"] if r["action"]}),
+            "action_registration_candidates":sorted({r["action"] for r in packet["actions"] if r["action"] and r["target"]=="AddAction"}),
+            "action_removal_candidates":sorted({r["action"] for r in packet["actions"] if r["action"] and r["target"]=="RemoveAction"}),
             "action_occurrences":len(packet["actions"]),
             "dynamic_action_occurrences":sum(r["action"] is None for r in packet["actions"]),
             "recipe_candidates":len(recipes),"exact_recipe_candidates":exact,
@@ -232,6 +239,8 @@ def summary(packet):
             "recipe_ids":[r["recipe"] for r in recipes],
             "setting_candidates":len(packet["setting_candidates"]),
             "perk_candidates":sorted(packet["perk_candidates"]),
+            "modifier_candidates":sorted(packet["modifier_candidates"]),
+            "catalogue_name":(packet["catalogue_entry"] or {}).get("name"),
             "existing_survival_fixture":packet["existing_survival_fixture"]}
 
 
