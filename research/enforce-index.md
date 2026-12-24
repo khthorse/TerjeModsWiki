@@ -133,3 +133,41 @@ py -3.12 -X utf8 scripts/enforce_index.py --db $db summary --diagnostic-kind fil
 ```
 
 The warm-cache build and full snapshot check remain to be recorded.
+
+## Warm-cache validation and parser version 2
+
+The maintainer subsequently confirmed the version 1 warm build parsed zero
+new blobs and reused all 3,627 file entries. The diagnostic report classified
+5,242 preprocessor notices, 267 unrecognized block headers, one unrecognized
+trailing declaration and one unsupported source encoding.
+
+The exact local Git blob of `scripts/3_game/global/world.c` contains byte
+0x99 (Windows-1252 trademark sign) at offset 4073, line 127, in a comment.
+Version 2 permits a narrow recovery of Windows-1252 bytes in comments only,
+records an encoding-recovery notice, preserves valid UTF-8 elsewhere and
+continues to reject undecodable code, string literals and directives. The
+original byte fingerprint is unchanged.
+
+Examples of unsupported headers from the report were bracketed
+EditorAttribute, Attribute, Obsolete and MenuBindAttribute annotations and
+methods returning typename. Version 2 recognizes leading balanced attributes,
+preserves their text and source position on the declaration, and accepts
+typename as a return type. It does not evaluate attributes or preprocessor
+conditions. The trailing declaration in vanilla envisual.c is an array
+member lacking a semicolon; it remains a diagnostic rather than silently
+assuming valid syntax. Other unsupported syntax may remain.
+
+Parser version changes require one new extraction pass. Keep the existing
+database; old version 1 cache entries are retained. To compare coverage before
+replacing the default snapshot, build a separate version 2 snapshot:
+
+```powershell
+py -3.12 -X utf8 scripts/enforce_index.py --db $db build --snapshot locked-v2 --mod $mod --dayz $dayz
+py -3.12 -X utf8 scripts/enforce_index.py --db $db summary --snapshot locked-v2 --diagnostic-kind other_parser_diagnostic --limit 10
+py -3.12 -X utf8 scripts/enforce_index.py --db $db fishing --snapshot locked-v2 --summary-only
+```
+
+Compare the coverage summaries rather than interpreting cross-parser symbol
+differences as upstream gameplay changes. After validation, rebuilding the
+default locked snapshot should reuse version 2 cached blobs. Actual version 2
+coverage is pending a maintainer run.
