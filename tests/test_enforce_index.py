@@ -105,9 +105,14 @@ class Annotated {
             result = idx.parse_bytes(invalid)
             self.assertFalse(result["symbols"])
             self.assertEqual(result["diagnostics"][0]["reason"], "unsupported source encoding")
-        mixed = idx.parse_bytes('class W { void F() { /* blå'.encode("utf8") +
+        # Body excerpts begin at the first non-comment token. Put the mixed
+        # encoding comment between statements to test preserved interior text.
+        mixed = idx.parse_bytes('class W { void F() { int x = 0; /* blå'.encode("utf8") +
                                 b'\x99 */ Print("ok"); } }')
         self.assertIn("blå™", mixed["symbols"][1]["body"])
+        self.assertEqual(mixed["diagnostics"], [
+            {"line":1,"reason":"legacy comment encoding recovered","encoding":"cp1252","bytes_recovered":1}
+        ])
 
     def test_unbalanced_and_conditional_input(self):
         for source in ("class Broken { void F() {", 'class C { string s = "broken; }'):

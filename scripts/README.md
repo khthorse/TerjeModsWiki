@@ -24,3 +24,5 @@ See [source index guide](../research/enforce-index.md) for the local SQLite cach
 locked public-source scan, focused class/method queries, fishing pilot and
 revision comparisons. This complements the existing configuration resolver and
 specialist extractors; it does not replace their reviewed datasets.
+
+The [unified item research query](../research/enforce-index.md#unified-item-research-first-integration) (`python -m scripts.item_research`) joins the index with existing crafting, skill, settings, catalogue and optional private resolved-config evidence.
