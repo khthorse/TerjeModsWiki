@@ -179,7 +179,7 @@ def parse(source):
                 qualified = owner+"."+name if owner else name
                 ordinal = add(lead, name, owner, i, j+1 if lead == "class" else end,
                     qualified=qualified, parent=parent, modded="modded" in header[:first],
-                    forward=not block, header=raw(i,j))
+                    forward=not block, header=raw(i,end) if lead=="enum" else raw(i,j))
                 symbols[ordinal]["end_line"] = tokens[end-1].line
                 if block and lead == "class":
                     walk(j+1, end-1, qualified)
@@ -195,7 +195,8 @@ def parse(source):
                     ordinal = add("method" if owner else "function", name, owner, i, end,
                                   header=raw(i,j), parameters=params,
                                   parameter_key=canonical([t.value for t in tokens[p+1:pairs[p]]]),
-                                  override="override" in prefix, declaration_only=not block,
+                                  override="override" in prefix, static="static" in prefix,
+                                  declaration_only=not block,
                                   body=raw(j+1,end-1) if block else "")
                     if block:
                         body_refs(ordinal,j+1,end-1)
@@ -210,6 +211,13 @@ def parse(source):
             elif block and "=" not in header:
                 diagnostics.append({"line": tokens[i].line, "reason": "unrecognized block header",
                                     "header": raw(i,j)[:160]})
+            elif owner and header and not groups:
+                # Simple fields only. Multiple declarations in one statement
+                # retain their original text; do not infer effective values.
+                limit = header.index("=") if "=" in header else len(header)
+                names = [v for v in header[:limit] if IDENT.fullmatch(v) and v not in MODIFIERS]
+                if len(names)>=2:
+                    add("field",names[-1],owner,i,end,header=raw(i,end))
             i = end
 
     walk(0,len(tokens))
@@ -388,6 +396,21 @@ def ancestry(db,snapshot,name):
         if sum(not r["forward"] and not r["modded"] for r in declarations)>1 or sum(r["modded"] for r in declarations)>1:
             gaps.append({"class":current,"reason":"multiple declarations; effective load order unresolved"})
         pending.extend(p for p in parents if p not in seen)
+    edges = defaultdict(set)
+    for row in rows:
+        if row["parent"]:
+            edges[row["name"]].add(row["parent"])
+    def cycle(node,path):
+        if node in path:
+            return path[path.index(node):]+[node]
+        for parent in sorted(edges[node]):
+            found=cycle(parent,path+[node])
+            if found:
+                return found
+        return None
+    found=cycle(name,[])
+    if found:
+        gaps.append({"class":name,"reason":"inheritance cycle candidate","chain":found})
     return {"declarations":rows,"gaps":gaps,"scope":"lexical candidates, not runtime load order"}
 
 
@@ -404,7 +427,9 @@ def snapshot_info(db,snapshot):
      WHERE f.snapshot=? ORDER BY f.source,f.path""",(snapshot,)):
         count += 1
         diagnostics.extend(dict(d,source=r["source"],path=r["path"]) for d in json.loads(r["diagnostics"]))
-    return {"sources":sources,"files":count,"diagnostics_count":len(diagnostics),"diagnostics":diagnostics}
+    counts = dict(db.execute("SELECT y.kind,COUNT(*)"+JOIN+" WHERE f.snapshot=? GROUP BY y.kind",(snapshot,)))
+    return {"sources":sources,"files":count,"symbol_counts":counts,
+            "diagnostics_count":len(diagnostics),"diagnostics":diagnostics}
 
 
 def compare(db,old,new):
@@ -438,8 +463,16 @@ def compare(db,old,new):
     callers = []
     for name in sorted(methods):
         callers.extend(references(db,new,"call",name))
-    return {"changes":changed,"affected_class_candidates":sorted(descendants),
-            "possible_callers":callers,"scope":"lexical changes; review required; no dynamic dispatch or config diff"}
+    def file_map(snap):
+        return {(r["source"],r["path"]):(r["oid"],r["version"]) for r in db.execute(
+            "SELECT f.source,f.path,f.oid,s.version FROM files f JOIN sources s "
+            "ON s.snapshot=f.snapshot AND s.source=f.source WHERE f.snapshot=?",(snap,))}
+    fa,fb=file_map(old),file_map(new)
+    file_changes=[dict(source=k[0],path=k[1],change="added" if k not in fa else "removed" if k not in fb else "changed")
+                  for k in sorted(fa.keys()|fb.keys()) if fa.get(k)!=fb.get(k)]
+    return {"changes":changed,"file_changes":file_changes,"affected_class_candidates":sorted(descendants),
+            "possible_callers":callers,"scope":"lexical changes; review required; no dynamic dispatch or config diff",
+            "fishing_review_candidate":bool(set(PILOT_CLASSES)&descendants)}
 
 
 PILOT_CLASSES = ("PrepareFish","PrepareAnimal","ActionFishingNew","CatchingContextFishingRodAction",
@@ -463,6 +496,32 @@ def method_refs(db,snapshot,method):
       ORDER BY r.rowid""",
       (snapshot,method["source"],method["path"],method["ordinal"]))
     return [json.loads(r[0]) for r in rows]
+
+
+def trace(db,snapshot,owner,name,body=False):
+    chain=ancestry(db,snapshot,owner)
+    owners=sorted({r["qualified"] for r in chain["declarations"]}|{owner})
+    rows=[]
+    for declaring_owner in owners:
+        for m in records(db,snapshot,"method",name,declaring_owner,body):
+            m["references"]=method_refs(db,snapshot,m)
+            for ref in m["references"]:
+                if ref["kind"]!="call":
+                    continue
+                receiver=ref.get("receiver")
+                if receiver=="super" or receiver in ("this",None):
+                    candidates=[r for o in owners for r in records(db,snapshot,"method",ref["target"],o)]
+                elif receiver and receiver!="<expression>":
+                    candidates=[r for r in records(db,snapshot,"method",ref["target"],receiver)
+                                if r.get("static")]
+                else:
+                    candidates=[]
+                if candidates:
+                    ref["candidate_declarations"]=[{k:r[k] for k in ("owner","name","source","path","line","revision")}
+                                                   for r in candidates]
+            rows.append(m)
+    return {"ancestry":chain,"methods":rows,
+            "scope":"candidate method chain and outgoing references; no proven dispatch or load order"}
 
 
 def fishing_packet(db,snapshot):
@@ -531,13 +590,17 @@ def main():
         p.add_argument("--dayz",required=True,type=Path)
         p.add_argument("--mod-rev")
         p.add_argument("--dayz-rev")
-    for cmd in ("summary","class","method","reference","fishing"):
+    for cmd in ("summary","class","method","reference","trace","fishing"):
         p=commands.add_parser(cmd)
         p.add_argument("--snapshot",default="locked")
         if cmd in ("class","method"):
             p.add_argument("name")
         if cmd=="method":
             p.add_argument("--owner")
+            p.add_argument("--body",action="store_true")
+        if cmd=="trace":
+            p.add_argument("owner")
+            p.add_argument("method")
             p.add_argument("--body",action="store_true")
         if cmd=="reference":
             p.add_argument("kind",choices=("call","setting","registration","perk_or_modifier","xp","config","assignment"))
@@ -559,7 +622,7 @@ def main():
             snapshot_info(db,args.old);snapshot_info(db,args.new)
             out=compare(db,args.old,args.new)
             out["counts"]={k:len(v) for k,v in out.items() if isinstance(v,list)}
-            for k in ("changes","possible_callers"):
+            for k in ("changes","file_changes","possible_callers"):
                 out[k]=out[k][:max(0,args.limit)]
         else:
             snapshot_info(db,args.snapshot)
@@ -574,6 +637,8 @@ def main():
                     out+=records(db,args.snapshot,"function",args.name,body=args.body)
             elif args.command=="reference":
                 out=references(db,args.snapshot,args.kind,args.target)
+            elif args.command=="trace":
+                out=trace(db,args.snapshot,args.owner,args.method,args.body)
             else:
                 out=fishing_packet(db,args.snapshot)
         print(json.dumps(out,ensure_ascii=False,indent=2))
