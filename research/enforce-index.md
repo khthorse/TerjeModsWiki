@@ -171,3 +171,79 @@ Compare the coverage summaries rather than interpreting cross-parser symbol
 differences as upstream gameplay changes. After validation, rebuilding the
 default locked snapshot should reuse version 2 cached blobs. Actual version 2
 coverage is pending a maintainer run.
+
+## Version 2 validation (maintainer)
+
+After PR #61 merged, the maintainer built `locked-v2` at main bd1188c.
+All 3,627 file entries were indexed with zero reported file-level parse
+failures. The 267 unrecognized block-header notices disappeared. The
+remaining diagnostics were 5,242 preprocessor notices, one recovered
+legacy comment encoding and one trailing declaration in envisual.c.
+
+| Lexical declarations | v1 | v2 |
+| --- | ---: | ---: |
+| Classes | 7,599 | 7,637 |
+| Methods | 35,780 | 36,244 |
+| Fields | 12,229 | 12,296 |
+| Constants | 4,136 | 4,140 |
+| Enums | 442 | 445 |
+| Global functions | 398 | 398 |
+
+The fishing pilot still passed all nine implementation anchors with matching
+fixture pins, 37 method declarations, 11 existing settings records and no
+reported class ancestry gaps. Thirty-five files had no indexed declarations;
+these are not automatically failures. These counts demonstrate improved
+lexical coverage, not complete runtime or preprocessor semantics.
+
+## Unified item research (first integration)
+
+Use the existing resolver and script index together, without rescanning game
+source or creating a competing catalogue:
+
+```powershell
+py -3.12 -X utf8 -m scripts.item_research --db $db --snapshot locked-v2 --summary-only HuntingKnife WoodenHook
+```
+
+To include private configuration evidence, pass the existing full
+`dayz_config` JSON snapshot (not a selected-items export or the lighter asset
+index). Its actual path may differ:
+
+```powershell
+$config = "C:\workspace\terje-private\l01-full.json"
+py -3.12 -X utf8 -m scripts.item_research --db $db --snapshot locked-v2 --config $config --summary-only HuntingKnife WoodenHook
+```
+
+The tool reads the resolver's sorted, two-space-indented full export in one
+pass for all requested exact item IDs, selecting only their records and nested
+blocks. It does not load the full JSON into memory. It does not rerun the
+config resolver; the user is responsible for selecting the appropriate
+snapshot and its matching local build and provenance. A case-variant
+CfgVehicles root is accepted, but competing records are reported as ambiguous,
+not merged. Pass several item IDs in one query to avoid repeated scans.
+A future persistent config projection can improve repeated interactive lookup.
+
+Outputs keep configuration and script ancestry distinct. An exact script
+class name is a candidate link; if absent, the nearest declared configuration
+ancestor is a candidate link, not a proven engine mapping. Recipe matches
+distinguish exact ingredient/tool/output references from ancestor ingredient
+or tool candidates. Parent outputs do not establish a specific child result.
+AddAction and RemoveAction call sites are collected from the linked script
+ancestry, with source locations and candidate action declarations. Neither
+registration nor inheritance alone proves effective action availability.
+Related lexical references and existing datasets supply candidate settings,
+perks, modifiers and XP/config references. Indirect call chains remain
+unresolved. The item catalogue and reviewed durability values remain separate
+evidence; incompatible dataset revisions are omitted and flagged. Matching
+catalogue mod SHA does not establish matching vanilla private game build.
+
+The compact summary includes selected numeric configuration properties with
+status and declaration evidence, candidate action/recipe identifiers and
+existing fixture data. Omit `--summary-only` for a local detailed packet,
+including selected config records, declarations and references. Keep full
+packets containing private configuration evidence outside Git. The SQLite
+index is opened read-only. No reviewed data or publication changes occur.
+
+This initial join is intentionally not a runtime action resolver or an
+automatic mechanics verifier. Actual local config integration, coverage of
+additional source paths and a persistent interactive config projection still
+need validation and development.
