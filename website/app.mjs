@@ -574,7 +574,8 @@ function inventoryPreview(size,variants=[],cargo=false,compact=false){
  cells.setAttribute("aria-label",(cargo?"Cargo capacity: ":"Inventory footprint: ")+label);
  if(!cargo){
   for(const v of variants){
-   const image=thumbnailImage(v)||((v.presentation?.appearances||[]).map(a=>thumbnailImage({...v,presentation:{...v.presentation,...a}})).find(Boolean));
+   const appearance=(v.presentation?.appearances||[]).find(a=>approved(a.thumbnail));
+   const image=thumbnailImage(v)||(appearance?thumbnailImage({...v,presentation:{...v.presentation,...appearance}}):null);
    if(image){image.alt="";image.classList.add("inventory-footprint-art");cells.append(image);break;}
   }
  }
@@ -635,7 +636,6 @@ function itemInventoryDetails(i){
  for(const row of rows){
   const labels=row.variants.map(v=>v.presentation?.label||itemVariantLabel(v)).join(" / ");
   const parts=[
-   null,
    row.weight_g==null?null:"Weight: "+row.weight_g+" g",
    row.quantity_max==null?null:"Quantity: "+(row.quantity_initial==null?"—":row.quantity_initial)+" / "+row.quantity_max
   ].filter(Boolean);
