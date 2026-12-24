@@ -17,3 +17,10 @@ python scripts/crafting_xml.py /path/to/Recipes.xml private-profile-revision
 ```
 
 Check is the default and exits nonzero on drift. Compare reports added, removed and changed runtime classes without writing. Both print diagnostics. Use --write only at pinned revisions to replace data/crafting.json. Review issue changes and shared helpers separately. Keep research/crafting-reviewed.json under manual review. The XML inspector prints local profile JSON to stdout. Keep server-specific output private.
+
+## Enforce Script evidence index (issue #55)
+
+See [source index guide](../research/enforce-index.md) for the local SQLite cache,
+locked public-source scan, focused class/method queries, fishing pilot and
+revision comparisons. This complements the existing configuration resolver and
+specialist extractors; it does not replace their reviewed datasets.
