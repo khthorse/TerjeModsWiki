@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,mindRecovery,recoveryTime,treatmentCoverage,sleepDrinkEstimate,sleepEffectStack,hudBadgeText,hudDisplayRows,itemPropertyRows,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
+import {treatmentEffect,surgery,itemEffects,searchRecords,groupCatalog,visualVariants,sepsisCoverage,mindRecovery,recoveryTime,treatmentCoverage,sleepDrinkEstimate,sleepEffectStack,hudBadgeText,hudDisplayRows,itemPropertyRows,inventoryFootprint,itemEffectSummary,itemUseGuide,itemRisks,itemDirectEffects,overdoseMechanics,effectStackingMechanics} from "../website/model.mjs";
 test("surgery closes remaining probability gap",()=>{const t={procedures:{bullet:{base_success:.1,base_seconds:120}}};assert.equal(surgery(t,"bullet",6,6,2).p,1);assert.equal(surgery(t,"bullet",6,6,2).seconds,30);assert.ok(Math.abs(surgery(t,"bullet",0,0,2).atLeastOne-.19)<1e-10);assert.equal(surgery(t,"bullet",0,0,0).expected,0);assert.throws(()=>surgery(t,"bullet",7,0,1));});
 test("effect extraction ignores caps and retains distinct channels",()=>{assert.deepEqual(itemEffects({medAntibioticMaxTimeSec:1800,medAntibioticLevel:3,medAntibioticTimeSec:60,medAntisepsisTimeSec:30}).map(x=>x.name),["Antibiotic","Antisepsis"]);});
 test("search accepts multiple words and case",()=>assert.equal(searchRecords([{searchText:"Amoxiclav injector antibiotic"},{searchText:"Amoxiclav tablet"}],"AMOX injector").length,1));
@@ -13,6 +13,14 @@ test('visual variants exclude technical bases',()=>assert.deepEqual(visualVarian
 test("sepsis coverage uses a range and concurrent growth",()=>{const x=sepsisCoverage(3,300,0);assert.equal(x.minApplications,2);assert.equal(x.maxApplications,2);assert.ok(x.maxSeconds>x.minSeconds);assert.ok(sepsisCoverage(1,300,1).maxSeconds<sepsisCoverage(1,300,0).maxSeconds);});
 
 test("HUD rows follow displayed labels, not just color changes",()=>{assert.equal(hudDisplayRows({type:"DEFAULT",hud_color:{rule:"critical"}}).length,1);assert.deepEqual(hudDisplayRows({type:"LEVELED",hud_color:{rule:"no_override"}}).map(r=>r.label),["I","II","III"]);assert.deepEqual(hudDisplayRows({type:"LEVELED",hud_color:{rule:"critical"}}).map(r=>r.label),["I","II","III"]);assert.deepEqual(hudDisplayRows({type:"COUNTER",hud_color:{rule:"threshold",warning_max:8}}).map(r=>r.value),[1,9]);assert.equal(hudDisplayRows({type:"COUNTER",hud_color:{rule:"critical"}}).length,1);assert.equal(hudBadgeText("DEFAULT",3),"");assert.equal(hudBadgeText("COUNTER",9),"9");assert.equal(hudBadgeText("LEVELED",3),"III");});
+
+test("inventory footprints preserve orientation, slots and unavailable values",()=>{
+ assert.deepEqual(inventoryFootprint([1,3]),{columns:1,rows:3,slots:3});
+ assert.deepEqual(inventoryFootprint([3,1]),{columns:3,rows:1,slots:3});
+ assert.deepEqual(inventoryFootprint([5,6]),{columns:5,rows:6,slots:30});
+ assert.deepEqual(inventoryFootprint([1,1]),{columns:1,rows:1,slots:1});
+ for(const invalid of [null,undefined,[],[0,0],[1,0],[2.5,2],[-1,3],["1",2],[1,2,3],[Infinity,1],[Number.MAX_SAFE_INTEGER,2]])assert.equal(inventoryFootprint(invalid),null);
+});
 
 test("item properties show visible variants and omit technical bases",()=>{
  const rows=itemPropertyRows([
