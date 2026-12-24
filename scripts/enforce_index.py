@@ -19,7 +19,7 @@ TOKEN = re.compile(
     r'(?P<string>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|'
     r'(?P<directive>\#[^\n]*(?:\n|$))|'
     r'(?P<word>[A-Za-z_][A-Za-z_0-9]*)|'
-    r'(?P<number>\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F]+)|'
+    r'(?P<number>0[xX][0-9a-fA-F]+|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)|'
     r'(?P<punct>==|!=|<=|>=|&&|\|\||::|\+\+|--|\+=|-=|\*=|/=|.)',
     re.S,
 )
@@ -103,6 +103,19 @@ def parse(source):
             name = t.value
             if name == "TerjeSettingsCollection" and i+2 < stop and tokens[i+1].value == ".":
                 reference(ordinal, "setting", tokens[i+2].value, i)
+            # Direct assignment candidates, including indexed recipe fields.
+            # Receiver/type and execution conditions are deliberately unresolved.
+            k = i+1
+            if k < stop and tokens[k].value == "[":
+                k = pairs[k]+1
+            if k < stop and tokens[k].value in ("=", "+=", "-=", "*=", "/="):
+                finish = k+1
+                while finish < stop and tokens[finish].value not in (";", "}", "{", ")"):
+                    finish = pairs[finish]+1 if finish in pairs else finish+1
+                if finish < stop and tokens[finish].value == ";":
+                    reference(ordinal, "assignment", name, i, lhs="".join(v.value for v in tokens[i:k]),
+                              operator=tokens[k].value, rhs=raw(k+1,finish)[:1200],
+                              rhs_key=canonical([v.value for v in tokens[k+1:finish]]))
             if name in CONTROL or i+1 >= stop or tokens[i+1].value != "(":
                 continue
             end = pairs[i+1]
@@ -122,7 +135,7 @@ def parse(source):
             if name.startswith(("Register", "Unregister")) or name == "AddAction":
                 reference(ordinal, "registration", name, i, args=args[:1200])
             if name in ("GetPerkValue", "IsPerkRegistered", "CanDoCraftPerkRequired",
-                        "GetSkillModifierValue") and len(literals) >= 2:
+                        "DoCraftPerkRequired", "GetSkillModifierValue") and len(literals) >= 2:
                 reference(ordinal, "perk_or_modifier", ":".join(literals[:2]), i, call=name)
             if name == "AddSkillExperience" and literals:
                 reference(ordinal, "xp", literals[0], i, args=args[:1200])
@@ -164,9 +177,10 @@ def parse(source):
                                 parent = header[p]
                             break
                 qualified = owner+"."+name if owner else name
-                add(lead, name, owner, i, j+1 if lead == "class" else end,
+                ordinal = add(lead, name, owner, i, j+1 if lead == "class" else end,
                     qualified=qualified, parent=parent, modded="modded" in header[:first],
                     forward=not block, header=raw(i,j))
+                symbols[ordinal]["end_line"] = tokens[end-1].line
                 if block and lead == "class":
                     walk(j+1, end-1, qualified)
             elif groups and tokens[groups[0]].value == "(":
@@ -176,7 +190,7 @@ def parse(source):
                 # Reject field initializer calls and control statements. Constructors
                 # and proto/native declarations have no required return type.
                 if (IDENT.fullmatch(name) and name not in CONTROL and lead not in CONTROL
-                        and not set(prefix).intersection({"=", ".", "::", "new", ","})):
+                        and not set(prefix).intersection({"=", ".", "::", "new"})):
                     params = raw(p+1, pairs[p])
                     ordinal = add("method" if owner else "function", name, owner, i, end,
                                   header=raw(i,j), parameters=params,
@@ -199,6 +213,9 @@ def parse(source):
             i = end
 
     walk(0,len(tokens))
+    if any("preprocessor" in d["reason"] for d in diagnostics):
+        for row in symbols:
+            row["preprocessor_unresolved"] = True
     return {"symbols": symbols, "refs": refs, "diagnostics": diagnostics}
 
 
@@ -435,7 +452,17 @@ PILOT_METHODS = {"PrepareFish":{"Init","Do","GetLengthInSecs","GetTerjeCraftingT
                  "CraftWoodenHook":{"Init","CanDo","Do","TerjeCanDo","TerjeDo"},
                  "CraftBoneHook":{"Init","CanDo","Do","TerjeCanDo","TerjeDo"},
                  "CraftFishingRod":{"Init","CanDo","Do","TerjeCanDo","TerjeDo"},
-                 "TerjeSkillsCraftingHelper":{"CanDo","Do"}}
+                 "TerjeSkillsCraftingHelper":{"CanDoCraftPerkRequired","DoCraftPerkRequired"}}
+
+
+def method_refs(db,snapshot,method):
+    rows = db.execute("""SELECT r.payload FROM files f
+      JOIN sources s ON s.snapshot=f.snapshot AND s.source=f.source
+      JOIN refs r ON r.oid=f.oid AND r.version=s.version
+      WHERE f.snapshot=? AND f.source=? AND f.path=? AND r.ordinal=?
+      ORDER BY r.rowid""",
+      (snapshot,method["source"],method["path"],method["ordinal"]))
+    return [json.loads(r[0]) for r in rows]
 
 
 def fishing_packet(db,snapshot):
@@ -446,7 +473,8 @@ def fishing_packet(db,snapshot):
                        if r["name"] in PILOT_METHODS[name])
     settings = set()
     for m in methods:
-        settings.update(re.findall(r"TerjeSettingsCollection\.(\w+)",m["body"]))
+        m["references"] = method_refs(db,snapshot,m)
+        settings.update(r["target"] for r in m["references"] if r["kind"]=="setting")
     # These are the existing reviewed comparison inputs, not new verified facts.
     def read(name):
         return json.loads((ROOT/"data"/name).read_text(encoding="utf-8"))
@@ -458,7 +486,27 @@ def fishing_packet(db,snapshot):
     info = snapshot_info(db,snapshot)
     pins = {r["source"]:r["revision"] for r in info["sources"]}
     expected = {"mod":skill_data["commit"],"dayz":DAYZ_PIN}
+    def has_ref(owner, method, kind, target, source=None, **fields):
+        return any(m["owner"]==owner and m["name"]==method
+                   and (source is None or m["source"]==source)
+                   and any(r["kind"]==kind and r["target"]==target
+                           and all(r.get(k)==v for k,v in fields.items()) for r in m["references"])
+                   for m in methods)
+    checks = {
+        "vanilla_preparefish_minus_four_declaration":has_ref("PrepareFish","Init","assignment",
+            "m_IngredientAddHealth","dayz",lhs="m_IngredientAddHealth[1]",rhs_key=canonical(["-","4"])),
+        "mod_preparefish_wear_call":has_ref("PrepareFish","Do","call","DecreaseHealth","mod"),
+        "mod_preparefish_super_call":has_ref("PrepareFish","Do","call","Do","mod",receiver="super"),
+        "mod_preparefish_sushi_perk":has_ref("PrepareFish","Do","perk_or_modifier","fish:masterf","mod"),
+        "mod_preparefish_quantity_call":has_ref("PrepareFish","Do","call","SetQuantityNormalized","mod"),
+        "mod_preparefish_xp_call":has_ref("PrepareFish","Do","xp","fish","mod"),
+        "mod_fishing_spawn_super":has_ref("ActionFishingNew","TrySpawnCatch","call","TrySpawnCatch","mod",receiver="super"),
+        "mod_fishing_wear_call":has_ref("CatchingContextFishingRodAction","TryDamageItems","call","AddHealth","mod"),
+        "mod_wooden_hook_craftsman":has_ref("CraftWoodenHook","TerjeCanDo","perk_or_modifier","fish:craftsman","mod"),
+    }
+    # These are anchor-presence checks, not automated verification of formulas.
     return {"scope":"candidate implementation evidence with existing comparison fixtures; no runtime claim",
+            "anchor_checks":checks,"missing_anchors":[k for k,v in checks.items() if not v],
             "fixture_pin_match":pins==expected,"source_revisions":pins,
             "fixture_revisions":{"skills":skill_data["commit"],"crafting":crafting["revisions"],
                                  "tools":tools["revisions"],"settings":raw_settings["source"]},
@@ -492,7 +540,7 @@ def main():
             p.add_argument("--owner")
             p.add_argument("--body",action="store_true")
         if cmd=="reference":
-            p.add_argument("kind",choices=("call","setting","registration","perk_or_modifier","xp","config"))
+            p.add_argument("kind",choices=("call","setting","registration","perk_or_modifier","xp","config","assignment"))
             p.add_argument("target")
         if cmd=="summary":
             p.add_argument("--limit",type=int,default=30)
