@@ -1,0 +1,537 @@
+"""Conservative, local-only Enforce Script source index. No game code is executed."""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = 1
+DAYZ_PIN = "806f1085c4f350b96ea2adfb314d16738f634659"
+TOKEN = re.compile(
+    r'(?P<space>\s+)|(?P<comment>//[^\n]*|/\*[\s\S]*?\*/)|'
+    r'(?P<string>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|'
+    r'(?P<directive>\#[^\n]*(?:\n|$))|'
+    r'(?P<word>[A-Za-z_][A-Za-z_0-9]*)|'
+    r'(?P<number>\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F]+)|'
+    r'(?P<punct>==|!=|<=|>=|&&|\|\||::|\+\+|--|\+=|-=|\*=|/=|.)',
+    re.S,
+)
+IDENT = re.compile(r"^[A-Za-z_][A-Za-z_0-9]*$")
+CONTROL = {"if", "else", "while", "for", "foreach", "switch", "return", "case",
+           "sizeof", "typeof", "new", "delete", "cast", "typename", "class", "enum"}
+MODIFIERS = {"modded", "abstract", "sealed", "private", "protected", "public",
+             "static", "override", "proto", "native", "ref", "autoptr", "owned"}
+
+
+@dataclass(frozen=True)
+class Token:
+    value: str
+    start: int
+    end: int
+    line: int
+    kind: str
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def fingerprint(tokens):
+    return hashlib.sha256(canonical([t.value for t in tokens]).encode()).hexdigest()
+
+
+def parse(source):
+    """Index lexical declarations and calls, not a compiler or dispatch resolver."""
+    tokens, diagnostics, symbols, refs = [], [], [], []
+    pos, line = 0, 1
+    while pos < len(source):
+        m = TOKEN.match(source, pos)
+        if not m:
+            diagnostics.append({"line": line, "reason": "unrecognized token"})
+            break
+        kind, value = m.lastgroup, m.group()
+        if kind == "directive":
+            diagnostics.append({"line": line, "reason": "preprocessor directive; branches not evaluated",
+                                "directive": value.strip()[:160]})
+        elif kind not in ("space", "comment"):
+            if value in ('"', "'") or source.startswith("/*", pos):
+                diagnostics.append({"line": line, "reason": "unterminated literal/comment"})
+                return {"symbols": [], "refs": [], "diagnostics": diagnostics}
+            tokens.append(Token(value, pos, m.end(), line, kind))
+        line += value.count("\n")
+        pos = m.end()
+    pairs, stack = {}, []
+    for i, t in enumerate(tokens):
+        if t.kind != "punct":
+            continue
+        if t.value in ("(", "{", "["):
+            stack.append(i)
+        elif t.value in (")", "}", "]"):
+            if not stack or tokens[stack[-1]].value != {")": "(", "}": "{", "]": "["}[t.value]:
+                diagnostics.append({"line": t.line, "reason": "unbalanced delimiters; file not indexed"})
+                return {"symbols": [], "refs": [], "diagnostics": diagnostics}
+            pairs[stack.pop()] = i
+    if stack:
+        diagnostics.append({"line": tokens[stack[-1]].line, "reason": "unclosed delimiters; file not indexed"})
+        return {"symbols": [], "refs": [], "diagnostics": diagnostics}
+
+    def raw(a, b):
+        return source[tokens[a].start:tokens[b-1].end] if a < b else ""
+
+    def add(kind, name, owner, a, b, **extra):
+        ordinal = len(symbols)
+        symbols.append(dict(kind=kind, name=name, owner=owner, line=tokens[a].line,
+                            end_line=tokens[b-1].line + tokens[b-1].value.count("\n"),
+                            hash=fingerprint(tokens[a:b]), **extra))
+        return ordinal
+
+    def reference(ordinal, kind, target, i, **extra):
+        refs.append(dict(symbol=ordinal, kind=kind, target=target, line=tokens[i].line, **extra))
+
+    def body_refs(ordinal, start, stop):
+        for i in range(start, stop):
+            t = tokens[i]
+            if t.kind != "word":
+                continue
+            name = t.value
+            if name == "TerjeSettingsCollection" and i+2 < stop and tokens[i+1].value == ".":
+                reference(ordinal, "setting", tokens[i+2].value, i)
+            if name in CONTROL or i+1 >= stop or tokens[i+1].value != "(":
+                continue
+            end = pairs[i+1]
+            if end >= stop:
+                continue
+            receiver = None
+            if i >= start+2 and tokens[i-1].value in (".", "::"):
+                receiver = tokens[i-2].value
+                if not IDENT.fullmatch(receiver):
+                    receiver = "<expression>"
+            args = raw(i+2, end)
+            # Literal arguments are evidence, not evaluated expressions.
+            literals = [v.value[1:-1] for v in tokens[i+2:end] if v.kind == "string"]
+            reference(ordinal, "call", name, i, receiver=receiver,
+                      dispatch="super_candidate" if receiver == "super" else "unresolved",
+                      args=args[:1200], truncated=len(args)>1200)
+            if name.startswith(("Register", "Unregister")) or name == "AddAction":
+                reference(ordinal, "registration", name, i, args=args[:1200])
+            if name in ("GetPerkValue", "IsPerkRegistered", "CanDoCraftPerkRequired",
+                        "GetSkillModifierValue") and len(literals) >= 2:
+                reference(ordinal, "perk_or_modifier", ":".join(literals[:2]), i, call=name)
+            if name == "AddSkillExperience" and literals:
+                reference(ordinal, "xp", literals[0], i, args=args[:1200])
+            if name.startswith(("ConfigGet", "ConfigIsExisting")):
+                reference(ordinal, "config", name, i, args=args[:1200])
+
+    def walk(start, stop, owner=""):
+        i = start
+        while i < stop:
+            if tokens[i].value in (";", "}"):
+                i += 1
+                continue
+            # Scan only the declaration header at this lexical depth.
+            j = i
+            groups = []
+            while j < stop and tokens[j].value not in (";", "{", "}"):
+                if j in pairs and tokens[j].value in ("(", "["):
+                    groups.append(j)
+                    j = pairs[j] + 1
+                else:
+                    j += 1
+            if j == stop or tokens[j].value == "}":
+                if j > i:
+                    diagnostics.append({"line": tokens[i].line, "reason": "unrecognized trailing declaration"})
+                return
+            header = [t.value for t in tokens[i:j]]
+            block = tokens[j].value == "{"
+            end = pairs[j] + 1 if block else j+1
+            first = next((k for k, v in enumerate(header) if v not in MODIFIERS), len(header))
+            lead = header[first] if first < len(header) else ""
+            if lead in ("class", "enum") and first+1 < len(header) and IDENT.fullmatch(header[first+1]):
+                name = header[first+1]
+                parent = None
+                if lead == "class":
+                    for sep in ("extends", ":"):
+                        if sep in header[first+2:]:
+                            p = header.index(sep, first+2)+1
+                            if p < len(header) and IDENT.fullmatch(header[p]):
+                                parent = header[p]
+                            break
+                qualified = owner+"."+name if owner else name
+                add(lead, name, owner, i, j+1 if lead == "class" else end,
+                    qualified=qualified, parent=parent, modded="modded" in header[:first],
+                    forward=not block, header=raw(i,j))
+                if block and lead == "class":
+                    walk(j+1, end-1, qualified)
+            elif groups and tokens[groups[0]].value == "(":
+                p = groups[0]
+                name = tokens[p-1].value if p > i else ""
+                prefix = [t.value for t in tokens[i:p-1]]
+                # Reject field initializer calls and control statements. Constructors
+                # and proto/native declarations have no required return type.
+                if (IDENT.fullmatch(name) and name not in CONTROL and lead not in CONTROL
+                        and not set(prefix).intersection({"=", ".", "::", "new", ","})):
+                    params = raw(p+1, pairs[p])
+                    ordinal = add("method" if owner else "function", name, owner, i, end,
+                                  header=raw(i,j), parameters=params,
+                                  parameter_key=canonical([t.value for t in tokens[p+1:pairs[p]]]),
+                                  override="override" in prefix, declaration_only=not block,
+                                  body=raw(j+1,end-1) if block else "")
+                    if block:
+                        body_refs(ordinal,j+1,end-1)
+                elif block:
+                    diagnostics.append({"line": tokens[i].line, "reason": "unrecognized block header",
+                                        "header": raw(i,j)[:160]})
+            elif "const" in header:
+                limit = header.index("=") if "=" in header else len(header)
+                names = [v for v in header[:limit] if IDENT.fullmatch(v) and v not in MODIFIERS | {"const"}]
+                if names:
+                    add("constant", names[-1], owner, i, end, header=raw(i,end))
+            elif block and "=" not in header:
+                diagnostics.append({"line": tokens[i].line, "reason": "unrecognized block header",
+                                    "header": raw(i,j)[:160]})
+            i = end
+
+    walk(0,len(tokens))
+    return {"symbols": symbols, "refs": refs, "diagnostics": diagnostics}
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS blobs(version INTEGER, oid TEXT, sha256 TEXT, diagnostics TEXT,
+ PRIMARY KEY(version,oid));
+CREATE TABLE IF NOT EXISTS symbols(version INTEGER, oid TEXT, ordinal INTEGER,
+ kind TEXT, name TEXT, owner TEXT, payload TEXT, PRIMARY KEY(version,oid,ordinal));
+CREATE INDEX IF NOT EXISTS symbol_name ON symbols(version,kind,name);
+CREATE INDEX IF NOT EXISTS symbol_owner ON symbols(version,owner);
+CREATE TABLE IF NOT EXISTS refs(version INTEGER, oid TEXT, ordinal INTEGER,
+ kind TEXT, target TEXT, payload TEXT);
+CREATE INDEX IF NOT EXISTS reference_target ON refs(version,kind,target);
+CREATE TABLE IF NOT EXISTS sources(snapshot TEXT, source TEXT, revision TEXT, version INTEGER,
+ PRIMARY KEY(snapshot,source));
+CREATE TABLE IF NOT EXISTS files(snapshot TEXT, source TEXT, path TEXT, oid TEXT,
+ PRIMARY KEY(snapshot,source,path));
+CREATE INDEX IF NOT EXISTS file_blob ON files(oid);
+"""
+
+
+def open_db(path):
+    path = Path(path).resolve()
+    if path.is_relative_to(ROOT) or path.suffix.lower() not in (".sqlite", ".sqlite3", ".db"):
+        raise ValueError("Use a SQLite database outside the wiki checkout")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path)
+    db.row_factory = sqlite3.Row
+    db.executescript(SCHEMA)
+    return db
+
+
+def git(root, *args, input=None):
+    return subprocess.check_output(["git","-C",str(root),*args],input=input)
+
+
+def source_tree(root, revision):
+    if git(root,"rev-parse","HEAD").decode().strip() != revision:
+        raise ValueError("Source checkout is not at requested exact revision")
+    if git(root,"status","--porcelain"):
+        raise ValueError("Source checkout is dirty")
+    out = {}
+    for row in git(root,"ls-tree","-rz",revision).split(b"\0"):
+        if not row:
+            continue
+        meta,path = row.split(b"\t",1)
+        mode,kind,oid = meta.decode().split()
+        if kind == "blob" and path.lower().endswith(b".c") and mode != "120000":
+            out[path.decode()] = oid
+    return out
+
+
+def fetch_blobs(root, oids):
+    if not oids:
+        return
+    stream = io.BytesIO(git(root,"cat-file","--batch",input=("\n".join(oids)+"\n").encode()))
+    for oid in oids:
+        actual,kind,size = stream.readline().decode().split()
+        if actual != oid or kind != "blob":
+            raise ValueError("Unexpected Git blob")
+        data = stream.read(int(size))
+        if len(data) != int(size) or stream.read(1) != b"\n":
+            raise ValueError("Incomplete Git blob")
+        yield oid,data
+
+
+def cache_blob(db, oid, data):
+    try:
+        result = parse(data.decode("utf-8-sig"))
+    except UnicodeDecodeError:
+        result = dict(symbols=[],refs=[],diagnostics=[{"line":1,"reason":"unsupported source encoding"}])
+    db.execute("INSERT INTO blobs VALUES(?,?,?,?)",
+               (VERSION,oid,hashlib.sha256(data).hexdigest(),canonical(result["diagnostics"])))
+    for n,s in enumerate(result["symbols"]):
+        db.execute("INSERT INTO symbols VALUES(?,?,?,?,?,?,?)",
+                   (VERSION,oid,n,s["kind"],s["name"],s["owner"],canonical(s)))
+    db.executemany("INSERT INTO refs VALUES(?,?,?,?,?,?)",
+                   [(VERSION,oid,r["symbol"],r["kind"],r["target"],canonical(r)) for r in result["refs"]])
+
+
+def build(db, snapshot, inputs, check=False):
+    trees = [(label,root,rev,source_tree(root,rev)) for label,root,rev in inputs]
+    if check:
+        expected = {(label,rev,VERSION) for label,_,rev,_ in trees}
+        actual = {tuple(row) for row in db.execute(
+            "SELECT source,revision,version FROM sources WHERE snapshot=?", (snapshot,))}
+        if actual != expected:
+            raise ValueError("Snapshot source revisions or parser version differ")
+        for label,_,_,tree in trees:
+            actual_tree = dict(db.execute("SELECT path,oid FROM files WHERE snapshot=? AND source=?",(snapshot,label)))
+            if actual_tree != tree:
+                raise ValueError("Snapshot file inventory differs: "+label)
+        return {"snapshot":snapshot,"check":"matched"}
+    cached = {r[0] for r in db.execute("SELECT oid FROM blobs WHERE version=?",(VERSION,))}
+    parsed = reused = 0
+    with db:
+        for label,root,rev,tree in trees:
+            missing = sorted(set(tree.values())-cached)
+            for oid,data in fetch_blobs(root,missing):
+                cache_blob(db,oid,data)
+                cached.add(oid)
+                parsed += 1
+            reused += len(tree)-len(missing)
+        db.execute("DELETE FROM files WHERE snapshot=?", (snapshot,))
+        db.execute("DELETE FROM sources WHERE snapshot=?", (snapshot,))
+        for label,_,rev,tree in trees:
+            db.execute("INSERT INTO sources VALUES(?,?,?,?)",(snapshot,label,rev,VERSION))
+            db.executemany("INSERT INTO files VALUES(?,?,?,?)",
+                           [(snapshot,label,path,oid) for path,oid in sorted(tree.items())])
+    return {"snapshot":snapshot,"parsed_unique_blobs":parsed,"reused_file_entries":reused,
+            "files":sum(len(tree) for _,_,_,tree in trees)}
+
+
+JOIN = """ FROM files f JOIN sources s ON s.snapshot=f.snapshot AND s.source=f.source
+ JOIN symbols y ON y.oid=f.oid AND y.version=s.version """
+
+
+def provenance(row):
+    payload = json.loads(row["payload"])
+    path = row["path"]
+    layer = next((p for p in path.split("/") if re.fullmatch(r"[1-5]_\w+",p)),None)
+    return dict(payload,source=row["source"],revision=row["revision"],path=path,
+                module=path.split("/")[0],layer=layer,ordinal=row["ordinal"])
+
+
+def records(db,snapshot,kind=None,name=None,owner=None,body=False):
+    sql = "SELECT f.source,f.path,s.revision,y.ordinal,y.payload"+JOIN+" WHERE f.snapshot=?"
+    args = [snapshot]
+    for column,value in (("kind",kind),("name",name),("owner",owner)):
+        if value is not None:
+            sql += " AND y."+column+"=?"
+            args.append(value)
+    rows = [provenance(r) for r in db.execute(sql+" ORDER BY f.source,f.path,y.ordinal",args)]
+    if not body:
+        for row in rows:
+            row.pop("body",None)
+    return rows
+
+
+def references(db,snapshot,kind,target):
+    sql = """SELECT f.source,f.path,s.revision,y.ordinal,y.payload,r.payload AS ref"""+JOIN+"""
+     JOIN refs r ON r.oid=y.oid AND r.version=y.version AND r.ordinal=y.ordinal
+     WHERE f.snapshot=? AND r.kind=? AND r.target=?
+     ORDER BY f.source,f.path,y.ordinal,r.rowid"""
+    result = []
+    for row in db.execute(sql,(snapshot,kind,target)):
+        item = provenance(row)
+        ref = json.loads(row["ref"])
+        ref.pop("symbol",None)
+        result.append(dict(ref, source=item["source"], revision=item["revision"],path=item["path"],
+                           owner=item["owner"],method=item["name"]))
+    return result
+
+
+def ancestry(db,snapshot,name):
+    pending,seen,rows,gaps = [name],set(),[],[]
+    while pending:
+        current = pending.pop(0)
+        if current in seen:
+            continue
+        seen.add(current)
+        declarations = records(db,snapshot,"class",name=current)
+        if not declarations:
+            gaps.append({"class":current,"reason":"no declaration indexed"})
+            continue
+        rows.extend(declarations)
+        parents = sorted({r["parent"] for r in declarations if r["parent"]})
+        if len(parents)>1:
+            gaps.append({"class":current,"reason":"multiple parent candidates","parents":parents})
+        if sum(not r["forward"] and not r["modded"] for r in declarations)>1 or sum(r["modded"] for r in declarations)>1:
+            gaps.append({"class":current,"reason":"multiple declarations; effective load order unresolved"})
+        pending.extend(p for p in parents if p not in seen)
+    return {"declarations":rows,"gaps":gaps,"scope":"lexical candidates, not runtime load order"}
+
+
+def snapshot_info(db,snapshot):
+    sources = [dict(r) for r in db.execute(
+        "SELECT source,revision,version FROM sources WHERE snapshot=? ORDER BY source",(snapshot,))]
+    if not sources:
+        raise ValueError("Unknown snapshot: "+snapshot)
+    diagnostics = []
+    count = 0
+    for r in db.execute("""SELECT f.source,f.path,b.diagnostics FROM files f
+     JOIN sources s ON s.snapshot=f.snapshot AND s.source=f.source
+     JOIN blobs b ON b.oid=f.oid AND b.version=s.version
+     WHERE f.snapshot=? ORDER BY f.source,f.path""",(snapshot,)):
+        count += 1
+        diagnostics.extend(dict(d,source=r["source"],path=r["path"]) for d in json.loads(r["diagnostics"]))
+    return {"sources":sources,"files":count,"diagnostics_count":len(diagnostics),"diagnostics":diagnostics}
+
+
+def compare(db,old,new):
+    def grouped(snap):
+        groups = defaultdict(list)
+        for row in records(db,snap):
+            key = (row["source"],row["path"],row["kind"],row["owner"],row["name"],row.get("parameter_key",""))
+            groups[key].append(row)
+        return groups
+    a,b = grouped(old),grouped(new)
+    changed,classes,methods = [],set(),set()
+    for key in sorted(a.keys()|b.keys()):
+        if sorted(r["hash"] for r in a.get(key,[])) == sorted(r["hash"] for r in b.get(key,[])):
+            continue
+        changed.append(dict(source=key[0],path=key[1],kind=key[2],owner=key[3],name=key[4],
+                            change="added" if key not in a else "removed" if key not in b else "changed",
+                            before=a.get(key,[]),after=b.get(key,[])))
+        if key[2]=="class":
+            classes.add(key[4])
+        elif key[3]:
+            classes.add(key[3].split(".")[-1])
+        if key[2] in ("method","function"):
+            methods.add(key[4])
+    descendants = set(classes)
+    all_classes = records(db,new,"class")
+    while True:
+        more = {r["name"] for r in all_classes if r["parent"] in descendants} - descendants
+        if not more:
+            break
+        descendants.update(more)
+    callers = []
+    for name in sorted(methods):
+        callers.extend(references(db,new,"call",name))
+    return {"changes":changed,"affected_class_candidates":sorted(descendants),
+            "possible_callers":callers,"scope":"lexical changes; review required; no dynamic dispatch or config diff"}
+
+
+PILOT_CLASSES = ("PrepareFish","PrepareAnimal","ActionFishingNew","CatchingContextFishingRodAction",
+                 "ActionDigWorms","CraftWoodenHook","CraftBoneHook","CraftFishingRod","TerjeSkillsCraftingHelper")
+PILOT_METHODS = {"PrepareFish":{"Init","Do","GetLengthInSecs","GetTerjeCraftingTimeModifier"},
+                 "PrepareAnimal":{"Init","Do","CanDo"},
+                 "ActionFishingNew":{"TrySpawnCatch","TerjeProcessingSpawnCatch"},
+                 "CatchingContextFishingRodAction":{"TryDamageItems"},
+                 "ActionDigWorms":{"OnFinishProgressServer","ActionCondition"},
+                 "CraftWoodenHook":{"Init","CanDo","Do","TerjeCanDo","TerjeDo"},
+                 "CraftBoneHook":{"Init","CanDo","Do","TerjeCanDo","TerjeDo"},
+                 "CraftFishingRod":{"Init","CanDo","Do","TerjeCanDo","TerjeDo"},
+                 "TerjeSkillsCraftingHelper":{"CanDo","Do"}}
+
+
+def fishing_packet(db,snapshot):
+    declarations = {name:ancestry(db,snapshot,name) for name in PILOT_CLASSES}
+    methods = []
+    for name in PILOT_CLASSES:
+        methods.extend(r for r in records(db,snapshot,"method",owner=name,body=True)
+                       if r["name"] in PILOT_METHODS[name])
+    settings = set()
+    for m in methods:
+        settings.update(re.findall(r"TerjeSettingsCollection\.(\w+)",m["body"]))
+    # These are the existing reviewed comparison inputs, not new verified facts.
+    def read(name):
+        return json.loads((ROOT/"data"/name).read_text(encoding="utf-8"))
+    raw_settings = read("server-settings.raw.json")
+    skill_data = read("skills.raw.json")
+    skill = next(s for s in skill_data["skills"] if s["id"]=="fish")
+    crafting = read("crafting.json")
+    tools = read("survival-tools.json")
+    info = snapshot_info(db,snapshot)
+    pins = {r["source"]:r["revision"] for r in info["sources"]}
+    expected = {"mod":skill_data["commit"],"dayz":DAYZ_PIN}
+    return {"scope":"candidate implementation evidence with existing comparison fixtures; no runtime claim",
+            "fixture_pin_match":pins==expected,"source_revisions":pins,
+            "fixture_revisions":{"skills":skill_data["commit"],"crafting":crafting["revisions"],
+                                 "tools":tools["revisions"],"settings":raw_settings["source"]},
+            "classes":declarations,"methods":methods,
+            "settings_references":{s:references(db,snapshot,"setting",s) for s in sorted(settings)},
+            "existing_settings":[r for r in raw_settings["entries"] if r["symbol"] in settings],
+            "existing_perks":[p for p in skill["perks"] if p["id"] in ("masterf","strgarms","craftsman","quickclean")],
+            "existing_recipes":{n:crafting["recipes"].get(n) for n in ("CraftWoodenHook","CraftBoneHook","CraftFishingRod")},
+            "existing_tools":{n:tools["items"].get(n) for n in ("HuntingKnife","StoneKnife","BoneKnife")},
+            "review_references":["research/spawn-food.md","research/survival-resources.md"],
+            "diagnostics_count":info["diagnostics_count"]}
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--db",required=True,type=Path)
+    commands = cli.add_subparsers(dest="command",required=True)
+    for cmd in ("build","check"):
+        p=commands.add_parser(cmd)
+        p.add_argument("--snapshot",default="locked")
+        p.add_argument("--mod",required=True,type=Path)
+        p.add_argument("--dayz",required=True,type=Path)
+        p.add_argument("--mod-rev")
+        p.add_argument("--dayz-rev")
+    for cmd in ("summary","class","method","reference","fishing"):
+        p=commands.add_parser(cmd)
+        p.add_argument("--snapshot",default="locked")
+        if cmd in ("class","method"):
+            p.add_argument("name")
+        if cmd=="method":
+            p.add_argument("--owner")
+            p.add_argument("--body",action="store_true")
+        if cmd=="reference":
+            p.add_argument("kind",choices=("call","setting","registration","perk_or_modifier","xp","config"))
+            p.add_argument("target")
+        if cmd=="summary":
+            p.add_argument("--limit",type=int,default=30)
+    p=commands.add_parser("diff")
+    p.add_argument("old")
+    p.add_argument("new")
+    p.add_argument("--limit",type=int,default=100)
+    args=cli.parse_args()
+    db=open_db(args.db)
+    try:
+        if args.command in ("build","check"):
+            pin=json.loads((ROOT/"research/source-lock.json").read_text())["commit"]
+            out=build(db,args.snapshot,[("mod",args.mod,args.mod_rev or pin),
+                ("dayz",args.dayz,args.dayz_rev or DAYZ_PIN)],check=args.command=="check")
+        elif args.command=="diff":
+            snapshot_info(db,args.old);snapshot_info(db,args.new)
+            out=compare(db,args.old,args.new)
+            out["counts"]={k:len(v) for k,v in out.items() if isinstance(v,list)}
+            for k in ("changes","possible_callers"):
+                out[k]=out[k][:max(0,args.limit)]
+        else:
+            snapshot_info(db,args.snapshot)
+            if args.command=="summary":
+                out=snapshot_info(db,args.snapshot)
+                out["diagnostics"]=out["diagnostics"][:max(0,args.limit)]
+            elif args.command=="class":
+                out=ancestry(db,args.snapshot,args.name)
+            elif args.command=="method":
+                out=records(db,args.snapshot,"method",args.name,args.owner,args.body)
+                if not args.owner:
+                    out+=records(db,args.snapshot,"function",args.name,body=args.body)
+            elif args.command=="reference":
+                out=references(db,args.snapshot,args.kind,args.target)
+            else:
+                out=fishing_packet(db,args.snapshot)
+        print(json.dumps(out,ensure_ascii=False,indent=2))
+    finally:
+        db.close()
+
+
+if __name__=="__main__":
+    main()
