@@ -133,6 +133,39 @@ class SnapshotTests(unittest.TestCase):
             finally:
                 db.close()
 
+    def test_coverage_distinguishes_directives_failures_and_empty_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db = idx.open_db(Path(temp) / "index.db")
+            try:
+                fixtures = [
+                    ("mod", "conditional.c", b"#ifdef SERVER\nclass A {}\n#endif\n"),
+                    ("mod", "broken.c", b"class Broken {"),
+                    ("dayz", "empty.c", b"// no declarations"),
+                    ("dayz", "valid.c", b"class Good {}"),
+                ]
+                with db:
+                    for source in ("mod", "dayz"):
+                        db.execute("INSERT INTO sources VALUES(?,?,?,?)",
+                                   ("test", source, "rev", idx.VERSION))
+                    for n, (source, path, data) in enumerate(fixtures):
+                        oid = str(n)
+                        idx.cache_blob(db, oid, data)
+                        db.execute("INSERT INTO files VALUES(?,?,?,?)", ("test", source, path, oid))
+                report = idx.snapshot_info(db, "test")
+                self.assertEqual(report["files"], 4)
+                self.assertEqual(report["symbol_counts"], {"class": 2})
+                self.assertEqual(report["diagnostics_by_kind"],
+                                 {"file_parse_failure": 1, "preprocessor": 2})
+                mod = report["coverage_by_source"]["mod"]
+                self.assertEqual(mod["files_with_symbols"], 1)
+                self.assertEqual(mod["files_with_preprocessor_directives"], 1)
+                self.assertEqual(mod["files_with_parse_failure"], 1)
+                dayz = report["coverage_by_source"]["dayz"]
+                self.assertEqual(dayz["files_without_symbols"], 1)
+                self.assertEqual(dayz["files_with_parse_failure"], 0)
+            finally:
+                db.close()
+
     def test_ambiguous_declarations_not_resolved_as_runtime_order(self):
         with tempfile.TemporaryDirectory() as temp:
             db = idx.open_db(Path(temp) / "index.db")
