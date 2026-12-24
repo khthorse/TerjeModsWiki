@@ -545,6 +545,9 @@ def fishing_packet(db,snapshot):
     info = snapshot_info(db,snapshot)
     pins = {r["source"]:r["revision"] for r in info["sources"]}
     expected = {"mod":skill_data["commit"],"dayz":DAYZ_PIN}
+    fixture_pins_match = (pins==expected and raw_settings["source"]["commit"]==pins.get("mod")
+                         and all(d["revisions"]=={"terje":pins.get("mod"),"dayz":pins.get("dayz")}
+                                 for d in (crafting,tools)))
     def has_ref(owner, method, kind, target, source=None, **fields):
         return any(m["owner"]==owner and m["name"]==method
                    and (source is None or m["source"]==source)
@@ -566,7 +569,7 @@ def fishing_packet(db,snapshot):
     # These are anchor-presence checks, not automated verification of formulas.
     return {"scope":"candidate implementation evidence with existing comparison fixtures; no runtime claim",
             "anchor_checks":checks,"missing_anchors":[k for k,v in checks.items() if not v],
-            "fixture_pin_match":pins==expected,"source_revisions":pins,
+            "fixture_pin_match":fixture_pins_match,"source_revisions":pins,
             "fixture_revisions":{"skills":skill_data["commit"],"crafting":crafting["revisions"],
                                  "tools":tools["revisions"],"settings":raw_settings["source"]},
             "classes":declarations,"methods":methods,
@@ -607,6 +610,8 @@ def main():
             p.add_argument("target")
         if cmd=="summary":
             p.add_argument("--limit",type=int,default=30)
+        if cmd=="fishing":
+            p.add_argument("--summary-only",action="store_true")
     p=commands.add_parser("diff")
     p.add_argument("old")
     p.add_argument("new")
@@ -641,6 +646,11 @@ def main():
                 out=trace(db,args.snapshot,args.owner,args.method,args.body)
             else:
                 out=fishing_packet(db,args.snapshot)
+                if args.summary_only:
+                    keys=("scope","fixture_pin_match","source_revisions","anchor_checks","missing_anchors","diagnostics_count")
+                    out={**{k:out[k] for k in keys},
+                         "methods":len(out["methods"]),"settings":len(out["existing_settings"]),
+                         "class_gaps":{k:v["gaps"] for k,v in out["classes"].items() if v["gaps"]}}
         print(json.dumps(out,ensure_ascii=False,indent=2))
     finally:
         db.close()
