@@ -65,6 +65,50 @@ class ParserTests(unittest.TestCase):
         self.assertTrue(any(r["name"] == "Lookup" and r["declaration_only"] for r in symbols))
         self.assertTrue(any(r["kind"] == "registration" and r["target"] == "RegisterRecipe" for r in parsed["refs"]))
 
+    def test_declaration_attributes_and_typename_return(self):
+        result = idx.parse('''
+[EditorAttribute("box", "Scripted")]
+class Annotated {
+    [Attribute("0", "slider", "value")]
+    int Value;
+    [Obsolete("Use Other instead")]
+    [MenuBindAttribute()]
+    protected typename GetTypeName() { return Type(); }
+    static typename StaticGetType(typename t) { return t; }
+    [Obsolete("old")]
+    enum State { A, B };
+};
+''')
+        self.assertFalse(result["diagnostics"], result["diagnostics"])
+        symbols = {r["name"]:r for r in result["symbols"]}
+        self.assertEqual(set(symbols), {"Annotated","Value","GetTypeName","StaticGetType","State"})
+        self.assertEqual(symbols["Annotated"]["attributes"], ['[EditorAttribute("box", "Scripted")]'])
+        self.assertEqual(symbols["Value"]["kind"], "field")
+        self.assertEqual(len(symbols["GetTypeName"]["attributes"]), 2)
+        self.assertEqual(symbols["GetTypeName"]["owner"], "Annotated")
+        self.assertTrue(symbols["StaticGetType"]["static"])
+        self.assertEqual(symbols["State"]["kind"], "enum")
+        self.assertTrue(any(r["target"]=="Type" for r in result["refs"]))
+
+    def test_legacy_encoding_only_in_comments(self):
+        data = b'class World { // MangoBrand\x99\n void F() {} }'
+        result = idx.parse_bytes(data)
+        self.assertEqual([s["name"] for s in result["symbols"]], ["World", "F"])
+        self.assertEqual(result["diagnostics"], [
+            {"line":1,"reason":"legacy comment encoding recovered","encoding":"cp1252","bytes_recovered":1}
+        ])
+        self.assertEqual(idx.diagnostic_kind(result["diagnostics"][0]["reason"]), "encoding_recovery")
+        for invalid in (b'class W\x99 {}',
+                        b'class W { void F() { Print("bad\x99"); } }',
+                        b'#define BAD "\x99"\nclass W {}',
+                        b'class W { /* \x81 */ }'):
+            result = idx.parse_bytes(invalid)
+            self.assertFalse(result["symbols"])
+            self.assertEqual(result["diagnostics"][0]["reason"], "unsupported source encoding")
+        mixed = idx.parse_bytes('class W { void F() { /* blå'.encode("utf8") +
+                                b'\x99 */ Print("ok"); } }')
+        self.assertIn("blå™", mixed["symbols"][1]["body"])
+
     def test_unbalanced_and_conditional_input(self):
         for source in ("class Broken { void F() {", 'class C { string s = "broken; }'):
             data = idx.parse(source)
