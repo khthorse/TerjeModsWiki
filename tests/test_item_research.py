@@ -59,7 +59,8 @@ class ItemEvidenceTests(unittest.TestCase):
             db=idx.open_db(Path(temp)/"index.sqlite")
             try:
                 source=b'''
-class ScriptBase { void SetActions() { AddAction(ActionBase); } }
+class ActionBase {}
+class ScriptBase { void SetActions() { AddAction(ActionBase); AddAction(actionName); } }
 class Tool extends ScriptBase
 {
     override void SetActions() { super.SetActions(); AddAction(ActionDig); RemoveAction(ActionBase); }
@@ -81,7 +82,11 @@ class CraftHook { void Do() { player.GetTerjeSkills().GetPerkValue("fish","craft
                 self.assertEqual(packet["script_link"]["linked_class"],"Tool")
                 self.assertEqual(set(packet["script_link"]["owners"]),{"Tool","ScriptBase"})
                 self.assertEqual(items.cfg_ancestors(packet["config"]),["Tool"])
-                self.assertEqual(len(packet["actions"]),3)
+                self.assertEqual(len(packet["actions"]),4)
+                self.assertEqual(items.summary(packet)["unresolved_action_arguments"],["actionName"])
+                self.assertEqual(items.summary(packet)["direct_action_candidates"],["ActionDig"])
+                self.assertEqual(items.summary(packet)["inherited_action_candidates"],["ActionBase"])
+                self.assertEqual(packet["script_link"]["inheritance_edges"],[{"child":"Tool","parent":"ScriptBase"}])
                 self.assertTrue(any(r["target"]=="RemoveAction" for r in packet["actions"]))
                 self.assertEqual(packet["setting_candidates"],[{"symbol":"DIG","default":1}])
                 self.assertIn("fish:craftsman",packet["perk_candidates"])

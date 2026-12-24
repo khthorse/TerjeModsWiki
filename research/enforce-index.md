@@ -247,3 +247,59 @@ This initial join is intentionally not a runtime action resolver or an
 automatic mechanics verifier. Actual local config integration, coverage of
 additional source paths and a persistent interactive config projection still
 need validation and development.
+
+## First private-config join and persistent projection
+
+The maintainer ran the unified query using the existing private L01 full
+resolver export. Both HuntingKnife and WoodenHook resolved complete
+configuration ancestry: item → Inventory_Base → Static → All. Their script
+ancestries are separate and both report multiple ItemBase declarations with
+unresolved effective load order. The selected numeric configuration values
+match the existing survival fixtures (130 and 4.5 HP, weight 200 and 10,
+repair kit/cost arrays, and the HuntingKnife skinning XP modifier of 2).
+Item sizes are 1×3 and 1×1. No independent runtime observation or game-build
+match was established.
+
+Including config ancestry expanded the knife's 54 exact recipe references
+to 64 candidates and the hook's one exact reference to 14 candidates.
+Generic parent matches do not prove applicability: repair-kit gates,
+ingredient conditions and overrides still matter. Similarly, inherited
+ItemBase action registrations are not verified actions for every item.
+The dynamic argument `actionName` was previously shown as an action ID.
+The item query now requires an indexed class declaration for a concrete
+action-name candidate; other arguments remain unresolved. A class-name
+match itself is not type or dispatch proof. Direct linked-class and
+inherited registration candidates are reported separately; removal
+candidates remain explicit. Script ancestry includes child/parent edges
+and lists candidate owners in traversal order rather than alphabetically.
+
+Import the existing resolver snapshot into a separate private SQLite
+database. This is a projection, not a replacement resolver:
+
+```powershell
+$configDb = "C:\workspace\terje-private\config-index.sqlite"
+$config = "C:\workspace\terje-private\l01-full.json"
+py -3.12 -X utf8 -m scripts.config_index --db $configDb import --config $config
+py -3.12 -X utf8 -m scripts.config_index --db $configDb search knife --limit 20
+py -3.12 -X utf8 -m scripts.item_research --db $db --snapshot locked-v2 --config-db $configDb --summary-only HuntingKnife WoodenHook
+```
+
+The importer streams the existing pretty-printed full resolver export once
+to construct the projection of CfgVehicles root and nested records. Payloads
+retain complete resolved-record histories and are compressed in SQLite.
+Named snapshots, exact class lookups and literal substring class search are
+supported. The original export is not changed. Imports check a content hash
+and projection version; unchanged inputs reuse the existing snapshot.
+Hashing still reads the input file when explicitly importing; ordinary
+queries do not reread it. The input must remain stable during import.
+Failed replacements roll back. Use one writer at a time and keep both
+databases and all private reports outside the repository. Fingerprints
+remain private. The default config snapshot label is `local`; it is not
+a claim of compatibility with a particular live game build or script pin.
+Use `--snapshot NAME` on config_index and `--config-snapshot NAME` on
+item_research for alternative config snapshots.
+
+A full database import and lookup parity on the actual large export remain
+to be validated by the maintainer. The new search interface and explicit
+inheritance edges form a foundation for a future local Research Studio.
+No private assets or configuration are published.
